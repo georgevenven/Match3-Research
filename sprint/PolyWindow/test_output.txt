@@ -1,0 +1,21 @@
+[Test 1] Exact p-adic residue filter P_{p,r}(X) = (1 - (X-r)^(p-1))^(s+d)
+  PASSED (23932 exact congruence checks + operator identity + Q_+^d integrality + p<=s+d boundary)
+[Test 2] Iterative residue kernel recovery (divide by t and iterate) & Gram bound
+  PASSED (Gram Frobenius bound + exact jet-kernel mod p^s across all iterations k=0..d)
+[Test 3] Head anchor elimination & adversarial polynomial near-roots under shift
+  PASSED (adversarial root at t=1.5 killed by BOTH exact annihilation [const=7500000000] and d+1 subintervals)
+[Test 4] Vertical Gaussian integral J_r(x) and exact integer jet extraction
+  PASSED (J_0..J_5 bounds + exact integer Q_+^d * sum P_{i,l}(0) recovery for Q>1 and Q<1)
+[Test 5] End-to-end varying rational cut p(t)/q(t) two-party sign simulation
+  PASSED (20 varying-cut instances with sign-changing q(t), poles, cancellations, exact signs)
+[Test 6] Asymptotic parameter & inequality verifier (polylog AND polynomial d, H)
+    window_special_case         : total_cost / N = 1.470e-01 (all 12 inequalities OK)
+    polylog_cut                 : total_cost / N = 1.945e-01 (all 12 inequalities OK)
+    polylog_cut_large_N         : total_cost / N = 1.210e-02 (all 12 inequalities OK)
+    polylog_general_poly        : total_cost / N = 7.458e-02 (all 12 inequalities OK)
+    poly_cut_d_H_N_quarter      : total_cost / N = 4.471e-03 (all 12 inequalities OK)
+    poly_cut_d_H_N_third        : total_cost / N = 1.426e-02 (all 12 inequalities OK)
+    poly_cut_d_H_N_0.4          : total_cost / N = 8.656e-05 (all 12 inequalities OK)
+  PASSED (all 12 analytic/algebraic inequalities verified across all regimes)
+
+ALL 6 TEST SUITES PASSED!

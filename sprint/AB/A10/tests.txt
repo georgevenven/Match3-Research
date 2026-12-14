@@ -1,0 +1,24 @@
+=== Test 1 & 2: Rank-Free Cancellation, exact_slice, and Theorem A (Cauchy) ===
+  Asymptotic check: n=  64, m= 8, d= 3, E/C(n,m)=2.374e-03, log2(byCol)/m=0.8174
+  Asymptotic check: n= 256, m=16, d= 4, E/C(n,m)=1.296e-03, log2(byCol)/m=0.7061
+  Asymptotic check: n=1024, m=32, d= 6, E/C(n,m)=5.928e-04, log2(byCol)/m=0.6291
+  Asymptotic check: n=4096, m=64, d=10, E/C(n,m)=5.782e-05, log2(byCol)/m=0.5847
+  Exact (n=6, m=2, d=0, vec=0): |supp(c)|=13, #active_A=1, lifted=13 >= 3^m/(2m+1)=1.80 [OK]
+  Exact (n=6, m=2, d=0, vec=1): |supp(c)|=15, #active_A=1, lifted=15 >= 3^m/(2m+1)=1.80 [OK]
+  Exact (n=7, m=3, d=1, vec=0): |supp(c)|=14, #active_A=4, lifted=98 >= 3^m/(2m+1)=3.86 [OK]
+  Exact (n=7, m=3, d=1, vec=1): |supp(c)|=35, #active_A=4, lifted=245 >= 3^m/(2m+1)=3.86 [OK]
+  Exponent gap verified: min_beta [f(beta)+f(1-beta)] = 1.584963 = log2(3) > sqrt(5)/2 = 1.118034 [OK]
+=== Test 3: Theorem B (Factors(2,2) Extremal Fiber Model J_K + I_K) ===
+  k=2 (K= 4): Factors(2,2), rank=4, mixRows(1)=4 (exact), min nnz(u_hat) for distinct w = 4 = K [OK]
+  k=3 (K= 8): Factors(2,2), rank=8, mixRows(1)=8 (exact), min nnz(u_hat) for distinct w = 8 = K [OK]
+=== Test 4: Theorem C (Unrestricted Cross-Cover Compression on A = S) ===
+  n=5, m=3, |z|=2 (min(2^|z|, 2^(m-1)+1)=4): all 120 unrestricted triples T <= C(5,3) fail to span M_S(z,.) [OK]
+=== Test 5: Theorem E (Exact Support-Only -> Sparse Positive Z Equivalence) ===
+  n=3 (2^n= 8): Z > 0 everywhere, F = R_n * Z exact, rank(Z) = 7 >= 2^n - n = 5 [OK]
+  n=4 (2^n=16): Z > 0 everywhere, F = R_n * Z exact, rank(Z) = 15 >= 2^n - n = 12 [OK]
+=== Test 6: Theorem F (Row-Sparse Perturbation, Modular Barrier-4 Collapse, Grid Gap) ===
+  6a (Row-sparse perturbation): rank(Z)=8 (full), S=2, F - (R*E) = R*W (rank 2) exact [OK]
+  6b (Modular Barrier-4 collapse): rank(Z)=8, |S_disj|=4, P mod 7 == 3 * DISJ_3 exact [OK]
+  6c (Discrete-grid gap): |P_rest|/lam1 <= 30/601 < 1/10 => P1 == 0 identically [OK]
+
+ALL 6 AUDIT TESTS PASSED.

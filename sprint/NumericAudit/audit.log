@@ -1,0 +1,38 @@
+Independent Numerical Audit Verification Suite (stdlib-only, zero floats)
+===========================================================================
+=== [T1] FullHead.head vs RealHead.head Counterexamples ===
+  [T1a] Shift-invariance & Z=0 underflow (N=2, S=2^384, t=(-267,-267), v=(1,1)):
+        FullHead(0,0)=1, FullHead(-267,-267)=0; RealHead both=1  [PASS]
+  [T1b] Constant-value loss & monotonicity reversal (N=3, positive integer weights (1,1,1) vs (2,1,1)):
+        S=4:     muA=2 > muB=7/4, yet FullHead(A)=3/2 < FullHead(B)=7/4
+        S=2^384: muA=2 > muB=2-1/S, yet FullHead(A)=2-2/S < FullHead(B)=2-1/S  [PASS]
+  [T1c] Non-analyticity: FullHead((0,-q),(0,1)) = 1/2 at q=0, identically 0 for q>=267 (exact mean > 0)  [PASS]
+  [T1d] Copy-head bare-floor failure (N=2, x=(0,1), S=2^384):
+        FullHead=1 (floor=1), RealHead=1-1/S (bare floor=0 != 1; needs +1/2 as in RealHead.keep)  [PASS]
+=== [T2] Replication Non-Invariance of FullHead & Distinctness of GridReplication.compact ===
+  [T2a] n=2, r=2, v=(2/S,0): FullHead(orig)=1/S != FullHead(rep)=0 = compact(2,S)  [PASS]
+  [T2b] n=2, r=3, v=(1,1):   FullHead(orig)=1   != FullHead(rep)=1-4/S = compact(3,S)  [PASS]
+  [T2c] n=2, r=2, S=4, w=(1,1/3), v=(1,0): FullHead(S=4)=3/4, FullHead(S/2=2)=1, compact(2,4)=1/2 (all distinct!)  [PASS]
+=== [T3] Word-Set Cardinality (#S <= 2^p) vs Bit-Length / Grid / Rational-Height Assumptions ===
+  [T3a] TraceWords.Fits (#S=3, p=2): coord=raw=1 in S, yet OneLayer.mass(t=1000) > 2^1826 (and mass(t=0)=2^384 >> 2^p)  [PASS]
+  [T3b] #S=3 (p=2): range 2^64 >> N^a (kills affine-grid range), spacing 2^-64 << N^-a (kills min-spacing)  [PASS]
+  [T3c] lcm(1..60) = 9690712164777231700912800 > 60^10 (individual height <= N, exponential common denom);
+        actual cuts {0,1} have gap >= 1/3, hypothetical cut 1/3 has nonzero gap 2^-64  [PASS]
+  [T3d] N=12, scores {0,1,2}, v=(0,1,0): 79 distinct exact means vs 11 rounded (eps=1/10)  [PASS]
+=== [T4] Post-Head-Sum Rounding q(mu_1 + mu_2) Disproves RatioProtocol.Comparable ===
+  [T4]  mu_1 + mu_2 at tau=2/3 (integer scores {0,1,2,3}, binary values):
+        (0,0)=0.537883 < 2/3, (0,1)=0.778484 > 2/3,
+        (1,0)=0.778484 > 2/3, (1,1)=0.537883 < 2/3 => exact 2x2 XOR (not Comparable!)  [PASS]
+=== [T5] Zero-Margin Failure Across All Binary Grids S = 2^(192*L) ===
+  [T5]  Tested L in {1,2,3,5,10}: FullHead_S((0,0,0),(1,1,1)) = 1 - 1/S, floor = 0 != 1 = floor(mu)  [PASS]
+=== [GT] General Quantitative Transfer Theorems Verification ===
+  [GT-1] Quantitative proximity & compact-replication bounds: 960 adversarial instances verified;
+         max(err_FullHead/bound) = 0.5000 <= 1.0, max(err_compact/bound) = 0.6667 <= 1.0  [PASS]
+  [GT-2] Integer-selected-set transfer (FullHead == RealHead == r-replicated FullHead after nearest(c*y)): 80 cases  [PASS]
+=== [UB] Independent Numerical Audit of two_pass.py & four_pass.py (sliding.py) ===
+  [UB-2pass] Verified HeadSpec outward bounds vs exact Decimal RealHead & FullHead,
+             verified copy-head exact recovery, and confirmed HeadSpec.coord_bound < C*(M-1)^2 < accounting max_int_coord  [PASS]
+  [UB-4pass] Verified Pass 3 channels <= 512B, payloads < R, wide p=768L logit/tick bounds,
+             and sliding.py [low, high] outward bounds vs exact Decimal RealHead & FullHead  [PASS]
+===========================================================================
+ALL NUMERICAL AUDIT TESTS PASSED.

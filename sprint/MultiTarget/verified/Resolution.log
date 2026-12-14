@@ -1,0 +1,2 @@
+'MultiTarget.Signed.Solves.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Solves.almost' depends on axioms: [propext, Classical.choice, Quot.sound]

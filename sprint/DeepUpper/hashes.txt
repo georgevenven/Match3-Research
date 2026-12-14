@@ -1,0 +1,5 @@
+1. Exact digit/carry equivalence on 12880 triples. Rank tail, 3 translated cubes over F_23.
+2. Mixed-tag interference, centered coefficient and collision counts: 444 receivers. Multiplicity bounds through 512.
+3. Both index conventions on 2654 marked multisets. Noise, scale boundary and heavy repeats through N=12345.
+4. Literal signed FullHead, N=3 M=81 t=1 y=2, 44 scales/signs, frac_bits=12632064, (z,decision)=[(78, 1), (77, 0)]
+PASS

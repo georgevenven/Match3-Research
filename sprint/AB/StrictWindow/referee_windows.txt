@@ -1,0 +1,7 @@
+CHECK L-bound exact-power mismatch count (N<=32, M<=16): 31, first=(4, 2, 35, 36)
+PASS exact windows.md L=35 at N=4, M=2 on all 8 marked multisets
+PASS zero depth collisions (linear, quadratic, cubic) for all M=2..60
+PASS PosFree/TraceWords check N=3 M=3 width=8 |alphabet|=45 |outputs|=14 max(|eta|*200N)=1.700654e-05
+PASS PosFree/TraceWords check N=4 M=3 width=8 |alphabet|=52 |outputs|=21 max(|eta|*200N)=4.540198e-06
+PASS PosFree/TraceWords check N=11 M=2 width=4 |alphabet|=62 |outputs|=43 max(|eta|*200N)=3.875935e-08
+ALL REFEREE CHECKS PASSED

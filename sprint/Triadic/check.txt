@@ -1,0 +1,2 @@
+PASS 99 windows, 23646 tag assignments, both index conventions
+PASS pair count, separability, invisible-token flip

@@ -1,0 +1,12 @@
+[PASS] Test 1: Alternative support count (<= 3N/2 <= 2N) & input-dependent grid-step attack/fix verified.
+[PASS] Test 2: Varying masses, D_c <= N^(2a+1), denom(y0)=1727 > N^a=144, and ||P||_1 tightness (2985984 = N^(2a+2)) verified.
+[PASS] Test 3: Adaptive partial-sum universe |V|=128 <= 2^(n+1)=128 & O_a(ell)-bit simultaneous M_0-moment fingerprint (0/200 false positives) verified.
+[PASS] Test 4: Reflection equivalence, Hasse coefficient alpha_5=1/6 (denom | 12, no 5! loss), and explicit Cauchy bounds (u=25888, L=2064947) verified.
+[PASS] Test 5: Finite-N threshold check: orig cutoff empty until N=1398 (valid for a=2 by N=1398); exact prime-power cutoff already has 5 moduli at N=1000, a=1.
+[PASS] Test 6: Prime-valuation design matrix at N=100000, a=2: t_orig=6 vs T_val=150.2 (bound sharpened by 1305.1x); exact G_ij = sum min(v_p, k_p) ln p <= ln|j-j'| verified.
+[PASS] Test 7: Higher-multiplicity prime-power constraints verified; 8D-primorial-cube at P=65 (sum p=501>256): ker(p)=1, ker(p^k)=0, ker(p+mom)=0.
+[PASS] Test 8: F_q^3 Line-Design Barrier Theorem exact match (d=1, ker = Z(q-1) = Theta(s^(2/3))): q=3: s=27, t=9, ker=2 (Frob UB=8.7); q=5: s=125, t=20, ker=8 (Frob UB=38.8); q=7: s=343, t=35, ker=18 (Frob UB=95.8).
+[PASS] Test 9: Mid-scale spread B_mid=1 vs B_global=2000000000000 (per-interval <= 104), gap truncation verified, and geometric-shell cascade has only 9 shells << N=1000.
+[PASS] Test 10: Pigeonhole sparse {-1,0,+1} polynomial on non-contiguous J (s=18) with (X-1)^3 | P and ||P||_1=6 found: c=[0, -1, 1, 1, 0, -1, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].
+
+ALL 10 REFEREE TESTS PASSED.

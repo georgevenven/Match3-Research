@@ -1,0 +1,90 @@
+========================================================================
+TEST 1: Match3 mod N^4 embedding with multiplicities and pad
+========================================================================
+Minimum N with 48*K < N^4/2 (no wraparound for tag sums <= 48): N >= 20
+  [PASS] N=   20, t=  2, b=   2, min_pad=   8, |U|=9
+  [PASS] N=   50, t=  3, b=   4, min_pad=  14, |U|=13
+  [PASS] N=  100, t=  4, b=   6, min_pad=  28, |U|=17
+  [PASS] N=  400, t=  2, b=  50, min_pad= 100, |U|=9
+  [PASS] N=  400, t= 20, b=   5, min_pad= 100, |U|=81
+  [PASS] N= 1000, t= 31, b=   8, min_pad= 256, |U|=125
+  [PASS] N=10000, t=100, b=  25, min_pad=2500, |U|=401
+  [NOTE] Even at N=16, max q-triple sum is 28K=28672 < N^4/2=32768 (48K=49152 < N^4=65536).
+
+========================================================================
+TEST 2: Coarse Taylor & Half-Grid Unique Threshold Locator
+========================================================================
+  [CONFIRMED GAP] Grid-only coarse signs cannot distinguish y=0.01, 0.50, 0.99 in (0,1)
+                  (both boundary grid points 0 and 1 remain potentially ambiguous).
+  [PASS] Uniform grid N=64, a=2, L0=119: err_y=7.459e-77 << Delta/4=6.104e-5
+  [PASS] Farey grid   N=64, a=2, L0=141: err_y=3.808e-103 << Delta_F/4=1.490e-8
+  [PASS] 500 adversarial trials: half-grid signs are monotone and isolate <= 1 ambiguous theta.
+
+========================================================================
+TEST 3: Exponential Vandermonde ||E^{-1}||: Prompt O(h^4) vs Improved O(h^2)
+========================================================================
+  [PASS] Tight cluster n=3        | log_N ||E^-1||_F: actual=  8.24, ours(O(an))= 23.24, prompt(O(an^2))=  60.00
+  [PASS] Tight cluster n=4        | log_N ||E^-1||_F: actual= 12.26, ours(O(an))= 28.87, prompt(O(an^2))=  88.00
+  [PASS] Tight cluster n=5        | log_N ||E^-1||_F: actual= 16.23, ours(O(an))= 34.63, prompt(O(an^2))= 120.00
+  [PASS] Tight cluster n=6        | log_N ||E^-1||_F: actual= 20.16, ours(O(an))= 40.31, prompt(O(an^2))= 156.00
+  [PASS] Mixed scale n=4          | log_N ||E^-1||_F: actual=  8.24, ours(O(an))= 28.87, prompt(O(an^2))=  88.00
+  [PASS] Mixed scale n=5          | log_N ||E^-1||_F: actual= 12.27, ours(O(an))= 34.63, prompt(O(an^2))= 120.00
+  [PASS] Signed symmetric n=4     | log_N ||E^-1||_F: actual=  0.27, ours(O(an))= 28.87, prompt(O(an^2))=  88.00
+  [PASS] Signed symmetric n=5     | log_N ||E^-1||_F: actual=  0.59, ours(O(an))= 34.63, prompt(O(an^2))= 120.00
+  [PASS] Farey non-uniform n=4    | log_N ||E^-1||_F: actual= 16.63, ours(O(an))= 40.87, prompt(O(an^2))= 112.00
+  [PASS] Extreme +-N^a boundary   | log_N ||E^-1||_F: actual=  4.15, ours(O(an))= 28.87, prompt(O(an^2))=  88.00
+  Sharpness check on tight cluster (alpha_u = u N^{-a}, k_v = v N^{-a}, a=2, N=100):
+    n=2: actual log_N ||E^-1||_F =   4.15 vs 2a(n-1) =   4.0
+    n=3: actual log_N ||E^-1||_F =   8.24 vs 2a(n-1) =   8.0
+    n=4: actual log_N ||E^-1||_F =  12.26 vs 2a(n-1) =  12.0
+    n=5: actual log_N ||E^-1||_F =  16.23 vs 2a(n-1) =  16.0
+    n=6: actual log_N ||E^-1||_F =  20.16 vs 2a(n-1) =  20.0
+
+========================================================================
+TEST 4: Two-Block Elimination, Max-Volume Submatrix, and Pad Subtraction
+========================================================================
+  [PASS] Adversarial rank-deficient A_I: sigma_3(A_I)=6.503e-61, sigma_3(A_L)=8.543e-5 >= bound 2.903e-26
+         Max-vol minor M: sigma_min(M)=6.355e-5 >= sig/sqrt((h+1)n)=1.644e-5
+         Pad Case 1: sigma_h=2.189e-4 >= 6.355e-5 | Case 2 (||a0||~1e6): sigma_h=5.829e-2 >= 3.669e-5
+         Anti-concentration on 20^2 grid (eps=7.061e-6): unique hit [(7, 13)] (prob <= b^-h).
+  [PASS] Random grid values: sigma_3(A_I)=6.351e-4, sigma_3(A_L)=3.253e-3 >= bound 2.903e-26
+         Max-vol minor M: sigma_min(M)=2.351e-3 >= sig/sqrt((h+1)n)=6.260e-4
+         Pad Case 1: sigma_h=2.824e-2 >= 2.351e-3 | Case 2 (||a0||~1e6): sigma_h=1.093e+0 >= 1.357e-3
+         Anti-concentration on 20^2 grid (eps=2.612e-4): unique hit [(7, 13)] (prob <= b^-h).
+  [CONFIRMED] Disjoint-theta condition is necessary (shared theta=v_j annihilates both blocks).
+
+========================================================================
+TEST 5: Optimal 2h(h+1)+1 Two-Block Extraction vs Original O(h^3)
+========================================================================
+  [PASS] h= 1: M = 2h(h+1)+1 =   5 (vs original h^3+2h^2+2h+1 =    6) passed 50/50 adversarial tests
+  [PASS] h= 2: M = 2h(h+1)+1 =  13 (vs original h^3+2h^2+2h+1 =   21) passed 50/50 adversarial tests
+  [PASS] h= 3: M = 2h(h+1)+1 =  25 (vs original h^3+2h^2+2h+1 =   52) passed 50/50 adversarial tests
+  [PASS] h= 4: M = 2h(h+1)+1 =  41 (vs original h^3+2h^2+2h+1 =  105) passed 50/50 adversarial tests
+  [PASS] h= 5: M = 2h(h+1)+1 =  61 (vs original h^3+2h^2+2h+1 =  186) passed 50/50 adversarial tests
+  [PASS] h= 8: M = 2h(h+1)+1 = 145 (vs original h^3+2h^2+2h+1 =  657) passed 50/50 adversarial tests
+  [CONFIRMED] Tightness: AP of size floor((h+1)^2/2) has max sumset 2M-1 < (h+1)^2, so 2h(h+1)+1 is optimal within 4x.
+
+========================================================================
+TEST 6: Hyperplane Arrangement Ternary Sign Count & Mode 1 Active-Key Gap
+========================================================================
+  [PASS] Ternary sign-vector bound #faces <= 2*(2M+1)^d verified against Zaslavsky face sum & sampling.
+  [CONFIRMED SUBTLETY] Same (M0,M1)=(3,2) on active keys {0,1} vs {0,2} give
+                       sum exp(q k) = 6.4366 vs 9.3891!
+                       => Mode 1 MUST explicitly encode the active key subset K0 (O(h^2 log N) bits),
+                          and grouping directly by K0 removes polynomial moments altogether.
+
+========================================================================
+TEST 7: Asymptotic Exponent Comparison (Original vs Improved)
+========================================================================
+  D | Orig e_D=(4^D-1)/3 | Orig exp (t=N^.1) | Impr e_D=2^D-1 | Impr exp (t~N^.5) |   Gain
+--------------------------------------------------------------------------------------
+  1 |                  1 |          0.100000 |              1 |          0.500000 |   5.0x
+  2 |                  5 |          0.020000 |              3 |          0.166667 |   8.3x
+  3 |                 21 |          0.004762 |              7 |          0.071429 |  15.0x
+  4 |                 85 |          0.001176 |             15 |          0.033333 |  28.3x
+  5 |                341 |          0.000293 |             31 |          0.016129 |  55.0x
+  6 |               1365 |          0.000073 |             63 |          0.007937 | 108.3x
+
+  [PASS] Uniform polylog & grid-exponent cap verified: r = Omega(N^{1/(2*(2^D-1))} / (a^5 log^6 N)).
+
+ALL 7 AUDIT TEST SUITES PASSED.

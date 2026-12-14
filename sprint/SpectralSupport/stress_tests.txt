@@ -1,0 +1,34 @@
+=== Test 1: Exact Depth-2 Sparse GT / Interval Factorization & Khatri-Rao ===
+  [PASS] GT/LT exact over Z and F_2,F_3,F_5 for n=3,4,5; 2-interval Khatri-Rao rdeg=77, cdeg=18 <= 144.
+=== Test 2: Cross-Ratio = 1 Characterization of Diagonally Equivalent R_n ===
+  [PASS] Cross-ratio = 1 <=> F = D1 R_n D2 verified for n=2,3,4.
+=== Test 3: Finite-Range Support-Only Interpolation & F_q Fermat Lifting ===
+  [PASS] F_5 Fermat lift F^(o4)=R_3 exact (rdeg 5->625 <= 625); Q 3-valued P(F)=R_2 exact.
+=== Test 4: Exact Orbit-Dimension Obstruction dim(GL_N^4 . C_F) = 4N^2 - 2N - 1 ===
+  n=1 (N=2): dim Stab(C_R) = dim Stab(C_F) = 5 (= 2N+1); dim Orbit = 11 (= 4N^2-2N-1).
+  n=2 (N=4): dim Stab(C_R) = dim Stab(C_F) = 9 (= 2N+1); dim Orbit = 55 (= 4N^2-2N-1).
+  n=3 (N=8): dim Stab(C_R) = dim Stab(C_F) = 17 (= 2N+1); dim Orbit = 239 (= 4N^2-2N-1).
+  [PASS] Exact Lie-algebra stabilizer computation confirms C_{R_n} is never in boundary(GL_N^4 . C_F).
+=== Test 5: Exterior-Algebra Block-Rank Collapse on Disjointness Slices ===
+  (n=6, k=2): |rows|=binom(6,2)=15; rank(R_block)=15, rank(F_ext)=6=binom(4,2).
+  (n=9, k=3): |rows|=binom(9,3)=84; rank(R_block)=84, rank(F_ext)=20=binom(6,3).
+  [PASS] Exterior-algebra support-only matrix collapses block rank from binom(n,k) to binom(2k,k).
+=== Test 6: Exact Monotone Support-Only Exponent & Nonnegative [1-delta,1] Cover ===
+  Global optimum (p=0.40000, q=0.60000, r=0.50000): alpha_mon = 1.1609640474 == (1/2) log2(5)!
+  Identity check: lower_bound == upper_bound == 1.1609640474 (< 1.1991 exact R_n record!).
+  Empirical n=6 (p=2,q=4,r=3, T=400): all 90 pairs covered; ratio in [0.650, 1.300].
+  [PASS] Exact monotone exponent and Chernoff [1-delta, 1] nonnegative cover verified.
+=== Test 7: Chebyshev Two-Sided l_inf Approximation Counterexample ===
+  n= 16: deg d= 4, max_err=0.2549 <= 1/3, W / 2^n = 4.455e+02, eff_exp = 1.5500
+  n= 32: deg d= 5, max_err=0.3259 <= 1/3, W / 2^n = 1.860e+04, eff_exp = 1.4432
+  n= 64: deg d= 8, max_err=0.2631 <= 1/3, W / 2^n = 4.720e+07, eff_exp = 1.3983
+  n=100: deg d= 9, max_err=0.3200 <= 1/3, W / 2^n = 9.177e+09, eff_exp = 1.3310
+  Exact n=8 (N=256) gate-sum verification: d=3, #gates=93, max |F - R_8| = 0.2153 <= 1/3.
+  [PASS] Two-sided l_inf counterexample verified (eff_exp -> 1 as n -> inf).
+=== Test 8: Non-Kronecker Reversal Obstruction & Weak Equality Rank ===
+  [PASS] J_N + I_N has full rank N, zero zero-entries, and exact depth-2 wire size 4N (n=2,3,4).
+=== Test 9: Small-n Depth-2 Wire Checks & Direct-Sum Packing Ceiling ===
+  [PASS] Exhaustive proof: W_min(n=1)=5, W_min(n=2)=12 for ALL support-only F over EVERY field.
+  [PASS] Prefix-suffix all-nonzero packing exponent alpha + (1-alpha)*0.6036 < 1 for all alpha in [0,1).
+
+ALL 9 STRESS TESTS PASSED.

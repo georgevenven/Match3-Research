@@ -1,0 +1,37 @@
+=== TEST 1: 2-Round Attack on Planted Distribution at Dense vs Sparse lambda ===
+  DENSE  (n=4096,  lam=0.40, s=65, |X_mid|~410): TP=50/50 (100.0%, via_unique_t0=44), FP=0/50, unique_t0_id=94/100
+  SPARSE (n=16384, lam=0.05, s=65, |X_mid|~205): TP=13/50 (26.0%, via_unique_t0=0), FP=0/50, unique_t0_id=0/100
+  PASS: Dense planted masks broken with 0 FP; sparse lam ~ 1/(h log n) defeats attack.
+
+=== TEST 2: 1-Cell Interactive Fiber Entropy & Exact Rectangle Transfer ===
+  PASS: Exact fiber bound P_*(A|M)*|Forced(A,M)| <= P_*(A|M)*log2(1/P_*(A|M)) verified on 50 random fibers.
+  PASS: Rectangle partition Holder bound sum_tau P0(R_tau)^(1-p) <= 2^{hp} verified.
+
+=== TEST 3: Direct Planted Capacity under P_{11}^{i0,j0} (No Eq. (4) Needed) ===
+  PASS: Direct planted capacity verified on 100 adversarial maps (max prob/bound = 0.2500 <= 1.0).
+
+=== TEST 4: 1-Way Interactive Pair-OR Lower Bound & Shared-Pad Gadget Kill ===
+  Gadget W_1=...=W_N=X_0: |H^A|=1 <= 1280, residual pairs = 0 (KILLED!).
+  PASS: H^A multiplicity cap and pointwise residual multiplicity < Delta verified on 50 instances.
+  PASS: Exponent balance Delta = sqrt(p)*n^{1/4} yields exact h = Omega(n^{1/10}).
+
+=== TEST 5: Union-of-Rectangles Hypercontractivity & 4-Point KL Obstruction ===
+  4-point gadget: I_Q~(Z;X,Y)=0.6931 > I_M(Z;X,Y)=0.5199 (naive KL gap fails),
+    yet Q(E)=1.0000 <= R^(1-a)*P0(E)^a = 1.1526 (conjecture holds!).
+  PASS: Exact alpha=1/2 bound Q(E) <= R^{1/2} P0(E)^{1/2} verified on 100 random couplings.
+  Disjoint Bern(p=0.1), n=5, R=2: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.95156 <= 1.0
+  Disjoint Bern(p=0.1), n=5, R=4: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.89152 <= 1.0
+  Disjoint Bern(p=0.1), n=5, R=8: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.82937 <= 1.0
+  Disjoint Bern(p=0.25), n=5, R=2: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.89809 <= 1.0
+  Disjoint Bern(p=0.25), n=5, R=4: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.77100 <= 1.0
+  Disjoint Bern(p=0.25), n=5, R=8: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.62795 <= 1.0
+  Disjoint Bern(p=0.4), n=5, R=2: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.85046 <= 1.0
+  Disjoint Bern(p=0.4), n=5, R=4: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.68765 <= 1.0
+  Disjoint Bern(p=0.4), n=5, R=8: hill-climb max Q(E)/(R^p P0(E)^(1-p)) = 0.48256 <= 1.0
+  PASS: Zero counterexamples to Union-of-Rectangles Hypercontractivity.
+
+=== TEST 6: All-Target FullHead One-Sided Denominator Reduction ===
+  PASS: With all 2n-1 targets present, B14 C1 target masses sum to Theta(nS), collapsing Floor #2 to 0.
+  PASS: Any one-sided-denominator FullHead compiles bit-exactly to a 1-way interactive protocol (h = Omega(N^{1/10})).
+
+ALL 6 VERIFICATION SUITES PASSED!

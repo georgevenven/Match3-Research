@@ -1,0 +1,7 @@
+1. Distinct quartic tags and all witness pairs, including padding: 4672
+2. Actual-column certificates, exact signs, changed bases and ties: 120
+3. Subset inversion: 4092 valid identities, 1391 off-cap blowups, max 75
+4. Robust row certificates, ratios, signed residuals and floor totals: 780
+5. Disjoint-minor failure and simultaneous rank drop: 218
+6. Explicit OR dual: d=1..38, exact cancellation, selector Gram and entropy bounds
+PASS

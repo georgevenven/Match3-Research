@@ -1,0 +1,32 @@
+==============================================================================
+PASS 1: Forensic Audit of B4 Flaws & Exact Repairs
+==============================================================================
+  [1A] PASS: Bloom saturation & B4 Thm 2B/2C mismatch confirmed (N=1024, mu=11.3, d_2B=79):
+       Polylog r=20 -> FP=1013/1013 (saturated); B4 r=115 at deg d_2B -> FP=832/945 (EXPLODES!);
+       Repaired r=798 (O(mu log^2 N)) -> FP=8 (clean); fixed-P interval avg_deg=64.5 vs mu=5.5.
+  [1B] PASS: PosFree duplicate-safe Prony (n_x^-1 mod 17, s<=0) exact in FullHead & RealHead:
+       Raw physical hits=8 (>K=3, B4 fails) -> repaired distinct roots=[1, 3] exact.
+       3-set all-target dyadic-subsampling failure control: missed unique witness in 382/400 (95.5%) trials.
+  [1C] PASS: RealHead B4-Thm1B failure on threshold tau=4 confirmed: YES-row diff=-0.008013 < NO-row diff=0.000000 (inverted!).
+
+==============================================================================
+PASS 2: Constructive Native PosFree Computation of Sparse Threshold Gates
+==============================================================================
+  [2A] PASS: Shared-V Sharded Multi-Prime Engine exact on |A|=|C|=32, N_heavy=4:
+       Both FullHead & RealHead (s<=0) recovered [True, False, True, False] == [True, False, True, False], false hits across all 3072 checks = 0, |S_scores|=6.
+  [2B] PASS: Adaptive Prefix-Gather Digit Gate on full-Sidon N=256 (|X+X|=32896, Delta=1):
+       Discovered hidden sparse slices [0, 1, 3, 4, 5], 0 FN, avg_deg=0.05, max_deg=4 < sqrt(N)=16 (FullHead & RealHead s<=0 exact).
+  [2C] PASS: Sorted Block-Triple Batching (N=64, sub-root width m=4 < sqrt(N)=8):
+       Active triples=590 <= 3*2*g^2=1536, rounds D=10 = O(N/m^2), 100% exact all-output (0 FP, 0 FN).
+
+==============================================================================
+PASS 3: Obstructions -- Digit Perms, 1-Sided Disjointness, & Weighted-Forster
+==============================================================================
+  [3A] PASS: Pre-sum digit perm image fraction: shared=0.397 (1-e^-0.5=0.393), indep=0.626 (1-e^-1=0.632); small-mod R=13 saturates 50/50 trials.
+  [3B] PASS: Exact 1-sided Set Disjointness 0-rectangle ratio <= 2^(-2s + s^2/(L-s)) confirmed (forces b >= 2s - 2 bits/triple -> m^2 D = Omega(N / log N)).
+  [3C] Weighted-Forster (B,C)-separable sign-rank wall audit on Z_P x Z_P:
+       N=16, P= 89, ||R_A||_op= 7.12 (0.84*sqrt(N ln P)), id_err=0.0e+00, Forster_LB=0.50, Bdd(B=1)_LB= 1.26
+       N=32, P=257, ||R_A||_op=10.55 (0.79*sqrt(N ln P)), id_err=0.0e+00, Forster_LB=0.73, Bdd(B=1)_LB= 2.30
+       N=64, P=787, ||R_A||_op=22.27 (1.08*sqrt(N ln P)), id_err=0.0e+00, Forster_LB=0.97, Bdd(B=1)_LB= 2.06
+
+ALL PASSES (1A, 1B, 1C, 2A, 2B, 2C, 3A, 3B, 3C) SUCCEEDED 100%.

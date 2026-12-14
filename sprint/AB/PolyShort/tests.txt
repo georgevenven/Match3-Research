@@ -1,0 +1,9 @@
+
+=== SUITE 1: Theorem 1 (1-Layer Disjointness Embedding, Kneser Rank, 2-Party FullHead) ===
+  [PASS 1A] Exhaustive t=1 sparse disjointness reduction verified (84 instances, N=5..12, even & odd, reuse & strict).
+  [PASS 1B] Exact Kneser matrix rank = C(U0,n) and triangular filtration identity verified for [(4, 2), (5, 2), (6, 2), (6, 3), (7, 3)].
+  [PASS 1C] Bit-exact 3-message 2-party FullHead simulation matched direct raw on 10/10 trials (comm <= (2H+m)(p+log(2HNBV+1))).
+
+=== SUITE 2: Theorems 2A & 2B (Block-Factored 7-Layer PosFree.fixed + NTT Subproduct Tree) ===
+  [PASS 2A-1] N=6, M=17, B=2 (L=5, bits=33600 vs B=1 bits=40896): 20/20 reuse & strict exact.
+  [PASS 2A-2] N=9, M=29, B=3 (L=5, bits=36480 vs B=1 bits=68544): 10/10 reuse & strict exact (1.88x reduction).

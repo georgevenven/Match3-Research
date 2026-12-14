@@ -1,0 +1,30 @@
+=== Test 1: Polarity Reversal in paired_cells.md Simultaneous Cell Model ===
+  [PASS] (1a) k-D Trace-DFT (n=8, d=2, k=3): exact dyadic Z[1/2] terms, 0 query bits, 8 ints/worker, exact 0 on NO & exact count on YES (max L1 norm=4.50).
+  [PASS] (1a) k-D Trace-DFT (n=16, d=2, k=4): exact dyadic Z[1/2] terms, 0 query bits, 16 ints/worker, exact 0 on NO & exact count on YES (max L1 norm=8.25).
+  [PASS] (1a) k-D Trace-DFT (n=16, d=4, k=2): exact dyadic Z[1/2] terms, 0 query bits, 8 ints/worker, exact 0 on NO & exact count on YES (max L1 norm=5.25).
+  [PASS] (1b) Mod-p grid-membership gate (n=16, p=97, S=2^30): q_S(u)+q_S(-u)==0 iff negative, ==-1/S iff positive across all 31 targets.
+
+=== Test 2: Refuting B15 Thm 4(2) — Log-DFT Matrix Singular Value Spectrum ===
+  [PASS] L=16: sigma_max=10.693, #(sigma > 1e-2*sigma_max)=9/9, #(sigma > 1e-4*sigma_max)=9/9 (full even-subspace rank Omega(L)).
+  [PASS] L=32: sigma_max=20.699, #(sigma > 1e-2*sigma_max)=17/17, #(sigma > 1e-4*sigma_max)=17/17 (full even-subspace rank Omega(L)).
+  [PASS] L=64: sigma_max=40.675, #(sigma > 1e-2*sigma_max)=33/33, #(sigma > 1e-4*sigma_max)=33/33 (full even-subspace rank Omega(L)).
+
+=== Test 3: Transcendental Delta (R=m+1) & Separable-Embedding Rank Barrier ===
+  [PASS] (3a) Exact transcendental-logit delta function on {0,1}^8: R=9 << 2^8=256 terms, exact 1 at target and exact 0 on all 255 others.
+  [PASS] (3b) Separable-embedding Polarity-B rank (N=32, M=  1048576): min isolated permutation rank across 20 runs =   58 >> N=32 (N^2/16=64.0).
+  [PASS] (3b) Separable-embedding Polarity-B rank (N=64, M= 16777216): min isolated permutation rank across 20 runs =  279 >> N=64 (N^2/16=256.0).
+  [PASS] (3b) Separable-embedding Polarity-B rank (N=96, M= 84934656): min isolated permutation rank across 20 runs =  627 >> N=96 (N^2/16=576.0).
+  [PASS] (3c) Complementary-pair matrix (n=6, 2^n=64): Polarity-A is strictly upper-triangular with nonzero diagonal (rank=64), while Polarity-B intersection matrix has rank=6.
+
+=== Test 4: Exact End-to-End D=4/5 PosFree.outputGrid Solver & Staircase Barrier ===
+  [PASS] N=12 distinct wrap-2M   : bit-exact on all 12 rows (hits=3, B=1, L=12, active=1 <= 6B^2-6B+3=3).
+  [PASS] N=12 heavy dups + reuse : bit-exact on all 12 rows (hits=8, B=1, L=7, active=1 <= 6B^2-6B+3=3).
+  [PASS] N=16 distinct zero-hit  : bit-exact on all 16 rows (hits=0, B=1, L=16, active=1 <= 6B^2-6B+3=3).
+  [PASS] N=28 distinct B=2 hit   : bit-exact on all 28 rows (hits=3, B=2, L=14, active=8 <= 6B^2-6B+3=15).
+  [PASS] N=28 dups U=25 B=2      : bit-exact on all 28 rows (hits=2, B=2, L=13, active=8 <= 6B^2-6B+3=15).
+  [PASS] Diagonal-antichain (B=40, uniform          ): active=4208 <= 9363.
+  [PASS] Diagonal-antichain (B=40, exponential_jumps): active= 805 <= 9363.
+  [PASS] Diagonal-antichain (B=40, two_clusters     ): active=3186 <= 9363.
+  [PASS] Block-grouping invariant q * L == sqrt(N) verified across alpha in [0.5, 0.8].
+
+ALL SPRINT B16 TESTS PASSED.

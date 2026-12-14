@@ -1,0 +1,42 @@
+==============================================================================
+Sprint AB/B1 Verification Transcript (Deterministic, Stdlib-Only, Zero Floats
+in PosFree Core, Literal FullHead == RealHead + IEEE float64 Audit)
+==============================================================================
+=== SUITE 1: Exact PosFree Primitives, Dedup, Literal 2D NTT & Strict IE ===
+  [1A] float64 precision audit (N=128, M=2^28): unsplit=0.0 (FAIL), radix4=1.0 (EXACT)
+  [1B] Literal PosFree dedup & rank sort (N=18, d=9, skewed reps 1..4, x=0 & M-1): 18/18 bit-exact FullHead == RealHead == float64 (s<=0, b*=0, Q_rk=37)
+  [1C] Literal PosFree 2D Butterfly NTT (N=18, d'=8, L=32, B=4, Q=259681): 6/6 folded 2D cells bit-exact FullHead == RealHead == O(N^2) physical pairs (s<=0)
+  [1D] Exact Strict Inclusion-Exclusion audit: 50/50 adversarial instances (even/odd M, x=0, 3x=wM, 2x=s*, reps 1..4) 100% exact ordered pair counts vs O(N^3)
+=== SUITE 2: Theorem 1A (Chunk-Split Asymmetric Join) & 1B (Overlapping CRT + Hidden G*) ===
+  [2A-REUSE] Chunk-Split Asymmetric (N=512, d=455, K=16, q=28, B_K=102): 16/16 exact, max_chunk_pairs/q=1.000<=1.5, draws_ok=10/10
+  [2A-STRICT] Chunk-Split Asymmetric (N=512, d=455, K=16, q=28, B_K=102): 16/16 exact, max_chunk_pairs/q=1.000<=1.5, draws_ok=10/10
+  [2A-OVFL] Forced multi-chunk bucket overflow control (B_ov=22, max_chunks/bin=2): 16/16 STRICT exact under chunk splitting (0 abstentions, 0 FC)
+  [2B-REUSE] Full-Sumset Hidden-Modulus Solver (N=512, d=445, |U+U|=99232>>N^1.5=11585): discovered G*=31 (score=0.128 vs med=1.033, G*B=7378<N^1.5, G*q_max=21979<<|U+U|), Ph1 resolved=440/445 (0 FC), Ph2 cleaned=5 heavy outliers (pos=8, 100% exact)
+  [2B-STRICT] Full-Sumset Hidden-Modulus Solver (N=512, d=445, |U+U|=99232>>N^1.5=11585): discovered G*=31 (score=0.128 vs med=1.033, G*B=7378<N^1.5, G*q_max=21979<<|U+U|), Ph1 resolved=440/445 (0 FC), Ph2 cleaned=5 heavy outliers (pos=7, 100% exact)
+  [2C-CTRL] Uniform Sidon negative control (N=80, G=3, B=1): abstained=80/80 (>sqrt(N) -> clean fallback), false_commits=0
+=== SUITE 3: Theorem 2 (Additive-Core + Large-Sidon-Outlier Solver & Combining Butterfly) ===
+  [3A] Combining Butterfly Router (M2=64, R=8): single-hotspot uncomb=512->max_buf=1; mixed-hotspot uncomb=131->max_buf=10<=24 (64/64 exact)
+  [3B-REUSE] Unlabeled Additive-Core + Sidon-Outlier Solver (N=320, d=279, |U+U|=15767>>N^1.5=5724): energy gap X1_min=53 vs X2_hat_max=2, |X2_hat|=59, |H_sum|=1, |L_sum|=1, bfly_max_buf=1, 320/320 exact (0 FP, 0 FN)
+  [3B-STRICT] Unlabeled Additive-Core + Sidon-Outlier Solver (N=320, d=279, |U+U|=15767>>N^1.5=5724): energy gap X1_min=53 vs X2_hat_max=2, |X2_hat|=59, |H_sum|=1, |L_sum|=1, bfly_max_buf=1, 320/320 exact (0 FP, 0 FN)
+=== SUITE 4: Theorem 3 (Model-Universal Conditional Reductions 3A & 3B) ===
+  [4A-REUSE] Thm 3A Implicit Intersection I(P1,P2) (N=64, P1,P2~97<<N^1.5=512, R=6, 3 scalars/row): 51/51 certified exact (x_ro=True, 0 FC)
+  [4A-STRICT] Thm 3A Implicit Intersection I(P1,P2) (N=64, P1,P2~97<<N^1.5=512, R=6, 3 scalars/row): 51/51 certified exact (x_ro=False, 0 FC)
+  [4A-CTRL] Forced collision control (P1*P2=35 << N^2=4096): 0 false commits via Cauchy-Schwarz
+  [4B] Thm 3B Target-Restricted BM+CZ at P*=967 (~N^1.65, B_cand=12, max_k=4): 51/51 Reuse & Strict exact (0 witness pairs recovered, Q_bm=33554467)
+=== SUITE 5: Theorem 4 (Exact Constructive Obstructions & Conservation Laws) ===
+  [5A-KER] Subset-product kernel on Z_5xZ_7xZ_11 (k=3, t=2): Delta[u]=+1 while max(|T12|,|T13|,|T23|)=0 identically (8-point hypercube)
+  [5A-SK] M~N^1.15 (P1=269): avg_K1=59.3, avg_K2=55.9, K1*(P1/N)/N=0.974 (exact cancellation -> d*(P1/N)=Omega(N/log N))
+  [5A-SK] M~N^1.30 (P1=557): avg_K1=27.2, avg_K2=29.1, K1*(P1/N)/N=0.925 (exact cancellation -> d*(P1/N)=Omega(N/log N))
+  [5A-SK] M~N^1.45 (P1=1151): avg_K1=16.0, avg_K2=14.1, K1*(P1/N)/N=1.124 (exact cancellation -> d*(P1/N)=Omega(N/log N))
+  [5B] Conservation audits (N=4096, sqrt(N)=64): min recursive m*D=64.00==sqrt(N); bucket-triple w_in*w_out=N identically, minimax max(w_in,w_out)=64.00 at alpha=0.25
+=== SUITE 6: Complete PosFree.lean (m, p, H, D, W) Accounting & Sub-sqrt(N) Scaling ===
+  Regime eps=0.15: G*B=N^1.35, K=N^0.35 (Thm 1B); |X2|=N^0.60, K3=N^1.35 (Thm 2)
+  Comparing exact W = m*p*H*D against two_pass.py (W ~ sqrt(N)*log^7 N) and Thm 1A (sqrt(N)*log^2 N)
+  N=2^ 32: D= 138, H=12, p= 544 | log_N(W): Thm1B=1.362, Thm2=1.411 vs Thm1A=1.230, two_pass=2.242
+  N=2^ 64: D= 266, H=12, p=1056 | log_N(W): Thm1B=0.917, Thm2=0.941 vs Thm1A=0.895, two_pass=1.478
+  N=2^128: D= 522, H=12, p=2080 | log_N(W): Thm1B=0.664, Thm2=0.677 vs Thm1A=0.713, two_pass=1.043
+  N=2^256: D=1034, H=12, p=4128 | log_N(W): Thm1B=0.523, Thm2=0.529 vs Thm1A=0.614, two_pass=0.799
+  N=2^512: D=2058, H=12, p=8224 | log_N(W): Thm1B=0.444, Thm2=0.447 vs Thm1A=0.561, two_pass=0.663
+==============================================================================
+ALL 6 SUITES PASSED 100% BIT-EXACTLY (0 FALSE POSITIVES, 0 FALSE NEGATIVES)
+==============================================================================

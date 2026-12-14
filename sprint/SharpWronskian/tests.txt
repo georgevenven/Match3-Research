@@ -1,0 +1,50 @@
+=== TEST 1: Lemma 1 (Joukowsky Two-Constants Bridge) ===
+  min_|u|=1 |w(u)| = 7.872983 (> 7.87)
+  max_|u|=1/8 |w(u)| = 1.618034 (< 1.62)
+  theta = 0.233209, c0 = 1 - theta = 0.766791 (> 3/4) [PASS]
+
+=== TEST 2: Theorem 1 (Rational phi & Exact Hermite Duals) ===
+  Verified exact H_{j,m}^{(r)}(k_i) = delta_{ij} delta_{rm} for all 16 duals (h=4, d=3)
+  max ||H_{j,m}||_1 = 8.160e+11 (log10 = 11.91) [PASS]
+  rational phi (d=3): h=2, R= 8, log10(sigma_min)=   -2.14, per h= -1.07
+  rational phi (d=3): h=4, R=16, log10(sigma_min)=   -7.63, per h= -1.91
+  rational phi (d=3): h=6, R=24, log10(sigma_min)=  -13.57, per h= -2.26
+
+=== TEST 3: Theorem 2 (Integer Annihilator & Nonzero Integer Galois Norm) ===
+  y^2-(t+1)=0, h=3: U_Z in Z[t] nonzero, deg=7 <= 84, max_[1,1.125]|U_Z|=2.202e+03 [PASS]
+  y^2-(t+1)=0, h=5: U_Z in Z[t] nonzero, deg=11 <= 140, max_[1,1.125]|U_Z|=4.536e+08 [PASS]
+  y^3+ty-1=0: exact integer Bezout identity (3y^2+t)(4t^2+9y+6ty^2) == 4t^3+27 (mod P) [PASS]
+
+=== TEST 4: Theorem 3 (Squared Annihilator L_k^2 & Hankel-Schur PSD) ===
+  equispaced (h=4): L_k^2[(t+1)^(-1/2) Z]/prod(1+s)^2 = +9.428e+00, L_k^2[(t+1)^(1/2) Z]/prod(1+s)^2 = -1.310e+00 [PASS]
+  lacunary   (h=5): L_k^2[(t+1)^(-1/2) Z]/prod(1+s)^2 = +1.547e-02, L_k^2[(t+1)^(1/2) Z]/prod(1+s)^2 = -5.864e-03 [PASS]
+  huge s_j   (h=4): L_k^2[(t+1)^(-1/2) Z]/prod(1+s)^2 = +2.813e-01, L_k^2[(t+1)^(1/2) Z]/prod(1+s)^2 = -8.237e-02 [PASS]
+  Hankel-Schur PSD check (H_phi o H_Z - B_1 H_phi > 0, M=6): Cholesky succeeded, min diag=2.768e-10 [PASS]
+
+=== TEST 5: Theorem 4 (Right-Half-Plane Branch-Point Monodromy) ===
+  y^3+ty-1=0 branch points in Re(t)>0: [(0.9449+1.6367j), (0.9449-1.6367j)] [PASS]
+  Monodromy loop in Re(t) >= 0.545 > 0 induces sheet permutation [2, 1, 0] [PASS]
+
+=== TEST 6: High-Precision sigma_min(W) Linear-in-h Scaling ===
+  sqrt(t+1), equispaced 0.1   | h=2: -3.14(-1.57/h)  h=4: -7.58(-1.90/h)  h=6:-11.83(-1.97/h)  h=8:-16.58(-2.07/h)
+  sqrt(t+1), lacunary -2^j    | h=2: -1.71(-0.86/h)  h=4: -3.91(-0.98/h)  h=6: -4.97(-0.83/h)  h=8: -5.32(-0.67/h)
+  sqrt(1+t/10^6), equispaced  | h=2: -9.38(-4.69/h)  h=4:-15.71(-3.93/h)  h=6:-22.07(-3.68/h)  h=8:-28.45(-3.56/h)
+  y^3+ty-1=0, equispaced 0.1  | h=2: -2.28(-1.14/h)  h=4: -6.13(-1.53/h)  h=6:-10.14(-1.69/h)  h=8:-14.24(-1.78/h)
+  y^3+ty-1=0, cluster -1000   | h=2: -0.63(-0.32/h)  h=4:-13.40(-3.35/h)  h=6:-27.71(-4.62/h)  h=8:-41.31(-5.16/h)
+  1/sqrt(t^2+1), equispaced   | h=2: -1.83(-0.92/h)  h=4: -6.94(-1.73/h)  h=6:-11.27(-1.88/h)  h=8:-14.44(-1.80/h)
+  1/sqrt(t^2+1), lacunary     | h=2: -1.52(-0.76/h)  h=4: -4.16(-1.04/h)  h=6: -5.19(-0.86/h)  h=8: -5.51(-0.69/h)
+
+=== TEST 7: Exact Rational-Height Obstruction on W^{-1} (sqrt(t+1), t0=1) ===
+  h=2: log2(||W^-1||_inf) =  5.14 (linear), max num/den bits =  10/  5 (quadratic)
+  h=3: log2(||W^-1||_inf) =  8.62 (linear), max num/den bits =  24/ 16 (quadratic)
+  h=4: log2(||W^-1||_inf) = 12.80 (linear), max num/den bits =  45/ 34 (quadratic)
+  h=5: log2(||W^-1||_inf) = 16.43 (linear), max num/den bits =  73/ 60 (quadratic)
+  h=6: log2(||W^-1||_inf) = 20.79 (linear), max num/den bits = 111/ 97 (quadratic)
+  Denominator bit second differences = [7, 8, 11] > 0 => Theta(h^2) height vs Theta(h) real norm [PASS]
+
+=== TEST 8: Proposition 5C (Right-Ward Remez for Pure Exponentials, k_j <= 0) ===
+  M=3 (lacunary k_j <= 0): |L_ell(t0)| <= |L_ell^poly(t0)| and sum|L| <= (4(t0-a)/(b-a))^(M-1) at t0=2,10,100 [PASS]
+  M=5 (lacunary k_j <= 0): |L_ell(t0)| <= |L_ell^poly(t0)| and sum|L| <= (4(t0-a)/(b-a))^(M-1) at t0=2,10,100 [PASS]
+  M=7 (lacunary k_j <= 0): |L_ell(t0)| <= |L_ell^poly(t0)| and sum|L| <= (4(t0-a)/(b-a))^(M-1) at t0=2,10,100 [PASS]
+
+ALL 8 VERIFICATION TESTS PASSED.

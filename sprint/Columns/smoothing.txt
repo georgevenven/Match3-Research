@@ -1,0 +1,6 @@
+1. Tags, strict and reuse, and two fresh target reads: 1636 instances
+2. Quotient bases and signed integer sketches: 16800 cuts, 612 inexact sums, 18237 exact ties
+3. Count-box overlap, Bernoulli decomposition and smoothing: 12 trials
+4. Signed translation remainder and division-free expansion: 80 identities
+5. Signed margins, orthogonal projection, trace and squared leverage: 16 addresses
+PASS

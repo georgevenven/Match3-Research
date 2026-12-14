@@ -1,0 +1,126 @@
+
+==============================================================================
+SUITE A: audit of the B3 CRT-BBR trilinear detector (Theorem A)
+==============================================================================
+    m= 6 k= 5 exps=(1, 1) D= 2 nonzero values on W in [1,k]: [1, 3, 4]
+    m= 6 k=11 exps=(2, 1) D= 3 nonzero values on W in [1,k]: [1, 3, 4]
+    m= 6 k=17 exps=(3, 1) D= 7 nonzero values on W in [1,k]: [1, 3, 4]
+    m= 6 k=23 exps=(3, 1) D= 7 nonzero values on W in [1,k]: [1, 3, 4]
+    m= 6 k=35 exps=(2, 2) D= 8 nonzero values on W in [1,k]: [1, 3, 4]
+    m= 6 k=60 exps=(3, 2) D= 8 nonzero values on W in [1,k]: [1, 3, 4]
+    m=30 k= 5 exps=(1, 1, 0) D= 2 nonzero values on W in [1,k]: [10, 15, 25]
+    m=30 k=11 exps=(2, 1, 0) D= 3 nonzero values on W in [1,k]: [10, 15, 25]
+    m=30 k=17 exps=(1, 1, 1) D= 4 nonzero values on W in [1,k]: [1, 6, 10, 15, 16, 21, 25]
+    m=30 k=23 exps=(1, 1, 1) D= 4 nonzero values on W in [1,k]: [1, 6, 10, 15, 16, 21, 25]
+    m=30 k=35 exps=(2, 1, 1) D= 4 nonzero values on W in [1,k]: [1, 6, 10, 15, 16, 21, 25]
+    m=30 k=60 exps=(3, 1, 1) D= 7 nonzero values on W in [1,k]: [1, 6, 10, 15, 16, 21, 25]
+  [PASS] A1 BBR: P(W)=0 mod m iff W=0; P mod q = 1[q^a !| W]; Newton coefficients vanish above D -- m in {6,30}, k in {5,11,17,23,35,60}
+  [PASS] A2a toy detector: Psi(d)=sum_{|S|<=D} c_|S| 1[m_S | d] equals P(W(d)) and vanishes iff d=0 -- basis [2, 3, 5, 7, 11], Q=2310, M=625, D=2, |d|<=2M-2 exhaustive
+  [PASS] A2b toy sizes match B3 Suite 1 -- T_2way=317 (B3: 317), T_3way=12959
+  [PASS] A2c explicit T_3way coordinates <omega(s), alpha(a) x beta(b)> == Psi(a+b-s) -- 60 random/planted triples, T_3way=12959
+  [PASS] A2d character (Hadamard) form of dimension T_2way == Psi(a+b-s)
+  [PASS] A2e sum-coupling: value depends on (a,b) only through a+b
+  [PASS] A2f B3 Thm 1A.2 ('pair-held PIR') is plain membership: 3 hard-keyed FullHead heads decide it -- N=40, M=N^4, W=O(log^2 N) with no CRT-BBR machinery
+    exact sizes, first-k-primes basis with Q > 2M, M = N^4 (B3 Suite 1 used estimates):
+    log2N |   k |    p_k | D(m=6) e2(6)  e3(6)  | D(m=30) e2(30) e3(30)
+       16 |   17 |     59 |    7  2.8832 5.0795 |    4  1.8587 3.1454
+       64 |   45 |    197 |    8  1.2362 2.1051 |    4  0.6724 1.1096
+      256 |  132 |    743 |   15  0.7412 1.2613 |    8  0.4212 0.6994
+     1024 |  419 |   2897 |   26  0.3970 0.6729 |   15  0.2400 0.3993
+     4096 | 1387 |  11497 |   63  0.2796 0.4773 |   24  0.1143 0.1897
+    16384 | 4734 |  45677 |   80  0.1057 0.1783 |   26  0.0368 0.0604
+  [PASS] A3a exact exponents at log2N=16384 exceed B3's estimates (0.0939, 0.1574, 0.0419) -- exact: log_N T2(m=6)=0.1057, log_N T3(m=6)=0.1783, log_N T3(m=30)=0.0604
+    smallest log2 N (bisection; exponent is not exactly monotone) with T < N^{1/2}:
+      m=6   T_2way: log2 N ~ 774
+      m=6   T_3way: log2 N ~ 1770
+      m=30  T_2way: log2 N ~ 178
+      m=30  T_3way: log2 N ~ 385
+  [PASS] A3b no variant (m=6, m=30; T_2way, T_3way) is below sqrt(N) for any integer log2 N in [16,170] -- the N^{o(1)} size only beats sqrt(N) beyond N ~ 2^178 (T_2way, m=30) .. 2^1770 (T_3way, m=6)
+
+==============================================================================
+SUITE B: parity-cube fooling pairs (Theorem B)
+==============================================================================
+    basis [41, 43, 47, 53, 59], Q=259106347, N=106, M=N^4=126247696, Q/2M=1.0262, L=5 singleton blocks
+    deltas=[6319667, 6025729, 5512901, 4888799, 4391633], Delta=27138729 < M/2=63123848; c0=33560425, t=M-2c0=59126846
+  [PASS] B1a sizes: |X+| = |X-| = N, all values in [0,M)
+  [PASS] B1b residue multisets agree modulo all 31 proper divisors of Q and differ modulo Q
+  [PASS] B1c row t is YES in X+ (t + c0 + c0 = M) and NO in X- -- YES rows: X+ 2/106, X- 0/106
+  [PASS] B2a every order-<=4 count C_S(s~) at row t is identical on X+ and X- -- detector order D=2 < L=5; all |S|<=4 checked, w in {0,1,2}
+  [PASS] B2b the B3 aggregate sum_{j,k} Psi(x_j+x_k-s~) is identical; only the order-5 (mod Q) count differs -- w=1: agg 16059=16059, modQ count 1 vs 0; w=2: agg 15432=15432, modQ count 0 vs 0
+    B3 basis (first k primes, Q > 2M): greedy block count L vs BBR order D
+    log2N |   k | Q/2M     | D(m=6) D(m=30) |  L  | log_N(min escaping modulus)
+       16 |  17 |    52.12 |     7      4   |   6 | 1.599
+       24 |  22 |    20.31 |     7      4   |   8 | 1.760
+       32 |  27 |    35.24 |     8      4   |  10 | 1.753
+       48 |  36 |    17.95 |     8      4   |  15 | 1.863
+       64 |  45 |   169.25 |     8      4   |  16 | 1.616
+      128 |  76 |    24.56 |    15      7   |  34 | 1.900
+      256 | 132 |     8.08 |    15      8   |  63 | 1.956
+      512 | 234 |   210.56 |    26      8   | 104 | 1.858
+     1024 | 419 |   106.18 |    26     15   | 197 | 1.931
+  [PASS] B3a for the B3 basis L > D(m=6) at every tabulated log2N >= 24 (fooling applies), and L/D grows -- log2N=16: L=6 <= D=7 (no fooling there); log2N=1024: L=197, D=26
+
+==============================================================================
+SUITE C: 3SUM -> all-target Match3, and keyed-head RAM simulation (Theorem C)
+==============================================================================
+  [PASS] C1 tagged reduction: row answers of Match3(X') = 3SUM participation, OR = 3SUM -- 400 instances (n<=6, values in [-n^3,n^3]), 224 YES
+  [PASS] C2a FullHead hard-keyed parabola head (beta=ceil(ln S)+1) == O(N m) class table, bit-exact -- N=48, S=2^16, beta=13, 16 key classes
+  [PASS] C2b negative control: beta=4 < ln S leaks mismatch mass, class table no longer exact -- 48/48 rows differ
+  [PASS] C2c uniform head (all scores 0) == global class table
+  [PASS] C2d RealHead two-tier keyed head with key bias == class table (per-class and global aggregates) -- N=48, theta=(3.75,-1.5)
+    implied 3SUM time exponent from a keyed solver of width W=N^(1/2-eps) with T_loc<=(mH)^2:
+      eps=0.0004  -> 3SUM in n^1.9992   (best known: n^1.9992, AVW 2026)
+      eps=0.01    -> 3SUM in n^1.9800   (best known: n^1.9992, AVW 2026)
+      eps=0.05    -> 3SUM in n^1.9000   (best known: n^1.9992, AVW 2026)
+      eps=0.1     -> 3SUM in n^1.8000   (best known: n^1.9992, AVW 2026)
+      eps=0.25    -> 3SUM in n^1.5000   (best known: n^1.9992, AVW 2026)
+
+==============================================================================
+SUITE D: automaton (OBDD-width) contraction solver (Theorem D) and Sidon barrier (Prop. E)
+==============================================================================
+    family                               |   N |  R  | N^(1/2) | E/N^2 | YES | DFA-DP == brute
+    digit-product a=4,c=3 +triple        |  67 |   7 |    8.19 |  5.06 |   3 | True
+    digit-product a=6,c=3 +triple        | 219 |   8 |   14.80 |  6.05 |   3 | True
+    digit-product a=8,c=3 +triple        | 515 |  11 |   22.69 |   nan |   3 | True
+    digit-product a=3,c=5 +triple        | 246 |   5 |   15.68 | 12.60 |   3 | True
+    digit-product a=4,c=4 +triple        | 259 |   7 |   16.09 |  9.21 |   3 | True
+    random set N=64                      |  64 |  63 |    8.00 |  1.98 |   0 | True
+    random set N=128                     | 128 | 128 |   11.31 |  1.99 |   0 | True
+    6 intervals + triple N=96            |  96 |  11 |    9.80 | 17.33 |   3 | True
+    duplicate-heavy N=80 (12 values)     |  80 |  12 |    8.94 |  1.92 |  24 | True
+  [PASS] D1 product-automaton DP reproduces all-target Match3 on every row of every family
+  [PASS] D1b digit-product widths R <= a + 3 (planted triple adds <= 1 state per element per level) -- digit-product a=4,c=3: N=67, R=7, digit-product a=6,c=3: N=219, R=8, digit-product a=8,c=3: N=515, R=11, digit-product a=3,c=5: N=246, R=5, digit-product a=4,c=4: N=259, R=7
+    head-level protocol (FullHead semantics, 2n+1 layers, H=1, Prony broadcast):
+      digit-product a=4,c=3 +triple      N= 67 R=  7 n=25 | m=164 p=34 D=51 W=284376 | exact=True
+      digit-product a=6,c=3 +triple      N=219 R=  8 n=32 | m=231 p=42 D=65 W=630630 | exact=True
+      duplicate-heavy N=80 (12 values)   N= 80 R= 12 n=26 | m=300 p=35 D=53 W=556500 | exact=True
+      6 intervals + triple N=96          N= 96 R= 11 n=27 | m=269 p=36 D=55 W=532620 | exact=True
+  [PASS] D2a protocol reconstructs the exact minimal DFA at every row and answers every row correctly
+  [PASS] D2e FullHead protocol is exact for every grid S >= N (S = N, 1e9+7, 2^64, 7^60 tested)
+  [PASS] D2d RealHead (outputGrid) version reconstructs the same DFA (rounding decode, leakage < 1/(4N(R+1)))
+  [PASS] D2b negative control: width budget R-1 cannot reconstruct the DFA -- decoder flagged level 21
+  [PASS] D2c literal Decimal FullHead evaluation (all N^2 scores) of a protocol layer == simulation -- N=67, level r=12, S=128, beta=6
+      cube Xp: CRT-digit width 5, binary width 17, protocol exact=True, row t -> 1, W=347334
+      cube Xm: CRT-digit width 5, binary width 17, protocol exact=True, row t -> 0, W=347334
+  [PASS] D3 Thm-B fooling pair has CRT-digit width <= 6 and the CRT protocol solves both sides exactly
+    Sidon width barrier: sum_r R_r >= N-1 and max_r R_r >= (N-1)/n
+      random Sidon           N= 32: R= 31 (>= (N-1)/n =  1.55), sum R_r=363 >= 31, thin=True
+      Erdos-Turan p=37       N= 37: R= 28 (>= (N-1)/n =  1.71), sum R_r=129 >= 36, thin=True
+      random Sidon           N= 64: R= 64 (>= (N-1)/n =  2.62), sum R_r=852 >= 63, thin=True
+      Erdos-Turan p=67       N= 67: R= 50 (>= (N-1)/n =  2.64), sum R_r=230 >= 66, thin=True
+      random Sidon           N=128: R=128 (>= (N-1)/n =  4.54), sum R_r=1926 >= 127, thin=True
+      Erdos-Turan p=131      N=131: R=101 (>= (N-1)/n =  4.48), sum R_r=454 >= 130, thin=True
+      random Sidon           N=256: R=255 (>= (N-1)/n =  7.97), sum R_r=4386 >= 255, thin=True
+      Erdos-Turan p=257      N=257: R=200 (>= (N-1)/n =  7.76), sum R_r=879 >= 256, thin=True
+      random Sidon, CRT digits [7, 11, 13, 17, 19, 23]: N=42, sum R_r=655 >= 41, width=41
+  [PASS] D4 Sidon sets: thin rectangles and sum_r R_r >= N-1 (binary and CRT digit systems)
+  [PASS] D4c near-Sidon bound sum_r R_r >= N-1-nE'/2 on Sidon sets with planted additive quadruples -- N=301, E'=8, sum R_r=5321 >= 168; N=302, E'=16, sum R_r=5347 >= 37
+  [PASS] D4b control: the low-width digit-product family is far from Sidon (fat rectangles exist)
+    explicit bound W(N,R) <= (n+8+(n+2)R) * (5 log2 N + 2) * (2n+1) with n = 4 log2 N (as in run_protocol):
+      R = N^(1/3): W < sqrt(N) from log2 N ~ 179
+      R = N^(1/4): W < sqrt(N) from log2 N ~ 111
+      R = N^(1/8): W < sqrt(N) from log2 N ~ 69
+
+==============================================================================
+SUMMARY: 31/31 checks passed in 5.0s
+==============================================================================

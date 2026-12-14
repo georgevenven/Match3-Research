@@ -1,0 +1,19 @@
+=== T1: Strassen Exact 2-Layer Refutation (Abstract Sketch + Literal PosFree.outputGrid & fixed) ===
+  PASS [1a]: Abstract sketch Strassen (2 ternary sums/worker, 0 fresh target) exact for k=1,2,3 (R=7<8, 49<64, 343<512).
+  PASS [1b]: Literal PosFree.outputGrid AND PosFree.fixed (FullHead.head internal floors) exact on ALL N shuffled outputs at k=1 (N=20, R=7<8) and k=2 (N=98, R=49<64), both quadratic-integer and Lagrange-linear versions.
+  PASS [1c]: Rectangular ternary base tensors <2,3,2> (rank 11<12, n=N^0.458 > t=N^0.289) and <6,4,6> (rank 121<144, t=N^0.374 > n=N^0.289) verified.
+=== T2: Elementary eps=1 Schonhage Construction (Zero-Padding Break & Orientation 2) ===
+  PASS [2a]: Exact eps=1 Schonhage K=4, aK=3 (<54, 4, 54>, R=10000 < 11664=t^2 n) verified on all 2916 outputs + sender-only sign identity + literal PosFree.outputGrid/fixed Layer 2 (H2=1, dim=12).
+  PASS [2b]: Trilinear cyclic symmetry of eps=1 Schonhage base tensor verified (gives Orientation-2 disjoint-input <t, n, t> with 2 ternary sums/worker, n=N^0.599 > t=N^0.251).
+  PASS [2c]: Zero-padding (N=2tn+t^2) scaling verified up to K=200: R/N=10.68 <= 2.5*sqrt(K), while t^2*n/N=1.10e+12.
+=== T3: Deterministic Newton/Prony Collapses (K_{s,s}-Free, Sparse-DISJ, i.i.d. Bern(p) Dichotomy) ===
+  PASS [3a]: Deterministic Newton/Prony F_q subset recovery verified across t in {10, 30, 100}, k < 7.
+  PASS [3b]: Theorem 3A (K_{s,s}-free collapse, H1=3) exact on ALL N=86 shuffled outputs in literal PosFree.outputGrid AND PosFree.fixed on fully-dense-opposite-side columns.
+  PASS [3c]: Theorem 3B (Sparse-DISJ block-Prony) verified at zero-padding t=n=9, L=3 (n*L^2=81 <= N=243, 30/30 exact).
+  PASS [3d]: Corollary 3C (i.i.d. Bern(p) dichotomy at N=1e6, t=n=577): p_crit=0.4377, const-1 err above=1.20e-54 < N^-6, block-Prony tasks/worker below=36.93 <= O(log N).
+=== T4: Single-Target PosFree.fixed Break + Abelian-Group, Inner-Hash & Non-Cancelling BMM Barriers ===
+  PASS [4a]: Literal PosFree.fixed (FullHead.head internal floors) solves SINGLE-TARGET BMM on ALL N=33 outputs (6/6 shuffled trials, H1<=4, H2<=2, O(1) dim).
+  PASS [4b]: Abelian-group / monomial polynomial-code barrier |G| >= t^2 n verified exhaustively for M < 8 at <2,2,2>.
+  PASS [4c]: Exact inner-dimension CountSketch variance identity Var = w^2/B verified (exact Fraction: E=0, Var=4 = 2^2).
+  PASS [4d]: Dense planted BMM correlation inequality (4) verified; exact separation exponents: Strassen non-cancelling lower bound Omega~(N^0.03431) vs 2 ternary sums; Schonhage zero-padding non-cancelling lower bound (A_t=empty) Omega~(N^0.03010) vs O((log N)^1.5) ternary sums.
+ALL BMMBREAK TESTS PASSED.

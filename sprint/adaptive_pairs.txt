@@ -1,0 +1,11 @@
+quartic n 1 input patterns 16 prescribed hits 2
+quartic n 2 input patterns 256 prescribed hits 128
+quartic n 3 input patterns 4096 prescribed hits 4608
+quartic n 4 input patterns 65536 prescribed hits 131072
+systematic valid certificates 512 of 4608 multiple choices 0
+nonlinear valid certificates 0 of 4608 multiple choices 0
+secret valid certificates 0 of 4608 multiple choices 0
+coded valid certificates 4374 of 4608 multiple choices 4310
+direct valid certificates 1560 of 4608 multiple choices 776
+weighted second moments verified on 750 finite distributions
+PASS

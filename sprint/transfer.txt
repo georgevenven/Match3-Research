@@ -1,0 +1,5 @@
+exact affine enumeration 2080 sets. Worst all-level one-draw failure 89/289
+exact uniform matrix sanity check {'head coordinates': 7104, 'layers': 12}
+same-length batch decoder {'logical masks': 1540224, 'distinct masks per run, summed': 28680, 'inputs': 63, 'targets': 729, 'positive targets': 568, 'permutations': 10, 'all-fail seed controls': 115}
+uncached applicable Boolean calls, incl. controls {'pruned tags': 1399811}
+PASS

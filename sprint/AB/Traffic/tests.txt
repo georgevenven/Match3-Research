@@ -1,0 +1,51 @@
+============================================================================
+PASS 1: Theorem 1 — Exact PosFree Time-Space Tiling Compiler
+============================================================================
+  [1A OK] non-pow2 heavy dup   N=10 d= 5 S=2048 |alph|=  70 (FullHead & RealHead exact)
+  [1A OK] all-equal singleton  N= 7 d= 1 S=1024 |alph|=  21 (FullHead & RealHead exact)
+  [1A OK] distinct Sidon       N= 9 d= 9 S=2048 |alph|=  84 (FullHead & RealHead exact)
+  [1A OK] prime-size mixed     N=11 d= 7 S=2048 |alph|=  56 (FullHead & RealHead exact)
+  [1B OK] Non-pow2 100%-hotspot multicast N=10 d= 7 (d2= 8) layers=16 |alph|=   41 exact
+  [1B OK] Non-pow2 100%-hotspot multicast N=13 d=10 (d2=16) layers=25 |alph|=   58 exact
+  [1C-1 OK] Match3 tiling Singleton Sidon w=1    N=9 d=9 m_blk=2<sqrt(N) triples=13 |alph|= 155 exact (FullHead & RealHead)
+  [1C-1 OK] Match3 tiling Wrap w=0 + w=2         N=9 d=9 m_blk=2<sqrt(N) triples=19 |alph|= 144 exact (FullHead & RealHead)
+  [1C-1 OK] Match3 tiling Heavy duplicates       N=9 d=5 m_blk=2<sqrt(N) triples= 2 |alph|= 107 exact (FullHead & RealHead)
+  [1C-1 OK] Match3 tiling Pure NO Sidon          N=9 d=9 m_blk=2<sqrt(N) triples=16 |alph|= 152 exact (FullHead & RealHead)
+  [1C-2 OK] AVW Lemma 37 Same-Block Dominance Join tiled at m=2 < sqrt(16)=4 exact (FullHead & RealHead)
+            Asymptotic exponents: T_same=N^1.997727, m=N^0.498864, Tr=O(T/m)=N^1.498864=m*N < N^1.5!
+
+============================================================================
+PASS 2: Theorem 2 — AVW Core Obstructions, Cancellation & Hybrid Chebotarev
+============================================================================
+  [2A OK] 10^L > M_tile verified strictly across c in [10.1, 100]: min Delta(c) = 0.000040 > 0
+          Global AVW optimum (kappa=0.5): save <= 0.003707 (c=22.2, th=0.112) => work/boxes >= N^1.996293
+          Global AVW optimum (kappa=1.0): save <= 0.008719 (c=22.1, th=0.265) => work/boxes >= N^1.991281
+          Global AVW prep-only (all th) : save <= 0.029405 (c=26.0, th=0.898) => box space >= N^1.970595
+  [2A OK] S_enc * Tr_tile > 4 N^3 (max > 2 N^1.5) verified across all (c, b)
+  [2B-0 OK] AVW Lemma 9 exact on L=2 (9/9 outputs); private leaf Q-derivative = 0 identically;
+            Cancellation necessity witnessed for ALL 10/10 omitted leaves (arbitrary +/- perturbation at XY=0)
+  [2B-0 OK] AVW Lemma 28 box partition (L=4, r=2, t=1: 1 priv + 18 boxes = 100 leaves) exact;
+            Box cancellation necessity witnessed for ALL 19/19 omitted parts (arbitrary +/- leakage at XY=0)
+  [2C OK] Theorem 2B hybrid rank <= mA+mB exact; block-diag rank = 35 == 5*7;
+          Chebotarev DFT minors nonsingular (p=7,11); universal min log_N(Tr) = 1.5000 (== 1.5000)
+
+============================================================================
+PASS 3: Theorem 3 — AVW Integer 3SUM (§3) & Real 3SUM (§5.2) Audits
+============================================================================
+  [3A OK] [VW13] Exact Triangle mapping exact (unique planted triangle, 3*N^1.5 edge replication);
+          Cartesian multi-Delta volume <= m^2 verified on 9^4=6561 box shapes;
+          AVW Cor 26 §3: |W_tot|=N^1.98699, F_tot=N^1.98611, pieces h=N^0.48699;
+          AVW eps* limit: F_tot >= N^1.96990, pieces h >= N^0.46990 (native PosFree mHR >= N^0.5*g*sqrt(D))
+  [3A OK] Singleton Sidon scan gap (N=64, p=7): detection stops at 1, all-output runs 37497 FPs (theory ~37449)
+  [3B OK] AVW §5.2 Real 3SUM: |P|=N^1.975 (universal limit >= N^1.93979);
+          At S_live=N^(1.5-delta), batch rounds R >= N^0.475+delta (limit >= N^0.4398+delta)
+
+============================================================================
+PASS 4: Theorem 4 — Wrap-Free Embedding, Turan Biclique & Tight R=2 Push
+============================================================================
+  [4A OK] Zero-leak wrap-free 3-set embedding verified (only ABC hits M; 50/50 exact DISJ_8 trials)
+  [4B OK] adversarial_fixed_shift_hash: Delta*= 2, L*= 0/90, |I_0|=90, |I*|=44 >= Turan 18.00 (0 coloc pairs!)
+  [4B OK] random_value_adaptive       : Delta*=42, L*= 2/90, |I_0|=88, |I*|=25 >= Turan 5.64 (0 coloc pairs!)
+  [4C OK] Tight R=2 push-routing 1-target Match3 (N=8192, P=409~N^(2/3)): avg max load=60.1 << sqrt(N)=90.5 (20/20 exact)
+
+ALL PASSES (1-4) SUCCEEDED 100%.

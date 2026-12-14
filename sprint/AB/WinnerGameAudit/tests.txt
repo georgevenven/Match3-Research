@@ -1,0 +1,30 @@
+
+=== T1: Section 2 Omitted-Slot Game & Structural Necessity Tests ===
+[PASS] T1a: Omitted-slot game verified across 200x40=8000 random moves (bounds, target/winner/multiplicity invariance, truth flip, token conservation).
+[PASS] T1b: Single-compensator counterexample verified exact on all 1604 inputs (proves size-3 hyperedges are strictly necessary for Section 2).
+[PASS] T1c: Confirmed Section 4 line 67 hygiene gap when m <= 2L with a self-worker (fix: allow 'zero, one or two worker vertices' for Alice, matching Bob's line 76).
+
+=== T2: Section 4 Correlation Inequality (4) Exact & Adversarial Check ===
+[PASS] T2a: Single-pair functional inequality verified across all n and endpoints (max E[fh]/(||f||_q ||h||_q) = 1.000000000000, min KL margin = 0.000e+00).
+[PASS] T2b: Exhaustive 65,025 event-pair tensorization check for k=3 disjoint pairs (max Pr(E,F)/(Pr(E)Pr(F))^alpha = 1.000000000000).
+
+=== T3: Section 5 Match3 Encodings & Bucketed Subgraphs G_0 ===
+[PASS] T3a: Exhaustive Convolution Match3 encoding verified for n in {2,3,5,8} (distinctness, no wraparound, exact witnesses, 3-distinct-symbol property, token budget).
+[PASS] T3b: Exhaustive Matrix-Query Match3 encoding verified for u in {2,3,4} (distinctness, exact witnesses, 3-distinct-symbol property, token budget).
+[PASS] T3c: Bucketed residue-class subgraphs G_0 verified for both Convolution (|T0| <= 2*g0, exact g0-regularity, full matching preservation) and Matrix Queries (|T0| = u'*g0).
+
+=== T4: Section 6 Margin Rounding Formula Check ===
+[FINDING] T4: Literal 'arbitrary real pair weights w' (allowing negative w) VIOLATES line 128's intermediate formula 2*N^a*(1+N^a)*N^(-4a-3) by a factor of 244975.5x (at N=100, a=2: actual=4.900e-09 > displayed=2.000e-14), though the conclusion < N^(-a)=1.000e-04 still holds. Fix: state 'nonnegative pair weights w' (which gives |U/D| <= N^a) or replace (1+N^a) by (1+N^(2a+1)).
+
+=== T5: Exact Constant Verification of Original & Sharpened Bounds + Concrete Packing ===
+[PASS] T5a: Sharpened bucketed bound b = Omega(n^(1/6)/log(2n)) = Omega(N^(1/12)/log(2N)) explicitly verified with C=100.0, c0=1.0e-03: 5-event fail prob = 0.3164 < 0.5, 7-event fail prob = 0.5164 < 0.75 (for n=10^50..10^70).
+[PASS] T5b: End-to-end concrete marking + packing + H + pool assignment verified on 500 good mask realizations (0 unmarkedness violations).
+
+=== T6: Exceptional-Set Sketch Transfer (sketch.md) & Exact Barriers ===
+[PASS] T6a: Verified coupled-law density barrier under P_* x P_* ((1-lam^2)^(d_t-1) <= exp(-Omega(b^3/lam)), super-polynomially small for polynomial b).
+[PASS] T6b: Small-box boundary evasion counterexample verified exact (2-level priority rule errs with exact prob (1-1/K)^m / 2 = 2^{-(m+1)} at K=2).
+[PASS] T6c: 3-worker closed subgraph in {0,1}^3 verified (forces error >= 1/16 on any box [0, K-1]^3, K >= 2).
+[PASS] T6d: Shifted omitted-slot finite-tier transfer verified exact (max in-degree=3 <= 3, OOB=0, density=6.2500 <= 6.2500, exact exponents N^1/18 / (log N)^26/9).
+[PASS] T6e: Coupled-mask sketch.md independent-subset lemma verified exact (|L_w|=6, max closed-interval mass 0.409600 <= (1-lam/2)^4 = 0.656100).
+
+ALL 6 AUDIT SUITES PASSED.

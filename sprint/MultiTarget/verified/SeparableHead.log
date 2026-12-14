@@ -1,0 +1,3 @@
+'MultiTarget.Signed.Directed.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Separable.represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Separable.cert' depends on axioms: [propext, Classical.choice, Quot.sound]

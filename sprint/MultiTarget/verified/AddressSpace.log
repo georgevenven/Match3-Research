@@ -1,0 +1,3 @@
+'MultiTarget.Signed.Memory.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Memory.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Memory.memory_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

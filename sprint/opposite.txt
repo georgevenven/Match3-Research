@@ -1,0 +1,14 @@
+basis error bounds 72
+boundary equalities 1184
+dominations 10938
+dropped shifted values 2908
+exponentially small tails 15
+missing second reference controls 1
+shifted decompositions 7968
+shifted equality at extreme ratio 1
+stable sender groups 36
+stable tests 6184
+tagged assignments 1360
+threshold patterns 198
+two-way group pairs 529
+PASS

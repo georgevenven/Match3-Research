@@ -1,0 +1,2 @@
+'StarMasks.Letter.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarMasks.Letter.valid' depends on axioms: [propext, Classical.choice, Quot.sound]

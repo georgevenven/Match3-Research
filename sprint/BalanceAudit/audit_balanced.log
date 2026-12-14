@@ -1,0 +1,44 @@
+=== TEST 1: Strict-Tail Integral, Ties & M = Theta(n^2) ===
+  [1A] Exhaustive strict-tail integral checks passed: 88518 cases (max ratio <= 3.0000 exact)
+  [1B] Small composite modulus M=1500*n^2 (5400000): 40/40 trials had 0 unintended hits & 100% distinct symbols
+  TEST 1 PASS
+=== TEST 2: Balanced-Sign Moments, Dyadic-Matching MGF & Zero-Sum Cube-Slicing ===
+  [2A] Exact MGF check E[exp(lam D_r)] <= exp(lam^2 ||d||_2^2 / 3) passed for all L in {4,6,8}, all r, all lam (max exponent ratio=0.5000 <= 1.0)
+  [2B] Monte Carlo L=200 max_r |D_r(sigma)| / ||d||_2 across 1600 perms = 1.890 (<< 8*sqrt(log2(2N)))
+  [2C] Zero-sum cube-slicing vs J-progression (L=40, b=400, W=5||d||_2):
+       Cube-slicing hit prob = 0.1395 (scaled by b/(W/||d||_2): 11.16)
+       J-prog (J=40, B=5) hit prob = 0.2160 (ratio J-prog / cube = 1.55x worse)
+  TEST 2 PASS
+=== TEST 3: Genuine Case-2 Repair Regime & Strict/Weak Tie Verification ===
+  [3] Moderate-b genuine Case-2 regime (N=24086, n=40, b=300, W=4*sqrt(ell)*s):
+      resolved_outside=99, genuine_repairs=401, wrong_predictions=0, exact_zero_hits=0
+  TEST 3 PASS
+=== TEST 4: Tape-Dependent Value Tables (2 Attacks + Bertrand Ballot Rescue) ===
+  [4A] Post-omega quantile-pruning trap (n=100, d=12):
+       Fixed-input error = 1/300 (0.003, theory 0.0023)
+       Post-omega pruned error = 294/300 (0.980) -> BREAKS solver!
+  [4B] Post-omega marking Test-5B cancellation: s^2=189.6, ||d||_2=8.78e-17, |P0+sum m_l g_l|=0.00e+00
+       100% of all draws of m cancel to 0 even after revealing the marked outlier bit!
+  [4C-1] Exact Bertrand Ballot Theorem Pr[forall k, u_k > a_k] = (L-n)/(L+n) verified identically over all combinations
+  [4C-2] Zero-pruning Ballot event (n=15, r=4, L=2400): 150/150 (1.000 >= bound 0.550)
+  TEST 4 PASS
+=== TEST 5: Sharpness of A and K + Taylor-Auerbach A-Decoupling ===
+  [5A] Unstructured weight sharpness (L=80, b=50, A=10): unresolved fraction = 0.2393 (scales as Theta(min(1, A/b)))
+  [5A] Unstructured weight sharpness (L=80, b=50, A=50): unresolved fraction = 0.8543 (scales as Theta(min(1, A/b)))
+  [5A] Unstructured weight sharpness (L=80, b=50, A=200): unresolved fraction = 1.0000 (scales as Theta(min(1, A/b)))
+  [5B] K = N+1 sharpness at A = 1 + 2^-45: 200/200 (100.0%) of draws hit an uncertain threshold!
+  [5C] Taylor-Auerbach shift+rescale (A=100.0, d=20, offset=10^9): max_wt_err=8.82e-14, max err/(s/A)=3.42e-12 << 0.01
+  TEST 5 PASS
+=== TEST 6: Self-Spike Extension (All 3 Receiver Types) & Anti-Spike Edge Case ===
+  [6A] Active-slot conditioning with w(q,q)=10^12 & x==y (978 active draws): max |S_priv - P0| / s = 1.661 (<< 100*sqrt(ell))
+  [6B] Subcase 2b heavy-tie sum: sum(sqrt(L/r_-)+sqrt(L/r_+)) = 412.6 <= 4*sqrt(6)*n = 1959.6; Subcase-2b fired (||d||_2=1.998 < s/16=2.764), ||d||_2/LB=1.020 >= 1.0
+  [6C] Anti-spike edge case (w(U_0, U_0)=1e-12 on unique extreme U_0): ||g(U)||_2 = 1.0e-12 << s/A = 1.000
+  TEST 6 PASS
+=== TEST 7: Internal Rounding (FullHead.head) Fine Transfer vs Coarse Breakdown ===
+  [7A] Fine-grid transfer (N=400, S=640, s_min=3.16): max |Z(y_grid-theta)-S_exact| = 60.483 <= eps_grid = 500.000 <= 100*sqrt(ell)*s_min
+  [7B] Coarse-grid breakdown at S = N = 1000 (A=1.5, K=2, theta=0.25):
+       Exact mean > 0.35 on 150/150 draws (0 unresolved), yet FullHead.head < 0.15 on 150/150 draws (100% WRONG!)
+  [7C] Intermediate coarse grid S = N*sqrt(n) = 4000: tiny Delta Z = 0.82 shifts y_grid by 0.1198 (~0.5/sqrt(n) = 0.1250)
+  [7D] Constant v_c=1 (s_min=0) floor-noise leak at S=N: y_low=0.9590, y_high=0.0410 (non-constant despite s_min=0!)
+  TEST 7 PASS
+ALL BALANCEAUDIT TESTS PASSED

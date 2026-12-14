@@ -1,0 +1,35 @@
+=== TEST 1: Fixed-V / Fixed-Y Falsification (WTA & Normalized Softmax) ===
+  [PASS] Fixed-V N=32, n=7, H=196: b=9 bits (<= 2 log2 N = 10.00), 0/980 WTA & Softmax errors; softmax margin: pos>=0.99988, neg<=0.00000
+  [PASS] Fixed-V N=64, n=13, H=676: b=10 bits (<= 2 log2 N = 12.00), 0/3380 WTA & Softmax errors; softmax margin: pos>=0.99995, neg<=0.00000
+  [PASS] Fixed-Y EQ-Batch n=16: b=1 bit/cell, 0 errors across all 2560 queries.
+
+=== TEST 2: Exact Separation (1-Head WTA Strictly Beats 1-Probe at n=3, N=4, b=2) ===
+  [PASS] Exhaustive check: all C(9,3)=84 triples of K_{3,3} edges attain 8 > 2^2=4 truth patterns -> 1-probe IMPOSSIBLE.
+  [PASS] Explicit N=4, b=2 1-head WTA verified directly by argmax: 0/288 errors (depths=[12, 12, 12, 12, 13, 9, 13, 11, 12], sign-alternations=[8, 10, 7, 7, 10, 7, 8, 7, 7]).
+
+=== TEST 3: EQ-Batch L-Tier WTA & Multi-Scale Normalized Softmax ===
+  [PASS] EQ-Batch Match3 mod N^4 embedding exact (with reuse) for N=12, 16, 20.
+  [PASS] L=1: (s+1) * B^2 * C^3 = Omega(N) [at s=O(1), C=O(1): b = Omega(N^(1/2))]
+  [PASS] L=2: (s+1) * B^6 * C^9 = Omega(N) [at s=O(1), C=O(1): b = Omega(N^(1/6))]
+  [PASS] L=3: (s+1) * B^14 * C^21 = Omega(N) [at s=O(1), C=O(1): b = Omega(N^(1/14))]
+  [PASS] L=4: (s+1) * B^30 * C^45 = Omega(N) [at s=O(1), C=O(1): b = Omega(N^(1/30))]
+  [PASS] L=5: (s+1) * B^62 * C^93 = Omega(N) [at s=O(1), C=O(1): b = Omega(N^(1/62))]
+  [PASS] Multi-Scale Softmax adversarial check (gap=1000.0, global C~e^1000.0): tier-dominance shift=0.00e+00 <= 1/2, full_mean=-1.000000.
+
+=== TEST 4: Random-Sumset Match3 Packing Lemmas & Asymmetric L-Tier Exponents ===
+  [PASS] Random-Sumset Match3 mod N^4 arithmetic exact (with reuse) for N=12, 16, 24.
+  [PASS] Negative-Query Packing: KL(1/2||3/4)=0.1438>1/8, net_exp=0.01594>1/64, adversarial AP min |U(V)|=461 >= mn/4=128.
+  [PASS] Positive-Query Packing: exact sum_x H_V(x) = nS = 2400, e^2/27=0.27367 < e^-0.21; empirical |(X+V) cap Q|/n^2 in [0.468, 0.740].
+  [PASS] L=1 (Neg)                 : (s+1)*(b+log N)^1 = Omega(N) [b = Omega(N^(1/1))]
+  [PASS] L=1 (Pos)                 : (s+1)*(b+log N)^2 = Omega(N) [b = Omega(N^(1/2))]
+  [PASS] L=2 (Neg over Pos)        : (s+1)*(b+log N)^3 = Omega(N) [b = Omega(N^(1/3))]
+  [PASS] L=2 (Pos over Neg)        : (s+1)*(b+log N)^4 = Omega(N) [b = Omega(N^(1/4))]
+  [PASS] L=3 (Neg-Pos-Neg)         : (s+1)*(b+log N)^5 = Omega(N) [b = Omega(N^(1/5))]
+  [PASS] L=4 (Neg-Pos-Neg-Pos)     : (s+1)*(b+log N)^9 = Omega(N) [b = Omega(N^(1/9))]
+  [PASS] L=5 (Neg-Pos-Neg-Pos-Neg) : (s+1)*(b+log N)^13 = Omega(N) [b = Omega(N^(1/13))]
+
+=== TEST 5: Random-Records Identities & Synchronized Priority Elevation Barrier ===
+  [PASS] Random-Records identities verified exhaustively for N=10, k in {1,2,3,5}.
+  [PASS] Synchronized Priority Elevation (M=100): Pr[R^- < R^+]=1.0, max_{tau>=2} p^-(tau)/p^+(tau) = 2.000 <= 2.0 (evades every single-cutoff bound).
+
+ALL C11 VERIFICATION AND ADVERSARIAL TESTS PASSED.

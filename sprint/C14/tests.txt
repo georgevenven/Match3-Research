@@ -1,0 +1,43 @@
+=== 1. Analytic Inequalities for k=2 Proof & k-Dependence ===
+  max (1-x)^2/phi(x) on [0,1)       = 1.999933 (<= 2)
+  max a1(x-1)^2/phi(x) (a1*x <= 7)  = 6.632459 (<= 28)
+  sup_k ((1+1/(5k))^k - 1)          = 0.221403 (< 0.25)
+  All analytic inequalities PASSED.
+
+=== 2. Exact Enumeration Check: Labeled k=2, n=2, M=3 ===
+  Direct (Q-P)^{otimes 2}(AxB)/P(AxB) = -0.012190934066
+  Integral int beta_A beta_B du^2      = -0.012190934066
+  max |beta_A|=0.211538, abs diff=2.26e-17
+  Anon-aligned nu_anon(AxB)/P(AxB)       = 0.001974587912 (Sym int = 0.001974587912, diff=4.21e-17)
+
+=== 2. Exact Enumeration Check: Labeled k=3, n=3, M=2 ===
+  Direct (Q-P)^{otimes 3}(AxB)/P(AxB) = -0.000094472597
+  Integral int beta_A beta_B du^3      = -0.000094472597
+  max |beta_A|=0.010101, abs diff=1.31e-13
+  Anon-aligned nu_anon(AxB)/P(AxB)       = -0.000094472597 (Sym int = -0.000094472597, diff=1.41e-13)
+
+=== 3. Exact Enumeration Check: Anonymous One-Pool m=4, k=2, M=3 ===
+  Direct Delta^2 Q(AxB)/P(AxB)            = 0.003059975520
+  Integral int beta_A^anon beta_B^anon      = 0.003059975520
+  Avg over random partitions (Q-P)^otimes k = 0.003059975520
+  Anonymous exact identities PASSED.
+
+=== 4. Real Adversary Benchmarks ===
+  [A] Shifted-block mixture (a1=a2=1 everywhere, huge positive spike):
+      K=      1000000, m=2, d_eff=0.0414: spike=      4.00, ||beta||_2=   0.004, ||beta_-||_2=4.00e-06 (<=d), ||beta_+||_1=4.00e-06 (<=d^2=1.72e-03)
+      K=   1000000000, m=2, d_eff=0.0622: spike=   4000.00, ||beta||_2=   0.126, ||beta_-||_2=4.00e-06 (<=d), ||beta_+||_1=4.00e-06 (<=d^2=3.87e-03)
+      K=1000000000000, m=1, d_eff=0.0276: spike=1000000.00, ||beta||_2=   1.000, ||beta_-||_2=1.00e-06 (<=d), ||beta_+||_1=1.00e-06 (<=d^2=7.63e-04)
+  [B] High-marginal leaf blowup (match z1* in grp 1, anti-correlate grp 2):
+      n=  50: leaf (-int beta_A beta_B) =     8312.9 (>> d^2=2.33e+00), P-weighted = 2.546e-04 (= 2/(pi*n^2) = 2.546e-04)
+      n= 200: leaf (-int beta_A beta_B) =    32758.2 (>> d^2=2.28e-01), P-weighted = 1.592e-05 (= 2/(pi*n^2) = 1.592e-05)
+      n=1000: leaf (-int beta_A beta_B) =   163137.7 (>> d^2=1.40e-02), P-weighted = 6.339e-07 (= 2/(pi*n^2) = 6.366e-07)
+  [C] Labeled vs Anonymous scaling in N = 2*k*n + 1:
+      k=2: sym_labeled=3.62e-07, sym_anon=3.50e-07 | 2bit_labeled=6.48e-10, k!/m^k=8.00e-10 | (h/n)^k/(2h/N)^k = k^k = 4
+      k=3: sym_labeled=2.18e-10, sym_anon=1.97e-10 | 2bit_labeled=5.57e-14, k!/m^k=4.80e-14 | (h/n)^k/(2h/N)^k = k^k = 27
+      k=5: sym_labeled=7.91e-17, sym_anon=5.57e-17 | 2bit_labeled=1.05e-21, k!/m^k=3.84e-22 | (h/n)^k/(2h/N)^k = k^k = 3125
+      k=8: sym_labeled=1.73e-26, sym_anon=6.24e-27 | 2bit_labeled=1.16e-32, k!/m^k=1.03e-33 | (h/n)^k/(2h/N)^k = k^k = 16777216
+
+=== 5. Exact Finite-n 2-Bit Protocol Check (Labeled k=2 vs Anonymous k=2) ===
+  n=10 (m=20): labeled L1 = 0.00367 (0.3668/n^2, asym 0.4053/n^2) | anon L1 = 0.00256 (1.0235/m^2 = 0.2559/n^2)
+  n=20 (m=40): labeled L1 = 0.00096 (0.3855/n^2, asym 0.4053/n^2) | anon L1 = 0.00061 (0.9702/m^2 = 0.2425/n^2)
+  n=40 (m=80): labeled L1 = 0.00025 (0.3953/n^2, asym 0.4053/n^2) | anon L1 = 0.00015 (0.9646/m^2 = 0.2411/n^2)

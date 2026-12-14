@@ -1,0 +1,2 @@
+'BatchTags.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchTags.quartic_batch' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+=== TEST 1: Leverage Peeling, Pinned Monotonicity & Matrix Chernoff ===
+  [Gaussian + spikes           ] rank=10 | max|P|=  4 (<=125) | max|D|=  3 | min(tau_T-tau_t)=-7.77e-16 | max_untested=0.0373 | max_cov_ratio=0.786
+  [Rank-deficient + 8 orth rows] rank= 6 | max|P|=  7 (<=125) | max|D|=  5 | min(tau_T-tau_t)=+0.00e+00 | max_untested=0.0326 | max_cov_ratio=0.750
+  [Heavy-tailed Cauchy         ] rank=10 | max|P|= 19 (<=125) | max|D|= 16 | min(tau_T-tau_t)=-6.38e-16 | max_untested=0.0796 | max_cov_ratio=0.800
+  [Discrete clusters           ] rank=10 | max|P|= 10 (<=125) | max|D|=  5 | min(tau_T-tau_t)=-1.11e-16 | max_untested=0.0500 | max_cov_ratio=1.222
+  PASS: All peeling invariants, monotonicity, and covariance bounds <= 2 verified.
+
+=== TEST 2: Energy Transfer Lemma (Unsigned phi + Zero log(2A) + Edge Cases) ===
+  A=  1.0 | cov=0.66 | |light|=141 | cases(I/IIa/IIb)=(528/0/132) | max_ratio=0.001 (<= 532) | max_IIa=0.000 (<= 24)
+  A=  2.0 | cov=0.62 | |light|=143 | cases(I/IIa/IIb)=(529/0/131) | max_ratio=0.477 (<= 2128) | max_IIa=0.000 (<= 24)
+  A= 10.0 | cov=0.62 | |light|=147 | cases(I/IIa/IIb)=(614/16/30) | max_ratio=0.440 (<= 53200) | max_IIa=0.023 (<= 24)
+  A=100.0 | cov=0.62 | |light|=144 | cases(I/IIa/IIb)=(626/0/34) | max_ratio=0.571 (<= 5320000) | max_IIa=0.000 (<= 24)
+  [Exact ||d||=0 + giant outlier] peeled_0=True peeled_1=True | ||d||^2=0.0e+00 | light_energy=0.0e+00
+  PASS: Energy transfer and exact ||d||=0 outlier cancellation verified.
+
+=== TEST 3: Joint Permutation pi + Revealing (x_E, y_E) Hoeffding Check ===
+  [Complementary y = 1 - x   ] mean_cA/sqrt(R)=-0.0050 | std(cA/uA)=(0.514/0.514) | std(cB/uB)=(0.493/0.494) | max|e_cA|/sqrt(R)=1.64
+  [Identical y = x (w=n/3)   ] mean_cA/sqrt(R)=+0.0046 | std(cA/uA)=(0.470/0.470) | std(cB/uB)=(0.476/0.478) | max|e_cA|/sqrt(R)=1.66
+  [Disjoint (wA=n/4, wB=n/2) ] mean_cA/sqrt(R)=+0.0088 | std(cA/uA)=(0.435/0.435) | std(cB/uB)=(0.488/0.490) | max|e_cA|/sqrt(R)=1.52
+  PASS: Both conditioned (p_light) and unconditioned (p_global) Hoeffding verified.
+
+=== TEST 4: End-to-End Finite Protocol (Tape-Dependent v, Cube-Slicing, >0 & >=0) ===
+  |E|=89/120, |S|=31, max_cov_ratio=0.98 | large-b(resolved=150, repairs=0, wrong=0) | b=60 near-mean(resolved=68, repairs=82, wrong=0)
+  PASS: End-to-end simulation had 0 prediction errors (both >0 and >=0) with genuine repairs.
+
+=== TEST 5: Counterexamples & Unbounded-A Barriers ===
+  [5A: A=2 key-only failure] key-only peeled_0=False (lev=0.0044) | with log-feature peeled_0=True (lev=1.0000)
+  [5B: Tail-exception necessity] log_v=30 vs 1500x(0,10): lev_0=0.00860 (<< delta=0.05, NOT peeled) | v_0^2/sum_pub(v^2)=1.57e+14
+  [5C: 4-type (k,v) barrier, m=1] A=10: ratio=2.6 (1.56*A^2/M), A=50: ratio=65.7 (1.58*A^2/M), A=200: ratio=1052.1 (1.58*A^2/M), A=1000: ratio=26313.2 (1.58*A^2/M)
+  [5D: Hypercube v===1, m=40, A=1e6] max_lev=0.0528 (<0.12 -> 0 peeled!) | dot_gap=0.400 | max_pub_w=2.51e-02 | (g0-a)^2/||d||^2=1.23e+03
+  PASS: All 4 counterexamples & barriers confirmed.
+
+=== TEST 6: Hybrid Log-Taylor Theorem (Zero A-factor at A=1e4, 1e6 for m=1) ===
+  A=  10000 | deg=18 | rank=40 | |D|=  7 | cov=1.65 | max_energy_ratio=0.459 (<= 24, ZERO A-factor!)
+  A=1000000 | deg=22 | rank=48 | |D|= 16 | cov=1.27 | max_energy_ratio=0.373 (<= 24, ZERO A-factor!)
+  [Hybrid vs Barrier 5C at A=1e6] Type-3 peeled=True (defeated!)
+  PASS: Hybrid Log-Taylor theorem confirmed with zero A-factor.
+
+ALL 6 ADVERSARIAL AUDIT TESTS PASSED.

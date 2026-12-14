@@ -1,0 +1,1 @@
+'StarMasks.Grid.correct' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,110 @@
+
+========================================================================
+TEST: 1. Match3 tags, offsets, triple uniqueness, and filler (n = floor(N/8))
+========================================================================
+  Zero-sum tag triples: [(-4, 1, 3)] (unique!)
+  PASS: All N in [20..128] verified (distinctness, no wraparound, exact Match3).
+
+========================================================================
+TEST: 2. oscillation.md Eq. (2), Rolle recurrence, interval check, and exact Eq. (3)
+========================================================================
+  PASS: Strict inequality 2N * 2^{-(z-j+1)} < N^{-aj} holds for all tested N>=2, a>=0, h>=1.
+  NOTE CONFIRMED: Unconstrained a=-7 produces z=-21 < 0; explicit a>=0 needed.
+  PASS: Rolle recurrence F_{j+1}(t) = exp((x_j - x_{j+1})t) F'_j(t) exact to 1e-80.
+  h=2, k=1: exact Pr[(2) holds] = 0/2 = 0.00000 <= 1.00000 (orig 1.50000)
+  h=3, k=2: exact Pr[(2) holds] = 0/4 = 0.00000 <= 0.75000 (orig 1.00000)
+  h=4, k=3: exact Pr[(2) holds] = 0/8 = 0.00000 <= 0.50000 (orig 0.62500)
+  h=5, k=4: exact Pr[(2) holds] = 0/16 = 0.00000 <= 0.31250 (orig 0.37500)
+  h=6, k=5: exact Pr[(2) holds] = 0/32 = 0.00000 <= 0.18750 (orig 0.21875)
+  PASS: Exhaustive count enumeration confirms Eq. (3) and tightened h*2^{-(h-1)}.
+
+========================================================================
+TEST: 3. Query-free global sharpening of oscillation.md: (0,1], [1,T_hi], [T_hi,inf)
+========================================================================
+  PASS: 200/200 trials verified F_j(t) strictly nonzero on [T_hi=1419.6, 100*T_hi].
+  PASS: Global (0, 1] derivative bound |F_j^{(d)}(t)| <= N verified.
+
+========================================================================
+TEST: 4. Exact Polynomial Product Derivative Lemma: ||(z d/dz)^m P * Q||_2 <= (3h^2)^m ||PQ||_2
+========================================================================
+  h= 2: max ||P'Q||_2/||PQ||_2 =    1.138 <= 2h^2 =    8
+  h= 4: max ||P'Q||_2/||PQ||_2 =    2.466 <= 2h^2 =   32
+  h= 8: max ||P'Q||_2/||PQ||_2 =    5.479 <= 2h^2 =  128
+  h=12: max ||P'Q||_2/||PQ||_2 =    8.471 <= 2h^2 =  288
+  h=16: max ||P'Q||_2/||PQ||_2 =   13.169 <= 2h^2 =  512
+  Worst normalized ratio ||(z d/dz)^m P * Q||_2 / ((3h^2)^m ||PQ||_2): m=1: 0.09480, m=2: 0.00790, m=3: 0.00066, m=4: 0.00005
+  PASS: Exact Polynomial Product Derivative Lemma holds across all adversarial families.
+
+========================================================================
+TEST: 5. Bernstein-Ellipse Chebyshev Rescaling & sigma-cancellation on tiny osc f'
+========================================================================
+  Tiny osc sigma = 1.207e-14, K0 = 50, eta = 0.0200
+  max |g(z)| on E_{1+eta} = 1.207e-14 <= 10*K0*sigma = 6.035e-12 (ratio 0.0020)
+  h=3: ||P Q_tilde - P_tilde Q||_2 / (|phi0-theta0| ||PQ||_2) = 1.000000 (bound >= 0.5)
+  h=5: ||P Q_tilde - P_tilde Q||_2 / (|phi0-theta0| ||PQ||_2) = 1.000000 (bound >= 0.5)
+  h=7: ||P Q_tilde - P_tilde Q||_2 / (|phi0-theta0| ||PQ||_2) = 1.000000 (bound >= 0.5)
+  PASS: Bernstein-ellipse rescaling & sigma-cancellation verified at sigma ~ 1e-13.
+
+========================================================================
+TEST: 6. Equal-Step Two-Block Dichotomy: max(smin(B1), smin(B2)) scales linearly in h!
+========================================================================
+  -- Mode: smooth v=x --
+    h=2: -log10(max(smin(B1), smin(B2))) =    3.43  (per h: 1.71)
+    h=4: -log10(max(smin(B1), smin(B2))) =    9.68  (per h: 2.42)
+    h=6: -log10(max(smin(B1), smin(B2))) =   15.42  (per h: 2.57)
+    h=8: -log10(max(smin(B1), smin(B2))) =   20.85  (per h: 2.61)
+  -- Mode: alternating v=(-1)^l --
+    h=2: -log10(max(smin(B1), smin(B2))) =    3.18  (per h: 1.59)
+    h=4: -log10(max(smin(B1), smin(B2))) =    9.51  (per h: 2.38)
+    h=6: -log10(max(smin(B1), smin(B2))) =   14.94  (per h: 2.49)
+    h=8: -log10(max(smin(B1), smin(B2))) =   19.72  (per h: 2.47)
+  -- Mode: with ties (no margin) --
+    h=2: -log10(max(smin(B1), smin(B2))) =    3.62  (per h: 1.81)
+    h=4: -log10(max(smin(B1), smin(B2))) =    9.76  (per h: 2.44)
+    h=6: -log10(max(smin(B1), smin(B2))) =   15.24  (per h: 2.54)
+    h=8: -log10(max(smin(B1), smin(B2))) =   20.44  (per h: 2.56)
+  -- Mode: biased weights --
+    h=2: -log10(max(smin(B1), smin(B2))) =    3.61  (per h: 1.81)
+    h=4: -log10(max(smin(B1), smin(B2))) =    9.69  (per h: 2.42)
+    h=6: -log10(max(smin(B1), smin(B2))) =   15.84  (per h: 2.64)
+    h=8: -log10(max(smin(B1), smin(B2))) =   20.44  (per h: 2.56)
+  PASS: Two-block conditioning -log10(sigma_min) grows linearly in h (zero h^2 loss).
+
+========================================================================
+TEST: 7. Barrier Example 1 (sqrt(R) vanishing of D_r) & Chebyshev-Lobatto order-M vanishing
+========================================================================
+  Example 1 (h=2, R=h(h+1)/2= 3): exact Pr[D_1=..=D_R=0] = 18/256 = 0.070312 (~ 2^{-2h} = 2^{-Theta(sqrt(R))})
+  Example 1 (h=3, R=h(h+1)/2= 6): exact Pr[D_1=..=D_R=0] = 66/4096 = 0.016113 (~ 2^{-2h} = 2^{-Theta(sqrt(R))})
+  Example 1 (h=4, R=h(h+1)/2=10): analytic Pr[D_1=..=D_R=0] >= 2^{-2h} = 0.003906
+  -- Chebyshev-Lobatto unrounded vs N^{-a}-grid rounding --
+    M= 4: max|moment_{j<M}|=1.1e-95, |f_exact(0.1)|=4.17e-06, |f_grid(0.1)|=4.16e-06
+    M= 8: max|moment_{j<M}|=1.1e-95, |f_exact(0.1)|=3.10e-14, |f_grid(0.1)|=4.49e-09
+    M=12: max|moment_{j<M}|=9.4e-96, |f_exact(0.1)|=2.45e-23, |f_grid(0.1)|=2.65e-08
+    M=16: max|moment_{j<M}|=8.9e-96, |f_exact(0.1)|=4.67e-33, |f_grid(0.1)|=2.27e-08
+  PASS: Barrier Example 1 & Chebyshev-Lobatto exact vanishing + grid collapse verified.
+
+========================================================================
+TEST: 8. Exhaustive Sign-Change Stress Suite for F/G - F'/G' over q > 0
+========================================================================
+  1. same_keys_alt_v        : max= 2, mean=0.47, Pr[>=4]=0.000, Pr[>=6]=0.000
+  2. diff_perturbed_alt_v   : max= 3, mean=0.65, Pr[>=4]=0.000, Pr[>=6]=0.000
+  3. two_scale_asym_keys    : max= 3, mean=0.65, Pr[>=4]=0.000, Pr[>=6]=0.000
+  4. geom_keys_log_bias     : max= 3, mean=0.58, Pr[>=4]=0.000, Pr[>=6]=0.000
+  5. parabolic_bias_env     : max= 3, mean=0.80, Pr[>=4]=0.000, Pr[>=6]=0.000
+  6. ex1_2sym_per_level     : max= 3, mean=0.50, Pr[>=4]=0.000, Pr[>=6]=0.000
+  7. exceptional_top20      : max= 2, mean=0.40, Pr[>=4]=0.000, Pr[>=6]=0.000
+  8. shift_periodic_mod2    : max= 2, mean=0.49, Pr[>=4]=0.000, Pr[>=6]=0.000
+  9. with_filler_constraint : max= 3, mean=0.65, Pr[>=4]=0.000, Pr[>=6]=0.000
+  10. random_grid_operands  : max= 2, mean=0.33, Pr[>=4]=0.000, Pr[>=6]=0.000
+  PASS: All 10 adversarial configurations show sharp exponential tail decay in sign changes.
+
+========================================================================
+TEST: 9. Ascending-Order Triangular Lemma & Threshold Ladder (Transcendental Biases)
+========================================================================
+  Case 9a (transcendental biases, distinct values): 0/256 hits (bound <= 2^{-4}).
+  Case 9b (threshold ladder on 2-symbol levels, h=4): exact Pr = 16/256 = 0.06250 <= 2^{-4} = 0.06250
+  PASS: Ascending-order triangular lemma & threshold ladder verified.
+
+========================================================================
+ALL 9 EXHAUSTIVE TEST SUITES PASSED in 34.67s
+========================================================================

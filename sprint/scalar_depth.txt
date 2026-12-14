@@ -1,0 +1,11 @@
+alternate anchors 2
+complementary minors 1960
+cut and spacing choices 300
+eliminations 13
+filler allocations 3900
+interpolation cancellations 392
+public target bits 3586
+relative bounds 777
+shared moments 1533
+uniform 217
+PASS

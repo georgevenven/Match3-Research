@@ -1,0 +1,60 @@
+
+==============================================================================
+TEST 1: Universal 2D Slab-Cover Lemma (4 Adversarial 2D Geometries)
+==============================================================================
+  [circle_R20              ] arcs= 8 (bound<=54), disjoint_viol=0, sandwich_viol=0, dead_viol=0, active_viol=0, max_taylor_err=6.66e-16
+  [parabola_S200           ] arcs= 5 (bound<=54), disjoint_viol=0, sandwich_viol=0, dead_viol=0, active_viol=0, max_taylor_err=2.22e-15
+  [thin_rect               ] arcs= 4 (bound<=54), disjoint_viol=0, sandwich_viol=0, dead_viol=0, active_viol=0, max_taylor_err=8.88e-16
+  [irregular_plus_outliers ] arcs= 2 (bound<=54), disjoint_viol=0, sandwich_viol=0, dead_viol=0, active_viol=0, max_taylor_err=1.33e-15
+  PASS: Test 1 verified all 4 geometries with 0 violations.
+
+==============================================================================
+TEST 2: Heterogeneous-Box (b2^L * b3^{2n}) Unbounded Curvature & B_pub Dichotomy
+==============================================================================
+  Heterogeneous-box 5-dir checks passed: 200/200 (w_min=1e-80, private max=1); progression bound verified; B_pub<=1/4 Regime-B exact at rho=1e-35; det4==0.
+  PASS: Test 2 verified.
+
+==============================================================================
+TEST 3: End-to-End Master 2D Protocol Soundness (Random-Target Match3)
+==============================================================================
+  Branch counts: {'tiny_Bpub': 21, 'sparse': 16, 'dense_arc': 22}
+  Total soundness checks: 1239, violations: 0
+  PASS: Test 3 verified end-to-end 2D Master Protocol soundness.
+
+==============================================================================
+TEST 4: Barrier 1 — Multi-Head 2D Integer Parabola & Unit-Norm Circle (a=1, C=0)
+==============================================================================
+  [integer_parabola  ] FP=0/25 (want 0), Detections=25/25 (want 25)
+  [unit_norm_circle  ] FP=0/25 (want 0), Detections=25/25 (want 25)
+  PASS: Test 4 verified Barrier 1 (0 FP, 100% detection, a=1, C=0).
+
+==============================================================================
+TEST 5: Barrier 2 — Single-Head (H1=1) Multi-Scale 2D Parabola Full Recovery (a=1, C=0)
+==============================================================================
+  Gershgorin check: diag_min=0.7788 >= 0.77, off_diag_sum=7.45e-25 <= 1e-20
+  Exact recovery over all 2^10=1024 strings: recovered==(y_true)=True, true_res=1.1775, min_false_res=6.0040, separation=5.1x
+  PASS: Test 5 verified Barrier 2 (H1=1, a=1, full y recovery, C=0).
+
+==============================================================================
+TEST 6: Barrier 3 — Single-Head (H1=1) Unit-Norm Multi-Curvature Closed Convex Curve
+==============================================================================
+  Closed convex curve endpoint error: 2.07e-12
+  Convexity support check (max gap <= discretiz): 1.36e-12
+  Sector slab measures (delta=0.25): [0.05625, 0.02813, 0.01438, 0.00688]
+  Consecutive measure ratios (expected ~2.0): [2.0, 1.957, 2.091]
+  PASS: Test 6 verified Barrier 3 (H1=1, ||q||==1 closed multi-curvature curve).
+
+==============================================================================
+TEST 7: Matching-Free Quadratic Identity & Exponent/Error Budget Verification
+==============================================================================
+  Matching-free quadratic identity verified (100/100 disj=100, 100/100 int=99).
+  Theorem 1 error budget: 0.391333 < 0.400000 (2/5)
+  H1=1: gap G = N^0.01094, W >= N^0.00547 (for C=O~(r))
+  H1=2: gap G = N^0.00547, W >= N^0.00273 (for C=O~(r))
+  H1=3: gap G = N^0.00365, W >= N^0.00182 (for C=O~(r))
+  H1=5: gap G = N^0.00219, W >= N^0.00109 (for C=O~(r))
+  PASS: Test 7 verified.
+
+==============================================================================
+ALL 7 TEST SUITES PASSED SUCCESSFULLY.
+==============================================================================

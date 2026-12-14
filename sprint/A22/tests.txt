@@ -1,0 +1,30 @@
+=== SUITE 1: Theorem 1 (2-Layer PosFree Homomorphic Bloom & Saturation Conservation) ===
+  [1A] Bit-exact 2-layer PosFree Bloom (FullHead==RealHead, N=10, P_bloom=7, L_ntt=16, Q_ntt=1009): 30/30 exact mod-counts, FN=0, s<=0=1, L1_evals=400, L2_evals=2400
+  [1B] Saturation sweep N=64 (|X+X|=2080): N^1.2:TNR=0.0000(ub=0.0707), N^1.5:TNR=0.0182(ub=0.2462), N^1.8:TNR=0.3102(ub=0.8567), 2*N^2:TNR=0.7757(ub=1.0000)
+  [1B] Saturation sweep N=128 (|X+X|=8256): N^1.2:TNR=0.0000(ub=0.0408), N^1.5:TNR=0.0040(ub=0.1754), N^1.8:TNR=0.2639(ub=0.7519), 2*N^2:TNR=0.7778(ub=1.0000)
+  [1C] Recursive prefix tree N=64 (2logN=12): ell=6:|pref|=64/64(1.000), ell=8:|pref|=256/256(1.000), ell=10:|pref|=891/1024(0.870), ell=12:|pref|=1584/4096(0.387), ell=14:|pref|=1946/16384(0.119)
+  SUITE 1 PASS
+=== SUITE 2: Theorem 2 (Outlier-Immune Schur-Trace & Low-Rank 2-Party Bottleneck) ===
+  [2A] Exact U-stat variance (exhaustive 83521 states, M=17, N=4): mean=3.73e-15, exact_var=94.87208578 == pred_var=94.87208578
+  [2B] Outlier-immune Schur-Trace (M=199, |U|=50, 1e6 outliers excised): true_rk=12, Schur_lb=10.24 <= 12
+  [2B] Outlier-immune Schur-Trace (M=199, |U|=50, 1e6 outliers excised): true_rk=24, Schur_lb=17.87 <= 24
+  [2B] Outlier-immune Schur-Trace (M=199, |U|=46, 1e6 outliers excised): true_rk=36, Schur_lb=22.70 <= 36
+  [2C] 2-party rank-3 D=3 simulation: 30/30 rows BIT-EXACT (scalars exchanged=54 == 2*D*R*(m+1)=54); Sidon planted-triples clean=20/20, min|X+X|=464/465
+  SUITE 2 PASS
+=== SUITE 3: Theorem 3 (Shifted Decompositions — Algebraic Cover vs Sidon Hidden-Perm) ===
+  [3A] Binomial-shift Q_u(-a-b) (g=4, N=16): exact_rank=5 == g+1, planted_zeros=4/4, Z_bits=64 (~g*log2 M=68)
+  [3A] Binomial-shift Q_u(-a-b) (g=8, N=16): exact_rank=9 == g+1, planted_zeros=8/8, Z_bits=128 (~g*log2 M=136)
+  [3B] Sidon hidden-perm f(a_r+b_r')=r-r' (n=12, 144/144 distinct sums): exact_rank=2, zero_set==exact diagonal (12/12)
+  SUITE 3 PASS
+=== SUITE 4: Theorem 4 (Modular List-Recovery Crossing Law Delta_q * (q/N) = N) ===
+  [4A] Crossing sweep N=64: N^1.0(q=67):Dq=63.1,q/N=1.0,prod/N=1.03,max/sqrtN=7.88 | N^1.25(q=191):Dq=22.2,q/N=3.0,prod/N=1.03,max/sqrtN=2.77 | N^1.5(q=521):Dq=8.5,q/N=8.1,prod/N=1.08,max/sqrtN=1.06 | N^1.75(q=1451):Dq=3.5,q/N=22.7,prod/N=1.23,max/sqrtN=2.83 | 2*N^2(q=8209):Dq=0.7,q/N=128.3,prod/N=1.32,max/sqrtN=16.03
+  [4A] Crossing sweep N=128: N^1.0(q=131):Dq=125.2,q/N=1.0,prod/N=1.00,max/sqrtN=11.07 | N^1.25(q=431):Dq=37.2,q/N=3.4,prod/N=0.98,max/sqrtN=3.29 | N^1.5(q=1451):Dq=11.6,q/N=11.3,prod/N=1.02,max/sqrtN=1.02 | N^1.75(q=4871):Dq=3.5,q/N=38.1,prod/N=1.04,max/sqrtN=3.36 | 2*N^2(q=32771):Dq=0.5,q/N=256.0,prod/N=0.98,max/sqrtN=22.63
+  [4B] R=5 prime intersection N=64 [N^1.3 (saturated)]: primes=[223, 227, 229, 233, 239], surviving_neg=200/200
+  [4B] R=5 prime intersection N=64 [2*N^2 (unsaturated)]: primes=[8209, 8219, 8221, 8231, 8233], surviving_neg=0/200
+  SUITE 4 PASS
+=== SUITE 5: Theorem 5 (Rank-2 Cut Separation: D=1, W=O(log N) vs Low-Rank Omega(sqrt(N log N))) ===
+  [5A] Rank-2 RealHead cut lookup (N=60, n=20 bits, D=1, H=1, m_QK=2, S=1, K=2, beta=7): exact=20/20, skewed_mult=20/20
+  [5B] Adversarial low-spread control (beta=0.01): 12/20 (fails as predicted)
+  SUITE 5 PASS
+
+ALL 5 SUITES PASSED (0 ERRORS)

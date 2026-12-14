@@ -1,0 +1,8 @@
+exact deterministic mask {'small masks': 198, 'tag or small row checks': 98748, 'tag masks': 12144} {'pruned tags': 100994, 'full tags': 1314630}
+shifts {'small masks': 198, 'tag or small row checks': 98748, 'tag masks': 12144, 'shift row checks': 120135, 'unprotected false positives': 4058, 'certified rows': 110068, 'shift population checks': 4826970}
+omitting guard -1 fails on (x,r,i,filter) ([10, 6], 6, 0, (1, 0))
+omitting guard 1 fails on (x,r,i,filter) ([10, 6], 6, 1, (0, 0))
+omitting guard 2 fails on (x,r,i,filter) ([0, 0], 8, 0, (0, 0))
+affine prefix and singleton checks 42 65808 isolation bound for s=1..100000
+random selection {'exact independence checks': 42, 'singleton sets': 65808, 'isolation masks': 233364, 'isolation certified slices': 157010, 'vectors': 61, 'targets': 971, 'positive': 637, 'guard calls': 3276, 'shift oracle calls': 669816, 'pruned tags': 7490} known unresolved positive rows in 60 one-draw controls 200
+PASS

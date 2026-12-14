@@ -1,0 +1,38 @@
+==============================================================================
+Sprint AB/B9 Independent Review & Counterexample Verification Transcript
+==============================================================================
+=== ATTACK SUITE A: Theorem 1A (Asymmetric K Targets & All-Target Fallacy) ===
+  [A1] Thm 1A all-target fallacy confirmed (d=220): at K=sqrt(d)=14, only 14/220 solved (206 unsolved); at K=d=220, Thm 1A collapses to q=1, B_K=220=d (not sqrt(d)!)
+  [A2] Deterministic 2D-Antichain Asymmetric-K (d=220, K=14, q=2): max active pairs/(t,w)=1<=3, 100% deterministic STRICT exact
+=== ATTACK SUITE B: Theorem 1B (High Duplicates & Wrap-Aware Discovery Failures) ===
+  [B1] High-duplicate Thm 1B failure (N=1024, d=64, G*B=2200<<N^1.5=32768): G*B/d=34.38 > sqrt(N)=32 (and >> sqrt(d)=8)
+  [B2] Outlier-poisoned discover_hidden_modulus (N=512, d=445, G*=31, K=20<sqrt(N)): B1 REJECTS true G*=31 (score=4.197 > med=1.033), picks junk G=4 (score=0.998)!
+  [B3] Multiple-modulus trap (true G*=7, score=0.3412): multiples [35] <= G* score (picked G=35, score=0.3337, inflating G*B by 5.0x)
+  [B4] Suite 2B padded NTT length audit: G*=31 (L_G=64), q_max=709 (L_q=2048) => L_G*L_q=131072 > |U+U|=99232 (and 11.3x N^1.5=11585)!
+=== ATTACK SUITE C: Theorem 2 (Step-1 Sumset Blowup, Cross-Energy & Strict Wrap Bug) ===
+  [C1] Thm 2 Step-1 absorption blowup: 87/87 Sidon outliers in X1+X1-X1 absorbed into X1_hat (min_X1=98, tau=49); K1=1485, K3=8140, yet |X1_hat+X1_hat|=8160 > K3 and |X1_hat+X1_hat-X1_hat| >= 44431 (5.5x K3 -> OVERFLOW!)
+  [C2] Cross-energy leak outside X1+X1-X1: X2 disjoint from X1+X1-X1, yet every x in X2 has 4-term degree >= 16755 (vs X1 min 22830), refuting E[T_S(x)]=O(N^-0.5)
+  [C3] Thm 2 line 83 Strict wrap bug (M=100, x1=60, y1=10, z2=30, trap=80): B1 report formula gives False (FALSE NEGATIVE!) vs exact True
+  [C4] Thm 2 exponent audit: for eps=0.35, s^3/N = N^-0.025 -> 0 (Step 1 fails for all eps>=1/3); at Suite 6 eps=0.15, true Thm 2 exponent >= 0.5-eps/2 = 0.425 (not 0.350!)
+=== ATTACK SUITE D: Theorem 3B Zero-False-Commit Counterexample & float64 Audit ===
+  [D1] Thm 3B ZERO-FALSE-COMMIT REFUTED on B1's own BM+CZ decoder (Q_bm=33554467, a,b,c,d=(5792, 83, 17, 5)): true bin has 8 sums (r_fake=8388608 NOT present!), yet B1's decode_sparse_sums_from_moments returns ok=True, hist={8388608: 8} => 100% DETERMINISTIC FALSE POSITIVE COMMIT!
+  [D2] float64 radix-4 audit at N=2^25 (claimed bit-exact up to 2^25): for IDENTICAL keys (true logit=0.0), C=65 gives +64.0 (positive logit explosion!) & C=100 gives -64.0 (erased match!)
+=== ATTACK SUITE E: Theorem 4B (Tensor Contraction & Recursive Allocation Errors) ===
+  [E1] Thm 4B tensor contraction refuted (N=4096): D1=L^2 gives w_in=w_out=16.0=N^(1/3) << sqrt(N)=64 (true bottleneck is tensor size q^2*D1=N^2=16777216, not w_in*w_out=N)
+  [E2] Thm 4B dropped ceiling (N=4096, q=16, r=1): q*sqrt(r)=16.0 < sqrt(N)=64 (only max(N/(q*sqrt(r)), q*sqrt(r)) >= sqrt(N) holds, and assumes circular m >= L/sqrt(r))
+=== CONSTRUCTIVE SUITE F: Deterministic 15-Layer 3D-Antichain PosFree Model (W = O(sqrt(N) log N)) ===
+  [F1a-REUSE] Literal N x N FullHead==RealHead 3D-Antichain (N=20, M=60, d=15, q=2, tasks=9<=d, layers=10, width=54): 20/20 bit-exact (s<=0)
+  [F1a-STRICT] Literal N x N FullHead==RealHead 3D-Antichain (N=20, M=60, d=15, q=2, tasks=9<=d, layers=10, width=54): 20/20 bit-exact (s<=0)
+  [F1b-REUSE] Literal N x N FullHead==RealHead quartic M=N^4 (N=16, M=65536, d=13, q=2, tasks=8<=d, layers=15): 16/16 bit-exact (s<=0)
+  [F1b-STRICT] Literal N x N FullHead==RealHead quartic M=N^4 (N=16, M=65536, d=13, q=2, tasks=8<=d, layers=15): 16/16 bit-exact (s<=0)
+  [F1c] Literal N x N FullHead==RealHead extreme duplicate edge cases (d=1, d=2): 6/6 bit-exact
+  [F2] Stress suite (30 adversarial instances, N=256..512, Sidon + high-dup + clustered + 3|M): 30/30 Reuse & Strict 100% exact, max |T|/d=0.667<=1.000 (0 randomness!)
+  [F3] Exact PosFree.cost = m*p*H*D scaling (unconditional ALL-INPUTS models):
+    N=2^ 32: log_N(W) 3D-Antichain=1.068 (D=15,H=3,det) vs B1_claimed=1.230 (37x smaller!) vs two_pass=2.242
+    N=2^ 64: log_N(W) 3D-Antichain=0.799 (D=15,H=3,det) vs B1_claimed=0.895 (71x smaller!) vs two_pass=1.478
+    N=2^128: log_N(W) 3D-Antichain=0.657 (D=15,H=3,det) vs B1_claimed=0.713 (139x smaller!) vs two_pass=1.043
+    N=2^256: log_N(W) 3D-Antichain=0.582 (D=15,H=3,det) vs B1_claimed=0.614 (276x smaller!) vs two_pass=0.799
+    N=2^512: log_N(W) 3D-Antichain=0.543 (D=15,H=3,det) vs B1_claimed=0.561 (549x smaller!) vs two_pass=0.663
+==============================================================================
+ALL B9 ATTACK & CONSTRUCTIVE VERIFICATION SUITES PASSED
+==============================================================================

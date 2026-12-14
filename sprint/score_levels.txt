@@ -1,0 +1,14 @@
+exact two-basis communication checks
+floor_coordinates 3072
+heads 149
+histograms 3309
+level_sets 1103
+levels_across_rows_max 20
+rational 8
+remote_keys 1881
+rows 512
+selectors 294
+sent_keys 722
+signed 334
+controls: raw vs rounded rank on 25 sizes, missing level, product floor
+PASS

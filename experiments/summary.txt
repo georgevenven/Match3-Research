@@ -1,0 +1,7 @@
+family          runs    mean BA    max BA    mean exact    max exact
+small             72    0.56166   0.72810      0.02683      0.20312
+large             72    0.50001   0.50680      0.00000      0.00000
+matched_large     24    0.50005   0.50386      0.00000      0.00000
+lift              24    0.56035   0.66564      0.02116      0.09570
+PASS 24 paired width-32 lifts match their small-modulus controls
+PASS 192 distinct complete two-layer configurations

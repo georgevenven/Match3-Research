@@ -1,0 +1,8 @@
+TEST 1 PASS: 72 adversarial Lemma (2) trials; max random ratio=0.000; exact tightness excess=20 == 2ruk=20 achieved; D-row m_0=30=n_cols.
+TEST 2 PASS: Rank-dropping pivots (3->2), O2=[3] catches tie-breaker divergence (dec_lex flags=13, honest inc_lex flags=6 > 2k=4), exact recovery on R2=[4, 5, 6, 7, 8, 9, 10, 11].
+TEST 3 PASS: Degenerate ternary face bounds exact; shifting face lists & infeasible defaults (preds={(): 1, (0,): -1, (1,): -1, (0, 1): -1}) invert exactly to -1.
+TEST 4 PASS: Collapsing + k=0 + expanded sum exact; blowup max|P_I|=31; P_{0}*P_{1}=341 != P_{0,1}=-19; min Q_z=-15 < 0; Q_z^2 double-sum exact and >= 0.
+TEST 5 PASS: 351 distinct-tag checks; exact Layer-1 rank-bit gamma_2; Equation (7) verified on non-Boolean real matrix; Markov D_max=0.009925<0.04; min odd b=47 (err=0.009003); Markov LB=0.81714>0.8; square-trick exponents=(-0.1933, -1.4252).
+TEST 6 PASS: All 6 edge regimes satisfy Section-5 conditions with explicit (b=47, C0=12032, C1=1158248448); B_sharp/B_orig=0.0918 on heterogeneous heads; Vandermonde logit-rank-1 has exact full weight rank 6.
+ALL ADVERSARIAL PIVOT AUDIT TESTS PASSED
+END-TO-END PASS: 64/64 distinct-token inputs verified on full 2-layer Boolean model (b=3 tapes, H2=2 heads, exact ties, local Layer-1 decoder, 4 brute-force Eq.(4) cross-checks); 64/64 wrong-guess inputs verified (bad-slot inputs=17, blowups=100, non-mult inputs=17, negative Q_z=18); input-dependent O2 expansion verified.

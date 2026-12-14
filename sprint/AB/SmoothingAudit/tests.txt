@@ -1,0 +1,20 @@
+[PASS] test_section2_match3_family
+[PASS] test_section3_quotient_basis_and_dissociation
+[PASS] test_section4_overlap_and_binomial_norm
+[PASS] test_section4_marked_and_telescoping_identities
+[PASS] test_section6_bilinear_moments
+[PASS] test_layer2_decision_list_weight_explosion (L=10: min weight >= 110 = 2*F_10)
+[PASS] test_section8_fresh_target_and_equidistant_trap
+[PASS] test_sharper_exponent_ingredients
+Exponent supremum comparison (a_out = output magnitude/gap exponent):
+a_out | doc_beta | retune_only     | +Bessel         | +3U_smooth      | +totdeg+Bessel+3U
+    0 |  0.01000 | 0.03704 (K= 13) | 0.04348 (K= 11) | 0.04878 (K= 10) | 0.05063 (K= 11)
+    1 |  0.01000 | 0.02857 (K= 18) | 0.03226 (K= 16) | 0.03509 (K= 15) | 0.03623 (K= 15)
+    2 |  0.01000 | 0.02326 (K= 22) | 0.02564 (K= 20) | 0.02740 (K= 19) | 0.02817 (K= 19)
+    3 |  0.01000 | 0.01961 (K= 26) | 0.02128 (K= 24) | 0.02247 (K= 23) | 0.02303 (K= 23)
+    5 |  0.01000 | 0.01493 (K= 34) | 0.01587 (K= 32) | 0.01653 (K= 31) | 0.01685 (K= 31)
+   10 |  0.00625 | 0.00935 (K= 54) | 0.00971 (K= 52) | 0.00995 (K= 51) | 0.01008 (K= 51)
+   20 |  0.00341 | 0.00535 (K= 94) | 0.00546 (K= 92) | 0.00554 (K= 91) | 0.00558 (K= 91)
+   50 |  0.00144 | 0.00234 (K=214) | 0.00236 (K=212) | 0.00238 (K=211) | 0.00239 (K=211)
+[PASS] test_exponent_checks_and_table
+ALL 8 AUDIT REGRESSION TESTS PASSED.

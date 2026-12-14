@@ -1,0 +1,37 @@
+affine basis constancy 864
+affine subspace constancy 20
+alternation reduction steps 6
+alternation s=0 families 96
+analytic 3d label checks 60
+counterexample both score types 1
+counterexample degenerate 3d ties 1
+counterexample linear-only basis 1
+counterexample shifted tie switch 1
+counterexample slot vs group priority 1
+counterexample small hinge gap 1
+counterexample undominated s1 1
+duplicate slot assignments 336
+duplicate slot curvature 1
+exchangeability sharpness 3
+exponential coalescence 3
+extreme reciprocal basis 1
+generic 3d intersections 140
+group exchangeability enumerations 172
+hinge 6d+5 boundary 3
+hinge interleaving blocks 102
+hinge rank contradictions 6
+hinge tent checks 9
+irrelevant ties inside gaps 14805
+n10 vertical breakpoints saved 914
+realized moving-center blocks 18
+realized moving-center sides 2
+s1 undominated s0 suffices 1
+shifted 1d extraction tests 21
+shifted decomposition checks 20040
+shifted exchangeability draws 320
+tie boundary changes in B_pq 215
+varying ref basis 8
+varying ref drop 4
+verified 3d gaps D_ij 52
+verified 3d trapezoids 691
+PASS

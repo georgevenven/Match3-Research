@@ -1,0 +1,7 @@
+common separating directions 57
+exact class regroupings 169
+invertible vector jets 245
+rational projection rows 108
+regularized projection equations 49
+vanishing Wronskians excluded 15
+PASS

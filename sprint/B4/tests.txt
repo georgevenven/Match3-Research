@@ -1,0 +1,29 @@
+=== Test 1: Multi-Prime Distance Tensor, BBR Weak Mod-6 & Strong Collapse ===
+  [PASS] N=8, M=4096: L=6 primes ([2, 3, 5, 7, 11, 13], prod=30030>3M), exact complex rank(A)=41 << M=4096.
+  [PASS] BBR weak mod-6 (2^2*3^1=12>L=6, deg=3<L) exact on all 512 triples!
+  [PASS] Strong mod-6 collapse: ANF over F_2 of 1[z=0^b] has ALL 2^b monomials (deg=b) for b=4,5,6.
+  [PASS] Mod-p Fermat trap: for p=3<=L=6, u=1001!=0 has S=3, giving 1-S^(p-1)=1 mod 3 (false positive!).
+
+=== Test 2: Small-Characteristic Full-Rank Counterexample for Q(x_j + x_k) ===
+  [PASS] char p=2, N=p^4-1=15: Lucas-masked Hankel matrix of Q(u+v) has FULL rank 16/16!
+  [PASS] char p=3, N=p^3-1=26: Lucas-masked Hankel matrix of Q(u+v) has FULL rank 27/27!
+  [PASS] char p=5, N=p^2-1=24: Lucas-masked Hankel matrix of Q(u+v) has FULL rank 25/25!
+  [PASS] GF(2^8) evaluation matrix M_{j,k} = Q(x_j + x_k) (N=15): FULL rank 15/15!
+
+=== Test 3: Exact Discrete Minimax eps*(b, d) & Monomial Blowup ===
+  [PASS] N=16, b=4logN=16: eps*(b,d)<=1/(10N) requires d>=10 (fd bound gives d>=7); eps*=6.129e-03, C(b,<=d)=58651 = N^3.96 (>> N^1.5!)
+  [PASS] N=64, b=4logN=24: eps*(b,d)<=1/(10N) requires d>=15 (fd bound gives d>=9); eps*=1.022e-03, C(b,<=d)=15505590 = N^3.98 (>> N^1.5!)
+  [PASS] Asymptotic finite-difference floor: d >= log2(N)+3 => C(4logN, <=d) >= N^3.245 (hashed 2logN: N^2.000 >> N^1.5)!
+
+=== Test 4: Multi-Prime Ghost Saturation & Razborov-Smolensky/Freivalds Flooding ===
+  [PASS] Multi-prime OR-inside-AND (N=64, 10 primes in [101,149]<<N^2): 64/64 (100%) false positives on NO-instance!
+  [PASS] 3-XOR Razborov-Smolensky (N=64, s=8, B=8, 2^d=256=4s^2<<N^2): avg 8.8/64 false-positive entries per M^(i); Freivalds false-positive rate = 64/64 (100%)!
+
+=== Test 5: Boolean Rank Polarity Gap & Turan Probabilistic-Rank Lower Bound ===
+  [PASS] Polarity gap: rank_B(T_bar^XOR) <= 4b = 24 << 2^b = 64; rank_B(T_bar^add) <= 377 << M = 4096!
+  [PASS] Planted-permutation quartic Match3 (N=60, M=12960000): M_{i,j} is exact 20x20 perm matrix (rank_B = rank_F2 = rank_F3 = 20)!
+  [PASS] Turan extraction on rank-10 hash approx of I_120 (eps~1/10): min exact I_m found has m=10 (Turan ~ 9.2)
+  [PASS] Turan extraction on rank-20 hash approx of I_120 (eps~1/20): min exact I_m found has m=19 (Turan ~ 17.1)
+  [PASS] Turan extraction on rank-40 hash approx of I_120 (eps~1/40): min exact I_m found has m=36 (Turan ~ 30.0)
+
+ALL SPRINT B4 TESTS AND COUNTEREXAMPLES PASSED.

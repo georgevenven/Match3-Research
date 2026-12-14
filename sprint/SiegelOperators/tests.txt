@@ -1,0 +1,77 @@
+========================================================================
+CHECK 1: Single-step Siegel Operator (M=2h) + Surviving Polynomial GCD
+========================================================================
+  h=4, k=(2,2), J= 8, dim=14 | nonzero_surv=4/4, gcd_deg=8 (=2h), V1_red=14, m1*V1_red=56 (>= 2h^2=32)
+  h=4, k=(2,0), J=14, dim= 8 | nonzero_surv=2/2, gcd_deg=8 (=2h), V1_red=19, m1*V1_red=38 (>= 2h^2=32)
+  h=6, k=(3,3), J=12, dim=27 | nonzero_surv=6/6, gcd_deg=12 (=2h), V1_red=22, m1*V1_red=132 (>= 2h^2=72)
+  h=6, k=(3,0), J=22, dim=18 | nonzero_surv=3/3, gcd_deg=12 (=2h), V1_red=31, m1*V1_red=93 (>= 2h^2=72)
+  [PASS] Exact annihilation, multi-survivor non-vanishing, and m1*V1_red >= 2h^2 verified.
+
+========================================================================
+CHECK 2: Exact Apparent-Singularity Rank Formula (Theorem 4)
+========================================================================
+  h=3, M= 6, kill=(3e,2p), J=16 | rank= 99 == formula= 99
+  h=3, M=12, kill=(3e,3p), J=10 | rank=117 == formula=117
+  h=3, M=12, kill=(3e,2p), J=10 | rank= 93 == formula= 93
+  h=4, M= 8, kill=(4e,3p), J=28 | rank=230 == formula=230
+  h=4, M=16, kill=(4e,4p), J=14 | rank=212 == formula=212
+  h=4, M=16, kill=(4e,3p), J=14 | rank=180 == formula=180
+  h=4, M= 8, kill=(2e,2p), J= 8 | rank= 58 == formula= 58
+  h=5, M=20, kill=(5e,5p), J=16 | rank=315 == formula=315
+  h=5, M=20, kill=(5e,4p), J=16 | rank=277 == formula=277
+  h=2, M=4: J_min = 5 == 2h^2 - h - 1 (dim=0 at J_min-1, dim=1 at J_min)
+  h=3, M=6: J_min = 14 == 2h^2 - h - 1 (dim=0 at J_min-1, dim=1 at J_min)
+  h=4, M=8: J_min = 27 == 2h^2 - h - 1 (dim=0 at J_min-1, dim=1 at J_min)
+  [PASS] Exact apparent-singularity rank formula and J_min = 2h^2 - h - 1 verified.
+
+========================================================================
+CHECK 3: Overdetermined-Order M=4h (Theorem 5B): Linear J vs Height
+========================================================================
+  h=2, M= 8, J= 3 | dim_all=0, dim_k1= 7 | LLL_bits=  6, out_deg=16, out_gcd_bits=1, |val(1)|_bits=  9
+  h=3, M=12, J= 6 | dim_all=0, dim_k1=11 | LLL_bits= 60, out_deg=27, out_gcd_bits=2, |val(1)|_bits= 65
+  h=4, M=16, J= 8 | dim_all=0, dim_k1= 6 | LLL_bits=222, out_deg=37, out_gcd_bits=6, |val(1)|_bits=232
+  [PASS] Linear-degree M=4h operators verified: dim_all=0, yet height explodes superlinearly.
+
+========================================================================
+CHECK 4: Explicit Full-Rank (2h x 4h) Counterexample Matrix (Theorem 5A)
+========================================================================
+  h=3 (m= 6, N=12, B=10): rank=6, min_norm(K_all)=1, min_norm(K_kill\K_all)=100000 == B^(2h-1)
+  h=4 (m= 8, N=16, B=10): rank=8, min_norm(K_all)=1, min_norm(K_kill\K_all)=10000000 == B^(2h-1)
+  h=5 (m=10, N=20, B= 7): rank=10, min_norm(K_all)=1, min_norm(K_kill\K_all)=40353607 == B^(2h-1)
+  [PASS] Full-rank Siegel/Minkowski lower-bound counterexample verified.
+
+========================================================================
+CHECK 5: Point-Evaluation Dual Vectors at t0=1 (HNF + Decimal LLL)
+========================================================================
+  h=2, R= 6 | min_OUT_bits= 3 < min_ALL_bits= 7 (O(h log h) dual vector exists empirically)
+  h=3, R= 9 | min_OUT_bits= 9 < min_ALL_bits=13 (O(h log h) dual vector exists empirically)
+  h=4, R=12 | min_OUT_bits=16 < min_ALL_bits=21 (O(h log h) dual vector exists empirically)
+  [PASS] Empirical O(h log h)-bit rectangular point-dual vectors confirmed.
+
+========================================================================
+CHECK 6: Theorem 2 (Asymmetric Target A: Q_T(D) + h_Z x h_Z Wronskian)
+========================================================================
+  cubic y^3+(t+2)y-1=0 | h_T= 4, h_Z=1 | log10(||W^-1||_inf)=  2.66, log10/(h_T*h_Z)=0.66, rec_err=1.6e-147
+  cubic y^3+(t+2)y-1=0 | h_T= 6, h_Z=2 | log10(||W^-1||_inf)=  4.48, log10/(h_T*h_Z)=0.37, rec_err=7.1e-144
+  cubic y^3+(t+2)y-1=0 | h_T= 8, h_Z=2 | log10(||W^-1||_inf)=  5.47, log10/(h_T*h_Z)=0.34, rec_err=7.2e-142
+  cubic y^3+(t+2)y-1=0 | h_T=10, h_Z=3 | log10(||W^-1||_inf)=  7.17, log10/(h_T*h_Z)=0.24, rec_err=1.7e-140
+  [PASS] Two-stage operator Target A recovery verified on cubic oscillatory-Laplace phi.
+
+========================================================================
+CHECK 7A: Hermite 1873 Padé-Hermite Counterexample (Theorem 6B)
+========================================================================
+  m=3, V=3 (m*V= 9, order=11) | log(||sum||/max||g_j||) =   -61.26 | ratio / (-m*V*log(m*V)) = 3.098
+  m=4, V=4 (m*V=16, order=19) | log(||sum||/max||g_j||) =  -118.52 | ratio / (-m*V*log(m*V)) = 2.672
+  m=5, V=5 (m*V=25, order=29) | log(||sum||/max||g_j||) =  -193.34 | ratio / (-m*V*log(m*V)) = 2.403
+  m=6, V=6 (m*V=36, order=41) | log(||sum||/max||g_j||) =  -289.46 | ratio / (-m*V*log(m*V)) = 2.244
+  [PASS] Hermite 1873 Padé-Hermite achieves exp(-Omega(m*V*log(m*V))) with c_i=1.
+
+========================================================================
+CHECK 7B: Small-Height Integer g_i in Z[t] Counterexample (Theorem 6A)
+========================================================================
+  m=3, V=3 | H_int= 2.20 (~m log m= 3.30) | log(min_term)= -6.91, log(||sum||_inf)= -27.18 (suppression= -20.27)
+  m=4, V=4 | H_int= 4.28 (~m log m= 5.55) | log(min_term)= -1.27, log(||sum||_inf)= -42.75 (suppression= -41.49)
+  m=5, V=5 | H_int= 6.47 (~m log m= 8.05) | log(min_term)= +0.77, log(||sum||_inf)= -57.58 (suppression= -58.36)
+  [PASS] Explicit small-height integer black-box counterexamples constructed and verified.
+
+ALL 7 VERIFICATION CHECKS PASSED.

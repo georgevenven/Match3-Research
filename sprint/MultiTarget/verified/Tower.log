@@ -1,0 +1,2 @@
+'MultiTarget.run_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Probe.calibrated_right' depends on axioms: [propext, Classical.choice, Quot.sound]

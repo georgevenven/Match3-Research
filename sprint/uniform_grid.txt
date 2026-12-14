@@ -1,0 +1,34 @@
+Blaschke contradiction checks 2
+Blaschke long-block interpolation checks 6
+Step 2 constant-mean detections 1
+Step 2 j_star binary searches 1
+Step 3 shifted Taylor evaluations 33
+Thue-Morse norm checks 5
+adversarial consecutive-root witnesses 1
+central binomial prime bounds 5
+constant-mean tie checks 5
+cyclotomic unit tightness checks 77
+cyclotomic vanishing primes 49
+depth-grid exact ties 2
+depth-layer exact simulations 192
+distinct input-dependent cut lists 79
+exact rank tie and near-tie checks 1
+flagged pairs resolved across 3 layers 308
+half-plane elementary bounds 1
+hard-instance exhaustive checks 92
+hard-instance sampled checks 60
+hidden-scale Step 1 recoveries 1
+max rank-universe size (<=16) 16
+omit-cancelled-prefix controls 1
+ordinary large-scale H(t) checks 1
+q=0 ternary tie checks 3
+random cyclotomic norm checks 25
+recentering necessity controls 1
+sharp PTE witnesses 1
+small-scale contour checks 60
+small-scale modular jet checks 30
+small-scale y_0 exact jet checks 4
+small-scale y_0 exclusion controls 1
+unexcluded y_inf failure controls 1
+y_inf factor deflations 20
+PASS

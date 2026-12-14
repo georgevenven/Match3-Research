@@ -1,0 +1,2 @@
+'MultiTarget.Signed.Ratio.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Ratio.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]

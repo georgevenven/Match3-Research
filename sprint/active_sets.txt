@@ -1,0 +1,8 @@
+single update 1235 empty 39 under cap 599
+joint updates [('bottom_terms', 1879816), ('known_count', 448), ('missed_without_count', 397), ('two_layers', 136)]
+median ties 960 one-bit inequalities 1000
+search ratios and comparison entries 87392
+OR submatrix entries 69904 tensor check GG^t eigenvalues 0 and 8
+partition outcomes 667932 restricted families 700
+tier checks [('control violations', 3657), ('empty', 3), ('first occupied', 8628), ('overflow below winner', 2694)]
+PASS

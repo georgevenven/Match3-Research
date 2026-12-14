@@ -1,0 +1,41 @@
+=======================================================================
+INDEPENDENT REFEREE AUDIT SUITE: sprint/AB/A2/REPORT.md -> A9
+=======================================================================
+
+=== TEST 1: Theorem 1 Local Proof Bugs & Repairs ===
+  1a. Diagonal E (omega=0.00050): verbatim A2 Item 3 deletes 25/25 (|I|=0), repaired deletes 0/25 (|I|=25), bad_sim_pairs=0
+  1b. Diagonal bi-sided check (j in H2, i=j): Pr[j in L_A(A_j^0)] = 400/400 = 1.000 vs A2 line 122 bound 4*p_slab ~ 0.0200 (violated by ~50x!)
+  1c. Exact Theorem 1 split (n1=1000, n2=2000, matched u+v=t, exact s<=s1): |I0|=38, |I|=13, direct_after=0, bisided_after=0
+  TEST 1: PASS (bugs reproduced & repairs verified)
+
+=== TEST 2: Counterexamples & Repairs for Corollary 1B & Corollary 1A Item 2 ===
+  2a. Spherical S^5 counterexample (m=6 << 2 ln n=15.2):
+      Asymptotic (lnN=1e10, m=1e4): 2*beta(2*sigma_0)/Delta = 0.1131 < 1 => p_W = 1.000, kappa(n) = n+tau!
+      Empirical (n=2000, Delta=60.0): beta=25 => p_W=1.000 (kappa=2010); beta=150 => true n*p_W=420.0 vs A2 Gaussian formula=55.6
+  2b. Hypercube {-1,+1}^6 at sigma=1e6 (n=4000): exact p_W = 2^-6 = 0.01562, kappa(n) = 72.5 (linear in n!) vs A2 pred = 11.0; exact rank R <= 2^6 = 64
+  2c. Isotropic Gaussian m=1 (beta=400.0, Delta=40.0, n=2000): true RMS n*p_W = 358.0 vs A2 formula = 11.5; adversarial v=1_{|w|<=0.025} gives p_D >= 0.0155 (n*p_D=31.0) for 94.0% of z!
+  2d. Theorem 1 impossibility on S^{m-1} (m=o(log N), growing H, dense c_h in [0,3]): 0 feasible (P u R, n) at alpha in {0.16, 0.05, 0.01}; repaired K-temp exponents = K=1:0.1250, K=2:0.0500, K=3:0.0227
+  2e. Valid high-dim S^399 (m=400 >> 2 ln n): empirical p_W=0.0525 <= moderate-dev bound=0.1440
+  TEST 2: PASS (Corollary 1B & 1A Item 2 refuted at m=o(log N) & repairs verified)
+
+=== TEST 3: Corollary 1A Item 1 (Voronoi p_D Audit) ===
+  3a. Reversed Parabola-Pair (sharp P1, flat P2): p_W = 0.0400 (O(tau/n)), yet p_D = 0.5000 (kappa ~ n/2!)
+  3b. 1D Voronoi adversarial weight-canceling v(y) (n=200, beta=2*Delta*n^2): exact RMS p_D = 0.003535, n * RMS p_D = 0.7071 (O(1) via Jacobian cancellation!)
+  TEST 3: PASS
+
+=== TEST 4: Decisive Counterexamples & Repairs for Theorem 2 ===
+  4a. Arithmetic audit: 4*log2(N)/ln(N) = 5.7708 (A2 claimed 2.77!); log_N(e^(l/2)) = 2.8854 (A2 claimed 2.0!)
+  4b. Complemented-prefix counterexample (N=32, l=20, n=8, eps=1/(100N^2)=9.77e-06): max f(x;Y) = 3.07e-06, distinct rounded F(Y) = 1/200 (H = 0.000 bits!)
+  4b. Complemented-prefix counterexample (N=64, l=24, n=16, eps=1/(100N^2)=2.44e-06): max f(x;Y) = 1.53e-07, distinct rounded F(Y) = 1/200 (H = 0.000 bits!)
+  4b. Complemented-prefix counterexample (N=128, l=28, n=32, eps=1/(100N^2)=6.10e-07): max f(x;Y) = 7.61e-09, distinct rounded F(Y) = 1/200 (H = 0.000 bits!)
+      Full-complement worst-case C_0 (N=64, l=24, n=8=sqrt(N)): max f(x;Y) = 1.90e-10 < N^-5 = 9.31e-10 => F(Y) == 0 even at eps=N^-5!
+      Full-complement worst-case C_0 (N=256, l=32, n=16=sqrt(N)): max f(x;Y) = 8.64e-14 < N^-5 = 9.09e-13 => F(Y) == 0 even at eps=N^-5!
+  4c. Valid PosFree paired-symbol repair (n=64, Y-dependent Z_i(Y), fixed v(y)=y_r0): max |f_true - g(WY)| = 5.55e-17, distinct rounded outputs = 2000/2000 (0 collisions!)
+  TEST 4: PASS (Theorem 2 refuted for arbitrary P & eps=(100N^2)^-1 / N^-5; PosFree repair verified)
+
+=== TEST 5: Corollary 1C Checks (binary.md Subcube vs Full Alphabet & d=W Exponent) ===
+  5a. binary.md §1 table: subcube rank = 1, full-alphabet (A u B)^2 rank >= 16 = 2^(l-m0) (diagonally dominant)
+  5b. Corollary 1C exponents: d = N^o(1) => W >= N^0.1667, d = W => W >= N^0.1429 (not 1/6!)
+  TEST 5: PASS
+
+ALL 5 REFEREE AUDIT & COUNTEREXAMPLE SUITES PASSED.

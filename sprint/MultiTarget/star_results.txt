@@ -1,0 +1,117 @@
+================================================================================
+INDEPENDENT NUMERICAL CHECK: 2-LAYER STAR-ATTENTION ON Signed.seq
+================================================================================
+Python: 3.14.4 (standard library only, Decimal exact softmax)
+
+[1] Parameter & Precision Constants (n = r^2, N = 3*n^2, M = N^4)
+    lambda = 16*bit_length(N), p = 8*bit_length(N), grid = floor(x*2^p)/2^p
+     r   n      N   b  lam    p      1/(2N)        2^-p      e^-lam d_k1 d_k2   max|L1 s|
+     2   4     48   6   96   48    1.042e-2   3.553e-15   2.031e-42    3    8       6,144
+     3   9    243   8  128   64    2.058e-3   5.421e-20   2.572e-56    3   10      93,312
+     4  16    768  10  160   80    6.510e-4   8.272e-25   3.257e-70    3   12     655,360
+     5  25   1875  11  176   88    2.667e-4   3.231e-27   3.666e-77    3   14   2,750,000
+     6  36   3888  12  192   96    1.286e-4   1.262e-29   4.125e-84    3   16   8,957,952
+     8  64  12288  14  224  112    4.069e-5   1.926e-34   5.224e-98    3   20  58,720,256
+
+[2] BUG CHECK: Literal Layer 1 (non-X/Y integer id = 0, score -lambda*(q-id)^2)
+    Root cause: when block q = 1 + k*r + a is EMPTY in X (or Y), non-X tokens at
+    id = 0 have score -lambda*q^2. Any active X token with 1 <= id' <= 2q has
+    |q - id'| <= q, so it either strictly beats id = 0 (weight -> 1) or ties id = 0
+    (weight >= 1/N > 1/(2N)), producing FALSE POSITIVE bits and FALSE POSITIVE outputs.
+    BUG CONFIRMED r=2 [Subcase 1b tie (q=1, id'=2)]: L1(q=1)[0]=0.020833333 > 1/(2N)=0.01042; end-to-end FP=3, FN=0
+    BUG CONFIRMED r=2 [Subcase 1a strict win (q=2, id'=1)]: L1(q=2)[0]=1 - 3.9381e-124 > 1/(2N)=0.01042; end-to-end FP=3, FN=0
+    Summary r=2: literal Layer 1 FAILS on 7/12 structured cases & 10/10 random cases; PASSES when all blocks nonempty (control verified).
+    BUG CONFIRMED r=3 [Subcase 1b tie (q=1, id'=2)]: L1(q=1)[0]=0.0041152263 > 1/(2N)=0.002058; end-to-end FP=8, FN=0
+    BUG CONFIRMED r=3 [Subcase 1a strict win (q=2, id'=1)]: L1(q=2)[0]=1 - 4.1185e-165 > 1/(2N)=0.002058; end-to-end FP=8, FN=0
+    Summary r=3: literal Layer 1 FAILS on 8/12 structured cases & 10/10 random cases; PASSES when all blocks nonempty (control verified).
+    BUG CONFIRMED r=4 [Subcase 1b tie (q=1, id'=2)]: L1(q=1)[0]=0.0013020833 > 1/(2N)=0.000651; end-to-end FP=15, FN=0
+    BUG CONFIRMED r=4 [Subcase 1a strict win (q=2, id'=1)]: L1(q=2)[0]=1 - 2.6512e-206 > 1/(2N)=0.000651; end-to-end FP=15, FN=0
+    Summary r=4: literal Layer 1 FAILS on 8/12 structured cases & 10/10 random cases; PASSES when all blocks nonempty (control verified).
+
+[3] FIXED ALGORITHM VERIFICATION (explicit dim-3 & dim-(4+2r) dot products, r = 2, 3, 4)
+    Fix: non-X/non-Y tokens emit zero key vector K = (0,0,0) in dim 3 -> score 0.
+    Tested with BOTH exact Decimal softmax AND fixed-grid floor(x*2^p)/2^p,
+    cross-checked against exact Match3 on ALL rows (query, X, Y, filler) and
+    Boolean product, plus Variant 2A (designated ref) and grouped-evaluator equivalence.
+    PASS r=2 (n=4, N=48): 20 instances (320 queries, 960 all-row Match3 checks; Variant 2A ref tested on 5)
+      L1 exact: min_present=0.020833333, max_absent=1.0155e-42, thresh=1/(2N)=0.010416667
+      L1 quant: min_present=0.020833333, max_absent=0 (2^-p=3.553e-15)
+      L2 exact: min_W0=1 - 5.0777e-43, max_W>=1=0.96969697, thresh=1-1/(2N)=0.98958333
+      L2 quant: min_W0=1 - 2^-48 (3.5527e-15), max_W>=1=0.96969697
+      Max observed |dot product|: Layer 1 = 4,704, Layer 2 = 384
+    PASS r=3 (n=9, N=243): 20 instances (1,620 queries, 4,860 all-row Match3 checks; Variant 2A ref tested on 5)
+      L1 exact: min_present=0.0041152263, max_absent=1.2861e-56, thresh=1/(2N)=0.0020576132
+      L1 quant: min_present=0.0041152263, max_absent=0 (2^-p=5.421e-20)
+      L2 exact: min_W0=1 - 4.2870e-57, max_W>=1=0.99386503, thresh=1-1/(2N)=0.99794239
+      L2 quant: min_W0=1 - 2^-64 (5.4210e-20), max_W>=1=0.99386503
+      Max observed |dot product|: Layer 1 = 86,528, Layer 2 = 1,280
+    PASS r=4 (n=16, N=768): 17 instances (4,352 queries, 13,056 all-row Match3 checks; Variant 2A ref tested on 1)
+      L1 exact: min_present=0.0013020833, max_absent=1.6287e-70, thresh=1/(2N)=0.00065104167
+      L1 quant: min_present=0.0013020833, max_absent=0 (2^-p=8.272e-25)
+      L2 exact: min_W0=1 - 3.0539e-71, max_W>=1=0.99805068, thresh=1-1/(2N)=0.99934896
+      L2 quant: min_W0=1 - 2^-80 (8.2718e-25), max_W>=1=0.99805068
+      Max observed |dot product|: Layer 1 = 635,040, Layer 2 = 3,200
+
+[4] LARGER INSTANCES (exact key-grouped Decimal, r = 5, 6, 8)
+    PASS r=5 (n=25, N=1875): 9 instances (5,625 queries, all-row Match3) in 3.43s
+      L1 min_present_q=0.00053333333 (> 1/(2N)=2.667e-04), L1 max_absent_q=0
+      L2 min_W0_q=1 - 2^-88 (3.2312e-27), max_W>=1_q=0.99920064 (vs 1-1/(2N)=0.999733)
+    PASS r=6 (n=36, N=3888): 8 instances (10,368 queries, sampled-row Match3 + full Bool prod) in 2.87s
+      L1 min_present_q=0.00025720165 (> 1/(2N)=1.286e-04), L1 max_absent_q=0
+      L2 min_W0_q=1 - 2^-96 (1.2622e-29), max_W>=1_q=0.99961435 (vs 1-1/(2N)=0.999871)
+    PASS r=8 (n=64, N=12288): 7 instances (28,672 queries, sampled-row Match3 + full Bool prod) in 11.73s
+      L1 min_present_q=0.000081380208 (> 1/(2N)=4.069e-05), L1 max_absent_q=0
+      L2 min_W0_q=1 - 2^-112 (1.9259e-34), max_W>=1_q=0.99987794 (vs 1-1/(2N)=0.999959)
+
+[5] ANALYTICAL MARGINS, CONSTANTS & LIMITATIONS
+    1. CONFIRMED BUG IN LITERAL LAYER 1:
+       Setting non-X/non-Y keys to integer id = 0 with score -lambda*(q - id)^2
+       gives non-X/Y tokens score -lambda*q^2 instead of 0. Whenever block q is
+       empty and any active token has 1 <= id' <= 2q, that wrong block achieves
+       weight >= 1/N (for |q-id'|=q) or -> 1 (for |q-id'|<q), breaking threshold
+       1/(2N) for ALL lambda > 0 and p > 0. Confirmed on r = 2, 3, 4.
+       Minimal dim-3 fix: map non-X/Y tokens to K = (0, 0, 0) in R^3 (score 0).
+       (The '1+' shift in 1 + k*r + a is then unnecessary, though harmless.)
+    2. LAYER 2 VARIANT 2A vs 2B ON Signed.seq:
+       Variant 2A ('one designated reference row of score 0') cannot be realized
+       position-freely on Signed.seq because all 2*n^2 non-worker rows can be
+       identical (e.g. all None -> 20*n^3). Variant 2B (all 2*n^2 non-workers at
+       score 0, value 1; workers value 0; accept iff output < 1 - 1/(2N)) is fully
+       position-free and exact (and still holds for arbitrary padding d >= 0 since
+       N - n^2 + 1 < 2N).
+    3. ANALYTICAL WORST-CASE MARGINS (FIXED LAYER 1 + LAYER 2 VARIANT 2B):
+       - Layer 1 present:  exact >= 1/N (tight at 1 + (n^2-1) same-block repeats),
+                           quant >= 1/N - 2^-p >> 1/(2N).
+       - Layer 1 absent:   exact <= 0.5*e^-lambda, quant == 0 (since 0.5*e^-lam < 2^-p).
+       - Layer 2 W = 0:    exact >= 1 - 0.5*e^-lambda, quant = 1 - 2^-p >> 1 - 1/(2N).
+       - Layer 2 W >= 1:   exact <= 2n^2/(2n^2 + 1) = 1 - 3/(2N + 3) < 1 - 1/(2N).
+       - Sufficient minimal constants: lambda > ln(2N) and p >= bit_length(N) + 3;
+         the chosen lambda = 16*bit_length(N) and p = 8*bit_length(N) have huge margin.
+    4. PRECISION & REPRESENTATION LIMITATIONS:
+       - Layer 1 dot-product terms reach lambda * (n*r)^2 = lambda * r^6 = O(N^1.5 log N)
+         (e.g. 655,360 at r=4; 58.7M at r=8). Standard float32 (24-bit mantissa) loses
+         unit-distance resolution by r=7; exact integer / O(log N)-bit pre-softmax
+         accumulation is required.
+       - Standard float64 (53-bit mantissa) cannot faithfully represent the p=8*b grid
+         for r >= 3 (p >= 64) nor distinguish 1 - 0.5*e^-lambda from 1 even at r = 2;
+         high-precision Decimal is required to evaluate exact floor(x*2^p)/2^p.
+       - Self-attention MUST include self: query z=(j,i) can be its own sole witness
+         worker when k=j and i%r == j//r (verified by 'self_worker_only_witness').
+       - Non-query rows (X, Y, filler): Match3 verified on all rows (active X iff
+         row k of Y nonempty; active Y iff col k of X nonempty; filler never accepts;
+         strict == nonstrict everywhere). The 2-layer star head targets query tokens;
+         non-query Match3 would use a separate 1-layer existence check on k.
+       - Requires n = r^2 (perfect square) and all n^2 distinct query tokens present
+         to supply all n^2 worker IDs (k, a, b).
+
+================================================================================
+SUMMARY
+================================================================================
+Literal Layer 1 (id=0):       BUG CONFIRMED (empty-block leak -> false positives)
+Fixed Layer 1 + L2 sink-free: ALL CHECKS PASSED (0 errors, exact & 2^-p grid)
+Total fixed instances tested: 81 (r in {2, 3, 4, 5, 6, 8})
+Total query cells verified:   50,957 (exact Match3 == Bool prod == model)
+All-row Match3 checks:        39,434 rows (strict == nonstrict)
+Raw O(N^3) brute-force xchk:  7 full instances
+Elapsed wall time:            29.283 s
+================================================================================

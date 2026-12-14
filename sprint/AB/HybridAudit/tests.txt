@@ -1,0 +1,39 @@
+=== TEST 1: Finite Input Encoding (actual.md §2 + hybrid.md §4) ===
+  [PASS] 1A: 3 * max|token| < N^4 fails for N<=13 and holds for all N>=14 (hence N>=16).
+  [PASS] 1B: Exhaustive O(N^2) triple classification with reuse across 72 instances: all N rows distinct, zero wraparound, zero index reuse, exact NDISJ_n^t match.
+  [PASS] 1C: Sherstov 4-slot gadget restriction (all 256 pairs at u=2, remainder=1) matches OR_u exactly in mod-N^4 encoding.
+
+=== TEST 2: Exact Möbius Inversion (3), b-Tape Majority, & |B|>K Failure ===
+  [PASS] 2A: Exact Möbius identity (3) verified on all 93 subsets B (0 <= |B| <= 3, incl. B=empty); term count 577 <= (1+2N)^K = 9261.
+  [PASS] 2B: b=3 multi-tape majority parity Möbius expansion matches identically across all subsets I and varying |B^(r)| <= K.
+  [PASS] 2C: At |B|=K+1 with f(A)=(-1)^|A|, truncated Möbius M_K(B) = (-1)^(K+1) - (-2)^(K+1) (error = 2^(K+1); e.g., at K=4: true=-1, M_K=+31), falsifying Section 4 if |B|<=K fails on wrong guesses.
+  [PASS] 2D: Wrong-guess cancellation verified: M_1((0))=-1 (exact), M_1((0,1))=-3 (true=+1), driving E[(1+M_1*tau)/2]=0 despite Pr[g=tau]>=1/2.
+
+=== TEST 3: Hybrid Predictor (Full-Rank, Signed Corrections, Exact Ties, Substitute, Faces) ===
+  [PASS] 3A: Note on hybrid.md §1 example: (11^T + I)|_(targets x outside) has rank 1 (diagonal is target-to-target), whereas permuted (11^T + P)|_(targets x outside) genuinely achieves full rank 4 = t.
+  [PASS] 3B: Full hybrid predictor verified with negative e_j, exact singleton tie, and distinct substitute lambda*; realized faces=61 (pos=21) <= DC bound=73 << actual.md bound=2401.
+
+=== TEST 4: Exact gamma_2 Prefix-Comparison Factorization & Tightness ===
+  [PASS] 4A: Exact prefix factorization of 1[x>y] on 16x16 (4-bit ranks) verified; gamma_2(>) <= 4, gamma_2(>=) <= 5, all interval types <= 10.
+  [PASS] 4B: Nuclear-norm lower bound gamma_2(T_(2^b)) >= ||T_(2^b)||_*/2^b confirms Theta(b) tightness (at b=8: lb=2.4714, lb/b=0.3089 -> ln(2)/pi=0.2206).
+
+=== TEST 5: Section 4 Analytic Step (Dual Polynomial, Pattern Matrix, Constants) ===
+  [PASS] 5A: Exact rational check: J4^T G = J4 G^T = 0, (G^T G)^2 = 8 G^T G (tr=16 => ||G||_2 = 2*sqrt(2)), ||J4||_2 = 4.
+  [PASS] 5B: Exact 64x64 pattern matrix Psi (u=3, d=2) verified: Psi_direct == Psi_fourier, sum|Psi|=B^2=4096, Pr_mu[tau!=F]=1/6, ||Psi||_2^2=4096/9 <= B^2*2^(-d)=1024.
+  [PASS] 5C: Exact constants verified: Markov D_max=0.009925 < 0.04 (sharpenable from sqrt(u)/20 to sqrt(u)/10); H(1/32)+H(1/8)=0.744187 < 0.75; d_min=103 (vs 256); t_min=3; exact smallest odd b=47 (err_45=0.010302 > 0.01, err_47=0.009003 <= 0.01).
+
+=== TEST 6: Sharpness & Falsification Counterexamples for Section 1 Quantifiers ===
+  [PASS] 6A: Global top-1 mask counterexample solves NDISJ_n^t on ALL inputs with R=1, k=1, H1=m1=p1=H2=m2=p2=1 (proving pairwise-locality quantifier on e_j is sharp).
+  [PASS] 6B: Local pairwise counterexample solves unique-NDISJ_n^t with R=1, k=1, O(log^3 N) << N (proving all-inputs quantifier on |B|<=kt is sharp; |B|=12=tn on all-ones).
+  [PASS] 6C: Dense-span failure probability eta=1/3 breaks amplification (marginal 2/3, conditional 1/2), while eta=1/12 < 1/6 is salvageable (exact odd b=193 gives majority error <= 0.01).
+
+=== TEST 7: Section 6 Bullet 2 Sharpening (Internal Floors in Layer 2) ===
+  [PASS] 7A: Shifted clean-sum pivot guess recovers Stage-1 D (incl. D=0 -> 0/0=0) and Stage-2 Y EXACTLY even when baseline b_j on j in B has ~10^50 non-integer entries (eliminating hybrid.md §6's extra baseline hypothesis & log(h_2)).
+  [PASS] 7B: On wrong Stage-1 denominator guess D_hat=[1, 1, 1, 1], post-denominator active set blows up to |B_P(D_hat)|=10 > |B|=2, confirming pre-denominator identifiability in §6 Bullet 2 is essential.
+
+=== TEST 8: Section 6 Bullet 1 (Known-Size Mixtures on Wrong Guesses & Regime Table) ===
+  [PASS] 8A: Known-size sorted-list mixture (P=22) and b=3 product mixture (P^3=10648) have total weight IDENTICALLY 1 across all 50 trials (incl. B=empty and wrong/infeasible dense guesses).
+  [PASS] 8B: §6 Bullet 1 sharpening at N=2^20, H1=1024, m1=p1=k=1: hybrid.md charges (k+1)J=90112 vs sharpened (k+1)W1+k*log(2N)+1=2070 (saves 43.5x = Theta(log N)).
+  [PASS] 8C: Regime exponents verified: hybrid general N^(1/5), hybrid union N^(1/3), actual.md (k=0) N^(1/2), checkerboard.md (R=0, k=N^o(1)) N^(1) [vs hybrid N^(1/2)].
+
+ALL 8 EXACT AUDIT TEST SUITES PASSED.

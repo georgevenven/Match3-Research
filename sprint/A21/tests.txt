@@ -1,0 +1,42 @@
+==============================================================================
+SUITE 1: Theorem 1 — Rank-2 Collapse of scalar_depth.md (§3 & §5) & TP Check
+==============================================================================
+[1A] scalar_depth.md §3 exhaustive (n=6, N=32, 2^6=64 inputs, D=1, H=1, m_QK=2, S=1, K=2): 64/64 100% EXACT on ALL 32 rows
+[1A-ctrl] Adversarial beta=0.05 control: 3/3 failed as expected (sharpness confirmed)
+[1A-large] scalar_depth.md §3 larger variable-multiplicity (n=16, N=96, 5 trials): 5/5 100% EXACT
+[1B] scalar_depth.md §5 two-sided direct product (t=3, l=3, N=45, D=2, m_QK=2, S=1, K=2): 25/25 100% EXACT on ALL 45 rows
+[1C] Rank-2 Gaussian kernel G_ij=exp(-1.5*(i-j)^2) (5x5): ALL 251/251 minors STRICTLY > 0 (min=1.786e-12) AND argmaxes=[0, 1, 2, 3, 4] (all distinct!)
+
+==============================================================================
+SUITE 2: Theorem 2 — Rank-2 NN, Range Emptiness, Succ/Pred, Signed Range-Sum, Real vs Full
+==============================================================================
+[2A] 1-Head Rank-2 NN & Range Emptiness (N=16, M=65536, m_QK=2, S=16): 57/57 intervals + empty-set sentinel 100% EXACT
+[2B] 1-Layer Strictly Rank-2 Successor & Predecessor (H=16, m_QK=2, M=65536): 25/25 queries 100% EXACT
+[2C] 2-Layer Strictly Rank-2 Dynamic Signed Range-Sum Oracle (D=2, H=16, m_QK=2): 25/25 intervals 100% EXACT
+[2D] RealHead vs FullHead sparse NN separation (15 random sparse queries, S_full=2^48): RealHead=15/15 exact, FullHead underflowed to 0/0 on 15/15 queries!
+
+==============================================================================
+SUITE 3: Theorem 3 — Exact (k, t) Frontier on k Disjoint Planted Triples in Z_{N^4}
+==============================================================================
+[3A-micro] Bit-exact FullHead==RealHead Farey+Hankel (N=24, d=20, k=6, q=10>sqrt(N), B=4<sqrt(N)): 27 channels EXACT, recovered 6/6 planted triples, 0 FPs
+[3A-scale] Instance N=256, k=64 disjoint planted triples, |X+X|=32896 (max=32896)
+  t_goal= 1: q=128, B=12 (sqrt(N)=16, sqrt(tN/k)=2.0), 1-trial_avg= 5.9, 12-trial_union=41/64, 0 FPs
+  t_goal= 4: q= 64, B=24 (sqrt(N)=16, sqrt(tN/k)=4.0), 1-trial_avg=18.9, 12-trial_union=64/64, 0 FPs
+  t_goal=16: q= 32, B=48 (sqrt(N)=16, sqrt(tN/k)=8.0), 1-trial_avg=48.9, 12-trial_union=64/64, 0 FPs
+  t_goal=64: q= 16, B=96 (sqrt(N)=16, sqrt(tN/k)=16.0), 1-trial_avg=62.8, 12-trial_union=64/64, 0 FPs
+[3B-exh] Cubic DFT exhaustive over all 6498 states (Q=19, M=6): E[Z_bar]=10.0000000000 == T_ord=10, Var(Z_bar)=275.555556 < Var(Z)/T0=310.000000 (strictly negative cov!)
+[3B-sep] N=48, k=8, t_freq=48 (O(1)!): YES est=37.6 (true=48) > 24 > NO est=-11.5 (true=0)
+[3B-sep] N=96, k=16, t_freq=48 (O(1)!): YES est=65.2 (true=96) > 48 > NO est=-3.4 (true=0)
+[3B-ctrl] High-E3 AP vs Sidon variance (N=30): Var(AP)=7.4e+06 >> Var(Sidon)=5.5e+04 (ratio=133.5x, confirms E3 tightness)
+
+==============================================================================
+SUITE 4: Theorem 4 — Pairwise Independence, Adaptive Query TV, & Cross-Round Conservation
+==============================================================================
+[4A-exact] Exact 1-point marginal TV(Z_i=1 vs Z_i=0 | x_i=3) in Z_11: TV = 0 (identically zero!)
+[4B-adapt] Adaptive NN+lookup (N=90, N'=47, q_total= 4): emp_detect=0.0840 <= bound=0.1860
+[4B-adapt] Adaptive NN+lookup (N=90, N'=47, q_total=10): emp_detect=0.1888 <= bound=0.5405
+[4B-adapt] Adaptive NN+lookup (N=90, N'=47, q_total=20): emp_detect=0.3316 <= bound=1.4815
+[4C-2party] 2-party decomposability of 1D NN, range-count, and signed range-sum across L|R: 50/50 100% EXACT
+[4D-accum] Cross-round accumulation conservation verified at N=4096, k=512 across D in {2,4,8,16} & t in {1,16,512}: m*D >= sqrt(tN/(3k)) always!
+
+ALL SPRINT A21 SUITES PASSED 100% EXACTLY.

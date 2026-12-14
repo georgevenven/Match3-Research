@@ -1,0 +1,4 @@
+Disjoint witness cosets (before,unsolved,missed by first,after) [(16, 16, 8, 8), (8, 0)]
+Tagged Boolean oracle calls {'pruned tags': 9242}
+{'bad-image words': 484524, 'support graphs': 4095, 'dense sets': 3797, 'public schedules': 224, 'above loose fallback threshold': 37, 'batches': 83, 'instances': 74, 'rows': 656, 'positive': 462, 'paired anchor heads': 448, 'nonterminal steps': 9, 'necessary second list': 1, 'permutations': 4, 'adverse controls': 6}
+PASS

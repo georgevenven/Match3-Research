@@ -1,0 +1,3 @@
+'MultiTarget.Signed.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.augmented_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.extra_score' depends on axioms: [propext, Classical.choice, Quot.sound]

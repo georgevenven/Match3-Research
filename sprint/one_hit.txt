@@ -1,0 +1,12 @@
+M 2 sizes (2, 3, 3) leaves 980 P_stop 547/2304 Q_stop 821/3456
+M 3 sizes (3, 3, 3) leaves 1433 P_stop 325915/2125764 Q_stop 80614/531441
+M 4 sizes (2, 2, 3) leaves 1420 P_stop 270809/1179648 Q_stop 4253/18432
+M 7 sizes (2, 2, 2) leaves 1433 P_stop 127693/470596 Q_stop 9195/33614
+M 13 sizes (2, 2, 2) leaves 1440 P_stop 4659347/19307236 Q_stop 4302491/17822064
+negative control, overrestricting third party failed at 342 prefixes
+crossed then fell below 12986623 marked outcomes over the runs
+exact stopping mass identities and posterior weights 6706 leaves
+target-oriented transcripts, hidden positions and values 226812
+difference slices 3464 even-modulus ties 342 correlated mixtures 95
+signed integer comparisons 52813
+PASS

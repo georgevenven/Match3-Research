@@ -1,0 +1,22 @@
+=== Test 1: Accidental hits mod M (including composite 3 | M) ===
+PASS: Exact max single-pair hit prob is gcd(c,M)/M <= 3/M for all composite M (sharp when 3|M).
+=== Test 2: Maximal-volume LOO lemma & sharpness ===
+PASS: Checked 166 planar configs; factor 2 is sharp (3 violators on [(2, 0), (-1, 2), (-1, -2)] at 1.99); L2 leverage constant 3 verified.
+=== Test 3: Conditioning & symmetry audit ===
+PASS: All marginal/pairwise/conditional laws verified; broken-symmetry demo mean error = -2.5 != 0.
+=== Test 4: Coincidence bug in repeated.py vs formal-name partition ===
+PASS: repeated.py dict(zip(U,m)) gives 22 != 25 on collision; formal-name partition gives exact 25.
+=== Test 5: Uniform m_l ~ Unif({0..b})^L cube-slicing anti-concentration ===
+PASS: Checked 132 exact discrete distributions; max prob / ((1+W/||d||_2)/(b+1)) = 1.8701 <= 3.0856; max Ball integral = 1.4097 <= sqrt(2)=1.4142.
+=== Test 6: Noisy binary search GT (O(ell) bits vs O(ell^2)) ===
+  nbits= 16, ell= 5: 0/1000 errors, max_bits=874 (O(ell) linear scaling)
+  nbits= 64, ell= 7: 0/1000 errors, max_bits=1090 (O(ell) linear scaling)
+  nbits=256, ell= 9: 0/1000 errors, max_bits=1330 (O(ell) linear scaling)
+PASS: Noisy binary search GT achieves 0 errors with O(ell) bits.
+=== Test 7: Adversaries confirming the r^5 barrier ===
+PASS: (a) Drop-bad-U_l kills 1-sparse ||d_G||_2 with rate 0.0475 (Omega(1/A^2)); (b) PosFree product adversary S_q cap T_o gives joint mark prob 0.00165 vs (r/L)^2=0.01000.
+=== Test 8: End-to-end 2-layer PosFree simulation with uniform m_l ===
+PASS: All 256 exact 2-layer executions passed (including forced collisions & singleton interval {0}).
+=== Test 9: Layer 2 interface gap check ===
+PASS: Confirmed union bound fails at H2*m2*p2 = N^13 (100.0 > 0.01) without n-bit fallback / O(log(T)) error scaling.
+ALL AUDIT STRESS TESTS PASSED

@@ -1,0 +1,9 @@
+exhaustive four-symbol multisets N=2..6, k=2,3,8: 615
+planted, full subgroup, all-equal and duplicate cases N=7..125: 855
+dense N,k 256 3 b,d,g,active batches,max batches,padded depth (7, 256, 36, 6, 6, 81)
+dense N,k 257 4 b,d,g,active batches,max batches,padded depth (5, 257, 51, 11, 11, 137)
+dense N,k 512 3 b,d,g,active batches,max batches,padded depth (8, 512, 64, 8, 8, 99)
+dense N,k 729 3 b,d,g,active batches,max batches,padded depth (9, 729, 81, 9, 9, 108)
+dense N,k 1024 2 b,d,g,active batches,max batches,padded depth (32, 1024, 32, 1, 1, 25)
+dense N,k 256 8 b,d,g,active batches,max batches,padded depth (2, 256, 128, 64, 64, 658)
+PASS 861 {'head batches': 53550, 'direct score entries': 73467, 'nonempty queries': 746263, 'channels': 5592076, 'unused batch slots': 709, 'schedules': 861, 'input rows': 15294, 'stays': 135845, 'decrements': 33394}

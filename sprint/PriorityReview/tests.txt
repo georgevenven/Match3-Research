@@ -1,0 +1,13 @@
+=== PriorityReview Independent Audit & Adversarial Tests ===
+[PASS] 1a. Quartic embedding (3): unique tag triple (-4,1,3); 540 exact strict/reuse checks
+[PASS] 1b. Correlation inequality (4): exact identity & KL/Lq bounds verified; max log(E[fg])/log(||f||q||g||q) = 0.0964 <= 1
+[PASS] 1c. Middle-query mass P[d_t >= n/2]: strictly > 3/4 for all n=1..500 (min=0.750001, cost < 4/3)
+[PASS] 1d. Finite-word compression constants: union bound & err < N^-20 verified uniformly in p<=1e5 (worst margin -492.7 bits); 10^-30 near-tie exact
+[PASS] 2a. paired_cells.py coverage gap: 64/70 random rectangles had mu < exp(-pm/128) >= 0.9971 and skipped the branch
+[PASS] 2b-d. Reverse corruption (11) & blocking: unpaired exact RN & entropy OK (max ratio 0.371); 243 nontrivial mu>=exp(-lam*m/128) checks (min P+/mu=0.852, max P-/mu=1.000, max P-/P+=1.088); c'=1/1500 gap=0.00206, err<1e-11 by n=100000000
+[PASS] 3a-d. Forward, growing j(n), poly-error & barrier: 53 g-range checks; K_l -> 2*C0^2 uniform in j; poly-error exponents 1/(3*2^j-3), 1/(4*2^j-3) exact; zero-error barrier saturates at L=ceil(log2 log2 n) for log2(n) in [16, 64, 256, 1024]
+[PASS] 4a. Paired-cell weighted-threshold Fourier: 545 exact all-target checks (0-bit query cells, b=6log2 n+O(1)); Parseval L1/sqrt(|X||Y|) <= 0.8478
+[PASS] 4b. True 2-layer PosFree.outputGrid (RealHead): 42 end-to-end position-free runs on paired_cells.md's exact tagged input (N=9, M=6561, shuffled rows): 0 errors, max err < 1e-6
+[PASS] 4c. Large-modulus M=N^4 Fourier escape: at n=200, P=401: mod-P collisions mean=99.1, std=9.19 >> 1 (signal buried)
+
+ALL 10 TEST SUITES PASSED.

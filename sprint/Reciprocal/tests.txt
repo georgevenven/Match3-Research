@@ -1,0 +1,68 @@
+==============================================================================
+TEST 1: Pairwise-Stability Density Barrier (Independent Disk-Circle)
+==============================================================================
+d = 2 results (exact Holder-Levy LB = (pi^2/6) * alpha_q * beta_k):
+  arc x disk            : alpha_q=0.0500, beta_k=1.0000, emp_eps=0.09812 >= Holder_LB=0.08225 (ratio=1.96)
+  arc x disk            : alpha_q=0.1000, beta_k=1.0000, emp_eps=0.20104 >= Holder_LB=0.16449 (ratio=2.01)
+  arc x disk            : alpha_q=0.2500, beta_k=1.0000, emp_eps=0.49516 >= Holder_LB=0.41123 (ratio=1.98)
+  arc x optimal strip   : alpha_q=0.0318, beta_k=0.0318, emp_eps=0.00724 >= Holder_LB=0.00167 (ratio=7.15)
+  arc x optimal strip   : alpha_q=0.0637, beta_k=0.0159, emp_eps=0.00660 >= Holder_LB=0.00167 (ratio=6.51)
+  arc x optimal strip   : alpha_q=0.0159, beta_k=0.0637, emp_eps=0.00724 >= Holder_LB=0.00167 (ratio=7.15)
+  arc x optimal strip   : alpha_q=0.0955, beta_k=0.0955, emp_eps=0.05960 >= Holder_LB=0.01500 (ratio=6.54)
+d = 3 results (exact Holder-Levy LB = (16/27) * sin(rho) * beta_k^2):
+  cap x ball            : alpha_q=0.0155, beta_k=1.0000, emp_eps=0.24600 >= Holder_LB=0.14661
+  cap x thin tube       : alpha_q=0.0155, beta_k=0.0169, emp_eps=0.06500 >= Holder_LB=0.00004
+  cap x flat pancake    : alpha_q=0.0155, beta_k=0.0358, emp_eps=0.16672 >= Holder_LB=0.00019
+PASS: Test 1 verified (0 violations of Levy-Holder barrier).
+
+==============================================================================
+TEST 2: 4D Moment Curve Obstruction to GeoMix Halfspace Separation
+==============================================================================
+  L=1000, |A'|=|B'|=250: tested 300 random pairs (a, b) in A' x B'.
+  Max points in supporting halfspace H_(a,b): 2 (measure = 0.00200).
+PASS: Test 2 verified (GeoMix halfspace separation fails completely in d=4).
+
+==============================================================================
+TEST 3: Multi-Scale Diagonal Obstruction vs. Shifted Target
+==============================================================================
+  Fixed target t0 (T=40 buckets): 30/30 constant-density (S1, S2) FAILED diagonal homogeneity.
+  Shifted target t* (shift=0.25L): signs(S1,S1,S2)={-1}, signs(S2,S2,S1)={1} (100% homogeneous!).
+PASS: Test 3 verified.
+
+==============================================================================
+TEST 4: Shieldless theta=0 Leak & 2-Coordinate Mixed-Ownership Obstruction
+==============================================================================
+  Part A (Shieldless theta=0): min anchor gap=447533892.2 >> Delta=100; Alice uniquely recovers 66/120 (55.0%) of Bob's secret bits with C=0!
+  Part B (Mixed-Ownership Public Shields): L=2000, n=120 => 181 public shields U_ell have a unique flipping Bob mark (Omega(n) mixed rows!).
+PASS: Test 4 verified.
+
+==============================================================================
+TEST 5: Elementary Constant-Density 2H-Anchor Algorithm (Thm 5)
+==============================================================================
+  2D Disk-Circle (H=1, d=2)   : |A*|=|B*|=9/320 (density=0.0281), anchors=2H=2, dom_viol=0, nf_viol=0
+  4D Moment Curve (H=1, d=4)  : |A*|=|B*|=19/320 (density=0.0594), anchors=2H=2, dom_viol=0, nf_viol=0
+  Multi-Scale Exp (H=1, d=2)  : |A*|=|B*|=119/320 (density=0.3719), anchors=2H=2, dom_viol=0, nf_viol=0
+  Correlated 3D (H=2, d=3)    : |A*|=|B*|=2/320 (density=0.0063), anchors=2H=4, dom_viol=0, nf_viol=0
+PASS: Test 5 verified (0 domination or near-vs-far violations across all 4 geometries).
+
+==============================================================================
+TEST 6: Telescoping Reveal Bound & Shieldless M-Block Reciprocal Domination
+==============================================================================
+  Telescoping bound check (M=200, n=1000, universal UB = 2 + 2n/M = 12.00):
+    uniform p=0.5               : exact_E= 2.723, MC_E= 2.702 <= UB=12.00
+    all rare p=1/n              : exact_E= 0.634, MC_E= 0.629 <= UB=12.00
+    critical 1/(10n) then 1     : exact_E= 4.837, MC_E= 4.746 <= UB=12.00
+    geometric ramp              : exact_E= 1.027, MC_E= 1.027 <= UB=12.00
+    single-block spike          : exact_E= 4.950, MC_E= 4.922 <= UB=12.00
+  2-Step Reciprocal Cell Selection (K=80, d=2): |A_sel|=3, |B_sel|=4, distinct forward orderings=1, distinct backward orderings=1.
+PASS: Test 6 verified.
+
+==============================================================================
+TEST 7: End-to-End Rounded Taylor Moments (O(r log^{d+2} N) bits) & Exact Softmax
+==============================================================================
+  Taylor degree D=42, monomials=903, grid eta=1e-30:
+  Max denominator error across 20 receivers: 3.147e-17
+  Max numerator   error across 20 receivers: 1.410e-17
+PASS: Test 7 verified (rounded Taylor moments match exact softmax to < 1e-10 without HKLM).
+
+ALL 7 TESTS PASSED WITH ZERO FAILURES.

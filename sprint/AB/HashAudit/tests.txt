@@ -1,0 +1,43 @@
+=== Test 1: Digit vectors, carries, and Theta ===
+  PASS M=9 b=3 d=3: |Theta|=27==3^d, all 729 triples exact, max|diff|=8
+  PASS M=16 b=3 d=4: |Theta|=81==3^d, all 4096 triples exact, max|diff|=8
+  PASS M=27 b=4 d=3: |Theta|=27==3^d, all 19683 triples exact, max|diff|=11
+  PASS M=81 b=4 d=4: |Theta|=81==3^d, all 531441 triples exact, max|diff|=bound 3b-1
+=== Test 2: Exact subspace-rank lemma and moments of bad differences ===
+  PASS exhaustive F_11^4 verification across 54 (t,y,theta) slices: exact E[X]=|diffs|/p, X>b^a => rank>=a+1, Pr[X>b^a]<=C(N,a)p^(-a)
+  PASS tail constants: KL=0.03152>0.01, chord_rate=0.98282>0.98; line-68 union bound N^2*F*R*(2N)^(-30)<N^(-6) (with C=10) holds for ALL N>=3? True (fails=[], first_pass=3)
+=== Test 3: Behrend tag code irreducibility ===
+  PASS s=1: D0=1728, all s^4=1 tag equations irreducible, 6*min=12960 > 2*max=4320
+  PASS s=2: D0=9261, all s^4=16 tag equations irreducible, 6*min=66780 > 2*max=23100
+  PASS s=4: D0=59319, all s^4=256 tag equations irreducible, 6*min=404118 > 2*max=155222
+  PASS s=8: D0=421875, all s^4=4096 tag equations irreducible, 6*min=2676600 > 2*max=1103100
+  PASS s=16: D0=3176523, all s^4=65536 tag equations irreducible, 6*min=19488696 > 2*max=8342544
+  PASS s=25: D0=11852352, all s^4=390625 tag equations irreducible, 6*min=73086810 > 2*max=31402444
+=== Test 4: Exact weighting w(y,z) and symbolic Laurent extraction [G^0](J P_y)=b_y ===
+  PASS w(y,z) exact bounds for all 1<=cy,cz<=N across N in {3..64}
+  PASS exact symbolic Laurent extraction [G^0](J P_y)=b_y, sum c_y P_y=2N^3, depths in (1.95A, 2.05A), ||P_y||_1 bound (including failed alpha=0)
+=== Test 5: Exact scale coverage (22 scales + large-N single scale) ===
+  PASS all 3<=N<=5000: 22 scales valid (in fact i=3..19 suffices), single scale 256 valid for all N>=1282 (so N>=2048 safe), G*lambda_i integral
+=== Test 6: Exact Layer 1 FullHead.head (Reuse & Strict, odd & even M) ===
+  PASS Layer 1 exact FullHead.head across 956 multiset/mode cases (counts, self-copy, empty probes 0/0=0, even-M dual roots, reuse & strict)
+=== Test 7: End-to-end 2-layer FullHead.head literal fixed-point & TraceWords.Fits ===
+  (info: s=9, minimal Behrend-property D0=65, tags=[65, 66, 69, 70, 81, 82, 85, 86, 129])
+  (info: s=6, minimal D0=18, tags=[18, 19, 22, 23, 34, 35])
+  Literal FullHead.head setup: N=3, p=3, A=400, log2(G)=41, L=675, log2(S)=129600, sum_errs=3.06e-06 < 1.67e-03
+  PASS literal 2-layer FullHead.head on all 6 M=3 multisets (both Reuse & Strict) + failed-hash centering bound 1-N <= Y-C <= 1 across all 44 slots!
+=== Test 8: Distinct-primes deterministic alternative (J=G^{4A}) & finite-N comparison ===
+  PASS shifted single-term J=G^{4A} handles heterogeneous primes p_nu exactly!
+  PASS distinct-primes divisor bound: every nonzero |t+y+z-wM|<=3N^4 divisible by <=3 primes > 3^(1/4)*N (eliminates carry set Theta, shaving deterministic o(1) from 2^{O((log N)^{2/3})} to 2^{O(sqrt(log N))})
+
+ALL 8 INDEPENDENT AUDIT SUITES PASSED.
+
+=== Test B: Global randomized union-bound check across all N from 3 to 10^100 ===
+  PASS up to N=2^340 (~10^102): worst log2(prob / N^-6) = -33.76 at N=3 (< 0 everywhere!)
+  PASS explicit constants: C_det=4 works for all N>=3; C_rand=10 gives <3*N^-6<N^-3 for ALL N>=3 (no finite initial fallback even needed!)
+=== Test C: Exact DFT rank identity for degree-2 extracted kernel K(t,y,z)=[G^0](J q_t^2 k_y k_z) ===
+  PASS exact DFT rank decomposition of [G^0](J q_t^2 k_y k_z): max error = 2.38e-11, rank <= 4L+1 = 33
+=== Test A: Literal 2-layer PosFree.Model & TraceWords.Fits (W=45, H=7, all inputs N=3, M=3) ===
+  PASS strict=False: all 10 multisets (all 3 receivers) exact, W=45, H=7, log2(S)=267840, |S_alph|=147, unique_exp_evals=16, max|entry|=9.64e+06
+  PASS strict=True: all 10 multisets (all 3 receivers) exact, W=45, H=7, log2(S)=267840, |S_alph|=147, unique_exp_evals=16, max|entry|=9.64e+06
+
+ALL POSFREE / TRACEWORDS / BARRIER CHECKS PASSED.

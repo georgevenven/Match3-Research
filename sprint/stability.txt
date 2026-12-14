@@ -1,0 +1,13 @@
+Separated states, restriction and path checks
+bad ordering counterexample 1
+common-path changes 1250677
+exact depth tails 56
+independent loser fibers 2813
+light coordinate changes 30456
+minimum depths below random trees 920
+nested balls 12650
+nonproduct fiber counterexample 1
+overridden paths 43533
+switches between lists 22160
+weighted prefixes recovered 25868
+PASS

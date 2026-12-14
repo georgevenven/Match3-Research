@@ -1,0 +1,2 @@
+'MultiTarget.Signed.QueryBits.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.QueryBits.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

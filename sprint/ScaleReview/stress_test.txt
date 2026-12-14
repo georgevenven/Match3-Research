@@ -1,0 +1,43 @@
+=== 1. Formal Polynomial & Coefficient Norm Verification ===
+  PASS: All formal polynomial identities and line-79 norm bounds verified exactly.
+
+=== 2. Valid Edge Cases & Sub-Cover Weight Sharpening ===
+  Non-integer s=1.5, exact R=s, W=u_k: L1 err=1.000e-140, sigma_0=0E-139
+  Sub-cover tiny weights (w_j << u_{L-1}/2): conc err=8.720e-33, broad err=2.000e-140, |sigma_0|=0.000e-954
+  Broad input with n_k=1 (I_k=1!): L1 err=1.000e-140, sigma_0=0E-1119
+  Worst-case |I_l| (N/L per tier, L=4): L1 err=1.000e-140, |sigma_0|=0.000e+3
+
+=== 3. Empty Heads, Invalid Tiers, Gap Violations & b/s Sweep ===
+  Empty head (Z=0): unmodified sigma=[Decimal('0')] (sum=0, FAILS as dist), extended sigma_0=1 (EXACT fix)
+  Invalid tier W > u_0 (clipped weights): L1 err=1.0000 (FAILS as expected)
+  Invalid tier W <= u_{L-1}/2: L1 err=1.0000 (FAILS as expected)
+  Non-dyadic ratio 3 (u=[48,16,16/3,16/9], R=b): L1 err=0.9963 (telescoping FAILS)
+  Gap violation (R=150 in (1, 8192)): ||sigma||_1 = 1.314e+67 (CATASTROPHIC BLOWUP!)
+  Checking b/s threshold for F(T/N) >= 15/16 (and > 1/2) on T <= s:
+    b/s=8192: F(s/N)=0.99741, F(b/(4N))=0.03843
+    b/s=1024: F(s/N)=0.97942, F(b/(4N))=0.03843
+    b/s= 256: F(s/N)=0.91967, F(b/(4N))=0.03843
+    b/s=  64: F(s/N)=0.70867, F(b/(4N))=0.03843
+    b/s=  32: F(s/N)=0.48812, F(b/(4N))=0.03843
+    b/s=  16: F(s/N)=0.20571, F(b/(4N))=0.03843
+    b/s=   8: F(s/N)=0.01079, F(b/(4N))=0.03843
+    b/s=   5: F(s/N)=0.01581, F(b/(4N))=0.03843
+
+=== 4. Arbitrary Discontinuous Multi-Head Decoder End-to-End ===
+  Exact multinomial E_draws=0.768706, E_signed=0.768706
+  |E_signed - E_exact|=2.274e-31 <= L1_tensor=2.958e-31 <= bound=5.916e-31
+
+=== 5. Sharpened Polynomials: Chebyshev S_l & Optimal L=1 Two-Interval ===
+  S_l on [0.5, 64] (eps=1e-5): geometric deg=1652, Chebyshev deg=77 (speedup 21.5x, max err=2.366e-6)
+  L=1 (N=1000000, s=100, b=10000): Q1*Q2 deg=3286 (d1=61, d2=3225) vs norm.md deg=4601607 (1400.4x smaller!)
+    errors: low=9.351e-6, high=8.244e-6
+    Green's function c=2751.2, g_K(0)=0.005520, theoretical degree lower bound >= 2085.8 (vs Q1*Q2 deg 3286)
+
+=== 6. Joint Adaptive Comparison Protocol Simulation (planted_xor 260-275) ===
+  PASS: 200 trials (100 random + 100 adversarial with 22 faults/92 steps);
+        exact necessity/sufficiency & progress invariant verified on every step!
+
+=== 7. Distinct-Symbol Encoding & Reuse Check (planted_xor 249-259) ===
+  PASS: Distinct encoding verified for all N=4..19 including index reuse & non-target triples.
+
+ALL STRESS TESTS PASSED.

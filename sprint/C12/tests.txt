@@ -1,0 +1,30 @@
+=== TEST 1: Theorem 1 (Dvir-Gopi MVF Counterexample, Base-19 Embedding, Sublinear PosFree, Strategy-2) ===
+  [1a] Grolmusz deg-2 MVF at m=10: n=210 vectors in Z_6^56 (t=56 < n=210); all 43890 off-diagonals in [1, 3, 4].
+  [1b] 3-party blackboard Dvir-Gopi Pair-OR across random 3-way partitions: 5/5 YES exact, 5/5 NO exact (9000 pairs checked, 0 errors); sketch size = 114 bits/party vs n=210.
+  [1c] Exact carry-free base-19 tagged Z_M embedding verified (50/50 exact): a in {0..5}^t, v_r in {0,1}^t, -b in {0..6}^t => zero-sum in Z_M iff -b = a + v_r.
+  [1d] Sublinear-Pair-Count 2-layer PosFree Vandermonde-bucket solver (|A|=|B|=sqrt(N)=10, |C|=80, M=N^4): 0 FPs, 10/10 exact all-target recovery.
+  [1e] Strategy-2 Control (n=12, A0=[0,2)): Pr[A0 subset X]=1.770e-04 (~(6n)^(-t)=1.929e-04), |A0+V|=23 ~ t*n=24, 0 FPs in 1 bit.
+  PASS 1
+
+=== TEST 2: Theorem 2 (Witness-Multiplicity Bound, P/Q Matching, 3-Crossing Reduction) ===
+  [2a] Exact enumeration (N=3, M=11): P(E1)=0.04508, Q(E1)=0.49587, exact Q(E1)/P(E1) = 11 == M/C(N,3) = 11.
+  [2b] Analytic bound P(E_{>=2}) <= 2/N^2 verified across N in [10, 10000].
+  [2c] Dyadic scale selection & P-term cancellation verified on 4 adversarial K(X) distributions.
+  [2d] 3-Crossing inequality Q(A\D) <= 4.5*P(A) verified across 200 skewed laws (max ratio=0.989 <= 4.5); interactive 1-bit control jumps posterior to 0.10 >> 0.00015 w.p. 1 under Q.
+  PASS 2
+
+=== TEST 3: Theorem 3 (Dense Last Layer + Adaptive Signs/Contractions/Bias) ===
+  [3a] Deterministic non-colliding grid shift (s = floor(sqrt(M/4))) verified 100% distinct for both even and odd M in [16..625].
+  [3b] Exact Average-Slice Expectation Identity verified on adaptive protocol: LHS = 121/41 == RHS = 121/41 (while worst-case max_y D_max(y) = 41 >> avg 2.95!).
+  [3c] Adversarial sigma(x)=c_x control (M=64, d=48, rho=0.5): D(0)=64=M (breaks worst-case slice), yet avg_y D(y)=4.75 << M.
+  [3d] Adversarial linear-code control verified: v_j=x_j with |w|_1=1 recovers (y-z)/2 at h=0.
+  PASS 3
+
+=== TEST 4: Theorem 4 (Hypergeometric Majority Bias & Ternary / L-Tier Relative-Margin Voting) ===
+  [4a] Exact rational Hypergeometric Majority Bias Lemma verified across 4840 (k, k+, m) triples (1 <= k <= 30): odd=even exact identity and even->odd exact gain hold identically.
+  [4b] Random-group sign signal >= rho*p(q) and Frobenius <= p(q) verified across k(q) in [1, 24].
+  [4c] Adversarial R=10 skew control: a=(+10, -1 x 9) has rho=0.0526 > 0, yet E[sgn(S_1)]=-0.80 < 0 (confirms why R=1 is essential for group-sign!).
+  [4d] L-tier relative-margin recurrence exponents verified: L=1 -> (s+1)b^2/rho^3, L=2 -> (s+1)(b/rho^{3/2})^6, L=3 -> ^14, L=4 -> ^30.
+  PASS 4
+
+ALL C12 VERIFICATION TESTS PASSED.

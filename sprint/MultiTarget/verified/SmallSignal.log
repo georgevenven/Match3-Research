@@ -1,0 +1,3 @@
+'MultiTarget.Law.pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Law.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Law.live' depends on axioms: [propext, Classical.choice, Quot.sound]

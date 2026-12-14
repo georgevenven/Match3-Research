@@ -1,0 +1,116 @@
+verify_b2.py  (python 3.14.4)
+
+S1  random universes U of size N^(2.25 - delta/2): R_U, triples, Sidon subsets
+  N=16 delta=0.00 |U|=  512  R_U= 22  |U|^2/M=  4.00  N^(0.5-delta)= 4.00  ordered triples in U=   2037 (|U|^3/M=   2048.0)  random N-subsets: Sidon 58/60, YES rows/subset 0.03
+  PASS  S1 N=16 delta=0.00: R_U <= 3|U|^2/M + 4 ln M
+  N=16 delta=0.25 |U|=  362  R_U= 14  |U|^2/M=  2.00  N^(0.5-delta)= 2.00  ordered triples in U=    669 (|U|^3/M=    723.8)  random N-subsets: Sidon 49/60, YES rows/subset 0.00
+  PASS  S1 N=16 delta=0.25: R_U <= 3|U|^2/M + 4 ln M
+  N=32 delta=0.00 |U|= 2435  R_U= 28  |U|^2/M=  5.65  N^(0.5-delta)= 5.66  ordered triples in U=  14127 (|U|^3/M=  13768.8)  random N-subsets: Sidon 52/60, YES rows/subset 0.00
+  PASS  S1 N=32 delta=0.00: R_U <= 3|U|^2/M + 4 ln M
+  N=32 delta=0.25 |U|= 1579  R_U= 18  |U|^2/M=  2.38  N^(0.5-delta)= 2.38  ordered triples in U=   3654 (|U|^3/M=   3754.5)  random N-subsets: Sidon 56/60, YES rows/subset 0.00
+  PASS  S1 N=32 delta=0.25: R_U <= 3|U|^2/M + 4 ln M
+  concentration of R_U as |U|^2/M grows (exact, Kronecker squaring):
+    N=16 |U|=  512  mean |U|^2/M=   4.00  R_U=  22  R_U/mean=5.50  R_U-mean=18.0  (ln M=11.1)
+    N=16 |U|= 1024  mean |U|^2/M=  16.00  R_U=  44  R_U/mean=2.75  R_U-mean=28.0  (ln M=11.1)
+    N=16 |U|= 2048  mean |U|^2/M=  64.00  R_U= 118  R_U/mean=1.84  R_U-mean=54.0  (ln M=11.1)
+    N=16 |U|= 4096  mean |U|^2/M= 256.00  R_U= 352  R_U/mean=1.38  R_U-mean=96.0  (ln M=11.1)
+    N=32 |U|= 2435  mean |U|^2/M=   5.65  R_U=  28  R_U/mean=4.95  R_U-mean=22.3  (ln M=13.9)
+    N=32 |U|= 6000  mean |U|^2/M=  34.33  R_U=  80  R_U/mean=2.33  R_U-mean=45.7  (ln M=13.9)
+    N=32 |U|=12000  mean |U|^2/M= 137.33  R_U= 230  R_U/mean=1.67  R_U-mean=92.7  (ln M=13.9)
+
+S2/S3  depth-1 public-support solver (code-addressed multi-probe head + copy head)
+ universe kind: random
+ instance built in 0.5s
+  N=12 M=N^4=20736 |U|=240  R_U(all s)=18  r*=max_a|L(a)|=10  rho=max|P_a|=11  (mean rep |U|^2/M=2.78)
+  code length m=1024; off-set ratio rho_off=0.340 (<1 needed; theorem uses 1/2); lambda=12.862; Gamma1=ln(32N^2)=8.436
+  realized min(in-set) - max(off-set) score gap = 8.4858 (exact);  max |in-set score - lambda| = 5.22e-07
+  copy head: max_{x!=y}|<k_x,k_y>| = 130 (m/2=512); lambda2=0.01624; gap2=14.514 >= Gamma2=ln(8NM)=14.504
+  PASS  S2 head-1 selection gap >= Gamma1 on all 240 x 240 pairs (a, x)
+  PASS  S2 exact LDL^T: G_P - (m/2) I is positive definite for all 240 sets P_a
+  PASS  S2 copy-head gap lambda2*(m - max|<k_x,k_y>|) >= ln(8NM)
+  precision g=21: p = ceil(log2 max|value|)=15 + g + sign = 37 bits;  W = m_tot*p*H*D = 2050*37*2*1 = 151700
+  precision g=48: p = ceil(log2 max|value|)=15 + g + sign = 64 bits;  W = m_tot*p*H*D = 2050*64*2*1 = 262400
+  [full, g=48] inputs 45/45 exact (540 rows, 141 YES rows); families: adversarial-a*-no 5/5, adversarial-a*-yes 5/5, dup+planted 10/10, random-multiset 10/10, reuse-extras 5/5, sidon+1-hit 5/5, sidon+2-hit 5/5
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.0138; decode: min uhat/theta over present = 2.400 (>=1 needed), max |uhat|/theta over absent = 1.19e-04 (<1 needed); max present candidates/row = 6; 3.4s
+  PASS  S3 full g=48: all 45 inputs exact vs brute force, presence decoded exactly
+  [real, g=48] inputs 45/45 exact (540 rows, 141 YES rows); families: adversarial-a*-no 5/5, adversarial-a*-yes 5/5, dup+planted 10/10, random-multiset 10/10, reuse-extras 5/5, sidon+1-hit 5/5, sidon+2-hit 5/5
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.0138; decode: min uhat/theta over present = 2.400 (>=1 needed), max |uhat|/theta over absent = 1.19e-04 (<1 needed); max present candidates/row = 6; 5.2s
+  PASS  S3 real g=48: all 45 inputs exact vs brute force, presence decoded exactly
+  [full, g=21] inputs 45/45 exact (540 rows, 141 YES rows); families: adversarial-a*-no 5/5, adversarial-a*-yes 5/5, dup+planted 10/10, random-multiset 10/10, reuse-extras 5/5, sidon+1-hit 5/5, sidon+2-hit 5/5
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.0155; decode: min uhat/theta over present = 2.400 (>=1 needed), max |uhat|/theta over absent = 1.15e-04 (<1 needed); max present candidates/row = 6; 3.5s
+  PASS  S3 full g=21: all 45 inputs exact vs brute force, presence decoded exactly
+  [real, g=21] inputs 45/45 exact (540 rows, 141 YES rows); families: adversarial-a*-no 5/5, adversarial-a*-yes 5/5, dup+planted 10/10, random-multiset 10/10, reuse-extras 5/5, sidon+1-hit 5/5, sidon+2-hit 5/5
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.0138; decode: min uhat/theta over present = 2.400 (>=1 needed), max |uhat|/theta over absent = 1.19e-04 (<1 needed); max present candidates/row = 6; 5.1s
+  PASS  S3 real g=21: all 45 inputs exact vs brute force, presence decoded exactly
+ universe kind: random
+ instance built in 3.4s
+  N=16 M=N^4=65536 |U|=512  R_U(all s)=22  r*=max_a|L(a)|=18  rho=max|P_a|=19  (mean rep |U|^2/M=4.00)
+  code length m=1536; off-set ratio rho_off=0.345 (<1 needed; theorem uses 1/2); lambda=13.828; Gamma1=ln(32N^2)=9.011
+  realized min(in-set) - max(off-set) score gap = 9.0615 (exact);  max |in-set score - lambda| = 7.82e-07
+  copy head: max_{x!=y}|<k_x,k_y>| = 178 (m/2=768); lambda2=0.01175; gap2=15.956 >= Gamma2=ln(8NM)=15.942
+  PASS  S2 head-1 selection gap >= Gamma1 on all 512 x 512 pairs (a, x)
+  PASS  S2 exact LDL^T: G_P - (m/2) I is positive definite for all 512 sets P_a
+  PASS  S2 copy-head gap lambda2*(m - max|<k_x,k_y>|) >= ln(8NM)
+  precision g=23: p = ceil(log2 max|value|)=16 + g + sign = 40 bits;  W = m_tot*p*H*D = 3074*40*2*1 = 245920
+  precision g=48: p = ceil(log2 max|value|)=16 + g + sign = 65 bits;  W = m_tot*p*H*D = 3074*65*2*1 = 399620
+  [full, g=48] inputs 28/28 exact (448 rows, 97 YES rows); families: adversarial-a*-no 3/3, adversarial-a*-yes 3/3, dup+planted 6/6, random-multiset 6/6, reuse-extras 4/4, sidon+1-hit 3/3, sidon+2-hit 3/3
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.01; decode: min uhat/theta over present = 2.667 (>=1 needed), max |uhat|/theta over absent = 6.13e-05 (<1 needed); max present candidates/row = 10; 4.1s
+  PASS  S3 full g=48: all 28 inputs exact vs brute force, presence decoded exactly
+  [real, g=48] inputs 28/28 exact (448 rows, 97 YES rows); families: adversarial-a*-no 3/3, adversarial-a*-yes 3/3, dup+planted 6/6, random-multiset 6/6, reuse-extras 4/4, sidon+1-hit 3/3, sidon+2-hit 3/3
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.01; decode: min uhat/theta over present = 2.667 (>=1 needed), max |uhat|/theta over absent = 6.13e-05 (<1 needed); max present candidates/row = 10; 6.9s
+  PASS  S3 real g=48: all 28 inputs exact vs brute force, presence decoded exactly
+  [full, g=23] inputs 28/28 exact (448 rows, 97 YES rows); families: adversarial-a*-no 3/3, adversarial-a*-yes 3/3, dup+planted 6/6, random-multiset 6/6, reuse-extras 4/4, sidon+1-hit 3/3, sidon+2-hit 3/3
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.0174; decode: min uhat/theta over present = 2.667 (>=1 needed), max |uhat|/theta over absent = 6.06e-05 (<1 needed); max present candidates/row = 10; 4.1s
+  PASS  S3 full g=23: all 28 inputs exact vs brute force, presence decoded exactly
+  [real, g=23] inputs 28/28 exact (448 rows, 97 YES rows); families: adversarial-a*-no 3/3, adversarial-a*-yes 3/3, dup+planted 6/6, random-multiset 6/6, reuse-extras 4/4, sidon+1-hit 3/3, sidon+2-hit 3/3
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.01; decode: min uhat/theta over present = 2.667 (>=1 needed), max |uhat|/theta over absent = 6.12e-05 (<1 needed); max present candidates/row = 10; 6.2s
+  PASS  S3 real g=23: all 28 inputs exact vs brute force, presence decoded exactly
+ universe kind: sidon
+ instance built in 6.2s
+  N=16 M=N^4=65536 |U|=104  R_U(all s)=2  r*=max_a|L(a)|=2  rho=max|P_a|=3  (mean rep |U|^2/M=0.17)
+  code length m=256; off-set ratio rho_off=0.360 (<1 needed; theorem uses 1/2); lambda=14.166; Gamma1=ln(32N^2)=9.011
+  realized min(in-set) - max(off-set) score gap = 9.0615 (exact);  max |in-set score - lambda| = 1.36e-07
+  copy head: max_{x!=y}|<k_x,k_y>| = 62 (m/2=128); lambda2=0.08218; gap2=15.944 >= Gamma2=ln(8NM)=15.942
+  PASS  S2 head-1 selection gap >= Gamma1 on all 104 x 104 pairs (a, x)
+  PASS  S2 exact LDL^T: G_P - (m/2) I is positive definite for all 104 sets P_a
+  PASS  S2 copy-head gap lambda2*(m - max|<k_x,k_y>|) >= ln(8NM)
+  precision g=23: p = ceil(log2 max|value|)=16 + g + sign = 40 bits;  W = m_tot*p*H*D = 514*40*2*1 = 41120
+  precision g=48: p = ceil(log2 max|value|)=16 + g + sign = 65 bits;  W = m_tot*p*H*D = 514*65*2*1 = 66820
+  [full, g=48] inputs 24/24 exact (384 rows, 118 YES rows); families: adversarial-a*-no 3/3, adversarial-a*-yes 3/3, dup+planted 6/6, random-multiset 6/6, sidon+1-hit 3/3, sidon+2-hit 3/3
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.00337; decode: min uhat/theta over present = 3.556 (>=1 needed), max |uhat|/theta over absent = 5.76e-04 (<1 needed); max present candidates/row = 3; 2.9s
+  PASS  S3 full g=48: all 24 inputs exact vs brute force, presence decoded exactly
+  [real, g=48] inputs 24/24 exact (384 rows, 118 YES rows); families: adversarial-a*-no 3/3, adversarial-a*-yes 3/3, dup+planted 6/6, random-multiset 6/6, sidon+1-hit 3/3, sidon+2-hit 3/3
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.00337; decode: min uhat/theta over present = 3.556 (>=1 needed), max |uhat|/theta over absent = 5.76e-04 (<1 needed); max present candidates/row = 3; 3.0s
+  PASS  S3 real g=48: all 24 inputs exact vs brute force, presence decoded exactly
+  [full, g=23] inputs 24/24 exact (384 rows, 118 YES rows); families: adversarial-a*-no 3/3, adversarial-a*-yes 3/3, dup+planted 6/6, random-multiset 6/6, sidon+1-hit 3/3, sidon+2-hit 3/3
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.0155; decode: min uhat/theta over present = 3.556 (>=1 needed), max |uhat|/theta over absent = 5.77e-04 (<1 needed); max present candidates/row = 3; 2.3s
+  PASS  S3 full g=23: all 24 inputs exact vs brute force, presence decoded exactly
+  [real, g=23] inputs 24/24 exact (384 rows, 118 YES rows); families: adversarial-a*-no 3/3, adversarial-a*-yes 3/3, dup+planted 6/6, random-multiset 6/6, sidon+1-hit 3/3, sidon+2-hit 3/3
+      presence errors 0, copy failures 0, rounding-tie flags 0, max |ahat-a| = 0.00337; decode: min uhat/theta over present = 3.556 (>=1 needed), max |uhat|/theta over absent = 5.76e-04 (<1 needed); max present candidates/row = 3; 2.6s
+  PASS  S3 real g=23: all 24 inputs exact vs brute force, presence decoded exactly
+
+S4  calibrated multi-probe head: smallest m with off-set ratio <= 1/2 and G_P >= (m/2)I
+  r= 2: m*=  192 (worst off-set ratio 0.412) ; m*/(r ln(|V||F|)) = 9.31 ; single-address heads would cost m*H >= 2r*r = 8
+  r= 4: m*=  384 (worst off-set ratio 0.459) ; m*/(r ln(|V||F|)) = 9.31 ; single-address heads would cost m*H >= 2r*r = 32
+  r= 8: m*=  768 (worst off-set ratio 0.418) ; m*/(r ln(|V||F|)) = 9.31 ; single-address heads would cost m*H >= 2r*r = 128
+  r=16: m*= 1024 (worst off-set ratio 0.486) ; m*/(r ln(|V||F|)) = 6.21 ; single-address heads would cost m*H >= 2r*r = 512
+  r=32: m*= 2048 (worst off-set ratio 0.483) ; m*/(r ln(|V||F|)) = 6.21 ; single-address heads would cost m*H >= 2r*r = 2048
+  PASS  S4 m*(r) grows linearly in r (ratio m*/(r ln) stays within a constant band)
+
+S5  filter composition on sparse-Sidon inputs
+  N=64 M=2^24, X Sidon base + 2 planted hits: 6 YES rows, 58 NO rows
+  filters K~2*N=[127, 131, 137, 139]: single-filter NO pass rate 1.000, count-level AND of 4 = 1.000; candidate pairs/NO target 50.0 (pred 3*pairs/K=49.1) vs width budget m=2; identity-level AND false passes 0 (prod K=3.17e+08 > 3M)
+  PASS  S5 cheap filters (K=2N) saturate: count-level AND still passes >=90% of NO rows
+  PASS  S5 identity-level AND of the K=2N filters = CRT joint filter: 0 false passes
+  filters K~4*N=[257, 251, 263, 269]: single-filter NO pass rate 1.000, count-level AND of 4 = 1.000; candidate pairs/NO target 23.5 (pred 3*pairs/K=24.3) vs width budget m=4; identity-level AND false passes 0 (prod K=4.56e+09 > 3M)
+  PASS  S5 cheap filters (K=4N) saturate: count-level AND still passes >=90% of NO rows
+  PASS  S5 identity-level AND of the K=4N filters = CRT joint filter: 0 false passes
+  filters K~8*N=[509, 521, 503, 523]: single-filter NO pass rate 1.000, count-level AND of 4 = 0.983; candidate pairs/NO target 11.6 (pred 3*pairs/K=12.3) vs width budget m=8; identity-level AND false passes 0 (prod K=6.98e+10 > 3M)
+  PASS  S5 cheap filters (K=8N) saturate: count-level AND still passes >=90% of NO rows
+  PASS  S5 identity-level AND of the K=8N filters = CRT joint filter: 0 false passes
+  refinement profile, N=256 M=2^32: median |C_K(s)| at K=2^k: k0:2 k2:8 k4:32 k6:124 k7:203 k8:195 k9:156 k10:102 k12:30 k16:2 k20:0 k24:0 k32:0
+  peak median candidate list = 203 at K=2^7  (= 0.79 N)
+  PASS  S5 identity-tracking refinement passes a resolution with >= N/2 candidates per target
+
+Total time 95.0s
+ALL CHECKS PASSED

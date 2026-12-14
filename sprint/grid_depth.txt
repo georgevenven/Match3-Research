@@ -1,0 +1,4 @@
+arithmetic instances 110 maximum tested jet order 44
+horizontal boundary, fifth-order contact and order-12 cancellation pass
+interpolation checks 24 large-spread controls 6
+PASS

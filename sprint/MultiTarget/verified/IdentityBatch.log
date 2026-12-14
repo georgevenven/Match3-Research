@@ -1,0 +1,3 @@
+'MultiTarget.Signed.diagonal_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Memory.cheap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Memory.many_targets' depends on axioms: [propext, Classical.choice, Quot.sound]

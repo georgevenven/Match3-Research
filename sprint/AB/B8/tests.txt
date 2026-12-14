@@ -1,0 +1,51 @@
+==============================================================================
+Sprint AB/B8 referee checks for sprint/AB/B4/REPORT.md
+==============================================================================
+T1  Position-free equivariance (work/PosFree.lean, both primitives)
+  [T1] PASS: FullHead: after 3 random layers, rows with equal inputs are bit-identical; #distinct row states = #distinct inputs = 5
+  [T1] PASS: RealHead: after 3 random layers, rows with equal inputs are bit-identical; #distinct row states = #distinct inputs = 5
+       => any construction that gives equal-valued rows different keys/values (B4: roots (j+1),
+          parity j%2, anchor rows j=0/1, partners i^2^s, round-robin rows, first-copy dedup)
+          is not a PosFree network.
+T2  Rank of -L^2 (Thm 1A score) for a rank-r_W exact filter
+       r_W=1: rank(-L^2)=1 (C(r_W+1,2)=1); rank(score)=4 vs B4 claim D+r_W+1=5
+       r_W=2: rank(-L^2)=3 (C(r_W+1,2)=3); rank(score)=6 vs B4 claim D+r_W+1=6
+       r_W=3: rank(-L^2)=6 (C(r_W+1,2)=6); rank(score)=9 vs B4 claim D+r_W+1=7
+       r_W=4: rank(-L^2)=10 (C(r_W+1,2)=10); rank(score)=13 vs B4 claim D+r_W+1=8
+       r_W=5: rank(-L^2)=15 (C(r_W+1,2)=15); rank(score)=18 vs B4 claim D+r_W+1=9
+       r_W=6: rank(-L^2)=21 (C(r_W+1,2)=21); rank(score)=24 vs B4 claim D+r_W+1=10
+  [T2] PASS: squared filter costs C(r_W+1,2) score dims; B4's 'rank D+r_W+1' is wrong for r_W>=3 (Thm 2B must use the linear exact-max score, never -L^2 of a rank-r factor)
+T3  Thm 1B two-head differential test: FullHead grid S=O(N^2 D) is too coarse
+       N=2^9: FullHead (B4 S=2^30) false negatives 0/255; fixed S=2^40: 0; RealHead (B4 S): 0
+       N=2^10: FullHead (B4 S=2^32) false negatives 0/511; fixed S=2^43: 0; RealHead (B4 S): 0
+       N=2^11: FullHead (B4 S=2^34) false negatives 18/1023 e.g. n=1023; fixed S=2^46: 0; RealHead (B4 S): 0
+       N=2^12: FullHead (B4 S=2^36) false negatives 121/2047 e.g. n=2047; fixed S=2^49: 0; RealHead (B4 S): 0
+       N=2^13: FullHead (B4 S=2^38) false negatives 507/4095 e.g. n=4095; fixed S=2^52: 0; RealHead (B4 S): 0
+       N=2^14: FullHead (B4 S=2^40) false negatives 1466/8191 e.g. n=8191; fixed S=2^55: 0; RealHead (B4 S): 0
+  [T3] PASS: Thm 1B FullHead variant needs S=Theta(N^3 D) (still p=O(log N)); B4's S=O(N^2 D) misses single hits from N=2^11 on
+T4  Position-free, anchor-free FullHead Prony extraction (exact-max hit scores)
+       duplicate-heavy row: distinct hits 3, physical hits 33; recovered True; s_0*S = F*k_phys with unknown F=floor(S/k)=496
+         (B4's count channel s_0=k_i would read 33 > K=6 and discard the row)
+       empty row: Z=0, outputs all zero, candidates []
+       many-matching row (9 > K distinct hits): overflow (flag is generic, not certain over F_Q; candidates are always verified anyway)
+  [T4] PASS: exact-max factors -> exact candidate lists in 1 FullHead layer with no anchor, no indices, any multiplicities (needs Q > max(M, S*N), width 2K+2)
+  [T4b] PASS: RealHead variant (S=2^15, rational reconstruction, no anchor): duplicate-heavy row recovered True; B4's 'RealHead open for extraction' is not an obstacle
+T5  Deterministic counterexample to Thm 2B (fixed primes and masks, ideal oracle)
+       network: N=16384, M=2^56, t=28 primes in [8991607, 17837551], K=418, 197 masks (rates 2^-s, 14 per rate)
+       witness b lies in 6 masks (sum of -log2 rates = 5); row value a = M - 2b
+       input: 11734 distinct values (t(K+1)+2 = 11734 <= N = 16384), 4650 duplicate rows; row a is YES (a+b+b = M): True
+       fixed network: channels containing b = 168, min load = 422 > K = 418; row a answered NO
+       control (network drawn after the input): row a answered YES
+  [T5] PASS: Thm 2B is a per-input probability statement; no fixed network of B4's form is correct on all inputs once t(K+1)+2 <= N, i.e. for all large N
+       attack size t(K+1)+2 versus N (delta = 0.15, K = N^0.35 log2 N, t = 2 log2 N):
+         N=2^14: 11734 = N^0.966
+         N=2^16: 24898 = N^0.913
+         N=2^20: 102442 = N^0.832
+         N=2^24: 389234 = N^0.774
+         N=2^30: 2606762 = N^0.710
+T6  Proposition 3 instances: each B-row has exactly two partners, for every matching
+       mod P: P=1000003, window L=62500, shift s0=0, pad z0=125001, n=24, 30 matchings
+       mod M: M=2^40, B in [M/16, M/8), pad M/4, n=24, 30 matchings
+  [T6] PASS: partner sets are exactly {b_pi(i), M - b_i - b_pi(i)}; so a factor computed from a global summary sigma separates all (n-1)!! matchings, giving 2^s >= (n/(eK))^(n/2)
+------------------------------------------------------------------------------
+ALL CHECKS PASSED

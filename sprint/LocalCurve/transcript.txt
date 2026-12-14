@@ -1,0 +1,85 @@
+
+==============================================================================
+TEST 1: Obstruction 1 — Fixed-Target Equality-Attention Upper Bound
+==============================================================================
+N=128, n=20, m1=120, B1=19.41 (4 ln N), max|u_i.u_j|=0.317
+First-layer grid ticks K1 = 9
+Verified 30/30 YES and 30/30 NO instances: 0 errors!
+Partner score separation: min_YES=0.8562 vs max_NO=0.2479
+PASS: Test 1
+
+==============================================================================
+TEST 2: Obstruction 2a — Bucket-Collision Barrier (Random Target, a=1, C=0)
+==============================================================================
+N=1600, n=80, D=160, H1=100, m1=140, B1=44.27 (6 ln N), eps=1/N (a=1)
+Max |u_i.u_j| = 0.314, max off-bucket weight = 3.489e-14 (N*max_off=5.582e-11)
+Disjoint (NO) false positives: 0/20 (expected 0)
+Intersecting (YES) detected:   20/20 (expected >= 18/20)
+PASS: Test 2
+
+==============================================================================
+TEST 3: Obstruction 2b — Krawtchouk PSD Barrier for Small c_B
+==============================================================================
+Exact Krawtchouk/Fourier identity error (m=10, D=14): 6.217e-14
+Small-B non-diagonally-dominant test: m=48, D=20, B=0.5 (e^B=1.649 << D)
+  Actual lambda_min(M)          = 0.20238
+  Level-k0=2 PSD lower bound = 0.09064 (diag=0.12271)
+  Full recovery over 2^10=1024 strings (C=0):
+    True residual = 1.922e-03, Best wrong residual = 1.610e+01
+    Separation ratio = 8375.5x
+PASS: Test 3
+
+==============================================================================
+TEST 4: Chebyshev-Bessel Bound & Exact Fraction Two-Interval Intersection
+==============================================================================
+Elementary Chebyshev-Bessel bound verified (60-digit precision) across all (L, d): max(actual/bound) = 0.7175 <= 1.0
+Tiny-rho stress test (rho = 4e-50, |f - theta| = 1e-60):
+  Regime A (fixed eta0=1e-15) settled? False (expected False — fails without Regime B!)
+  Regime B (d0=2 around t)    settled? True (radius = 1.670e-95 << 1.000e-58)
+Edge cases (rho=0 exact tie, Delta=0 eq & neq): ALL SETTLED EXACTLY.
+PASS: Test 4
+
+==============================================================================
+TEST 5: Random-Target Correlated Embedding — Uniformity & Accidental Hits
+==============================================================================
+Exact exhaustive uniformity mod 16: (A1,B1), (t,B1), (A1,B2) all EXACTLY uniform!
+Accidental hits over 5000 disjoint trials (N=32, M=N^4=1048576, n=10):
+  Empirical rate = 0.00080 (4/5000), Union bound 30 n^2 / N^4 = 0.00286
+PASS: Test 5
+
+==============================================================================
+TEST 6: End-to-End Master LocalCurve Protocol (Clusters + Trimming + Spikes + Mobius)
+==============================================================================
+Public exception counts: |E_glob|=4, |E_rev_total|=13 out of 2n=32 slots
+Self-spike public shift verified on 28 active + 28 inactive candidates (0 bits revealed!)
+Soundness checks passed: 13065 (0 violations!)
+Settled by Regime A: 13065/13065, Unresolved: 0
+Exact 4x4 Mobius determinant identity verified on cluster+spike progression.
+PASS: Test 6
+
+==============================================================================
+TEST 7: Phase Diagram — curvature.md vs Tightened Chebyshev+Regime-B
+==============================================================================
+Comparison at a=1 (polynomial lower bound holds whenever rank exponent alpha < 1.0):
+   c_m    c_B |  old c_d  old alpha |  new c_d  new alpha | W exp (new)
+--------------------------------------------------------------------------
+  0.05   1.00 |    32.32      0.374 |     3.97      0.269 |     N^0.365
+  0.15   1.00 |    32.32      0.956 |     3.97      0.644 |     N^0.178
+  0.20   1.00 |    32.32      1.218 |     3.97      0.803 |     N^0.099
+  0.25   0.50 |    26.82      1.420 |     3.22      0.899 |     N^0.051
+  0.30   0.25 |    22.78      1.601 |     2.68      0.973 |     N^0.014
+  0.20   2.00 |    40.06      1.260 |     5.02      0.848 |     N^0.076
+  0.22   1.50 |    36.50      1.345 |     4.54      0.891 |     N^0.054
+  0.40   0.10 |    18.87      1.946 |     2.16      1.109 |        DEAD
+
+Newly unlocked interior (c_m, c_B) points (old >= 1.0, new < 1.0): 5
+Pigeonhole-gap multi-head exact-equality exponents:
+  H1=1: max(C, r) >= N^0.3333 - o(1) for ANY codebook scales D_1..D_H1 in [1, N^4]
+  H1=2: max(C, r) >= N^0.1667 - o(1) for ANY codebook scales D_1..D_H1 in [1, N^4]
+  H1=3: max(C, r) >= N^0.1250 - o(1) for ANY codebook scales D_1..D_H1 in [1, N^4]
+  H1=5: max(C, r) >= N^0.0833 - o(1) for ANY codebook scales D_1..D_H1 in [1, N^4]
+PASS: Test 7
+
+==============================================================================
+ALL 7 VERIFICATION SUITES PASSED SUCCESSFULLY.
+==============================================================================

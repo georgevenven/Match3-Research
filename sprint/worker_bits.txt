@@ -1,0 +1,8 @@
+quartic all-distinct supports: 32760 (N=4..51)
+exhaustive n,b,maximal total forced pairs across inputs: 1 1 1
+exhaustive n,b,maximal total forced pairs across inputs: 2 1 4
+exhaustive n,b,maximal total forced pairs across inputs: 3 1 9
+exhaustive n,b,maximal total forced pairs across inputs: 2 2 6
+exhaustive n,b,maximal total forced pairs across inputs: 3 2 17
+arbitrary encoders: 66068
+nonlinear, rare-symbol, secret and adaptive positive tests: PASS

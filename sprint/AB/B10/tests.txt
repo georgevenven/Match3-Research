@@ -1,0 +1,67 @@
+=== [1] Mode separation & w=0 interference analysis ===
+  [PASS] Proposed (10M,15M,10M,17M): exact disjointness of fix_0,1,2 / dbl_1,2 / pair_1,2 for all M in 2..20.
+  [PASS] Tightened (7M,12M,7M,10M): exact disjointness of fix_0,1,2 / dbl_1,2 / pair_1,2 for all M in 2..20.
+  [COUNTEREXAMPLE] pair_0 (-40M) collides with A+B at M=5, (t,y,z)=(3,4,4): 3t+2y+2z=25=5M, e_AB=-200=-40M, while t+y+z=11 != 0 mod 5 (FALSE POSITIVE).
+=== [2] Decoder c-coverage and floor(3N/2)*g(y) margin audit ===
+  [PASS] Proposed c in {1/4,3/8,9/16,27/32,81/64} covers ALL Ma in [N, 2N^2] -> [1.1/N, 0.6] for N=3..200.
+  [PASS] Tightened linear c=3/8 works for all N=3..200 (min neg margin=0.1250, min pos margin=0.1667).
+  [PASS] Tightened pair c in {1/4, 5/8, 5/4} covers all applicable pair_w Ma for N=3..200.
+  [PASS] floor(3N/2)/N in [4/3, 3/2] for all N=3..500 (min cut distance = 1/3).
+=== [3] Literal tick-exact FullHead.head tests of Proposed B10 ===
+  [PASS] Full prompt scale (T>=N^20 G^100M, G=64N^2): N=3, M=2, sigma=3840 bits, width=71, 6 exhaustive checks, max |Y-C|=1.
+  [PASS] Full prompt scale (T>=N^20 G^100M, G=64N^2): N=3, M=3, sigma=5568 bits, width=71, 18 exhaustive checks, max |Y-C|=1.
+  [PASS] Full prompt scale (T>=N^20 G^100M, G=64N^2): N=3, M=5, sigma=9408 bits, width=71, 75 exhaustive checks, max |Y-C|=1.
+  [PASS] Exhaustive N=3, M=4 (G=64N^2, sigma=2880): 40 receiver checks, 0 errors, max|Y-C|=1.
+  [PASS] Exhaustive N=3, M=6 (G=64N^2, sigma=4416): 126 receiver checks, 0 errors, max|Y-C|=1.
+  [PASS] Exhaustive N=3, M=7 (G=64N^2, sigma=4992): 196 receiver checks, 0 errors, max|Y-C|=1.
+  [PASS] Exhaustive N=3, M=8 (G=64N^2, sigma=5760): 288 receiver checks, 0 errors, max|Y-C|=1.
+  [PASS] Exhaustive N=3, M=9 (G=64N^2, sigma=6336): 405 receiver checks, 0 errors, max|Y-C|=1.
+  [PASS] Exhaustive N=4, M=2 (G=64N^2, sigma=1728): 8 receiver checks, 0 errors, max|Y-C|=2.
+  [PASS] Exhaustive N=4, M=3 (G=64N^2, sigma=2496): 30 receiver checks, 0 errors, max|Y-C|=2.
+  [PASS] Exhaustive N=4, M=4 (G=64N^2, sigma=3264): 80 receiver checks, 0 errors, max|Y-C|=2.
+  [PASS] Exhaustive N=4, M=5 (G=64N^2, sigma=4032): 175 receiver checks, 0 errors, max|Y-C|=2.
+  [PASS] Exhaustive N=4, M=6 (G=64N^2, sigma=4608): 336 receiver checks, 0 errors, max|Y-C|=2.
+  [PASS] Exhaustive N=5, M=2 (G=64N^2, sigma=1728): 10 receiver checks, 0 errors, max|Y-C|=3.
+  [PASS] Exhaustive N=5, M=3 (G=64N^2, sigma=2496): 45 receiver checks, 0 errors, max|Y-C|=3.
+  [PASS] Exhaustive N=5, M=4 (G=64N^2, sigma=3456): 140 receiver checks, 0 errors, max|Y-C|=3.
+  Total exhaustive checks in [3B]: 1879 in 10.69s.
+  [PASS] All 19 adversarial larger-(N,M) families verified tick-exact.
+=== [4] Ablations & concrete counterexamples ===
+  [CONFIRMED] Dropping fix_0 misses nonsingleton t=0 on N=3, M=5, hist={0:1, 1:2} (pred=0, truth=1).
+  [CONFIRMED] Dropping g(y) misses singleton {0^3} on N=3, M=5 (pred=0, truth=1); also refutes residual-free B5 without g(y).
+  [CONFIRMED] Positive-only ticks (1+2NcG^D) fail on full model at N=3, M=7, hist={1:1, 2:1, 4:1}, t=1 (a=(+4,-2,-2); all 5 positive-c floors=0; plus-only pred=0, both-signs pred=1).
+  [CONFIRMED] Negative-only ticks (1-2NcG^D) fail on full model at N=6, M=7, hist={1:4, 2:1, 4:1}, t=1 (a=(+4x4,-8,-8); all 5 negative-c floors=0; minus-only pred=0, both-signs pred=1).
+  [CONFIRMED] Including pair_0 (-40M) causes tick-exact FALSE POSITIVE on NO-instance N=3, M=8, hist={4: 1, 7: 2}, t=4 (3t+2y+2z=40=5M, truth=0, pair_0 fires!).
+=== [5] Tightened Reuse B10 (width=23, D_max=26M, G=16N^2) ===
+  [PASS] Tightened N=3, M=2: width=23, sigma=960 bits, 6 exhaustive checks, 0 errors.
+  [PASS] Tightened N=3, M=3: width=23, sigma=1344 bits, 18 exhaustive checks, 0 errors.
+  [PASS] Tightened N=3, M=4: width=23, sigma=1536 bits, 40 exhaustive checks, 0 errors.
+  [PASS] Tightened N=3, M=5: width=23, sigma=1920 bits, 75 exhaustive checks, 0 errors.
+  [PASS] Tightened N=3, M=6: width=23, sigma=2304 bits, 126 exhaustive checks, 0 errors.
+  [PASS] Tightened N=3, M=7: width=23, sigma=2688 bits, 196 exhaustive checks, 0 errors.
+  [PASS] Tightened N=4, M=2: width=23, sigma=960 bits, 8 exhaustive checks, 0 errors.
+  [PASS] Tightened N=4, M=3: width=23, sigma=1344 bits, 30 exhaustive checks, 0 errors.
+  [PASS] Tightened N=4, M=4: width=23, sigma=1728 bits, 80 exhaustive checks, 0 errors.
+  [PASS] Tightened N=4, M=5: width=23, sigma=2304 bits, 175 exhaustive checks, 0 errors.
+  [PASS] Tightened N=4, M=6: width=23, sigma=2688 bits, 336 exhaustive checks, 0 errors.
+  [PASS] Tightened N=5, M=2: width=23, sigma=960 bits, 10 exhaustive checks, 0 errors.
+  [PASS] Tightened N=5, M=3: width=23, sigma=1536 bits, 45 exhaustive checks, 0 errors.
+  [PASS] Tightened N=5, M=4: width=23, sigma=1920 bits, 140 exhaustive checks, 0 errors.
+  Total tightened checks: 1285 in 0.30s.
+=== [6] Strict-Index Match3: failure modes of reuse B10 & exact 1-head extension ===
+  [CONFIRMED] 5 distinct strict-index counterexamples where reuse=1 but strict=0.
+  [PASS] Strict-Index N=3, M=2: width=41, rank=5, sigma=22464 bits, 6 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=3, M=3: width=41, rank=5, sigma=50304 bits, 18 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=3, M=4: width=41, rank=5, sigma=89472 bits, 40 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=3, M=5: width=41, rank=5, sigma=139776 bits, 75 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=3, M=6: width=41, rank=5, sigma=201024 bits, 126 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=4, M=2: width=41, rank=5, sigma=24192 bits, 8 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=4, M=3: width=41, rank=5, sigma=54144 bits, 30 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=4, M=4: width=41, rank=5, sigma=96192 bits, 80 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=4, M=5: width=41, rank=5, sigma=150144 bits, 175 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=5, M=2: width=41, rank=5, sigma=25536 bits, 10 exhaustive checks, 0 errors.
+  [PASS] Strict-Index N=5, M=3: width=41, rank=5, sigma=57024 bits, 45 exhaustive checks, 0 errors.
+  [PASS] All 7 adversarial N=5, M=6 strict-index contamination cases verified tick-exact.
+  Total strict-index checks: 613 exhaustive + adversarial in 245.36s.
+
+ALL B10 AUDIT CHECKS PASSED in 257.51s.

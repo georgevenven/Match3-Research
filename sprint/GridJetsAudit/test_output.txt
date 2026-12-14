@@ -1,0 +1,46 @@
+=== TEST 1: Exact 1D Modular Jet Obstruction & Sharpness ===
+  [PASS] 10/10 random exact rational instances satisfy eqs. (2)-(4) and |G^(l)(0)| >= A^{-(d+pj)}.
+  [PASS] Padé sharpness (j=1, p=3): G^(0..3)(0) = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)] (vanishes to order 3 = p*j).
+  [PASS] Exact sharpness for p=3 (denom A=2, p∤A): G^(0..2)(0)=0, G^(3)(0)=2 ≡ -1 (mod 3).
+  [PASS] Exact sharpness for p=5 (denom A=12, p∤A): G^(0..4)(0)=0, G^(5)(0)=24 ≡ -1 (mod 5).
+  [PASS] Exact sharpness for p=7 (denom A=60, p∤A): G^(0..6)(0)=0, G^(7)(0)=720 ≡ -1 (mod 7).
+
+=== TEST 4: Alternative Worst Precision (Single-Point Exponential Near-Hit) ===
+  [PASS] N_levels=13 (B=1, A=13, H(0)=1 => y0!=1): |f(1) - 1| = 1.571e-2 (~2^-6.0)
+  [PASS] N_levels=17 (B=1, A=17, H(0)=1 => y0!=1): |f(1) - 1| = 1.678e-5 (~2^-15.9)
+  [PASS] N_levels=21 (B=1, A=21, H(0)=1 => y0!=1): |f(1) - 1| = 8.719e-9 (~2^-26.8)
+  [PASS] N_levels=25 (B=1, A=25, H(0)=1 => y0!=1): |f(1) - 1| = 3.887e-10 (~2^-31.3)
+  [NOTE] Even at B=1 and common grid A=N, a SINGLE query comes within 2^{-Omega(N)} of theta != y0,
+         confirming uniform Taylor precision without flagged-pair exact GT is impossible,
+         while multi-point Hermite interpolation caps the count of such hits at (1+B)polylog(N).
+
+=== TEST 2: Explicit Arithmetic Counterexamples (Line 9 / Line 87) ===
+  [COUNTEREXAMPLE 2A] w_i = 2^80+i (common denom=1, ratio=1.0000 < 2):
+    y0 reduced denominator bit-length = 82 (expected O(log N)=6, FAILS!)
+    w_i/w_max common denominator = 2^80+63 (81 bits, FAILS poly-height!)
+  [REPAIR PASS] When single rescaling puts w_i in [N^-a, 1] with denom D=4096:
+    w_i/w_max common denom = 127 <= D, y0 denom = 191 <= N*D.
+  [COUNTEREXAMPLE 2B] 40 keys k_i=1/p_i (max individual denom=173):
+    common denom A = prod p_i has 227 bits (~Theta(m log m)); every prime <= 173 divides A.
+
+=== TEST 3: Analytic Truncation, Contour Bounds & Tightened Exponents ===
+  [PASS] Hermite contour bound on |z|<=1 (u=10): actual max err=4.363e-02 <= bound=3.469e+03.
+  [PASS] Taylor truncation at B=50, L=10 (x=100, J=200): without dropping err=4.22e+24 (BLOWS UP!),
+         with dropping (rational_depth Sec 4) err=3.72e-44 << e^-15.
+         (grid_depth line 87 avoids blowup only because L >= B+1 ensures 2B < 2L.)
+  [PASS] Half-plane Blaschke lower bound u/(dB) >= delta/log(1+delta) >= 1 for all delta>0: min=1.0005.
+
+=== TEST 5: Recurrence & Scaling Verification ===
+  [PASS] Exact identity s_d = (1+B) * sum_{k=1}^d (r*Lambda)^k verified (B enters strictly linearly).
+  [PASS] Tightened bounds u = O_a(B*l + l^6 log l) and L_min = O_a(B*l^2 + l^7 log l) verified.
+  [PASS] Polylog-bit common grid precision (A <= 2^{polylog N}) scaling verified.
+
+=== TEST 6: Higher-Dimensional Logit Scores via Frobenius Obstruction ===
+  [PASS] k=2: 5/5 exact instances pass BOTH multivariate Frobenius prod_r(D_r^p-D_r)^alpha_r AND directional (D_v^p-D_v)^j.
+  [PASS] k=3: 5/5 exact instances pass BOTH multivariate Frobenius prod_r(D_r^p-D_r)^alpha_r AND directional (D_v^p-D_v)^j.
+  [COUNTEREXAMPLE 6B] Full-rank 2D head (A=25, B<=2, no v_i=theta, y0=36/34!=1):
+    ALL 500 tested rational points (1, 1+j/500) in [1,2]^2 satisfy |f(t)-1| <= 3.887e-10!
+    (Theoretically ALL N^{2a(k-1)} rational points on the codim-1 fiber t_1 = 1 satisfy |f(t)-1| <= 2^{-Omega(N)}.)
+  [PASS] 2D product-grid telescoping bound (u1=5, u2=12): |G(0,0)-L(0,0)|=8.774e-03 <= bound=1.540e+06.
+
+ALL INDEPENDENT AUDIT TESTS PASSED.

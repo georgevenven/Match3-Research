@@ -1,0 +1,6 @@
+exhaustive pairs of bit vectors 4092 including disjoint 1089 total witnesses 19391
+one-bit separation using actual hits 1296 rows 432 probes 12 bit positions 93096 probe pairs
+mask distances certified with parity codes 400000 rows 70840 probes 260 bit positions
+mask distances certified with parity codes 1000003 rows 479483 probes 260 bit positions
+mask distances certified with parity codes 2000033 rows 1196313 probes 284 bit positions
+PASS

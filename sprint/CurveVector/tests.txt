@@ -1,0 +1,23 @@
+lem4_1_wronskian_exact: 7
+lem4_2_chebyshev: 120
+lem4_3_shorter_half: 120
+lem4_4_extra_quadratic_zero_witnessed: 2
+lem4_4_wronskian_cauchy: 30
+lem5_1_cauchy_binet_exact: 45
+lem5_1_transfer_checks: 20
+thm1_bulk_taylor_checks: 367
+thm1_lemma1_1_checks: 2194
+thm2a_1layer_targets: 384
+thm2a_2layer_dp_blocks: 120
+thm2b_1layer_targets: 384
+thm2b_2layer_dp_blocks: 120
+thm2c_cross_sum_neg_3x3: 1
+thm2c_exact_singularity: 1
+thm2c_neg_2x2_witness: 1
+thm2c_pos_quadrant_tp: 45
+thm3_shift_taylor_checks: 657
+thm4_clustering_case1: 2
+thm4_clustering_case2: 4
+thm4_univariate_moments: 400
+thm5_hermite_moments: 400
+ALL TESTS PASSED

@@ -1,0 +1,7 @@
+Taylor coefficients restored 28
+coefficient recoveries 248
+excluded regular points 1
+height counterexamples 3
+invertible branch jets 225
+rational determinant rows 106
+PASS

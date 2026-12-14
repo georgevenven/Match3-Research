@@ -1,0 +1,55 @@
+=== TEST 1: Theorem 1 (Zero-Bit-Loss Low-Degree Weight Elimination) ===
+  [Q (char 0)] n=4, d=1: rank(W)=5, (a,b)=(32,2) -> (136,2) <= (288,2) [EXACT R_4 OK]
+  [Q (char 0)] n=4, d=2: rank(W)=11, (a,b)=(32,2) -> (210,2) <= (1056,2) [EXACT R_4 OK]
+  [Q (char 0)] n=5, d=2: rank(W)=16, (a,b)=(64,2) -> (520,2) <= (3264,2) [EXACT R_5 OK]
+  [F_2 (char 2)] n=4, d=1: rank(W)=5, (a,b)=(16,1) -> (16,1) <= (144,1) [EXACT R_4 OK]
+  [F_2 (char 2)] n=4, d=2: rank(W)=11, (a,b)=(16,1) -> (16,1) <= (528,1) [EXACT R_4 OK]
+  [F_2 (char 2)] n=5, d=2: rank(W)=16, (a,b)=(32,1) -> (32,1) <= (1632,1) [EXACT R_5 OK]
+  [F_5] n=4, d=2: distinct values on supp(R_n)=[1, 2, 3, 4], EXACT R_4 OK
+  TEST 1 PASSED.
+
+=== TEST 2: Theorem 2(a) (Linear Pajor Inequality sum_S dim I_u(S) >= 2^n) ===
+  n=5, r=3 weight-threshold (F_p): sum dim I_u(S) = 38 >= 32, max_m = 3 >= ss_lb = 2 [OK]
+  n=5, r=6 affine (F_p): sum dim I_u(S) = 81 >= 32, max_m = 4 >= ss_lb = 1 [OK]
+  n=5, r=4 random (F_2): sum dim I_u(S) = 76 >= 32, max_m = 3 >= ss_lb = 2 [OK]
+  n=4, r=3 4-point general position (F_p): sum dim I_u(S) = 34 >= 16, max_m = 3 >= ss_lb = 2 [OK]
+  n=6, r=4 4-ball covering code (F_p): sum dim I_u(S) = 64 >= 64, max_m = 2 >= ss_lb = 2 [OK]
+  TEST 2 PASSED.
+
+=== TEST 3: Theorem 2(b)-(c) (Coloring & Non-Degenerate Rank-r Elimination) ===
+  [Thm 2(b)] n=6, T=8 (> n!): recovered exact R_3 with ZERO degree overhead (S=(0, 1, 2), c*=1) [OK]
+  [Thm 2(c)] n=6, r=5: Fiber.lean gives m=1; Linear Pajor recovers exact R_3 using <= 5 rows/fiber [OK]
+  TEST 3 PASSED.
+
+=== TEST 4: Theorem 2(d) (Grassmannian Halving & Two-Sided Rank-1 Pairing) ===
+  [Grassmannian Halving] r=4, all fibers dim=3, cap={0} -> generic dim-2 H projects to nonvanishing rank<=2 [OK]
+  [Two-Sided Rank-1 Pairing] r=3, dim L_X = dim L_Y = 2 -> <wX(x), wY(y)> = wX(x)_0 * wY(y)_0 != 0 (exact rank 1!) [OK]
+  [Conservation Law] Verified f(r) = g(r) = r for all 1 <= r <= 24 [OK]
+  TEST 4 PASSED.
+
+=== TEST 5: Theorem 3 (Unconditional Cramer-gamma_2 Bridge) ===
+  [Witness W_1] trace=0, det=-3/4 => exact eigenvalues +/- sqrt(3)/2 [OK]
+  [Tensor Identity] <W_1^{otimes n}, F> == E_{U^{otimes n}}[F] verified exactly for n=1..4 [OK]
+  [LP Vertex Compression] Spread 10^100 -> vertex c*=[Fraction(1, 1), Fraction(-1, 1), Fraction(-1, 1), Fraction(1, 1)], ||c*||_inf=1 <= 55.90, rate=0.207519*n [OK]
+  TEST 5 PASSED.
+
+=== TEST 6: Adversary 1 (Abstract Fiber.lean r-Block Sharpness) ===
+  r=3, k=2=r-1 blocks of R_2: exact rank(W)=3, W>=1, every block fiber has zero leverage & residual rank 2 [OK]
+  r=4, k=3=r-1 blocks of R_2: exact rank(W)=4, W>=1, every block fiber has zero leverage & residual rank 2 [OK]
+  TEST 6 PASSED.
+
+=== TEST 7: Adversary 2 (Covering-Code Tightness of Linear Pajor) ===
+  n=6, r=4, m=3: ALL C(6,3)=20 subsets of size >=3 have dim I_u(S)=0; sum_{|S|<=2} dim I_u(S)=64 >= 64, max_m=2 [TIGHT OK]
+  TEST 7 PASSED.
+
+=== TEST 8: Adversary 3 (Annihilation & Nonnegative Mixed-Sign Failure) ===
+  [8a Paired Annihilation] n=6, r=7: I_u(S) != 0 yet I_u(S) subset K_v(S)^perp for all 6 pair-respecting S [OK]
+  [8b Nonnegative Conic Failure] span{(1,0,1),(0,1,0)} cap span{(1,0,2),(0,1,1)} = span{(1,-1,1)} perp (1,2,1)>0 [OK]
+  TEST 8 PASSED.
+
+=== TEST 9: Adversary 4 (Multi-Scale Blocky) & Adversary 5 (outputGrid Threshold Collapse) ===
+  [Adversary 4 Multi-Scale] n=20, m=8: for ALL cutoffs 1<=k<16, heavy_rank * E[nnz_light] >= 4^m / (2*K^2) = 128.0 [OK]
+  [Adversary 5 Threshold Collapse] n=6: Factors(N,6,6), Factors(Z,1,1), Q_S(N/Z)==0 iff x cap y = empty across all 4096 pairs [OK]
+  TEST 9 PASSED.
+
+ALL 9/9 TESTS PASSED SUCCESSFULLY.

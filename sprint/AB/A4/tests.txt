@@ -1,0 +1,33 @@
+T1  Lemma 2 tag design: exhaustive zero-sum classification
+    T=1 R=7: |alphabet|=16, zero-sum multisets=8 (= T*R matched + pad), 3V=1461 <= 320RT^2=2240  OK
+    T=2 R=6: |alphabet|=27, zero-sum multisets=13 (= T*R matched + pad), 3V=4932 <= 320RT^2=7680  OK
+    T=3 R=5: |alphabet|=34, zero-sum multisets=16 (= T*R matched + pad), 3V=9321 <= 320RT^2=14400  OK
+    T=4 R=4: |alphabet|=37, zero-sum multisets=17 (= T*R matched + pad), 3V=13512 <= 320RT^2=20480  OK
+    T=5 R=3: |alphabet|=36, zero-sum multisets=16 (= T*R matched + pad), 3V=16389 <= 320RT^2=24000  OK
+    3V < M = N^4 with R = floor(M/(400T^2)) for N in {50,200,1e3,1e4}  OK
+T2  Lemma 1: rounded means recovered from (receiver coeffs, face of Lambda)
+    3492 receiver-coordinate decodings exact (ties included)  OK
+T3  face-count bound (L+1)^(2d) vs generic-arrangement face numbers
+    all d<=6, L<60 satisfy bound; max log-ratio 0.792  OK
+T4  Fourier identity and closing inequality
+    identity exact for T<=5; closing inequality T<400; H2(0.1)=0.469 < log2(16/9)=0.830  OK
+T5  Proposition 2: O(1)-width 2-layer solver on the block law (rank 3T+1)
+    trial 0: T=3 n=4 R=4 N=27 planted=[1, 0, 0] positives=18 distinct head-4 keys=9 <= 3T+1  OK
+    trial 1: T=3 n=4 R=4 N=27 planted=[1, 0, 1] positives=14 distinct head-4 keys=10 <= 3T+1  OK
+    trial 2: T=2 n=2 R=6 N=10 planted=[0, 0] positives=3 distinct head-4 keys=6 <= 3T+1  OK
+    trial 3: T=4 n=2 R=6 N=20 planted=[0, 1, 1, 0] positives=7 distinct head-4 keys=11 <= 3T+1  OK
+    trial 4: T=3 n=3 R=4 N=21 planted=[0, 0, 0] positives=13 distinct head-4 keys=8 <= 3T+1  OK
+    trial 5: T=4 n=3 R=4 N=28 planted=[0, 1, 0, 0] positives=13 distinct head-4 keys=12 <= 3T+1  OK
+    trial 6: T=2 n=3 R=4 N=14 planted=[0, 0] positives=11 distinct head-4 keys=7 <= 3T+1  OK
+    trial 7: T=4 n=4 R=3 N=36 planted=[1, 0, 1, 1] positives=30 distinct head-4 keys=11 <= 3T+1  OK
+    trial 8: T=3 n=4 R=3 N=27 planted=[0, 1, 0] positives=25 distinct head-4 keys=8 <= 3T+1  OK
+    trial 9: T=2 n=4 R=4 N=18 planted=[0, 0] positives=15 distinct head-4 keys=6 <= 3T+1  OK
+    all 228 row outputs equal brute-force Match3 mod N^4; min |mean-1/2| = 5.000e-01
+T6  Proposition 3: genuine-softmax NTT in the public-target cell model
+    n=4 P=17: all counts exact on 25 random (X,Y) x 7 targets; cell bits=10, grid bits<=13; rank ln-score matrix=6 of 7 rows  OK
+    n=8 P=97: all counts exact on 25 random (X,Y) x 15 targets; cell bits=14, grid bits<=19; rank ln-score matrix=14 of 15 rows  OK
+    n=16 P=97: all counts exact on 25 random (X,Y) x 31 targets; cell bits=14, grid bits<=20; rank ln-score matrix=30 of 31 rows  OK
+    n=32 P=193: all counts exact on 25 random (X,Y) x 63 targets; cell bits=16, grid bits<=23; rank ln-score matrix=62 of 63 rows  OK
+T7  Proposition 4: joint first-layer answers can determine the inputs
+    20 random sets: n answers of 20 bits at n distinct query points recover Bob's set exactly  OK
+ALL A4 TESTS PASSED

@@ -1,0 +1,2 @@
+PASS 256 unpadded 2 x 2 Boolean product inputs, all 12 outputs
+PASS 13824 cyclic inputs with N=10..15, all rows, both grids and both index conventions

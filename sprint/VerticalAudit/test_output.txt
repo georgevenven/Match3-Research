@@ -1,0 +1,11 @@
+=== Running Independent Adversarial Audit Tests for sprint/vertical.md ===
+[PASS] 0. Lambert W_0 / W_-1 precision check (< 1e-12)
+[PASS] 1. Section 1 reduction: 2246 checks exact; confirmed 252/1000 false positives WITHOUT eps-shrinking, 0/1000 WITH shrinking
+[PASS] 2. Vertical asymptote counterexample confirmed: y=(x+du)+log(x+du) asymptote at x=0.10 (0 finite vertices); box hits at x=0.1067, 3.7934
+[PASS] 3. Polynomial partitioning obstruction confirmed (D -> (2D crossings, 3D comps)): {2: (5, 18), 3: (9, 40), 4: (14, 75), 5: (20, 126)}
+[PASS] 4. Davenport-Schinzel elementary induction & bisection verified across 7 extremal/envelope sequences
+[PASS] 5. End-to-end 3D vertical decomposition verified: {'n_sheets': 8, 'triple_ties': 49, 'neighbor_changes': 50, 'disjoint_vert_adj_swaps': 51, 'max_incident_gaps': 6, 'vert_adj_boundary_crossings': 287, 'boundary_violations': 0}
+[PASS] 5b. Non-sign-changing tie slit verified (<= 6 incident gaps, trapezoid coverage)
+[PASS] 5c. Explicit sweep trapezoid count (n=6): 258 trapezoids; 300 proxy cells verified constant
+[PASS] 6. Exponent/parameter balance verified: 0.4444 (4/9) -> 0.5000 (1/2)
+=== ALL AUDIT TESTS PASSED ===

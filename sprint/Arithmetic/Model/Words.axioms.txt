@@ -1,0 +1,14 @@
+Command:
+LEAN_PATH="$PWD/sprint/Arithmetic/Model:$PWD/sprint/Arithmetic/Bucket" tmp/atg/lean-one.sh --root="$PWD/sprint/Arithmetic/Model" -o "$PWD/sprint/Arithmetic/Model/Words.olean" "$PWD/sprint/Arithmetic/Model/Words.lean"
+Exit code: 0 (17s)
+
+'BucketNet.words_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.words_card_500' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.zero_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.first_score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.last_score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fixed_eval_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.outputGrid_eval_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_outputGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_both' depends on axioms: [propext, Classical.choice, Quot.sound]

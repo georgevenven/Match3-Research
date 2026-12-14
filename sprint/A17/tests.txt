@@ -1,0 +1,67 @@
+==============================================================================
+PASS 1: Theorem 1 — Conditional Reduction, Prime Peeling, PosFree.fixed, Peeling
+==============================================================================
+  [1A] Prime peeling (random        , N=128, P~700): layers=[(827, 116, 12), (1009, 12, 0)], leftover=0 OK
+  [1A] Prime peeling (adv_AP_step_p , N=128, P~700): layers=[(811, 128, 0)], leftover=0 OK
+  [1A] Prime peeling (clustered     , N=128, P~700): layers=[(1031, 128, 0)], leftover=0 OK
+  [1B] Exact PosFree.fixed linear-width (r=3, m=6, H=2, log2 S=41) + L2 s<=0 verify:
+       10/10 all-target reuse Match3 exact (8 YES, 2 NO, 0 FPs despite planted adv hit (8,9)), |S_L1|=87
+  [1B'] Fingerprint contrast on 2*a1-a2 adversary: linear (a%q) fails 32/200 vs quadratic (a%q)^2 0/200 OK
+  [1C] Active-row-replicated peeling (sqrtN_subgrid     , N=128): 3 rounds (<= O(log^2 N)) OK
+  [1C] Active-row-replicated peeling (heavy_light_shield, N=128): 3 rounds (<= O(log^2 N)) OK
+  [1C] Active-row-replicated peeling (staircase         , N=128): 5 rounds (<= O(log^2 N)) OK
+  [1C] Active-row-replicated peeling (decoy_single_row  , N=128): 4 rounds (<= O(log^2 N)) OK
+  [1C] Active-row-replicated peeling (multi_scale_rand  , N=128): 3 rounds (<= O(log^2 N)) OK
+  [1D] Mod-Q wraparound control (Q=97, r=8): 48 distinct multiples of Q (breaks O(1)-wrap Floor #2) OK
+
+==============================================================================
+PASS 2: Theorem 2 — Submatrix Dimension, Warren Sign-Rank, & One-Sided Wall
+==============================================================================
+  [2A] N= 64, P= 277, mu~14.79: empirical N_hit/(|I|+|J|) = 1.231 (theory 1.215, N^(0.25+d/2)=3.86) OK
+  [2A] N=128, P= 701, mu~23.37: empirical N_hit/(|I|+|J|) = 1.504 (theory 1.528, N^(0.25+d/2)=4.84) OK
+  [2A] N=256, P=1783, mu~36.76: empirical N_hit/(|I|+|J|) = 1.918 (theory 1.916, N^(0.25+d/2)=6.06) OK
+  [2B] Warren degree-2 constant: c=1/30 => c*log2(8e/c) = 0.3117 < 0.5000 (prob <= 2^(-K/2)) OK
+  [2C] One-sided V-fixed wall (N=24, P=59): max row deg=14 (distinct colors), r=13 => rk(V_sub)=13 < 14 OK
+
+==============================================================================
+PASS 3: Theorem 3 — Matrix Khintchine, Bounded-Entry Barrier & Non-Rigidity Law
+==============================================================================
+  [3A] N=32, P=107 (random_BC      ): |Omega|= 312, ||M||_op= 5.74, ||1_Om-(N/P)J||_op= 4.83, sqrt(d*lnN)= 5.76, r_lb(B=1)= 2.88 OK
+  [3A] N=32, P=107 (adv_interval_BC): |Omega|= 376, ||M||_op= 5.80, ||1_Om-(N/P)J||_op= 4.59, sqrt(d*lnN)= 5.76, r_lb(B=1)= 4.10 OK
+  [3A] N=48, P=191 (random_BC      ): |Omega|= 562, ||M||_op= 6.44, ||1_Om-(N/P)J||_op= 5.49, sqrt(d*lnN)= 6.83, r_lb(B=1)= 3.31 OK
+  [3A] N=48, P=191 (adv_interval_BC): |Omega|= 655, ||M||_op= 7.06, ||1_Om-(N/P)J||_op= 6.63, sqrt(d*lnN)= 6.83, r_lb(B=1)= 3.73 OK
+  [3A] N=64, P=277 (random_BC      ): |Omega|= 970, ||M||_op= 7.41, ||1_Om-(N/P)J||_op= 6.95, sqrt(d*lnN)= 7.84, r_lb(B=1)= 4.18 OK
+  [3A] N=64, P=277 (adv_interval_BC): |Omega|= 685, ||M||_op= 7.75, ||1_Om-(N/P)J||_op= 5.55, sqrt(d*lnN)= 7.84, r_lb(B=1)= 1.91 OK
+  [3B] Zero-FP Rigidity Conservation (N=64, P=277, s_row=1): r_lb * s_row >=   6.08 (N/lnN=15.39) OK
+  [3B] Zero-FP Rigidity Conservation (N=64, P=277, s_row=2): r_lb * s_row >=   6.24 (N/lnN=15.39) OK
+  [3B] Zero-FP Rigidity Conservation (N=64, P=277, s_row=4): r_lb * s_row >=   6.73 (N/lnN=15.39) OK
+  [3B] Zero-FP Rigidity Conservation (N=64, P=277, s_row=8): r_lb * s_row >=   7.95 (N/lnN=15.39) OK
+
+==============================================================================
+PASS 4: Theorem 4 — Chebotarev, Additive CRT, & Exact Dvir-Gopi F_{2^{2k}} Rank-O(t^2)
+==============================================================================
+  [4A] Chebotarev partial DFT (P=29, q=59, r=10): exact rank = 10/10 OK
+  [4A] Chebotarev partial DFT (P=37, q=149, r=14): exact rank = 14/14 OK
+  [4A'] Additive CRT (P=3*5*7=105, N=25): max realizable dim = 13 <= 13 < 25 OK
+  [4B] Exact Dvir-Gopi F_{2^10} cube factorization (m=10, N=210, t=56, rank(G)=114<N, rank(H)<=(2t+2)^2):
+       44,100/44,100 MVF pairs verified; 50/50 arbitrary F_{2^5} labels recovered with 0 errors OK
+  [4C] MVF Packing Wall verified: 6^t >= Omega~(N^2) >> N^{1.5-delta} (impossible to pack N MVFs in P=N^{1.5-delta}) OK
+
+==============================================================================
+PASS 5: Theorem 5 — Tangent-Space Rigidity, Exhaustive F_2, & Unbounded ALS
+==============================================================================
+  [5A] Tangent-space (N=12, P=29, q=59, r=2, |Om|=57, dof=44): rk(E)=44, dim(pi(T_F cap V))=2/12 OK
+  [5A] Tangent-space (N=12, P=29, q=59, r=3, |Om|=57, dof=63): rk(E)=57, dim(pi(T_F cap V))=12/12 OK
+  [5A] Tangent-space (N=16, P=37, q=149, r=2, |Om|=113, dof=60): rk(E)=60, dim(pi(T_F cap V))=2/16 OK
+  [5A] Tangent-space (N=16, P=37, q=149, r=3, |Om|=113, dof=87): rk(E)=87, dim(pi(T_F cap V))=3/16 OK
+  [5A] Tangent-space (N=16, P=37, q=149, r=4, |Om|=113, dof=112): rk(E)=112, dim(pi(T_F cap V))=15/16 OK
+  [5A] Tangent-space (N=16, P=37, q=149, r=5, |Om|=113, dof=135): rk(E)=113, dim(pi(T_F cap V))=16/16 OK
+  [5B] Exhaustive F_2 rank<=2 (N=8, P=13, |Om|=39, dof=28, #sub=10795): rep=1/25, ind=0/25 OK
+  [5B] Exhaustive F_2 rank<=2 (N=8, P=15, |Om|=34, dof=28, #sub=10795): rep=0/25, ind=0/25 OK
+  [5B] Exhaustive F_2 rank<=2 (N=9, P=17, |Om|=42, dof=32, #sub=43435): rep=0/25, ind=0/25 OK
+  [5C] Unbounded ALS (prime_P37  , N=16, |Om|=106, r_dof=3.75): r=2 rmse=5.51e-01 (FAIL) | r=6 rmse=4.35e-11, ||F||_inf=352.74 (EXACT) OK
+  [5C] Unbounded ALS (CRT_P60    , N=20, |Om|=125, r_dof=3.42): r=2 rmse=5.19e-01 (FAIL) | r=6 rmse=5.48e-11, ||F||_inf=248.69 (EXACT) OK
+  [5C] Unbounded ALS (torus_Z6^2 , N=16, |Om|=115, r_dof=4.13): r=3 rmse=3.18e-01 (FAIL) | r=7 rmse=4.24e-10, ||F||_inf=62.31 (EXACT) OK
+  [5C] Unbounded ALS (interval_BC, N=16, |Om|=101, r_dof=3.55): r=2 rmse=5.51e-01 (FAIL) | r=6 rmse=2.88e-12, ||F||_inf=27.22 (EXACT) OK
+
+ALL 5 PASSES COMPLETED WITH 0 FAILURES.

@@ -1,0 +1,4 @@
+[PASS] Layer 5 phase/role/coeff check exhaustive for d=3..500: max_phases=5 (<=5; <=4 for d>=6), max_coeffs_per_holder=4 (<=4), max_nonpublic_per_holder=3 (<=3).
+[PASS] Layer 1 B_t/L_t deduplication & decision check: 14400 row-evaluations across N=3,4,5,6 (M=81,256,625,1296), 0 errors.
+[INFO] Tightest Repair-B offset schedule (multiples of N): a=6, b=4, c=8, d_+=11, d_-=13 => D=25N (down from 55N; S ~ G^52N vs G^160N).
+[INFO] Constant factor: literal ~7040*N*log2(N) bits; tightened B=1 ~1196*N*log2(N) bits (still Theta(N log N) bits).

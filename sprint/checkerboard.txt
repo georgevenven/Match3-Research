@@ -1,0 +1,12 @@
+adaptive one-plant couplings 18036
+concentration after jointly deleting light blockers 3
+conditional cancellation identities 1806
+deletion inequalities 153988
+orientation exchanges 210
+positive parity leaves requiring cancellation 1043
+retained-mass edge bounds 4443
+single-plant gap extrema 960
+slice eigenvalues 6200
+transcript finite differences 90
+untouched product laws 143
+PASS

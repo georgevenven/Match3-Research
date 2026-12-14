@@ -1,0 +1,3 @@
+'MultiTarget.Block.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Source.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Source.weighted_decision' depends on axioms: [propext, Classical.choice, Quot.sound]

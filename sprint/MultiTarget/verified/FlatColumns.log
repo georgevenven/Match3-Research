@@ -1,0 +1,3 @@
+'MultiTarget.Signed.Ratio.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Ratio.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Ratio.silent' depends on axioms: [propext, Classical.choice, Quot.sound]

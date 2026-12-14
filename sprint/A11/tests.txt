@@ -1,0 +1,7 @@
+[PASS 1] Theorem 1 Smooth Mixed-Hessian Conservation: Layer0-only rank=4<=6; per-layer reinject rank=11<=12; nonlinear read(z_0) Hessian lies strictly in V_X(x)V_Y+P (rk=6->6); Controls 1a (diag mix rk=16>N*m=4) & 1b (bit-pack k=4 in m=1) verified.
+[PASS 2] Theorem 2 Codeword Dichotomy: Toom-Cook cancellation exact; Width*FP/N ratios=[1.004, 0.999, 1.004]; Signed-phase SNR=[(16, 0.62, 0.71), (64, 1.52, 1.41), (256, 2.87, 2.83)]; Carmel active-T min exp=1.9017 (>1.5).
+[PASS 3] Theorem 3 R1MT & Zero-FP Small-Sumset Match3: implicit.py 3-mode R1MT (N=8,27) & 1-layer 3D NTT (N=27, q=7) exact; Zero-FP Variance-Certified Match3 exact on GAP/dup/AP (N=49, |X+X|=97, width B=5<7); Control 3a forced-undersized P=13 had 0/500 false positives.
+[PASS 4] Theorem 4 Deterministic PosFree MPC Compiler & Arbitrary Sparse Triangle: MPC router exact on d=5,7,11 (non-2^k, skewed mults, FullHead+RealHead+direct); Sparse Triangle exact (15 graphs); exponents: naive=0.4444, Strassen=0.4292, FMM(2.371339)=0.3855 << 0.5.
+Telemetry: {'head batches': 3034, 'direct score entries': 59791, 'nonempty queries': 45815, 'channels': 199221}
+Implicit stats: {'coordinates': 2524, 'grid differs from a real endpoint': 2510, 'queries': 248, 'max fractional bits': 395, 'batches': 12}
+ALL SPRINT A11 TESTS PASSED

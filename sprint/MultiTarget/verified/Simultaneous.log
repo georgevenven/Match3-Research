@@ -1,0 +1,3 @@
+'MultiTarget.joint_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.target_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.joint_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

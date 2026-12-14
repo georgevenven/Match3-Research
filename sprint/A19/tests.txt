@@ -1,0 +1,63 @@
+==============================================================================
+SPRINT A19: DETERMINISTIC 3-PASS POSITION-FREE MATCH3 MOD N^4 AUDIT & TESTS
+==============================================================================
+
+[SUITE 1] Theorem 1: 3-Pass Deterministic PosFree Multi-Hash (X_good U X_bad)
+------------------------------------------------------------------------------
+  [1A-1] N=49, M=5764801, R=4 (ALL 4/4 hashes overfull: max=[13, 12, 12, 12] > B_cap=11): 100% EXACT vs O(N^3) oracle! |X_bad|=0, direct_Decimal_checks=337, hits=3/49
+  [1A-2] N=36, M=1679616, R=6 (ALL 4 regimes GGG+BGG+BBG+BBB planted!): 100% EXACT vs O(N^3) oracle! |X_bad|=7, hits=9/36, H=134, p=190b, direct_Decimal=526
+  [1B]   N=36, M=1679616, B=6, R=6: 100% EXACT! |X_bad|=0, D=3, H=134, p=190b, channels=14580, hits=6/36
+  [1B]   N=49, M=5764801, B=7, R=6: 100% EXACT! |X_bad|=0, D=3, H=134, p=202b, channels=19135, hits=6/49
+  [1B]   N=64, M=16777216, B=8, R=6: 100% EXACT! |X_bad|=0, D=3, H=134, p=217b, channels=24301, hits=6/64
+
+[SUITE 2] Theorem 2: 3-Pass Radix-Rank (LLL/HLL/HHL) & Level-6 Heavy-Child Adversary
+------------------------------------------------------------------------------
+  [2A]   N=16, B=4, G=6, heavy_d7=2: 100% EXACT (LLL+HLL+HHL, D=3, heads=207, direct_Decimal=166, hits=3/16)
+  [2A]   N=25, B=5, G=7, heavy_d7=2: 100% EXACT (LLL+HLL+HHL, D=3, heads=142, direct_Decimal=139, hits=3/25)
+  [2A]   N=36, B=6, G=8, heavy_d7=2: 100% EXACT (LLL+HLL+HHL, D=3, heads=142, direct_Decimal=0, hits=3/36)
+  [2A]   N=49, B=7, G=9, heavy_d7=2: 100% EXACT (LLL+HLL+HHL, D=3, heads=142, direct_Decimal=0, hits=3/49)
+  [2B]   Level-6 Heavy-Child Adversary (m=4, N=256, B=16): 11 heavy d7 buckets (each > 16), 0 light d7 buckets, total H6 entries=176 > B=16, planted HHH triple verified (ground-truth YES=3, root-light solver finds 0)
+
+[SUITE 3] Theorem 3: Structured Almost-Additive Disproofs & Chen Projection
+------------------------------------------------------------------------------
+  [3A]   Clustered CRT Disproof (q1=10163, qR=10181, delta=18, R=4, C=3, dims=3): box=213381 (21.0*sqrt(N), 2.07e-03*N), max_buckets=1976/10163 (0.1944, 40000 verified)
+  [3A]   Clustered CRT Disproof (q1=10000019, qR=10000141, delta=122, R=6, C=4, dims=3): box=313088126175 (31308.8*sqrt(N), 3.13e-03*N), max_buckets=7316/10000019 (0.0007, 40000 verified)
+  [3A]   Clustered CRT Disproof (q1=1000000007, qR=1000000093, delta=86, R=6, C=4, dims=4): box=38001905452092977505 (38001905186.1*sqrt(N), 3.80e+01*N), max_buckets=8833/1000000007 (0.0000, 40000 verified)
+  [3B]   Consecutive RS Disproof (q=599, R=3, C=2, dims=5): box=538965 (899.8*sqrt(N), 1.50*N), max_buckets=231/599 (0.386), FULL-N |X_bad(ALL R)|=321402/358801
+  [3B]   Consecutive RS Disproof (q=2003, R=5, C=3, dims=4): box=225951 (112.8*sqrt(N), 0.06*N), max_buckets=477/2003 (0.238)
+  [3C]   Chen F_q^2 Identity & Search (q=19, N=361, R=12, C=3): E_tot=4332==4332 (EXACT), bad_dirs(rand S)=0, greedy_max_list=190 (10.00*q)
+  [3C]   Chen F_q^2 Identity & Search (q=31, N=961, R=16, C=4): E_tot=11532==11532 (EXACT), bad_dirs(rand S)=0, greedy_max_list=94 (3.03*q)
+  [3C]   Chen F_q^2 Identity & Search (q=47, N=2209, R=20, C=4): E_tot=26508==26508 (EXACT), bad_dirs(rand S)=0, greedy_max_list=245 (5.21*q)
+
+[SUITE 4] Theorem 4: Block-Dipole Gelfand-Width CDF Lower Bound
+------------------------------------------------------------------------------
+  [4]    kind=gaussian    m= 8 U= 64: max_CDF_jump/||w||_1 = 0.2260 vs GG_scale=0.6204 (ratio=0.364)
+  [4]    kind=fourier     m= 8 U= 64: max_CDF_jump/||w||_1 = 0.1406 vs GG_scale=0.6204 (ratio=0.227)
+  [4]    kind=prefix_hist m= 8 U= 64: max_CDF_jump/||w||_1 = 0.2500 vs GG_scale=0.6204 (ratio=0.403)
+  [4]    kind=gaussian    m=16 U=128: max_CDF_jump/||w||_1 = 0.1533 vs GG_scale=0.4387 (ratio=0.349)
+  [4]    kind=fourier     m=16 U=128: max_CDF_jump/||w||_1 = 0.1258 vs GG_scale=0.4387 (ratio=0.287)
+  [4]    kind=prefix_hist m=16 U=128: max_CDF_jump/||w||_1 = 0.2500 vs GG_scale=0.4387 (ratio=0.570)
+  [4]    kind=gaussian    m=24 U=256: max_CDF_jump/||w||_1 = 0.1243 vs GG_scale=0.3746 (ratio=0.332)
+  [4]    kind=fourier     m=24 U=256: max_CDF_jump/||w||_1 = 0.0976 vs GG_scale=0.3746 (ratio=0.261)
+  [4]    kind=prefix_hist m=24 U=256: max_CDF_jump/||w||_1 = 0.2500 vs GG_scale=0.3746 (ratio=0.667)
+
+[SUITE 5] Theorem 5: Duplicate-Skipping Obstruction & Score-Level Precision Wall
+------------------------------------------------------------------------------
+  [5A]   Duplicate-Skip N= 256 d=16 q= 4 L=4 [mod_p    ]: job z*= 4 100% MISSED (covered=8/16)
+  [5A]   Duplicate-Skip N= 256 d=16 q= 4 L=4 [hash_ps  ]: job z*= 0 100% MISSED (covered=13/16)
+  [5A]   Duplicate-Skip N= 256 d=16 q= 4 L=4 [affine_ps]: job z*= 4 100% MISSED (covered=8/16)
+  [5A]   Duplicate-Skip N=1024 d=32 q= 5 L=6 [mod_p    ]: job z*= 6 100% MISSED (covered=24/25)
+  [5A]   Duplicate-Skip N=1024 d=32 q= 5 L=6 [hash_ps  ]: job z*= 0 100% MISSED (covered=24/25)
+  [5A]   Duplicate-Skip N=1024 d=32 q= 5 L=6 [affine_ps]: job z*= 0 100% MISSED (covered=21/25)
+  [5A]   Duplicate-Skip N=4096 d=64 q= 8 L=8 [mod_p    ]: job z*= 8 100% MISSED (covered=16/64)
+  [5A]   Duplicate-Skip N=4096 d=64 q= 8 L=8 [hash_ps  ]: job z*= 0 100% MISSED (covered=54/64)
+  [5A]   Duplicate-Skip N=4096 d=64 q= 8 L=8 [affine_ps]: job z*= 1 100% MISSED (covered=16/64)
+  [5B]   Cartesian Exact Sign-Rank s= 4 (N= 16): dim=17, exact_coeff_bits= 30 (1.88 * s*log2(N) >> O(log N))
+  [5B]   Cartesian Exact Sign-Rank s= 6 (N= 36): dim=25, exact_coeff_bits= 61 (1.97 * s*log2(N) >> O(log N))
+  [5B]   Cartesian Exact Sign-Rank s= 8 (N= 64): dim=33, exact_coeff_bits= 95 (1.98 * s*log2(N) >> O(log N))
+  [5B]   Cartesian Exact Sign-Rank s=12 (N=144): dim=49, exact_coeff_bits=171 (1.99 * s*log2(N) >> O(log N))
+  [5B]   Cartesian Exact Sign-Rank s=16 (N=256): dim=65, exact_coeff_bits=255 (1.99 * s*log2(N) >> O(log N))
+
+==============================================================================
+ALL SPRINT A19 SUITES PASSED (0 ERRORS)
+==============================================================================

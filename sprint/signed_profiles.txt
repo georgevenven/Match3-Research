@@ -1,0 +1,11 @@
+conditioned signed histograms 1506
+excess arity and nonnegative controls 12
+greedy signed representations 5650
+one-source vector projection 252
+quartic inputs 180
+requiring negative signs 2721
+retained columns 236
+simultaneous joint-state histograms 1518
+truncated polynomial residue decoders 1050
+two-stage conditional interpolation 508
+PASS

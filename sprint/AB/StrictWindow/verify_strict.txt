@@ -1,0 +1,24 @@
+PASS verified all four obstruction counterexamples (d1<0, d2 false-pos, d2 blind, merged-fix)
+PASS zero depth collisions (all 15 linear, all quadratic, cubic) for M=2..60
+PASS exact formal coefficient extraction 2520
+PASS symbolic exhaustive marked multisets=188528 yes=156203 min(margin * 2N^2)=1
+PASS literal all marked histograms N=3 M=2 count=6 internal_bits=17088 width=14
+PASS literal all marked histograms N=3 M=3 count=18 internal_bits=25536 width=14
+PASS literal all marked histograms N=3 M=4 count=40 internal_bits=33984 width=14
+PASS literal all marked histograms N=3 M=5 count=75 internal_bits=42432 width=14
+PASS literal all marked histograms N=4 M=2 count=8 internal_bits=18624 width=14
+PASS literal all marked histograms N=4 M=3 count=30 internal_bits=28032 width=14
+PASS literal all marked histograms N=4 M=4 count=80 internal_bits=37248 width=14
+PASS literal all marked histograms N=5 M=2 count=10 internal_bits=19968 width=14
+PASS literal all marked histograms N=5 M=3 count=45 internal_bits=29952 width=14
+PASS literal all marked histograms N=6 M=2 count=12 internal_bits=20928 width=14
+PASS literal all marked histograms N=11 M=2 count=22 internal_bits=24576 width=14
+PASS literal adversarial N=3 M=81 trials=16 internal_bits=686016 answers=1,00,00,1,00,111,111,000,11,00,11,000,00,11,111,111
+PASS literal adversarial N=4 M=16 trials=10 internal_bits=148800 answers=111,1101,0000,0000,0000,1110,000,101,000,101
+PASS literal adversarial N=5 M=10 trials=5 internal_bits=99456 answers=1101,111,11010,000,00000
+PASS literal adversarial N=6 M=11 trials=6 internal_bits=115200 answers=1111,111,1110,111110,11111,011
+PASS literal adversarial N=11 M=7 trials=7 internal_bits=85440 answers=111,10,1111,111,1111,000,111111
+PASS PosFree/TraceWords N=3 M=3 width=14 |alphabet|=57 |outputs|=22
+PASS PosFree/TraceWords N=4 M=3 width=14 |alphabet|=64 |outputs|=29
+PASS PosFree/TraceWords N=4 M=4 width=14 |alphabet|=90 |outputs|=45
+ALL STRICT-INDEX CHECKS PASSED

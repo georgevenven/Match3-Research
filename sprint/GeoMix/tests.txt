@@ -1,0 +1,69 @@
+========================================================================
+TEST 1: 2D Cap-Union Bound & Directional Coverage c(theta) < 6p
+========================================================================
+  [circle     ] max_arc/2pi=0.075 (<0.5), max_c(theta)=0.0760 (<=6p=0.48), pair_prob=0.1480 (<=4p=0.32)  PASS
+  [parabola   ] max_arc/2pi=0.453 (<0.5), max_c(theta)=0.0760 (<=6p=0.48), pair_prob=0.1323 (<=4p=0.32)  PASS
+  [disk       ] max_arc/2pi=0.236 (<0.5), max_c(theta)=0.0840 (<=6p=0.48), pair_prob=0.0723 (<=4p=0.32)  PASS
+  [concentric ] max_arc/2pi=0.150 (<0.5), max_c(theta)=0.0760 (<=6p=0.48), pair_prob=0.0740 (<=4p=0.32)  PASS
+  [heavy_line ] max_arc/2pi=0.125 (<0.5), max_c(theta)=0.0760 (<=6p=0.48), pair_prob=0.0888 (<=4p=0.32)  PASS
+  [heavy_atom ] max_arc/2pi=0.464 (<0.5), max_c(theta)=0.0760 (<=6p=0.48), pair_prob=0.0593 (<=4p=0.32)  PASS
+TEST 1 PASSED.
+
+========================================================================
+TEST 2: Universal Multi-Scale Tent Law K_k(b) & n^2*b/N vs n^2*b^2/N
+========================================================================
+  k=2: peak g_k(x*) = 0.4073 at x* = 1.256 (stationary err=2.96e-05, 1/(e*ln k) ~ 0.5307)
+  k=3: peak g_k(x*) = 0.3237 at x* = 1.904 (stationary err=1.03e-04, 1/(e*ln k) ~ 0.3349)
+  k=4: peak g_k(x*) = 0.2850 at x* = 2.337 (stationary err=1.00e-04, 1/(e*ln k) ~ 0.2654)
+  k=8: peak g_k(x*) = 0.2244 at x* = 3.315 (stationary err=8.70e-05, 1/(e*ln k) ~ 0.1769)
+  MC k=2 (N=16384, n=128): peak at b=128, emp K_k=51.02 vs theory=51.15 (rel_err=0.002)  PASS
+  MC k=3 (N=16384, n=128): peak at b=256, emp K_k=41.33 vs theory=41.37 (rel_err=0.001)  PASS
+  Dynamic-coloring savings (b=20): colliding buckets=6.04 vs affected rows=120.70 (exact 20.0x factor)  PASS
+TEST 2 PASSED.
+
+========================================================================
+TEST 3: H1=1, r=1, v in {0,1}, a=1 Dynamic-Coloring NIH & NOF Barrier
+========================================================================
+  Exact Gaussian softmax (N=200000, n=300, D=7500, r=1, a=1): 8 isolated-mixed buckets verified
+  min signal shift = 2805.0 ticks (>> 2), max adversarial tail = 0.00e+00 ticks (<< 1)  PASS
+  k=2: min NIH leaked = 0.447n (theory ~ 0.500n), adv NOF max_a |X^(a)_Sa| = 0.2465n (theory >= 0.1250n)  PASS
+  k=3: min NIH leaked = 0.580n (theory ~ 0.667n), adv NOF max_a |X^(a)_Sa| = 0.0958n (theory >= 0.0556n)  PASS
+  k=4: min NIH leaked = 0.675n (theory ~ 0.750n), adv NOF max_a |X^(a)_Sa| = 0.0460n (theory >= 0.0312n)  PASS
+TEST 3 PASSED.
+
+========================================================================
+TEST 4: Universal 2D Halfspace Separation (6 Adversarial Geometries)
+========================================================================
+  [circle     ] branch=arcCut+core   |SA|/N=0.0813, |SB|/N=0.0387, p'=0.00195 | 0 violations  PASS
+  [parabola   ] branch=coreA+core    |SA|/N=0.1625, |SB|/N=0.4525, p'=0.00250 | 0 violations  PASS
+  [disk       ] branch=coreA+core    |SA|/N=0.4637, |SB|/N=0.4725, p'=0.00250 | 0 violations  PASS
+  [concentric ] branch=coreA+core    |SA|/N=0.2500, |SB|/N=0.2487, p'=0.00250 | 0 violations  PASS
+  [heavy_line ] branch=coreA+subdiv  |SA|/N=0.3975, |SB|/N=0.1025, p'=0.00500 | 0 violations  PASS
+  [heavy_atom ] branch=coreA+core    |SA|/N=0.4738, |SB|/N=0.4750, p'=0.00250 | 0 violations  PASS
+  Both core & arcCut branches exercised: ['arcCut', 'coreA']
+TEST 4 PASSED.
+
+========================================================================
+TEST 5: Iterative Multi-Head Separation (H1=2,3) & Smashing Barriers 2, 3
+========================================================================
+  [Barrier2 + Barrier3 (H1=2)] branches=(coreA+core, arcCut+core) |SA|=52, |SB|=85, p1=0.00250, p2=0.000354 | 0 violations on BOTH heads  PASS
+  [H1=3 independent heads] branches=['coreA+core', 'arcCut+core', 'coreA+core'] |SA|=97, |SB|=148, ps=[0.0025, 0.000308, 0.000308] | 0 violations on ALL 3 heads  PASS
+TEST 5 PASSED.
+
+========================================================================
+TEST 6: T_good Pair-Density Bound, Hoeffding Symmetry & Windowed Barrier 1
+========================================================================
+  T_good (M=1024, dA=dB=0.125): |T_good|/M=0.9941 (>= 0.0078), max_joint_density=128.8 (<= 16384.0), exact SA(t)/SB(t) bijection size=23  PASS
+  Windowed Barrier 1 (log2 N=10^8, H1=100 log2 N): k_win=106302 (O(log log N)), log2(1/p_hi)=1518808 << log2(n)=50000000, outside-hash balance max_ratio=1.30  PASS
+  Worst-case correlated multi-head threshold: H1 <= (1/152.4)*log2(N) gives unconditional max(C,r) >= N^{1/16 - o(1)}  PASS
+TEST 6 PASSED.
+
+========================================================================
+TEST 7: Constant-Cut Near-Tier Cancellation Obstruction (vector_depth)
+========================================================================
+  Exact cancellation rate = 4/8 (0.500), truncated sign error rate = 4/8 (0.500)  PASS
+TEST 7 PASSED.
+
+========================================================================
+ALL 7 GEOMIX TEST SUITES PASSED WITH ZERO FAILURES.
+========================================================================

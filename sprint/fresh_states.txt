@@ -1,0 +1,5 @@
+27 exact conditional uniform laws
+distinct negative bases 422 unmarked 252 excluded 54
+all legal alternate controls 146714 extra naive marks on 90 bases
+frozen-count resamplings 5437
+PASS

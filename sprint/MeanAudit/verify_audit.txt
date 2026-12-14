@@ -1,0 +1,20 @@
+Tarry-Escott d0=6, N=12 checks: 1
+Tarry-Escott d0=7, N=14 checks: 1
+Theorem B1 exact 2-layer DISJ checks: 1344
+Theorem B2 exact 3-layer Match3 checks: 50
+Theorem B3 distinct-index Z_{2N} all-target checks: 270
+Theorem B3 exact 2-layer DFT all-target checks: 510
+Unique-DISJ s_exact=2 checks: 891
+dual vector evaluation checks: 2
+exact-vs-rounded floor separations: 3
+exponential exact YES in 1 floor cell: 1
+exponential g-scaling checks: 3
+incommensurable projection checks: 20
+layer-3 energy composition failure checks: 1
+mean_histories induction constant checks: 1
+mean_histories path-count checks: 1
+shifted multi-copy exact checks: 30
+signed_profiles dissociated-bound checks: 1
+simplex Lagrange & Chu-Vandermonde checks: 128
+thue-morse dual contraction checks: 15
+PASS

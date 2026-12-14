@@ -1,0 +1,7 @@
+[Test 1 PASS] 3n-merge tail bound & s=0: 12450 checks, max light_s2/s2 = 0.3860 <= 8.0, s=0 exact.
+[Test 2 PASS (indep)] Case1 unres=5/400 (1.25%, 1/S=1.25%), Case2 unres=90/400 (22.50%), errs=0, min_step_ratio=11.32
+[Test 2 PASS (shared)] Case1 unres=8/400 (2.00%, 1/S=1.25%), Case2 unres=57/400 (14.25%), errs=0, min_step_ratio=11.32
+[Test 3 PASS] Cube-root sharpness barrier (A_c1=1+1e-6): S=20:(H1=0.752,H2=0.066,sum=0.818), S=40:(H1=0.387,H2=0.116,sum=0.503), S=80:(H1=0.192,H2=0.217,sum=0.409), S=160:(H1=0.103,H2=0.391,sum=0.494)
+[Test 4 PASS] A=1 sqrt recovery (S=1, d/s<1e-5): unres=63/300, errs=0, max |T-P|/||d||_2=1.81; sender-w A=2 counterexample confirmed (g_light=-12.5 vs g_ref=-10.0).
+[Test 5 PASS] Self-spike w(q,q)=1e12 under shared-c (x==y): unres=4/309 (1.29%), errs=0.
+ALL TWONOISEAUDIT TESTS PASSED

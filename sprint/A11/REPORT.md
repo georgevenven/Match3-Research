@@ -1,0 +1,119 @@
+# Sprint A11: Smooth Nonlinear Mixed-Hessian Conservation, Algebraic-Code Dichotomy, `R1MT` Constant-Depth Small-Sumset Match3, and Position-Free MPC Compilation
+
+## 1. Executive Summary & Verdict
+
+We attack **unrestricted all-target Boolean Match3 mod $M = N^4$** (index reuse, exact $N$ position-free rows in [`work/PosFree.lean`](../../work/PosFree.lean), arbitrary token-local `act`/`read`, cost $W = m p H D$) via multi-round algebraic-code amplification, implicit $N \times N$ polynomial moment kernels ([`sprint/implicit.py`](../implicit.py)), negative weights, fast convolution, signed Strassen packing, and MPC compilation.
+
+- **Verdict on unrestricted all-target Match3 mod $N^4$**: We do **not** break $W = O(\sqrt{N}\log N)$ on unrestricted worst-case (Sidon-like, $|X+X| = \Theta(N^2)$) inputs, and we identify **exact actionable limitations** without sweeping impossibility claims:
+  1. **Theorem 1 (Smooth Nonlinear Mixed-Hessian Conservation — Closing A10's Smooth Nonlinear Gap)**: Every $D$-layer, $H$-head, width-$m$ $C^2$-smooth `PosFree` network—including exact normalized softmax $\exp(QK^T)$, `implicit.py` of arbitrary degree $d$, and arbitrary $C^2$ `act`/`read`—satisfies global mixed $(X, Y)$-Hessian rank $\le N m / 2$ (Layer-0 input on disjoint row sets) or $\le (2H+2)DNm + 2DHN$ (per-layer state-dependent re-injection), AND per-row internal output inclusion $\nabla_X \nabla_Y g(z_i) \in V_{i,X} \otimes V_{i,Y} + P_i$ ($\dim V_{i,X}, \dim V_{i,Y}, \dim P_i \le m$). This unconditionally lifts A10's Master Disjoint-Support Packing Lemma ($|S_i| \le 2m + m^2/R_Z$) from bilinear fragments to **all smooth nonlinear softmax/`implicit.py` networks**, blocking smooth packings of 2026 Thin-MM (`2610.06783`, `2610.15663`, `2610.17420`) and Subset-Convolution (`2610.42012`, `2612.10907`) 3SUM reductions below $m = \tilde{\Omega}(\sqrt{N}/(DH))$.
+  2. **Theorem 2 (Algebraic-Code Packing Dichotomy)**: Dividing sparse arbitrary sets into codeword combinations hits an exact three-way obstruction: (a) on disjoint $\mathbb{Z}_M$ supports, MDS/Toom–Cook/RS coding cancels the group factor $K$ identically ($m = Ks = \Omega(N/s) \ge \Omega(\sqrt{N})$, $\le m^2/K$ pairs/worker); (b) on overlapping hashed $\mathbb{Z}_D$, linear decoding of $\sum_{u+v=w} f_u *_D g_v$ enforces $m \cdot \mathbb{E}[\text{FP/target}] = \Omega(N)$; (c) random-phase/negative-weight evaluation satisfies $\mathrm{SNR} = \Theta(\sqrt{m}/s)$, forcing $m \ge s^2$. Even adding $\hat{f}(T)\hat{g}(T) \ne 0$ filtering to Carmel's base-2 active DP leaves $\max(|Q|, \|f\|_0, |\mathcal{T}_{\text{active}}|) \ge N^{1.9017} \gg N^{1.5}$.
+- **Constructive Sub-$\sqrt{N}$ Advances in `PosFree.lean`** (all verified end-to-end under both `FullHead` and `RealHead` + direct quadratic scores in [`sprint/A11/verify_a11.py`](verify_a11.py), log in [`sprint/A11/tests.txt`](tests.txt)):
+  1. **Theorem 3 (`R1MT` 1-Layer $d$-Mode Tensor Contraction + Zero-False-Positive Small-Sumset Match3 mod $N^4$)**: Polarizing `sprint/implicit.py` executes exact rank-$N$ $d$-mode tensor contraction / $d$-D NTT in **1 layer** at width $O(d N^{1/d})$, $H = 2^{d-1}+1$, $p = O(d^2 \log N)$. Combined with **Zero-False-Positive Variance-Certified Almost-Linear Hashing** ($V(b, S) = C_2[b] - 2SC_1[b] + S^2 C_0[b] = 0$) and a 1-layer ratio-decoded rank-0 anchor gather, this solves all-target Match3 mod $N^4$ (reuse & distinct, arbitrary multiplicities, zero false positives / RP) at $W = O\big((|X+X|/N + N^{1/d})\log^2 N\big)$ in **$D = O(1)$ constant depth** (and $W = O\big((|X+X|/N + \log N)\log^3 N\big)$ in $O(\log N)$ depth), strictly beating $\sqrt{N}$ whenever $|X+X| \le N^{1.5-\varepsilon}$—even when $X$ is scattered across $[0, N^4)$.
+  2. **Theorem 4 (Deterministic Position-Free MPC Compiler & $O(N^{0.3855}\log^3 N)$ Arbitrary Sparse Unweighted Triangle)**: Folding $d$ distinct ranks onto $P_0 = 2^{\lfloor\log_2 d\rfloor}$ nonempty machines with Batcher bitonic merge-sort + parallel binary search deterministically compiles any $R$-round, $m$-memory, $N$-machine MPC algorithm into `PosFree.lean` (arbitrary multiplicities, both modes) at $W = O(R(m+\log N)\log^3 N)$. Applying high/low-degree vertex splitting ($\Delta = N^{2/3 - 2/(3\omega)}$) upgrades A10 Theorem 5 from dense $n_V = N^{2/3}$ to **arbitrary sparse $N$-edge, $N$-vertex graphs** at $W = O(N^{2/3 - 2/(3\omega)}\log^3 N) = O(N^{0.3855}\log^3 N)$ ($O(N^{4/9}\log^3 N)$ even with $\omega = 3$, $O(N^{0.4292}\log^3 N)$ with exact $2 \times 2$ Strassen).
+
+---
+
+## 2. Theorem 1: Smooth Nonlinear Mixed-Hessian Conservation
+
+Consider a $D$-layer, $H$-head, width-$m$ $C^2$-smooth `PosFree` network on $N$ rows where each attention head evaluates exact normalized softmax $c_{i,h,o} = \sum_{j=1}^N p_{ij} v_{j,h,o}$ with $p_{ij} = e^{\langle q_{i,h}, k_{j,h}\rangle} / \sum_r e^{\langle q_{i,h}, k_{r,h}\rangle}$ (or any $C^2$ kernel $\phi(\langle q_{i,h}, k_{j,h}\rangle)$ such as `implicit.py`'s degree-$d$ polynomial moments $\langle q_i, k_j\rangle^d$), followed by arbitrary $C^2$ row-local `act` and `read`. Let $(X, Y) \in \mathbb{R}^{n_X} \times \mathbb{R}^{n_Y}$ enter on disjoint row sets $I_A, I_B \subseteq [N]$ ($I_A \cap I_B = \emptyset$).
+
+### Theorem 1A (Global Mixed-Hessian Rank Bound)
+At every smooth point $(X_0, Y_0)$ and for every scalar linear combination $F(X, Y) = \sum_{i=1}^N \sum_{o=1}^m \alpha_{i,o} X^{(D)}_{i,o}(X, Y)$:
+1. *(Layer-0 inputs only)*: $\operatorname{rank}\!\big(\nabla_X \nabla_Y F(X_0, Y_0)\big) \le \min(|I_A|, |I_B|)\cdot m \le \frac{N m}{2}$, independent of $D, H$ and any smooth kernel degree $d$.
+2. *(Per-layer state-dependent re-injection $Z^{(\ell)}_i = \mathrm{inj}_{\ell,i}(X, Z^{(\ell-1)}_i)$ for $i \in I_A$ and $\mathrm{inj}_{\ell,i}(Y, Z^{(\ell-1)}_i)$ for $i \in I_B$)*:
+   $$\operatorname{rank}\!\big(\nabla_X \nabla_Y F(X_0, Y_0)\big) \le (2 H + 2) D N m + 2 D H N = O(D H N m).$$
+
+*Proof.*
+- **(1)**: All $X$-dependence enters solely through the $|I_A| m$ real coordinates $\{X^{(0)}_{i,a} : i \in I_A, a \in [m]\}$. By the chain rule, every column of $\nabla_X \nabla_Y F(X_0, Y_0)$ lies in $\operatorname{span}\{\nabla_X X^{(0)}_{i,a}(X_0) : i \in I_A, a \in [m]\}$ of dimension $\le |I_A| m$; symmetrically, row space has dimension $\le |I_B| m$.
+- **(2)**: Define $U^{(\ell)}_i := \operatorname{span}\{\nabla_X Z^{(\ell)}_{i,a}(X_0, Y_0) : a \in [m]\}$ ($\dim \le m$) and $W^{(\ell)}_i := \operatorname{span}\{\nabla_Y Z^{(\ell)}_{i,a}(X_0, Y_0) : a \in [m]\}$ ($\dim \le m$). Let $\mathcal{M}_\ell := \operatorname{span}\{\nabla_X \nabla_Y Z^{(\ell)}_{i,a}(X_0, Y_0) : i \in [N], a \in [m]\}$ and suppose by induction $\operatorname{rank}(M) \le R_\ell$ for every $M \in \mathcal{M}_\ell$ (with $R_0 = 0$). In layer $\ell+1$, for each head $h$, writing $s_{ij} = \langle q_i, k_j \rangle$, $\bar{s}^X_i = \sum_r p_{ir} \nabla_X s_{ir}$, $\bar{s}^Y_i = \sum_r p_{ir} \nabla_Y s_{ir}$, differentiating $c_{i,h,o} = \sum_j p_{ij} v_{j,h,o}$ yields:
+  $$\nabla_X \nabla_Y c_{i,h,o} = \sum_j p_{ij} \nabla_X \nabla_Y v_{j,h,o} + \sum_j (\nabla_X p_{ij} \otimes \nabla_Y v_{j,h,o} + \nabla_X v_{j,h,o} \otimes \nabla_Y p_{ij}) + \sum_j (\nabla_X \nabla_Y p_{ij}) v_{j,h,o}.$$
+  Expanding $\nabla_X p_{ij} = p_{ij}(\nabla_X s_{ij} - \bar{s}^X_i)$ and $\nabla_X \nabla_Y p_{ij} = p_{ij}[(\nabla_X s_{ij} - \bar{s}^X_i)\otimes(\nabla_Y s_{ij} - \bar{s}^Y_i) + \nabla_X\nabla_Y s_{ij} - \sum_r p_{ir}\nabla_X\nabla_Y s_{ir} - \sum_r p_{ir}(\nabla_X s_{ir}-\bar{s}^X_i)\otimes(\nabla_Y s_{ir}-\bar{s}^Y_i)]$, every term in $\sum_{i,o} \alpha_{i,o} \nabla_X \nabla_Y c_{i,h,o}$ falls into one of three classes:
+  - *Propagated Hessians* ($\nabla_X\nabla_Y q_{i,a}, \nabla_X\nabla_Y k_{j,a}, \nabla_X\nabla_Y v_{j,o}$): linear combination of matrices in $\mathcal{M}_\ell$ (rank $\le R_\ell$).
+  - *Row-$i$ anchored terms* (factoring through $\nabla_X q_{i,a}, \nabla_Y q_{i,a}, \bar{s}^X_i, \bar{s}^Y_i$): left space inside $U^{(\ell)}_i + \operatorname{span}(\bar{s}^X_i)$ or right space inside $W^{(\ell)}_i + \operatorname{span}(\bar{s}^Y_i)$, adding rank $\le 2m + 2$ per $(i, h)$.
+  - *Row-$j$ key/value cross-terms* ($\nabla_X k_{j,a} \otimes \nabla_Y k_{j,b}$, $\nabla_X k_{j,a} \otimes \nabla_Y v_{j,o}$, $\nabla_X v_{j,o} \otimes \nabla_Y k_{j,b}$): EVERY such term at row $j$ lies inside $U^{(\ell)}_j \otimes W^{(\ell)}_j$ (shared across all $H$ heads!), adding rank $\le m$ per row $j$.
+  Finally, `act` and state-dependent injection add $\sum_{a,b} \frac{\partial^2 \mathrm{act}}{\partial z_a \partial z_b} \nabla_X z_a \otimes \nabla_Y z_b$ (rank $\le m$ per row). Summing over $D$ layers gives $\operatorname{rank}(\nabla_X \nabla_Y F) \le (2H+2)DNm + 2DHN$. $\square$
+
+### Theorem 1B (Per-Row Smooth Output Capacity & Full Smooth Closure of 2026 3SUM Reductions)
+Suppose row $i$ holds final state $z_i(X, Y) \in \mathbb{R}^m$ and computes (even internally inside `read` before taking an OR) a set $S_i$ of bilinear forms $B_t(X, Y) = g_t(z_i(X, Y))$ via $C^2$ functions $g_t : \mathbb{R}^m \to \mathbb{R}$ (or formal rational maps over any field $\mathbb{F}$ via mixed Hasse partials $D^{(1,1)}_{X_u, Y_v}$). Then at any smooth point $(X_0, Y_0)$,
+$$M_t = \nabla_X \nabla_Y B_t(X_0, Y_0) = \sum_{a=1}^m \frac{\partial g_t}{\partial z_{i,a}} \nabla_X \nabla_Y z_{i,a} + \sum_{a,b=1}^m \frac{\partial^2 g_t}{\partial z_{i,a} \partial z_{i,b}} (\nabla_X z_{i,a}) \otimes (\nabla_Y z_{i,b}) \;\in\; V_{i,X} \otimes V_{i,Y} + P_i,$$
+with $\dim V_{i,X}, \dim V_{i,Y}, \dim P_i \le m$. By A10's Master 6-Line Disjoint-Support Packing Lemma (Lemma 3A), for any family $\{M_t : t \in S_i\}$ of pairwise disjoint-support $0/1$ partial permutation matrices of rank $R_Z$, $|S_i| \le 2m + m^2 / R_Z$. Combining Theorems 1A & 1B with A10 Theorems 2A, 2B, and 3B yields **$m = \tilde{\Omega}(\sqrt{N}/(DH))$** for every $D$-layer smooth nonlinear `PosFree` / `implicit.py` network computing the bilinear outputs of Alman–VW (`2610.06783`), Karingula–Lovett (`2610.15663`), Majdoddin (`2610.17420`), Chan–Itakura–Ma–Yu (`2610.42012`), or Carmel (`2612.10907`). $\square$
+
+*Adversarial Controls (verified in `verify_a11.py` Test 1)*:
+1. **Control 1a (Diagonal row mixing)**: If row $i$ reads *both* $X_i$ and $Y_i$ inside nonlinear `embed`, $z_i = \langle X_i, Y_i \rangle$ achieves Hessian rank $N D > N m$ at $m = 1$; thus restricting to an off-diagonal matching on disjoint row sets $I_A \cap I_B = \emptyset$ is essential.
+2. **Control 1b (Discontinuous bit-packing)**: Packing $k$ discrete $b$-bit integers into $1$ scalar of $p = kb$ bits escapes $C^2$ Jacobian bounds by at most factor $p$ (already charged in $W = m p H D$).
+3. **Scope boundary**: Theorem 1 rules out smooth computation of the *bilinear* outputs $B_t(X, Y)$ (and any smooth surrogate $\psi(B_t)$ with $\psi'(0) \ne 0$), but does **not** rule out a genuinely non-smooth discrete or purely Boolean non-bilinear solver.
+
+---
+
+## 3. Theorem 2: Algebraic-Code Packing Dichotomy for Sparse Sets
+
+Let $X \subset \mathbb{Z}_{N^4}$ be an arbitrary (worst-case Sidon-like, $|X+X| = \Theta(N^2)$) set partitioned into $G = N/s$ blocks $A_0, \dots, A_{G-1}$ of size $s$.
+
+1. **Disjoint-Support Exact Domain ($\mathbb{Z}_M$)**: Grouping $K$ blocks into super-blocks and applying any linear MDS / Toom–Cook / Reed–Solomon code of length $L \ge 2K - 1$ reduces leaf evaluations to $E = (G/K)^2 (2K - 1) = \Theta(G^2/K)$. Because distinct blocks have pairwise disjoint supports in $\mathbb{Z}_M$, every nonzero codeword combination $\sum_{u=0}^{K-1} \alpha_u \mathbf{1}_{A_u}$ has support size $m = K s$. Setting $E = N$ forces $K = \Theta(N/s^2)$, whence $m = K s = \Theta(N/s) \ge \Omega(\sqrt{N})$ (the coding factor $K$ cancels identically, and each worker resolves only $O(m^2/K) \le O(m^2)$ pairs).
+2. **Overlapping Hashed Domain ($\mathbb{Z}_D$)**: Hashing into a shared domain $[D]$ keeps codeword width at $m = O(D)$, independent of $K$. However, reducing $K^2$ block-pairs to $2K - 1$ evaluations via Toom–Cook/FFT necessarily decodes the convolution sum $H_w = \sum_{u+v=w} (f_u *_D g_v)$, multiplying false positives per target from $s^2/D$ to $K s^2 / D$. Setting $E = N \implies K s^2 = \Theta(N)$ yields the exact **Width $\times$ False-Positive Conservation Law**:
+   $$m \cdot \mathbb{E}[\text{FP/target}] = D \cdot \frac{K s^2}{D} = \Theta(N) \implies \max\!\big(m,\; \mathbb{E}[\text{FP/target}]\big) = \Omega(\sqrt{N}).$$
+3. **Negative-Weight / Random-Phase Evaluation**: Evaluating $\mathrm{Re}\sum_{r=1}^m e^{i\theta_r c} P_u(\theta_r) P_v(\theta_r)$ at $m$ independent random phases $\theta_r \sim \mathrm{Unif}[0, 2\pi)$ on a Sidon $s$-block pair ($1$ true match, $s^2 - 1$ nonzero sums) has signal $m$ and noise variance $\frac{1}{2}(s^2 - 1) m$, giving $\mathrm{SNR} = \sqrt{2m}/s$ and forcing $m = \Omega(s^2)$ (at most $O(m)$ pairs per block-pair).
+4. **Carmel Base-2 Active-Support Check**: Even filtering intermediate subset-convolution levels $T$ ($|T| = \theta U$) by $\hat{f}(T)\hat{g}(T) \ne 0$ AND $\exists Z \in Q : T \subseteq Z$ leaves $\min_{\rho, z, p} \max(|Q|, \|f\|_0, |\mathcal{T}_{\text{active}}|) \ge N^{1.9017} \gg N^{1.5}$ (`verify_a11.py` Test 2). $\square$
+
+---
+
+## 4. Theorem 3: `R1MT` Tensor Contraction & Zero-False-Positive Small-Sumset Match3 mod $N^4$
+
+### Lemma 3A (1-Layer $d$-Mode Rank-1 Monomial-Tensor Contraction `R1MT`)
+For $N = n_0^d$ indexed by $j = (j_1, \dots, j_d) \in [n_0]^d$, polarizing $2^{d-1}$ calls to `sprint/implicit.py` (`head` at degree $d$, width $m = d n_0 + w$, $H = 2^{d-1} + 1$, $p = O(d^2 \log(N U))$) via the exact multilinear identity
+$$2^d d! \prod_{t=1}^d a_t = \sum_{\sigma \in \{1\} \times \{-1,+1\}^{d-1}} \left(\prod_{t=1}^d \sigma_t\right) \left(\sum_{t=1}^d \sigma_t a_t\right)^d$$
+computes $y_i = \sum_{j \in [n_0]^d} (\prod_{t=1}^d q_i^{(t)}[j_t]) v_j \in \mathbb{Z}^w$ for all $N$ rows in **1 single layer** of `PosFree.lean` (both `FullHead` and `RealHead`), realizing exact rank-$N$ $d$-dimensional NTT/DFT at cost $W = O(2^d d^3 N^{1/d} \log N)$ (verified directly via `implicit.head` on $N = 8, 27$ and 3D NTT mod $7$ in `verify_a11.py` Test 3a). $\square$
+
+### Theorem 3B (Zero-False-Positive Variance-Certified Small-Sumset Match3 mod $N^4$)
+For every multiset $x : \mathrm{Fin}\, N \to [0, N^4 - 1]$ with sumset size $K_{\text{sum}} := |X + X|$ (arbitrary multiplicities, exact $N$ position-free rows, reuse & strict distinct indices, both `FullHead` and `RealHead`):
+1. **Constant-Depth `R1MT` ($d \ge 3$ fixed)**: Solves all-target Match3 mod $N^4$ with **zero false positives (RP)** and false-negative probability $\le N^{-10}$ at depth $D = O(1)$, $H = O(\log N)$ (or $D = O(\log N), H = O(1)$), width $m = O(K_{\text{sum}}/N + N^{1/d})$, $p = O(\log N)$, total cost $W = O\big((K_{\text{sum}}/N + N^{1/d})\log^2 N\big)$.
+2. **Log-Depth Cooley–Tukey FFT**: Achieves $D = O(\log N)$, $H = O(1)$, $m = O(K_{\text{sum}}/N + \log N)$, $p = O(\log N)$, total cost $W = O\big((K_{\text{sum}}/N + \log N)\log^3 N\big)$, strictly beating $\sqrt{N}$ for every $K_{\text{sum}} \le N^{1.5-\varepsilon}$ (down to $O(\log^3 N)$ when $|X+X| = O(N)$, even when $X$ is scattered across $[0, N^4)$).
+
+*Proof.* Compute distinct ranks $r_i \in [d_{\text{dist}}]$ and multiplicities $s_i$ (in $O(1)$ depth via radix-$N^{1/d}$ trie as in `sliding.py`, or $O(\log N)$ binary trie). Fix prime $P_{\text{big}} \in [3M, 6M]$, table size $P = O(K_{\text{sum}})$ factored as $P = n_0^d \cdot B$ ($B = \lceil P / d_{\text{dist}} \rceil = O(K_{\text{sum}}/d_{\text{dist}})$), and $T = O(\log N)$ independent uniform multipliers $a \in \mathbb{F}_{P_{\text{big}}}^*$. Set $h(u) = \lfloor ((a u \bmod P_{\text{big}}) P)/P_{\text{big}}\rfloor \in [0, P)$.
+- **1-Layer Ratio-Decoded Anchor Binning**: Broadcast rank-0's value $x_0$ and multiplicity $s_0$. Using equality key $\text{owner}(u) = \lfloor h(u)/B\rfloor$ with reference set `ref = {rank == 0}` sending `{0: 1}` and non-anchor rows sending `{1+4\cdot\text{slot}: 1, x, \lfloor x^2/M\rfloor, x^2 \bmod M}`, every owner bucket $r$ has guaranteed nonempty denominator $Z_r = \mathrm{pop}(r) + s_0 \le N$. Recovering exact $Z_r = \mathrm{round}(s_0 / \mathrm{mean}_0)$ from channel 0 unscales exact integer bin sums $A_0[b], A_1[b], A_2[b] = \sum_{h(x)=b} (1, x, x^2)$ in 1 layer with zero unknown populations.
+- **Exact Distributed Convolution**: Compute $C_0 = A_0 *_P A_0$, $C_1 = 2(A_1 *_P A_0)$, and $C_2 = 2(A_2 *_P A_0) + 2(A_1 *_P A_1)$ over $\mathbb{F}_Q$ ($Q > 4 N^{10}$, $O(\log N)$ bits) via 2 layers of `R1MT` (or $O(\log N)$ Cooley–Tukey layers).
+- **Zero-False-Positive Variance Certificate**: If $x + y + z = w M$ ($w \in \{0, 1, 2\}$), then $(h(x)+h(y)) \equiv h(wM) - h(z) + \delta \pmod P$ for an exact carry $\delta \in \{0, 1, 2\}$. Querying the 9 candidate bins $b_q = (h(wM) - h(z) + \delta) \bmod P$ (9 equality heads, `fetch` needs no population counts), target $z$ evaluates the exact nonnegative integer variance around $S = wM - z$:
+  $$V(b_q, S) := C_2[b_q] - 2 S C_1[b_q] + S^2 C_0[b_q] = \sum_{h(x)+h(y) \equiv b_q} (x + y - S)^2 \ge 0.$$
+  Clearly $C_0[b_q] > 0 \wedge V(b_q, S) = 0 \iff$ bin $b_q$ is nonempty AND **every** pair $(x, y)$ in bin $b_q$ satisfies $x + y = S$ exactly! Thus false-positive probability is **identically $0$** on every input and every coin (even if $P \ll |X+X|$, verified in Control 3a: $0/500$ FPs at $P=13$). When $P \ge 24 |X+X|$, any true sum $S^*$ avoids colliding with all $|X+X|-1$ other distinct sums $s' \in X+X$ with probability $\ge 1 - \frac{6|X+X|}{P} \ge \frac{3}{4}$, so $T = O(\log N)$ trials certify all YES targets whp. For strict distinct-index Match3, subtracting the 3 diagonal counts $2 m_{S-z} + m_{S/2} - 2\mathbf{1}[3z = wM]$ (2 equality lookups) from $C_0[b_q]$ is exact. $\square$
+
+---
+
+## 5. Theorem 4: Deterministic Position-Free MPC Compiler & Arbitrary Sparse Triangle
+
+### Theorem 4A (Deterministic Position-Free Sublinear-Memory MPC Simulation)
+Every $R$-round deterministic (or public-coin randomized) $d$-machine MPC algorithm with local memory $m$ words/machine compiles deterministically into `PosFree.lean` (exact $N$ rows, arbitrary multiplicities, both `FullHead` and `RealHead`) with $D = O(R \log^2 N)$, $H = O(1)$, width $O(m + \log N)$, $p = O(\log N)$, and cost $W = O(R (m + \log N) \log^3 N)$.
+
+*Proof.* After $O(\log N)$-layer binary-trie distinct ranking, fold $d$ distinct ranks onto $P_0 = 2^{\lfloor \log_2 d \rfloor} \in (d/2, d]$ active nonempty logical machines ($u$ absorbs $u + P_0$, holding $\le 2m$ packets `(dest, payload)` padded with sentinel `dest = d`). Batcher's bitonic merge-sort runs in $\frac{1}{2}\log_2 P_0(\log_2 P_0+1) = O(\log^2 d)$ layers ($H = 2$ heads: fetch buddy $u \oplus 2^t$ and copy self; all copies of rank $u$ carry identical packets so `fetch` needs zero multiplicity counts). Every destination $r$'s $\le m$ packets then lie across at most 2 adjacent sorted machines $u_1(r), u_1(r)+1$, located by $\log_2 P_0$ layers of parallel binary search on `max_dest[u]` and fetched in 1 layer ($H = 2$). Verified end-to-end on skewed non-$2^k$ multisets ($d = 5, 7, 11$) in `verify_a11.py` Test 4a. $\square$
+
+### Corollary 4B (Arbitrary Sparse Unweighted Triangle at $W = O(N^{0.3855}\log^3 N)$)
+On any sparse graph $G = (V, E)$ with $|E| = N$ edges and arbitrary $|V| \le 2N$, split vertices at threshold $\Delta = N^{\frac{2}{3} - \frac{2}{3\omega}}$.
+- **Low-degree pass**: Each edge $(u, v)$ incident to a vertex $a$ with $\deg(a) < \Delta$ emits $\le \Delta$ membership queries $(b, w)$ ($w \in N(a)$), resolved in $O(1)$ MPC rounds at memory $m = O(\Delta)$ via Theorem 4A.
+- **High-degree pass**: $V_{\text{high}} = \{v : \deg(v) \ge \Delta\}$ satisfies $|V_{\text{high}}| \le 2N/\Delta$. Packing $A_{\text{high}}^2$ via A10 Theorem 5 uses interface width $m_{\text{high}} = O(|V_{\text{high}}|^2 / N^{2/\omega}) = O(N^{2 - 2/\omega}/\Delta^2)$.
+Balancing $\Delta = N^{2-2/\omega}/\Delta^2$ yields $\Delta = N^{\frac{2}{3} - \frac{2}{3\omega}}$ and total `PosFree.cost`:
+$$W = O\!\left(N^{\frac{2}{3} - \frac{2}{3\omega}} \log^3 N\right) = O(N^{0.3855}\log^3 N) \ll N^{0.5}$$
+($O(N^{4/9}\log^3 N) = O(N^{0.4444}\log^3 N)$ even with $\omega = 3$; $O(N^{0.4292}\log^3 N)$ with exact $2 \times 2$ Strassen $\omega = \log_2 7$). $\square$
+
+---
+
+## 6. Exact Actionable Frontier & Independent Primary Literature
+
+Combining `one_hit.md`, `sparse_layers.md`, C10, B9, A10, and A11 Theorems 1–4 isolates the **exact remaining open corridor** for unrestricted Boolean Match3 mod $N^4$ below $N^{0.5}$:
+- It must operate on **Sidon-like / high-expansion sets** ($|X+X| = \Theta(N^2)$; else Theorem 3B already beats $\sqrt{N}$), with **depth $D \ge 2$, dense non-sparse later layers, $\ge 2$ learned states per predicate, and large logits $\Lambda = \Omega(\log N)$**;
+- By Theorem 1, it **cannot** smoothly compute (even internally inside `act`/`read`) the bilinear outputs of any 2026 Thin-MM or Subset-Convolution 3SUM reduction—it must exploit either **genuinely non-smooth discrete/combinatorial state updates** or **non-bilinear Boolean aggregation** directly;
+- By Theorem 4A, any $O(\operatorname{polylog} N)$-round, $S = N^{0.5-\varepsilon}$-memory MPC algorithm for 3SUM immediately solves Match3 in `PosFree.lean` at $W = \tilde{O}(N^{0.5-\varepsilon})$ (and conversely an unconditional $\Omega(\sqrt{N})$ lower bound at $D = \operatorname{polylog} N$ would settle sublinear-memory MPC for 3SUM).
+
+**Primary Literature Verified Independently**:
+- **2026 Subquadratic 3SUM**: Alman & Vassilevska Williams (`arXiv:2610.06783`, selected-entry thin MM via Schönhage's identity, $O(n^{1.9992})$); Karingula & Lovett (`arXiv:2610.15663`); Chan, Itakura, Ma & Yu (`arXiv:2610.42012`, subset convolution); Carmel (`arXiv:2612.10907`, $O(n^{1.921})$).
+- **3SUM Indexing & Preprocessed 3SUM**: Goldstein, Kopelowitz, Lewenstein & Porat (2017); Kopelowitz & Porat (2019); Golovnev, Guo, Horel, Park & Vaikuntanathan (STOC 2020, $S^3 T = \tilde{O}(N^6)$ via Fiat–Naor); Kasliwal, Polak & Sharma (SOSA/TheoretiCS 2025, $\tilde{O}(N^{1.5})$ query in preprocessed universes).
+- **Decision Trees & Sparse Triangle**: Grønlund & Pettie (FOCS 2014); Chan (STOC 2018); Kane, Lovett & Moran (STOC 2018, $O(N\log^2 N)$ linear decision tree); Alon, Yuster & Zwick (Algorithmica 1997, high/low-degree sparse triangle); Pătraşcu (STOC 2010, 3SUM-to-Triangle).
+- **Transformers & Parallel Models**: Sanford, Hsu & Telgarsky (NeurIPS 2023, Match3; ICML 2024, MPC equivalence); Batcher (AFIPS 1968, bitonic sorting).
+
+---
+
+## 7. Verification Transcript Summary
+
+Executed `python3 -B sprint/A11/verify_a11.py` (saved to [`sprint/A11/tests.txt`](tests.txt)):
+- **PASS 1**: Smooth nonlinear mixed-Hessian rank $\le 6$ (Layer-0), $\le 12$ (per-layer re-injection), nonlinear `read(z_0)` Hessian strictly in $V_X \otimes V_Y + P$ (`rk=6->6`), Controls 1a (diagonal mixing `rk=16>4`) & 1b (bit-packing) verified.
+- **PASS 2**: Toom–Cook cancellation exact; overlapping `Width*FP/N` ratios `[1.004, 0.999, 1.004]`; random-phase SNR matches $\sqrt{2m}/s$; Carmel active-filter min exponent $= 1.9017 > 1.5$.
+- **PASS 3**: Direct `sprint/implicit.py` 3-mode `R1MT` ($N=8, 27$) & 1-layer 3D NTT ($N=27, q=7$) exact across 2,524 coordinates (2,510 real-endpoint enclosure checks); Zero-FP Variance-Certified Match3 exact on scattered GAP/dup/AP ($N=49$, $|X+X|=97$, width $B=5 < \sqrt{49}=7$); Control 3a forced-undersized $P=13$ produced $0/500$ false positives.
+- **PASS 4**: Deterministic `PosFree` MPC router exact on skewed non-$2^k$ multisets ($d=5,7,11$); high/low-degree sparse triangle exact on 15 graphs (exponents: $\omega=3 \to 0.4444$, Strassen $\to 0.4292$, FMM $\to 0.3855$); total `sliding.Layer` telemetry: 3,034 head batches, 59,791 direct score entries, 199,221 verified channels.

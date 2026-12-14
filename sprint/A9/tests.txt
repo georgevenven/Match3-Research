@@ -1,0 +1,45 @@
+=== SECTION 1: Adversarial Counterexamples Against sprint/A8/verify_a8.py ===
+  [CE-1a CONFIRMED] Layer-3 Hankel det(H_2)=0 mod Q=2097169 at N=23, M=279841: arr=[1000,2183,568]+[M-1]*20 crashes verify_a8.run_4layer_deterministic_match3!
+  [CE-1b CONFIRMED] Layer-2 Global Prony det(H_2)=0 mod Q=1048589 at N=21: 3 heavy singletons (10000,9465,10379) crash verify_a8.py in Layer 2!
+  [CE-1c CONFIRMED] Layer-4 outputGrid R (RealHead.head) empty-sender-set leakage: unmatched query=10 attends with weight ~1 to nearest key=11 -> FALSE POSITIVE!
+  [CE-1d CONFIRMED] Layer-4 unknown denominator Z=3 corrupts F_Q Lagrange decoding: PA=[2504, 7505], PB=[7504, 2502], rounded(mu)(5)=6673 != 1 (and cannot invert mod Q without Z).
+  [CE-1e CONFIRMED] A8 L410 claim 'sum <= N < Q' is false: even a single leaf triple contributes 3*n_0=30 > N=25 (and up to 27*jpw*N = Theta(N log^2 N) hits).
+  [CE-1f CONFIRMED] Binary-trie spine adversary (N=224, L=32, sqrt(N)=14): |L_dist|=120 (>8.6*sqrt(N)), jobs/worker=33 = Theta(L^2), forcing H=Theta(log^2 N), m=Theta(sqrt(N) log^2 N), mpHD=Theta(sqrt(N) log^5 N)!
+[PASS 1] All 6 adversarial counterexamples against sprint/A8/verify_a8.py verified.
+
+=== SECTION 2: Fixed & Upgraded 4-Layer Deterministic PosFree Model (O(sqrt(N) log N)) ===
+  [PASS] CE-1a Hankel det(H2)=0  : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=660, K=2, max_t=1<=7)
+  [PASS] CE-1b 3 heavy mults     : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=660, K=3, max_t=0<=7)
+  [PASS] reuse-vs-distinct split : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=660, K=6, max_t=2<=7)
+  [PASS] d=1 all-zero N=12       : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=588, K=1, max_t=1<=7)
+  [PASS] d=1 all-zero N=2        : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=444, K=1, max_t=1<=7)
+  [PASS] d=1 all-one N=12        : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=588, K=1, max_t=0<=7)
+  [PASS] d=2 extreme skew YES    : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=660, K=2, max_t=1<=7)
+  [PASS] d=2 extreme skew NO     : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=660, K=2, max_t=0<=7)
+  [PASS] clustered+wide-gap N=25 : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=732, K=6, max_t=3<=7)
+  [PASS] random distinct N=24    : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=660, K=8, max_t=1<=7)
+  [PASS] multi-spine N=28        : EXACT in fixed & outputGrid, reuse & distinct (D=4, H=73, m=732, K=8, max_t=1<=7)
+  [PASS] 15 randomized fuzz trials (60 exact PosFree runs across fixed/outputGrid & reuse/distinct).
+[PASS 2] Fixed & Upgraded 4-layer deterministic PosFree model verified in BOTH modes.
+
+=== SECTION 3: Genuine 3-Layer Randomized PosFree Model (Arbitrary Multiplicities) ===
+  [PASS] planted+mults N=16      : EXACT in 3 layers (fixed & outputGrid, reuse & distinct; D=3)
+  [PASS] reuse-vs-distinct N=14  : EXACT in 3 layers (fixed & outputGrid, reuse & distinct; D=3)
+  [PASS] d=1 all-zero N=8        : EXACT in 3 layers (fixed & outputGrid, reuse & distinct; D=3)
+  [PASS] d=1 all-one N=8         : EXACT in 3 layers (fixed & outputGrid, reuse & distinct; D=3)
+  [PASS] d=2 skew YES N=12       : EXACT in 3 layers (fixed & outputGrid, reuse & distinct; D=3)
+  [PASS] pure NO mults N=16      : EXACT in 3 layers (fixed & outputGrid, reuse & distinct; D=3)
+  [PASS] CE-1a Hankel N=23       : EXACT in 3 layers (fixed & outputGrid, reuse & distinct; D=3)
+  [PASS] Overfull-scale Hankel certification rejected q=1 overfull bucket with ZERO false positives!
+[PASS 3] Genuine 3-layer randomized PosFree model verified in BOTH modes.
+
+=== SECTION 4: Deterministic 3-Layer Obstruction Checks ===
+  [PASS 4a] Non-uniform Layer-1 softmax kernel witness (U=64, D=12): max residual=3.45e-15, equal-mass X^+/X^- share 100% identical Layer-1 output at x_0 while heavy-hitter gap = 0.580 (Garnaev-Gluskin scaling).
+  [PASS 4b] Asymptotic PosFree.cost = m*p*H*D comparison at M = N^4:
+    - work/FiveMatrix.lean (det, D=5): H=28=O(1),     m=O(sqrt(N)),         mpHD=O(sqrt(N) log N)
+    - sprint/A8 binary     (det, D=4): H=O(log^2 N),  m=O(sqrt(N) log^2 N), mpHD=O(sqrt(N) log^5 N) [broken in A8]
+    - sprint/A9 radix-A    (det, D=4): H<=73=O(1),    m=O(sqrt(N)),         mpHD=O(sqrt(N) log N)   [FIXED & PROVED]
+    - sprint/A9 BDP-hash   (rnd, D=3): H=O(log^3 N),  m=O(sqrt(N) log^3 N), mpHD=O(sqrt(N) log^7 N) [arbitrary mults]
+[PASS 4] All obstruction & cost comparisons verified.
+
+ALL SPRINT A9 AUDIT, FALSIFICATION, 4-LAYER DET & 3-LAYER RAND POSFREE CHECKS PASSED.

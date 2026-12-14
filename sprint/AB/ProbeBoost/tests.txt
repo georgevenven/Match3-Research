@@ -1,0 +1,63 @@
+
+S1  Theorem PB1: fresh codes, input-dependent probe sets, literal FullHead/RealHead
+  config N=12 M=N^4 rho=8 m=1161 (theory) m2=146 grids g in {48, 21}
+    inputs x modes certified 32 / 32, runs 128, errors 0  (9.0s)
+  PASS  N=12: per-input certificates (A),(B),(C) hold on every input at the Theorem PB1 length m=1161
+  config N=16 M=N^4 rho=10 m=1543 (theory) m2=155 grids g in {48, 23}
+    inputs x modes certified 32 / 32, runs 128, errors 0  (19.2s)
+  PASS  N=16: per-input certificates (A),(B),(C) hold on every input at the Theorem PB1 length m=1543
+  config N=12 M=N^4 rho=8 m=436 (lean) m2=146 grids g in {48, 21}
+    inputs x modes certified 8 / 8, runs 32, errors 0  (2.3s)
+  PASS  all 288 runs (3968 physical rows): presence decoding and candidate bits exact
+  PASS  copy head returns the row value and its whole input-dependent probe list exactly
+  PASS  no rounding ties (every RealHead floor certified)
+    margins: present uhat/theta >= 2.000, absent |uhat|/theta <= 1.08e-04, copy error <= 7.59e-02, YES candidate rows 92
+  PASS  decode margins strictly on the correct side of the threshold
+    lean length (m = 6 rho ln(3N^2/eta)): certificate failures in 0 runs, errors there 0
+
+S1b Two chained passes: pass-2 probe sets computed from pass-1 DECODED outputs, fresh codes per pass
+    16 two-pass runs, pass-1 filter kept 646 / 1568 candidates, YES candidate rows 42
+  PASS  adaptive two-pass pipeline exact (certificates in both passes, FullHead g=48 and RealHead minimal grid)
+
+S2  Fixed code vs probe sets chosen after the code (deterministic-model obstruction)
+    N=32 rho=16 m=2823: max <w_P,k_x> over independent inputs = 0.240
+  PASS  fixed code satisfies condition (B) on 6/6 inputs drawn independently of it
+    greedy adversary (pool 20000, 300 candidates): <w_P, k_x> = 1.0305 exactly; needed <= 1/2
+  PASS  a probe set chosen after the code violates condition (B) at the same m
+    same (P, x) with fresh codes: violation in 0 / 300 draws (Hoeffding bound e^{-m/16rho} = 1.6e-05)
+  PASS  fresh codes: condition (B) never violated for the adversarial pattern
+    input: row a, 15 probe-generating rows, key x with multiplicity 16; certificate (B): False
+    FullHead g=48 with the fixed code: 15 absent candidates decoded present (e.g. [96336, 174888]); true bit of a: False
+  PASS  fixed code: literal FullHead run decodes an absent candidate as present, so row a outputs a false YES
+  PASS  fresh codes drawn after this input: 4/4 exact decodes with all certificates
+
+S3  SPM interpreter: hash-partition pipeline for all-target reuse Match3 mod N^4
+  PASS  SPM pipeline equals brute force on 42 inputs (257 YES rows; families {'random': 7, 'planted': 7, 'heavy-dup': 7, 'reuse': 7, 'progression': 7, 'dense-planted': 7})
+
+S4  3SUM (values |v| <= n^3) -> all-target reuse Match3 mod N^4, N = 3n
+  PASS  tag lemma: every zero-sum triple mod N^4 (reuse allowed) uses one A, one B, one C row
+  PASS  3SUM decided through the SPM solver on 56 instances (38 YES), all-target bits exact
+
+S5  Work accounting
+    (a) S3 pipeline on random inputs:   N   max-read  max-logic  total-work  work/N^2
+            64        81        512       23764     5.802
+           128       121       1152       90017     5.494
+           256       154       2132      328326     5.010
+           512       238       4718     1356120     5.173
+          1024       329       8387     5260505     5.017
+          2048       380      11888    15663375     3.734
+        log-log slopes: read 0.460, logic 0.926, total work 1.899
+  PASS  read width ~ N^0.5, per-row logic ~ N = read^2, simulation work ~ N^2 (sharp point of Thm PB3)
+    (b) target-centric dyadic refinement (occupancy probes only):  N   probes/target  /N
+           256          14031   54.8
+           512          30765   60.1
+          1024          62315   60.9
+          2048         123354   60.2
+          4096         246603   60.2
+  PASS  light-logic refinement costs Theta(N) occupancy probes per target (ratio spread 1.11)
+
+ALL CHECKS PASS  (0 failure(s), 67s)
+
+real	1m6.669s
+user	1m6.207s
+sys	0m0.084s

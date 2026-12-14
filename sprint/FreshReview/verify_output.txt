@@ -1,0 +1,7 @@
+[1. Exact IID Coupling & Controls] PASS: exact iid verified for all 9 disjoint controls (M=4, N=5); 2 adversarial controls fail as expected
+[2. Marking Catastrophe & Refinement] PASS: naive catastrophe marks 6/6 pairs; refined marking keeps 4/4 block-0 pairs clean and unique-triple; unfreezing marked pair creates collision + extra triple
+[3. Elementary Disjoint Bound & mu1 vs mu2] PASS: max disjoint pi^2 = 0.5625 == (3/4)^2; contractions diag=0.99360<1, peel=0.80072<1; Control 3 (mu0=15, mu1=0, mu2=1) verified
+[4. Arbitrary #Hits Counterexample] PASS: q=m killed at depth 2 with mu0=0.2500; q=m-1 killed at depth 4 with mu0=0.0500 (limits #hits to q <= c0*N)
+[5. Kneser-BL Semigroup & t-Block Controls] PASS: Kneser-BL semigroup bound max ratio=1.000000 <= 1 (m<=30); Control 4 confirms kh <= c*N/t sharpness (0 alternates for depth r+1)
+[6. Randomized Solver Controls] PASS: Control 6 (prob-1 merge) err_1triple=0.0638, err_5triple=0.2778; Control 7 (H=0) worst-case err=0.0952, NO merge prob=0.00464
+ALL CHECKS PASSED.

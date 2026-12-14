@@ -1,0 +1,5 @@
+weighted_eq13: PASS (W<1 counterexample 1.0>0.2; max T/R ratio=0.05565; exact integral=0.000025 <= 25000000.00)
+factorial_induction: PASS (C3=3e+08; max unequal=0.2542; eq_closed=0.05609<=0.0625)
+one_pool_taylor_markov: PASS (exact leftover symmetry m0=3..7; exact Taylor k=1..7; Markov<=4/999; p_acc<1e-5)
+chebyshev_softmax: PASS (Cheb C_*d^2/r=[2.01, 2.0, 2.0]; softmax prod/N=[2.0, 1.1, 1.02, 1.1, 2.0]; rand counterex E[Y0]=0.33, E[ZY0]=-2.67)
+joint_tree_walk: PASS (40/40 exact + 10/10 at 20% adversarial faults, L=12, b=64, delta=1e-06, avg_bits=5268 <= 10062)

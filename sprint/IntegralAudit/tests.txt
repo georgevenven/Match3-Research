@@ -1,0 +1,35 @@
+=== 1. Schur negative-coordinate counterexample ===
+s_(2,0)(-3,-1) = 13.0 > s_(2,0)(-2,-1) = 7.0 (NOT nondecreasing without z-shift!)
+
+=== 2. Naive Route 1 & Route 2 gaps (t=2, x=y=(0, 20)) ===
+Route 1 dual-potential slack exp(a_1+b_2-x_1 y_2) = exp(200.0) ~ 7.226e+86
+Route 2 naive cycle factor exp((x2-x1)(y2-y1))    = exp(400.0) ~ 5.221e+173
+
+=== 3. Suite of exact & adversarial sequences ===
+neg_unif_t6            | trQ= 8.535e+10 <= bound= 1.260e+17 | max(R/B)=1.29e-06 | min(g*trQ)= 1.025
+neg_pos_clusters_t6    | trQ= 1.200e+03 <= bound= 1.260e+17 | max(R/B)=1.53e-13 | min(g*trQ)= 3.000
+pairs_M100_t6          | trQ= 1.200e+05 <= bound= 1.260e+27 | max(R/B)=1.52e-21 | min(g*trQ)= 3.000
+extreme_asym_t6        | trQ= 1.839e+13 <= bound= 1.260e+27 | max(R/B)=3.94e-14 | min(g*trQ)= 2.277
+unif_t2                | trQ= 4.000e+02 <= bound= 2.638e+03 | max(R/B)=1.52e-01 | min(g*trQ)= 1.000
+unif_t4                | trQ= 1.067e+07 <= bound= 2.352e+10 | max(R/B)=6.87e-04 | min(g*trQ)= 1.007
+unif_t8                | trQ= 3.252e+14 <= bound= 5.031e+23 | max(R/B)=1.44e-09 | min(g*trQ)= 1.053
+rand_0_t6              | trQ= 1.933e+01 <= bound= 1.290e+20 | max(R/B)=3.16e-18 | min(g*trQ)= 3.371
+rand_1_t4              | trQ= 2.978e+02 <= bound= 1.505e+12 | max(R/B)=1.35e-09 | min(g*trQ)= 2.262
+rand_2_t4              | trQ= 1.019e+02 <= bound= 1.505e+12 | max(R/B)=2.19e-10 | min(g*trQ)= 2.142
+rand_3_t4              | trQ= 2.314e+02 <= bound= 1.505e+12 | max(R/B)=6.39e-10 | min(g*trQ)= 2.018
+rand_4_t7              | trQ= 1.472e+04 <= bound= 1.062e+24 | max(R/B)=8.28e-20 | min(g*trQ)= 2.194
+rand_5_t5              | trQ= 5.750e+03 <= bound= 1.458e+16 | max(R/B)=2.52e-12 | min(g*trQ)= 1.990
+rand_6_t4              | trQ= 1.973e+02 <= bound= 1.505e+12 | max(R/B)=9.46e-10 | min(g*trQ)= 2.021
+rand_7_t5              | trQ= 5.300e+01 <= bound= 1.458e+16 | max(R/B)=3.20e-14 | min(g*trQ)= 2.710
+rand_8_t5              | trQ= 1.585e+06 <= bound= 1.458e+16 | max(R/B)=4.22e-10 | min(g*trQ)= 1.234
+rand_9_t3              | trQ= 1.872e+01 <= bound= 1.377e+08 | max(R/B)=2.74e-07 | min(g*trQ)= 1.354
+rand_10_t4             | trQ= 3.931e+03 <= bound= 1.505e+12 | max(R/B)=9.52e-09 | min(g*trQ)= 1.078
+rand_11_t6             | trQ= 1.759e+04 <= bound= 1.290e+20 | max(R/B)=4.71e-16 | min(g*trQ)= 1.273
+rand_12_t3             | trQ= 1.448e+02 <= bound= 1.377e+08 | max(R/B)=2.10e-06 | min(g*trQ)= 1.136
+rand_13_t3             | trQ= 1.610e+02 <= bound= 1.377e+08 | max(R/B)=3.37e-06 | min(g*trQ)= 2.012
+rand_14_t5             | trQ= 2.089e+03 <= bound= 1.458e+16 | max(R/B)=9.56e-13 | min(g*trQ)= 2.006
+
+=== 4. Direct box-monotonicity verification (including negative z) ===
+All 36 (i,j) pairs on neg/pos clustered t=6 passed; min(actual / lower_bound) = 3614.448 >= 1.0
+
+ALL ASSERTIONS PASSED.

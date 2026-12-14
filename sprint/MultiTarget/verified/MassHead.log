@@ -1,0 +1,3 @@
+'MultiTarget.Signed.MassHead.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.MassHead.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.MassHead.cert' depends on axioms: [propext, Classical.choice, Quot.sound]

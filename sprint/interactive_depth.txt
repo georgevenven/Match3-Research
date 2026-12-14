@@ -1,0 +1,8 @@
+all block assignments 1360
+deflations with shifted error 42
+extra hypothetical demands 44
+public span enclosures 1062
+reconstructed signs 2160
+reconstructed ties 35
+tiny wrap controls 1
+PASS

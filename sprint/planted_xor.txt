@@ -1,0 +1,18 @@
+adaptive rectangles 281
+centered empirical averages 15
+diagonal factorial cancellations 46005
+different maximizing subsets 119
+discrete Taylor identities 348
+dominant projection descent 1955
+negative spikes from lower projections 4
+one-pool signed likelihoods 28
+planted likelihood identities 2890
+quartic embeddings 2040
+section expansions 12822
+signed margin derivative bounds 12
+simultaneous large coordinates 129
+symmetric interpolation 44
+unequal factorial recurrences 3343
+weighted diagonal inductions 69
+zero-mean signed decompositions 24
+PASS

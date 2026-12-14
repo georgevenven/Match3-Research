@@ -1,0 +1,9 @@
+[PASS] Test 1 (Unbounded-weight curvature & special threshold): {'5dir_pass': 599, 'special_linear_step': 3, 'mobius_det_zero': 32}
+[PASS] Test 2 (Dyadic-shell Group 1 + Group 2 bracketing): 40 checks, all sound & <=1e-10*M(theta)
+[PASS] Test 3 (Conditional exchangeability): exact=0.23994 <= 0.33333, MC=0.03294 <= 0.03448
+[PASS] Test 4 (Subset isolation H=2 staircase): |SA|=20, |SB|=20, |P_t|=5 at t=328, 0 split cutoffs
+[PASS] Test 5 (Limitation 1 - Golden-Ratio Staircase): 256/256 exact 0-error, max_err(y=0)=9.53e-08 << min_gap(y=1)=2.58e-04 (eps=9.53e-08)
+[PASS] Test 6 (Limitation 2 - Gaussian K=2, integer keys b in [0..5], B=1250): 400 random (x,y,mults) exact 0-error
+[PASS] Test 7 (Limitation 3 - d_k=2 Parabola, Boolean v, integer keys, p=log2(N)+2): 400 random (x,y,mults) exact 0-error
+[PASS] Test 8 (Limitation 4 - Entropy barrier at K=N+1): 8 disjoint blocks, sign recovery accuracy = 1.0000 (>0.90) => Omega(n) bits leaked
+ALL 8 UNBOUNDED-CURVE TESTS PASSED.

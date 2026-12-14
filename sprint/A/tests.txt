@@ -1,0 +1,32 @@
+=== PART 1: EXACT 5-LAYER BASE-ceil(sqrt(N)) NETWORK VERIFICATION ===
+  PASSED fixed-grid mode: 50/50 adversarial instances (N up to 25, M=N^4 up to 390,625)
+  PASSED exact-softmax mode: 35 adversarial instances (N up to 12, M=N^4 up to 20,736)
+  N= 9, M=  6561: K=3, digits t=8, H=28 (const), m=90 (~28*sqrt(N)), depth=5, p=48 bits
+  N=16, M= 65536: K=4, digits t=8, H=28 (const), m=118 (~28*sqrt(N)), depth=5, p=58 bits
+  N=25, M=390625: K=5, digits t=8, H=28 (const), m=146 (~28*sqrt(N)), depth=5, p=65 bits
+
+=== PART 2: ADVERSARIAL FALSIFICATION OF SUB-SQRT(N) CANDIDATES ===
+
+[2a] Sumset / BSG Dichotomy (|X+X| vs binom(N+1,2)):
+  N= 32, M=N^4=   1048576: |X+X|=  523/  528 (0.9905), YES-rows=19/32 (threshold N^(4/3)=101)
+  N= 64, M=N^4=  16777216: |X+X|= 2069/ 2080 (0.9947), YES-rows=37/64 (threshold N^(4/3)=255)
+  N=128, M=N^4= 268435456: |X+X|= 8232/ 8256 (0.9971), YES-rows=71/128 (threshold N^(4/3)=645)
+
+[2b] CRT 3-Way Triangle Conservation Law (R = R1*R2*R3) at N=100, M=N^4:
+  balanced R=N^1.5   (11,10,9, R= 990): E12= 1100, E23=1000, E13= 900, FP=  876 | max= 1100 vs N^1.5=1000 (max/N^1.5=1.10)
+  lopsided AVW-like  (47,5,4, R= 940): E12= 4700, E23= 500, E13= 400, FP= 1215 | max= 4700 vs N^1.5=1000 (max/N^1.5=4.70)
+  large R=N^1.67     (101,5,4, R=2020): E12=10100, E23= 500, E13= 400, FP=  420 | max=10100 vs N^1.5=1000 (max/N^1.5=10.10)
+  small R=N^1.33     (7,8,9, R= 504): E12=  700, E23= 800, E13= 900, FP= 2052 | max= 2052 vs N^1.5=1000 (max/N^1.5=2.05)
+
+[2c] Sorted-Blocks + Block-FFT Conservation Law at N=100, M=N^4:
+  G=10, U=100: active= 275, G*U=1000, FP_active= 2529 | max= 2529 vs N^1.5=1000 (max/N^1.5=2.53)
+  G=20, U= 50: active= 979, G*U=1000, FP_active= 2268 | max= 2268 vs N^1.5=1000 (max/N^1.5=2.27)
+  G=25, U= 40: active=1385, G*U=1000, FP_active= 2014 | max= 2014 vs N^1.5=1000 (max/N^1.5=2.01)
+  G=20, U=200: active= 979, G*U=4000, FP_active=  453 | max= 4000 vs N^1.5=1000 (max/N^1.5=4.00)
+  G=20, U= 25: active= 979, G*U= 500, FP_active= 4632 | max= 4632 vs N^1.5=1000 (max/N^1.5=4.63)
+
+[2d] 2-Layer Compressed Fourier Sketching (N=64, M=N^4, L = N*S frequencies):
+  S= 4 (L= 256): min_YES= -7.48, max_NO=  5.96, rms_NO= 4.04 (Welch N/sqrt(L)=4.00), separable=False
+  S= 8 (L= 512): min_YES= -2.80, max_NO=  7.85, rms_NO= 3.72 (Welch N/sqrt(L)=2.83), separable=False
+  S=16 (L=1024): min_YES= -2.14, max_NO=  4.02, rms_NO= 2.00 (Welch N/sqrt(L)=2.00), separable=False
+  S=32 (L=2048): min_YES= -0.38, max_NO=  2.76, rms_NO= 1.32 (Welch N/sqrt(L)=1.41), separable=False

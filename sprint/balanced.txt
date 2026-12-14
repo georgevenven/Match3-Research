@@ -1,0 +1,13 @@
+balanced signs 20384
+deleted index pairs 1579
+exact comparisons 30
+exact zero ties 30
+fixed-weight predictions 54
+nearly constant directions 45
+necessary repairs 41
+outlier controls 1
+signs fixed 810
+simultaneous quartic bounds 20
+tied reference tails 117152
+working directions 765
+PASS

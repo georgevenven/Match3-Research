@@ -1,0 +1,46 @@
+=== Test 1: Theorem 1 (Fourier Upper Bound & Parseval l1 Norms on Short-Range Boolean Convolution) ===
+  n=64 (b=52 bits, 0-bit query cells) [dense_random ]: errs=(0,0,0), max_l1= 30.17, max(l1/sqrt(|X||Y|))=0.8181
+  n=64 (b=52 bits, 0-bit query cells) [all_ones     ]: errs=(0,0,0), max_l1= 64.00, max(l1/sqrt(|X||Y|))=1.0000
+  n=64 (b=52 bits, 0-bit query cells) [sqrt_sparse  ]: errs=(0,0,0), max_l1=  5.90, max(l1/sqrt(|X||Y|))=0.7109
+  n=64 (b=52 bits, 0-bit query cells) [lambda_sparse]: errs=(0,0,0), max_l1=  1.88, max(l1/sqrt(|X||Y|))=1.0000
+  PASS: Test 1
+
+=== Test 2: Proposition 1B (Longer-Label Traps & Large-Modulus 3SUM Escape) ===
+  Trap 1a (Disjoint-mask Equality Conv, L=10^9, d=1 Fourier+sign): 0/50 errors
+  Trap 1b (sqrt(n)-sparse Equality Conv, L=10^9, d=32 Fourier+sign): 1/10 errors
+  Trap 2  (Dense Equality Conv, n=128, L=16384, OR via value-hashing): 0/255 errors, max bucket load=5 (b=O(log^2 n))
+  Escape  (3SUM mod M=n^4, n=200, 1D Fourier mod P=401): neg collision count mean=100.4, std=9.36 >> signal 1.0 (SNR=0.107)
+  PASS: Test 2
+
+=== Test 3: Theorem 2 (Sparse-Mask Razborov Corruption, Cutoff Coupling & L<=3 Priority Bounds) ===
+  3a. Scalar Hellinger-KL bound: max(lhs/rhs) = 0.721348 <= 1.0
+  3b. Corruption constants: Z^2/mu >= 0.9034 >= 0.90, P_1/P_0 >= 0.3181 > 0.30
+  3c. Exact Radon-Nikodym identity (m_t=5, all 243 states): max err = 8.88e-16
+  3d. Exact KL-Hellinger [all_zero_prefix_2  ]: mu=0.6561, P1=0.1312, E_A+E_B=0.58320 <= rhs=1.10603 (ratio=0.527)
+  3d. Exact KL-Hellinger [low_weight_<=1     ]: mu=0.8397, P1=0.4096, E_A+E_B=0.11448 <= rhs=0.58688 (ratio=0.195)
+  3d. Exact KL-Hellinger [even_parity        ]: mu=0.4333, P1=0.0776, E_A+E_B=0.53920 <= rhs=1.44953 (ratio=0.372)
+  3d. Exact KL-Hellinger [all_zeros_singleton]: mu=0.3277, P1=0.0000, E_A+E_B=0.81920 <= rhs=1.46239 (ratio=0.560)
+  3d. Exact KL-Hellinger [half_space_hi      ]: mu=0.8000, P1=0.6400, E_A+E_B=0.40000 <= rhs=0.71406 (ratio=0.560)
+  3d+. Non-vacuous large m_t=2000, lam=0.2: floor=0.00193, s=10 -> P_0=0.1216, P_1=0.1204 >= 0.3*P_0-floor=0.0345 > 0
+  3e. k-worker sampling exponent check: 2(k+1)b ln 2 - lam*m_t/64 <= -0.005*lam*m_t verified.
+  PASS: Test 3
+
+=== Test 4: Proposition 2D (N-Worker False-Positive Stacking & Synchronized Priority Ranks) ===
+  4a. N= 16: TP=1.0000, FP=0.06250 (=1/N), max worker posterior Pr[X_i=1 | z fires] = 0.500000 (0 marking!)
+  4a. N= 64: TP=1.0000, FP=0.01562 (=1/N), max worker posterior Pr[X_i=1 | z fires] = 0.500000 (0 marking!)
+  4a. N=256: TP=1.0000, FP=0.00391 (=1/N), max worker posterior Pr[X_i=1 | z fires] = 0.500000 (0 marking!)
+  4b. Synchronized rank coupling (M=100): Pr[R^- < R^+] = 1.0 yet max_{tau>=2} p^-(tau)/p^+(tau) = 2.00
+  PASS: Test 4
+
+=== Test 5: Theorems 3 & 4 (Distortion-C Signed Threshold, K-Valued Rounded Sums & Softmax Separation) ===
+  5a. u=256, C= 2: d0=floor(sqrt(u/9C))= 3, T_d0=1.0713, err_cont=0.96556 > 1 - 1/(2C) = 0.75000
+  5a. u=256, C= 4: d0=floor(sqrt(u/9C))= 2, T_d0=1.0315, err_cont=0.98450 > 1 - 1/(2C) = 0.87500
+  5a. u=256, C= 8: d0=floor(sqrt(u/9C))= 1, T_d0=1.0078, err_cont=0.99609 > 1 - 1/(2C) = 0.93750
+  5a. u=256, C=16: d0=floor(sqrt(u/9C))= 1, T_d0=1.0078, err_cont=0.99609 > 1 - 1/(2C) = 0.96875
+  5b. Single-query DISJ_16 normalized softmax (b=1): neg_mean=0.00000, min_pos_mean=0.94465, margin eta=0.47232 > 0.45
+  5c. K=2: sum |Lagrange coeffs| <= 3.0 <= (2K)^K = 16
+  5c. K=4: sum |Lagrange coeffs| <= 15.0 <= (2K)^K = 4096
+  5c. K=8: sum |Lagrange coeffs| <= 255.0 <= (2K)^K = 4294967296
+  PASS: Test 5
+
+ALL 5 VERIFICATION SUITES PASSED WITH ZERO ERRORS.

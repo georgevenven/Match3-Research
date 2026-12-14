@@ -1,0 +1,7 @@
+1. Oblique cone orders, degenerate labels and weak halfspaces: 1815
+2. Reciprocal restrictions with two references and no public collisions: {'far': 5, 'near': 15}
+3. Exhaustive private bits, variable target count, filler, both rules: 384
+4. Taylor residual, 1e-130 spread, reference at cut and exact ties: 560
+5. Rational maximum-volume reconstruction and cut radii: 100
+6. Explicit degree and dimension loss bounds: 24
+PASS

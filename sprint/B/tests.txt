@@ -1,0 +1,35 @@
+=== Test 1: Distributed Small-Sumset Transformer (Butterfly NTT + Vandermonde) ===
+  [PASS] AP (N=8, M=4096, B=2): exact counts matched! sumset=15, W=32, P=9473
+  [PASS] Mixed+duplicates+wrap (N=8, M=4096, B=3): exact counts matched! counts=[10, 10, 10, 10, 9, 10, 8, 4]
+  [PASS] High-sumset adversary (N=8, true |X+X|=36 > B*D=16): exact OVERFLOW at bit level 5!
+
+=== Test 2: Exact-Internal-Mean Signed Cancellation (forall vs exists) ===
+  [PASS] Universal symmetry (forall j exists k: x_i+x_j+x_k=t): exact ratio = 0E+253
+  [ADVERSARY] X1 (has match at d=15, unmatched at d=4): ratio = -4.000000000000000000000000000000
+  [ADVERSARY] X2 (NO match, unmatched at d=4):          ratio = -4.000000000000000000000000000000
+  [ADVERSARY] |r1 - r2| = 0.000e+3 (exponentially drowned by unmatched d=4 term!)
+  [CONFIRMED] Exists-Match3 witness at d=15 is drowned to <1e-50 by closer unmatched element at d=4!
+
+=== Test 3: Forster Sign-Rank Lower Bound on Circulant Match3 Matrices ===
+  n=  64: ||M||_2 =   16.25, Forster sign-rank >= n/||M||_2 =   3.94 (ratio to sqrt(n/log2 n) = 1.206)
+  n= 256: ||M||_2 =   31.23, Forster sign-rank >= n/||M||_2 =   8.20 (ratio to sqrt(n/log2 n) = 1.449)
+  n=1024: ||M||_2 =   80.39, Forster sign-rank >= n/||M||_2 =  12.74 (ratio to sqrt(n/log2 n) = 1.259)
+  n=4096: ||M||_2 =  178.30, Forster sign-rank >= n/||M||_2 =  22.97 (ratio to sqrt(n/log2 n) = 1.243)
+  [CONFIRMED] Single-layer pairwise logit separation requires m = Omega(sqrt(N / log N)) even at M = 2N!
+
+=== Test 4: Conv-3SUM Embedding, Exact-Triangle Telescoping, Cauchy-Schwarz ===
+  [PASS] Conv-3SUM -> Match3 mod N^4 exact match for N=27 (M=531441), planted triple verified!
+  [PASS] Exact Triangle telescoping bijection on n_V = N^(2/3) = 9 vertices: 729 = N^2 unique triples!
+  [PASS] Cauchy-Schwarz 1-sparsity certificate verified on 100 random nonnegative multisets!
+
+=== Test 5: Quantitative Exponent Audit (Target: W = N^(0.5 - eps)) ===
+  Unweighted Triangle on n_V=N^(2/3) via FMM:
+    Current omega=2.371177: S = N^0.489870 (< 0.500000!)
+    Ideal   omega=2.0:      S = N^0.333333
+  Weighted Exact Triangle (current omega=2.371177): best p=N^0.2551 => W = N^0.7449 (> 0.5!)
+  Weighted Exact Triangle (ideal omega=2.0): best p=N^0.3333 => W = N^0.6667 (> 0.5!)
+  Majdoddin (2610.17420) thin matmul (eps=0.172): |Q|/N = N^0.9140 (>> N^0.5!)
+  Hybrid K-interval split at M=N^1.5: Fourier = N^(0.5+kappa) >= N^0.5; Blocks = N^0.5 (invariant!)
+  Replication (T=9N^2) + Adaptive Primes (N^4->N^2): requires gamma < 0.25 at M = T+1 (currently 1/3).
+
+ALL DIRECTION B VERIFICATION AND ADVERSARIAL TESTS PASSED.

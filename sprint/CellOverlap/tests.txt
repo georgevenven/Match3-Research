@@ -1,0 +1,29 @@
+=== Test 1: Arbitrary 2-Way T_t + Mixed 1-Way W_z (h = Omega(N^{1/9})) ===
+  2-way T_t exact rectangles: True
+  Y-independence of H^A(M_X, X, t, sigma): True
+  Deterministic cap sum m^A=2027 <= 4000, |H^A|=1 <= 200.0: True
+  Exponent balancing at h = N^(1/9): term1 = term2 = 316.228 (exact O(1))
+
+=== Test 2: 3-Cell Joint Popularity Elimination & Group-Pad Extremal Graph ===
+  3-cell interactive joint transcript count = 126 <= 512, all exact disjoint rectangles: True
+  Group-Pad (n=256, D=n^(3/4)=64, h=1): |P_np^A| = 16384 = n*D, jointly marked pairs = 256 = n
+  3-cell bound (D=2n (1-Cell)) at h=N^0.250: a^2 N / (p^2 D^2) = 2500.0 (O(1) threshold)
+  3-cell bound (D=n^(3/4)) at h=N^0.125: a^2 N / (p^2 D^2) = 10000.0 (O(1) threshold)
+
+=== Test 3: 2-Round Fixed-Grid FullHead Decoy-Worker Overlap Inflation ===
+  Exact FullHead (H=1, m=1, S=64, M=128) collision-gated OTP verified on all 16 inputs: True
+  Overlap inflation (N_decoy=200, p=0.15): E_P11[m|R] = 1.0000 (exact 1.0), E_P0[m|R] = 2.151 (theory 2.125)
+
+=== Test 4: Alternate Hard Law (1-Hot Richer Labels in Z_L^m) ===
+  L= 5: lifting=1.000, rho=0.25000 (1/(L-1)), min_rect_alpha=0.843640 (1 - 1/(2 ln2 L) = 0.855730)
+  L=10: lifting=1.000, rho=0.11111 (1/(L-1)), min_rect_alpha=0.923998 (1 - 1/(2 ln2 L) = 0.927865)
+  L=20: lifting=1.000, rho=0.05263 (1/(L-1)), min_rect_alpha=0.963000 (1 - 1/(2 ln2 L) = 0.963933)
+  L=50: lifting=1.000, rho=0.02041 (1/(L-1)), min_rect_alpha=0.985427 (1 - 1/(2 ln2 L) = 0.985573)
+  Tradeoff check (n=1000000, m=10000, L=50): |X||Y|/n = 100.0, m/L = 200.0 (anti-correlation unavoidable)
+
+=== Test 5: Union HC 1-Coordinate Induction Barrier & General-Coupling Probe ===
+  1-coordinate gadget verified: breaks naive coordinate induction (LHS > RHS) for all R in {2,4,8,16}, p in {0.05,0.1,0.2},
+    yet actual Q(E) / (R^p P_0(E)^(1-p)) < 1.0 everywhere (max at R=2, p=0.2: 0.884735)
+  General M x M Sinkhorn overlap-gap probe (57 valid couplings, M in {12,16}, R in {4,6}): max Q(E)/(R^(1-alpha) P_0(E)^alpha) = 0.92194 (< 1.0, cfg=(16, 4, 0.6836, 0.7387, 1.24))
+
+ALL 5 TESTS PASSED.

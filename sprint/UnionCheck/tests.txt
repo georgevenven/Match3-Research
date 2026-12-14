@@ -1,0 +1,30 @@
+=== TEST 1: New Unconditional Bound Q(E) <= R^{1/(a+1)} P0^{3a/(2(a+1))} ===
+  p=0.10 (a=0.90): max Q/new_bound = 0.55524 <= 1.0 (new bound strictly tighter than R^(1/2)P0^(1/2) on 120/120 trials)
+  p=0.25 (a=0.75): max Q/new_bound = 0.32425 <= 1.0 (new bound strictly tighter than R^(1/2)P0^(1/2) on 120/120 trials)
+  p=0.40 (a=0.60): max Q/new_bound = 0.31723 <= 1.0 (new bound strictly tighter than R^(1/2)P0^(1/2) on 50/120 trials)
+  At a=0.9: new (t=1/2) gives R^0.5263 P0^0.7105; true t=1 gives R^0.6786 P0^0.6429 (NOT R^0.3571).
+  PASS.
+
+=== TEST 2: Nonnegative-Rank Hypercontractivity Q(E) <= R^{1-a} P0(E)^a ===
+  PASS: Verified E_Q[h] <= R^{1-a} E_{P0}[h]^a on 50 random nonnegative rank-4 factorizations.
+
+=== TEST 3: JointCells Thm 4.1 Subtlety for gamma > 0 ===
+  Explicit counterexample to literal Thm 4.1 inequality at gamma=0.1:
+    |M_X|=12, |F_S^A|=9 (all posterior=0.90 >= 0.90), yet |Omega_v| >= 80 = 10 * 2^(|M|-9)!
+  Fix verified: discarding wrong-mark event first (prob <= 4*N*n^2*gamma = O(n^{-3}) at gamma=n^{-6})
+  restricts Omega_v to {all marked bits = 1}, restoring |Omega_v cap Good| <= 2^{|M_X| - |F_S^A|}.
+
+=== TEST 4: Sharpened Exponents (1-Way N^{1/9}, Cond 2-Way N^{1/5}) & Thm 5.1 Way 1 vs Way 2 ===
+  1-Way sharpened balance: Delta = p^{1/4} n^{1/4} -> h = Omega(N^{1/9}) verified.
+  c=0.50: Way1(raw)=N^0.1000, Way1(sharp)=N^0.1111, Way2(raw)=N^0.1667, Way2(sharp)=N^0.2000
+  c=0.80: Way1(raw)=N^0.1429, Way1(sharp)=N^0.1667, Way2(raw)=N^0.1667, Way2(sharp)=N^0.2000
+  c=0.99: Way1(raw)=N^0.1656, Way1(sharp)=N^0.1984, Way2(raw)=N^0.1667, Way2(sharp)=N^0.2000
+  PASS.
+
+=== TEST 5: Fixed-Grid FullHead Two-Sided Denominator & K_max Elimination ===
+  5A: n=32, S=2097152=N^3, logits in [0, 1.53e-05], BOTH A(X) and B(Y) take V=529 = Theta(N^2) values!
+  5B: Even at K_max = 10^80, each source has <= S=64 jump points (total <= 640),
+      so 1D-interval sampling compresses Round-1 denominators to O(H(log N + log S)) bits (no log K_max!).
+  PASS.
+
+ALL 5 VERIFICATION TESTS PASSED!

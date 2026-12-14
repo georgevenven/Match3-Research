@@ -1,0 +1,6 @@
+1. Multiset tags, wrap boundary (N>=14), and strict semantics: 368 exact cases
+2. Global kN averaging, Markov cap, separate k, conditioning (u=175, p_cond=10/27): PASS
+3. Internal floors tick cancellation, copy symmetry, and basis-extraction recovery: 60 trials
+4. Rank loss: tightness at q=mb (pos. reals), exhaustive F_2 d=3 (4340 triples), LP checks: PASS
+5. Distinct-symbol obstruction, Theorem 4.1 recovery (9 trials), all-pairs tags (90 cases): PASS
+ALL AUDIT TESTS PASSED

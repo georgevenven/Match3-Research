@@ -1,0 +1,20 @@
+=== Test 1: Exact-Zero Gadgets in PosFree.outputGrid ===
+  [PASS] (1a) Tropical tie cancellation & 2-head interference exact across 4 cascade depths (|logit alph|=10).
+  [PASS] (1b) Nonlocal division (rational infinitesimal cascade across 3 tiers) verified bit-exact.
+  [PASS] (1c) Additive tier-transparency identity f(1,1)=f(1,0)+f(0,1)-f(0,0) verified.
+
+=== Test 2: Tagged Conv-3SUM Exact-Zero DFT vs Real Vandermonde Barrier ===
+  [PASS] (2a) Tagged Conv-3SUM (n=32): exact-zero DFT matches all 63 targets; mean L1 norm C=4.18.
+  [PASS] (2b) Positive real Vandermonde log2(kappa_inf): m=6: 17.0 bits, m=8: 24.0 bits, m=10: 31.0 bits, m=12: 38.0 bits
+
+=== Test 3: Unconditional Oracle-Layer-1 Barriers on Unrestricted Match3 mod N^4 ===
+  [PASS] (3a) m=1 order 'natural' (N=40): |-(X+X)|=819, sign transitions=1636 >> Polya-Szego cap 39.
+  [PASS] (3a) m=1 order 'affine-perm' (N=40): |-(X+X)|=819, sign transitions=1638 >> Polya-Szego cap 39.
+  [PASS] (3a) m=1 order 'bit-xor-shift' (N=40): |-(X+X)|=819, sign transitions=1638 >> Polya-Szego cap 39.
+  [PASS] (3b) m=2 empty-triangle proof: k=1000, v_min=44 > VC exp 36 (margin N^-8); N=30 grid max/row=4, |S|=465.
+
+=== Test 4: Position-Free 1-Layer Rank Extraction & Literature Audit ===
+  [PASS] (4a) 1-layer PosFree.outputGrid trie-telescoping recovers exact rank & multiplicity for all N=16 rows (with duplicates), H=16, m=1.
+  [PASS] (4b) Alman-VW (2026) audit: D<=n^0.0556, 3SUM work N^1.9992 => N*m*D >= N^1.9992 gives m*D >= N^0.9992 >> N^0.5.
+
+ALL B15 VERIFICATION TESTS PASSED.

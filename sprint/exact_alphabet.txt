@@ -1,0 +1,13 @@
+anchor inversions 240
+answers with collisions 257
+basis decodings 4224
+constant weight kernels 21
+counting instances 304
+full rank kernels 5
+histograms 64296
+integer ratios 3454
+lattice projections 32
+queries 62
+reciprocal profiles 12
+unique by rank 56992
+PASS

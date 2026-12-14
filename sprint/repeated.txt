@@ -1,0 +1,15 @@
+conditional pair laws 35
+exact random parity laws 502
+exact ties 7749
+exchangeable energy tuples 1024
+integer anti-concentration tests 15060
+orientation laws 4
+predicted tests 28320
+private rank comparisons 1020
+repaired tests 24688
+repeated formal names 4
+sign moment checks 287
+two-layer executions 384
+volume cases 784
+zero radius tests 18992
+PASS

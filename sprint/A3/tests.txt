@@ -1,0 +1,5 @@
+[PASS 1] Carmel (2612.10907) trimmed Yates DP + Certify verified: 3/3 planted detected, 0 false positives.
+[PASS 2] Exponents certified: Carmel r=2 max(n0,|Q|)=N^1.2771, r=3 N^1.1898 (<N^1.5); MPC W: verbatim=N^0.9212, dense-coal=N^0.7800, sparse-coal=N^0.6416; c*=0.6469; FMM unweighted=N^0.4899 (<0.5), weighted>=N^0.6667, Carmel-ET>=N^1.5181 (>1.5).
+[PASS 3] Single softmax head (width d_k = m = 8) computes exact Zeta transform on N=20 rows (err < 1e-12).
+
+ALL SPRINT A3 VERIFICATION & AUDIT CHECKS PASSED.

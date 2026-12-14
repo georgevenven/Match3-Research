@@ -1,0 +1,3 @@
+'StarMasks.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarMasks.bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarMasks.tight' depends on axioms: [propext, Classical.choice, Quot.sound]

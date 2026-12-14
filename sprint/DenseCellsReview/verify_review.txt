@@ -1,0 +1,20 @@
+Running independent DenseCellsReview verification suite...
+  [PASS] Exact B^192 FullHead.head verified (max |residual|=0.2887 < 1.15 < 2).
+  [PASS] Adversarial near-ties, exact ties, singleton quantizer, and uniform-in-p bounds verified.
+  [PASS] Random-partition L2 identity, Markov threshold bound, and alpha=1-5*lambda verified.
+  [PASS] Random-block unconstrained-normalizer bound and all 3 barriers verified (Barrier 1: E[R_G]_neg=0.34 > E[R_G]_pos=-0.98, E[Rtilde]_neg=62.7).
+
+Summary of checks:
+  adversarial near-tie sign checks: 80
+  barrier 1 (2-tier giant) checks: 1
+  barrier 2 (one-time-pad overruling) checks: 1
+  barrier 3 (public-target unconstrained softmax) checks: 8
+  exact B^192 data exp floors: 34
+  exact B^192 end-to-end 2-layer solves: 72
+  exact B^192 prob floors: 596
+  exact random-partition L2 identities: 12
+  planted_xor Markov polynomial checks: 16
+  random-block unconstrained-normalizer checks: 36
+  sharpened alpha=1-5*lam checks: 8405
+  uniform-in-p error bound checks: 16
+ALL PASS

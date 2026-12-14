@@ -1,0 +1,17 @@
+=== Independent Adversarial Audit of sprint/DeepUpper/polynomial.md ===
+
+[PASS] Refutation 1 verified: D=54N+d varies by factor G (74b); fixed D=54N+3 gives coeff=88!=0 at root (true coeff_d=0); Repair B (D=55N) gives exact coeff_N=0.
+[PASS] Refutation 2 verified on x=[1, 2, 78]: GT=[1, 1, 1], without L4 P(r_j) copy=[0, 0, 0] (WRONG), with L4 P(r_j) copy=[1, 1, 1] (EXACT).
+[PASS] Refutation 3 verified on x=[1, 4, 76]: original L1 has 18 Z=0 events (Lean 0/0=0); 5-dim repair has 0 Z=0 events, same exact output [1, 1, 1].
+[PASS] All Section 1-6 algebraic identities, 2-slot O(log N)-bit count, and Section 6 error bounds verified exactly.
+[PASS] N=3 LITERAL params (Repair B): 12 adversarial inputs x 2 variants (N=3, M=81, p=331, S_bits=60480) verified in 32.53s.
+       TraceWords.Fits (N=3, 12 cases): |A|=703, per-layer=[227, 125, 64, 88, 41, 405, 2], max_score_ticks=0 (<=0), max_word_bits=60512 vs S_bits=60480.
+[PASS] N=3 LITERAL params (Repair A): 5 adversarial inputs x 2 variants (N=3, M=81, p=331, S_bits=60480) verified in 8.34s.
+[PASS] N=4 LITERAL params (even M=256): 7 adversarial inputs x 2 variants (N=4, M=256, p=1031, S_bits=92352) verified in 88.32s.
+[PASS] N=5 valid params (d=5 max 5 phases): 5 adversarial inputs x 2 variants (N=5, M=625, p=2503, S_bits=48576) verified in 121.21s.
+[PASS] N=6 valid params (M=1296 div by 2&3, d=6): 5 adversarial inputs x 2 variants (N=6, M=1296, p=5189, S_bits=62592) verified in 94.07s.
+[PASS] N=7 valid params (d=7 partial phase b=1): 2 adversarial inputs x 2 variants (N=7, M=2401, p=9613, S_bits=77376) verified in 95.33s.
+[PASS] N=5 LITERAL params spot check: 1 adversarial inputs x 1 variants (N=5, M=625, p=2503, S_bits=126720) verified in 35.04s.
+[PASS] Blocking trade-off verified (N=6, B=2, R=3): S_bits dropped from 57408 to 28800 (0.50x) with 100% exact partner counts.
+
+=== ALL AUDIT TESTS PASSED ===

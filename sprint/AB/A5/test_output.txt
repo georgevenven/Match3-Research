@@ -1,0 +1,30 @@
+=== Independent Referee Adversarial Test Suite for precision.md ===
+
+[1] Exhaustive N=3, M=2: all 4 non-singletons active (1-layer, 2-layer CRT, 2-layer non-CRT, 1-head)
+  PASS: {'name': 'N3_M2_all_active', 'N': 3, 'M': 2, 'num_marked': 6, 'num_active': 4, 'V_bits': 260, 'L_1layer': 3, 'L_common': 3, 'alphabet_1layer': 13, 'bound_M2_3M_2N_3': 19, 'alphabet_2layer_crt': 18, 'V2_bits': 126, 'alphabet_2layer_non_crt': 15, 'alphabet_1head': 14, 'alphabet_1head_2layer': 19}
+
+[2] Exhaustive N=3, M=2: ZERO active pairs (empty CRT product P=1, V=1)
+  PASS: {'name': 'N3_M2_zero_active', 'N': 3, 'M': 2, 'num_marked': 6, 'num_active': 0, 'V_bits': 1, 'L_1layer': 1, 'L_common': 2, 'alphabet_1layer': 10, 'bound_M2_3M_2N_3': 19, 'alphabet_2layer_crt': 15, 'V2_bits': 126, 'alphabet_2layer_non_crt': 12, 'alphabet_1head': 10, 'alphabet_1head_2layer': 15}
+
+[3] Exhaustive N=3, M=2: receiver-sensitive non-monotone target (f(t,c) depends on t and c)
+  PASS: {'name': 'N3_M2_receiver_sensitive', 'N': 3, 'M': 2, 'num_marked': 6, 'num_active': 2, 'V_bits': 126, 'L_1layer': 2, 'L_common': 2, 'alphabet_1layer': 13, 'bound_M2_3M_2N_3': 19, 'alphabet_2layer_crt': 17, 'V2_bits': 126, 'alphabet_1head': 14, 'alphabet_1head_2layer': 18}
+
+[4] Adversarial p_lambda^2 | D_lambda(A) stress test (N=3, M=2, 2 active pairs)
+  PASS: {'name': 'N3_M2_p_squared_divides_D', 'N': 3, 'M': 2, 'num_marked': 6, 'num_active': 2, 'V_bits': 148, 'L_1layer': 2, 'L_common': 2, 'alphabet_1layer': 13, 'bound_M2_3M_2N_3': 19, 'alphabet_1head': 14}
+
+[5] Exhaustive N=4, M=2 (all 8 marked histograms, all 16 inputs x 4 positions)
+  PASS: {'name': 'N4_M2_parity_receiver', 'N': 4, 'M': 2, 'num_marked': 8, 'num_active': 3, 'V_bits': 283, 'L_1layer': 4, 'L_common': 4, 'alphabet_1layer': 13, 'bound_M2_3M_2N_3': 21, 'alphabet_2layer_crt': 18, 'V2_bits': 275, 'alphabet_2layer_non_crt': 21, 'alphabet_1head': 15, 'alphabet_1head_2layer': 20}
+
+[6] Exhaustive N=3, M=3 (all 18 marked histograms, all 27 inputs x 3 positions)
+  PASS: {'name': 'N3_M3_full', 'N': 3, 'M': 3, 'num_marked': 18, 'num_active': 3, 'V_bits': 668, 'L_1layer': 8, 'L_common': 8, 'alphabet_1layer': 19, 'bound_M2_3M_2N_3': 27, 'alphabet_2layer_non_crt': 26, 'alphabet_1head': 22}
+
+[7] Adversarial N=2, M=2 failure test (d_lambda >= 2 impossible for constant-value CRT)
+  PASS: {'N': 2, 'M': 2, 'p': 521, 'all_d_values_over_Fp': [1]}
+
+[8] Adversarial PosFree.outputGrid separation & undersized-L breakdown test
+  PASS: {'V_bits': 260, 'L_ok': 3, 'L_small_fit_V': 2, 'outputGrid_head0_unique_vals': 1, 'outputGrid_wrong_positions_of_24': 3, 'undersized_L_wrong_positions_of_24': 9}
+
+[9] Concrete quartic M = N^4 instance (N=3, M=81, K=944784)
+  PASS: {'N': 3, 'M': 81, 'K': 944784, 'max_log_ratio': 0.00677375, 'M2_over_K': 0.00694444, 'family_size': 12, 'active_count': 4, 'V_bits': 8394, 'L_common': 88, 'S_bits': 16896, 'checked_receiver_instances': 28, 'trace_1layer_on_family': 25, 'trace_2layer_on_family': 33, 'trace_1head_on_family': 27, 'full_81_distinct_logits': 6481, 'full_81_alphabet_upper_bound': 6650, 'log2_alphabet': 12.699, 'ratio_S_bits_to_log2_alphabet': 1330.5}
+
+ALL 9 ADVERSARIAL & EXHAUSTIVE TEST SUITES PASSED in 21.03s.

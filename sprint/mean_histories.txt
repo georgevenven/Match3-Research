@@ -1,0 +1,13 @@
+Lagrange branch tests 2498
+broken pair-sum controls 1
+comparison entries with ties 10912
+delayed splits 10
+depth-two circuit vectors 80
+different means inside one floor cell 32
+equal-answer histories including shifted logits 418
+expanded source products 360
+formal degree and shift pairs 96
+mixed partial bounds 3080
+sharp Sidon order 1
+unnormalized exact paths 1562
+PASS

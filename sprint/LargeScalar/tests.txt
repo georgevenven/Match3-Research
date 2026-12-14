@@ -1,0 +1,35 @@
+=== PART 1: SCALE-FREE PURE EXPONENTIAL INVERSION ===
+  [PASS] tiny_gap_h4              h=4 max_logit=       0.0 R_h=1.200e-35 >= 6.052e-43 ||E^-1||_max=1.498e+18 <= L1=1.652e+42
+  [PASS] large_logit_cluster_h4   h=4 max_logit= 1000060.0 R_h=1.199e-23 >= 6.051e-31 ||E^-1||_max=5.496e-434284 <= L1=1.652e+30
+  [PASS] tropical_h5              h=5 max_logit= 2000000.0 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=1.000e+0 <= L1=1.000e+0
+  [PASS] multiscale_h6            h=6 max_logit=  100250.1 R_h=9.513e-9 >= 2.132e-74 ||E^-1||_max=2.001e+3 <= L1=4.691e+73
+  [PASS] zero_origin_h4           h=4 max_logit=   10000.0 R_h=9.950e-3 >= 6.035e-19 ||E^-1||_max=1.005e+2 <= L1=1.657e+18
+  [PASS] rand_0_h2                h=2 max_logit=   69965.9 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=2.808e-1939 <= L1=1.000e+0
+  [PASS] rand_1_h3                h=3 max_logit=   88815.6 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=3.722e-903 <= L1=1.000e+0
+  [PASS] rand_2_h4                h=4 max_logit=  210543.9 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=4.530e-244 <= L1=1.000e+0
+  [PASS] rand_3_h5                h=5 max_logit=  142695.2 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=4.137e-588 <= L1=1.000e+0
+  [PASS] rand_4_h2                h=2 max_logit=  119700.9 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=7.905e-6405 <= L1=1.000e+0
+  [PASS] rand_5_h3                h=3 max_logit=   92391.7 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=8.356e-2914 <= L1=1.000e+0
+  [PASS] rand_6_h4                h=4 max_logit=  208058.3 R_h=1.000e+0 >= 5.302e-2 ||E^-1||_max=1.545e-10489 <= L1=1.886e+1
+  [PASS] rand_7_h5                h=5 max_logit=  195315.6 R_h=1.000e+0 >= 9.968e-1 ||E^-1||_max=2.146e-2098 <= L1=1.003e+0
+  [PASS] rand_8_h2                h=2 max_logit=   82567.9 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=2.089e-4602 <= L1=1.000e+0
+  [PASS] rand_9_h3                h=3 max_logit=  124683.4 R_h=1.000e+0 >= 1.000e+0 ||E^-1||_max=2.471e-582 <= L1=1.000e+0
+  --- Part 1 Sharpness Counterexamples ---
+  [CE-1a] Negative key k_1=-100, k_2=0 (q=1,2): ||E^-1||_max = 2.6881e+43 (~ e^100, exponential blowup!)
+  [CE-1b] Row-normalized exp(q_i(k_j-k_max)) (q=50,51; k=0,2): ||E_hat^-1||_max = 3.1089e+43 (~ e^100, exponential blowup!)
+
+=== PART 2: SIGNED EXPONENTIAL SUBMATRIX SELECTION (THEOREM 2) ===
+  [PASS] huge_shift_bounded_h2   mode=case2_large_blocks   sub=['case_iii_bounded'] ||A^-1||=8.452e-434299 ||A_hat^-1||=1.033e+0 rho=0.00e+2
+  [PASS] zero_diag_tropical_h2   mode=case1_small_windows  ||A^-1||=3.333e-1 ||A_hat^-1||=3.333e-1 rho=0.00e+2
+  [PASS] zero_diag_tropical_h3   mode=case1_small_windows  ||A^-1||=1.000e+0 ||A_hat^-1||=1.000e+0 rho=0.00e+2
+  [PASS] example_X_multiblk_h3   mode=case2_large_blocks   block_h=[2, 1] sub=['case_iii_bounded', 'case_i_pure_col'] ||A^-1||=2.358e-2 ||A_hat^-1||=3.215e-2 rho=3.66e-1947823
+  [PASS] local_case_ii_multib_h3 mode=case2_large_blocks   block_h=[2, 1] sub=['case_ii_pure_row', 'case_ii_pure_row'] ||A^-1||=7.062e-2 ||A_hat^-1||=9.865e-2
+  [PASS] example_Y_dualscale_h2  mode=case1_small_windows  ||A^-1||=7.964e-68509 ||A_hat^-1||=1.235e-2 rho=1.60e-125077
+  [PASS] planted_null_R1_h2      mode=case2_large_blocks   picked R=[2, 4] ||A^-1||=1.182e-214 ||A_hat^-1||=2.473e+3
+  [PASS] global_pure_col_h3      mode=global_pure_col      ||A^-1||=1.000e+0
+  [PASS] global_pure_row_h3      mode=global_pure_row      ||A^-1||=1.000e+0 (sharp boundary: h rows with t!=t*)
+  [PASS] degenerate_exception_h3 status=exception t*=0 (rank <= 2, no invertible 3x3 submatrix exists)
+  --- Part 2 Counterexample to Naive Large-Logit Elimination ---
+  [CE-2] Naive elimination at q_max=13, k=300, eps=1e-10: |P_2(k) * delta_1| ~ 3.962e+1683 (exponentially huge, destroys Vandermonde contradiction!)
+
+ALL CHECKS PASSED.

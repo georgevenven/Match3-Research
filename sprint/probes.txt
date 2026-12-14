@@ -1,0 +1,3 @@
+{'negative sets': 1241466, 'rows': 63168, 'targets': 39104, 'hits': 6044, 'instances': 320, 'partial replays': 94464, 'position tables': 100, 'budget checks': 55, 'carry rows': 3880, 'variance checks': 671, 'cyclic queries': 3797, 'unrestricted histories': 322, 'charged histories': 653, 'bad unpadded': 128, 'padded replays': 75264}
+Controls triggered: composite set, interval-difference collapse, omitted full-scan witness, biased unpadded sampling.
+PASS

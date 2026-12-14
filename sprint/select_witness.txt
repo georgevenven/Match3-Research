@@ -1,0 +1,10 @@
+actual masked calls {'mask reads incl. cache': 2332, 'distinct masks executed': 181, 'vectors': 80, 'rows': 520, 'positive': 361} {'pruned tags': 353}
+public parameter checks 1980
+exhaustive moment inequalities {'affine pairs': 90, 'nonempty subsets': 21373, 'supports': 17149, 'no singleton': 155}
+retry construction {'N': 65536, 'M': 18446744073709551616, 'k': 16, 'A': 2, 'degree': 5, 'prime': 2819, 'interval': 704, 'support': 22554, 'rare rows': 1, 'common rows': 42983}
+pass 1 (a,r,t,before,after,live,lost) (0, 1, 0, 65536, 2816, 42984, 1)
+  certified value and mate 317870440 635746517 at hash 1
+pass 2 (a,r,t,before,after,live,lost) (1, 1, 0, 65536, 5633, 1, 0)
+  certified value and mate 166789661 79558525 at hash 2
+all 65536 rows certified. First-pass-only negative control leaves exactly one unresolved.
+PASS

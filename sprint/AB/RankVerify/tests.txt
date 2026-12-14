@@ -1,0 +1,17 @@
+=== V1: Exact Rectangular Exponents (omega=9/4, alpha=1/2), Zero-Pad & Padded Prices ===
+  PASS [V1]: Exact U(a,a,b), tall-inner Delta=a^2/(4(1-a)) < a/4 (e.g. 1/24 vs 1/12 at a=1/3),
+             wide-output flat through beta=1/4 (t^2*n=N^{5/4}), padded price pi(1)=9/8 (t=n=N^{4/9}, t^2*n=N^{4/3}).
+=== V2: Tightened Factored Constant-Z Zero-Padding Thm 2 (Literal PosFree.outputGrid & fixed) ===
+  PASS [V2]: Zero-padding t=n=4 (N=48, R=49>47, S=7) exact on ALL 48 shuffled outputs (incl. T_{0,0}) in BOTH
+             PosFree.outputGrid & PosFree.fixed: H1=7, H2=3 (O(log N), indep of S!),
+             L1/L2 out coords=18/9, max|score|=240.0, max|val|=24.0.
+=== V3: Positive Extensions (Modular/OR-Zero/Poly-act1) & XNOR-Symmetrization Theorem ===
+  PASS [V3]: Square-free modular density, W-state Z/4Z rank drop (2 < 3), poly/ternary mixed-diff ranks,
+             <2,2,2> bilinear sign-rep rank 4 < 7 (256/256 inputs), and XNOR Frobenius ratio > 1/2 verified.
+=== V4: Scoped Formal Obstructions & Literal PosFree Counterexamples ===
+  PASS [V4]: Singleton threshold ladder (K=2: t^2+n, K=3: 2t+n, unr: 6),
+             Dual 1-layer floor collapses: D1a (outputGrid post-sum floor, 100/100, fails in fixed)
+             & D1b (fixed per-sender floor, 105/105 incl. dense Y, fails in outputGrid on dense Y),
+             Counterexample C1 (1-worker Layer-2 key interaction, 100/100 singletons+corners, exact 0 on NO),
+             Counterexample B1 (fixed-key identity L2 + 3 binary sums, 256/256), and full-rank Cauchy head (rank=9) verified.
+ALL RANKVERIFY TESTS PASSED.

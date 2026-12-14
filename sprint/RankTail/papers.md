@@ -1,0 +1,22 @@
+# Relevant Papers and References for Rank-Tail Bounds of Exponential Kernels
+
+1. **S. A. Goreinov and E. E. Tyrtyshnikov**, *"The maximal-volume concept in approximation by low-rank matrices"*, Contemporary Mathematics, Vol. 280, pp. 47–51, American Mathematical Society, 2001.
+   - **Role in [proof.md](proof.md):** Source of the max-vol Schur complement inequality $|S_{i,j}| \le (h + 1)\sigma_{h+1}(M)$ and interpolation coefficient bound $|\gamma_{i,\alpha}| \le 1$ (proved self-contained in Lemma 1.1). Crucial because it eliminates the arbitrarily large leading singular values $\sigma_1, \dots, \sigma_h$ while retaining exact determinant identities via Sylvester's identity.
+
+2. **Harish-Chandra**, *"Differential operators on a semisimple Lie algebra"*, American Journal of Mathematics, Vol. 79, No. 1, pp. 87–120, 1957; and **C. Itzykson and J.-B. Zuber**, *"The planar approximation. II"*, Journal of Mathematical Physics, Vol. 21, No. 3, pp. 411–421, 1980.
+   - **Role in [proof.md](proof.md):** The Harish-Chandra–Itzykson–Zuber (HCIZ) formula $\det(\exp(q_i k_j)) = \frac{\Delta(q)\Delta(k)}{G(r+1)} \int_{U(r)} \exp(\operatorname{tr}(Q U K U^*))\,dU$ gives the sharpest two-sided minor bound $e^{\pm r B}\Delta(q)\Delta(k)/G(r+1)$ (Remark 2.2), complementing our completely elementary Schur-polynomial + confluent LU proof in Lemma 2.1.
+
+3. **S. Karlin**, *Total Positivity, Vol. I*, Stanford University Press, 1968; and **A. Pinkus**, *Totally Positive Matrices*, Cambridge Tracts in Mathematics 181, Cambridge University Press, 2010.
+   - **Role in [proof.md](proof.md):** Classic theory of strict total positivity of the exponential kernel $\exp(q k)$, variation-diminishing/Chebyshev properties (Descartes' rule of signs for exponential sums), and Sylvester/Schur-complement preservation. Used in Lemma 2.1, Theorem 3.1, Proposition 5.1, and Theorem 5.2.
+
+4. **I. G. Macdonald**, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford University Press, 1995 (Chapter I.3); and **R. P. Stanley**, *Enumerative Combinatorics, Vol. 2*, Cambridge University Press, 1999 (Chapter 7.15).
+   - **Role in [proof.md](proof.md):** Bialternant definition and combinatorial nonnegativity of Schur polynomials $s_\lambda$, used in Lemma 2.1 to obtain the elementary two-sided bound on $\det(\exp(\hat{q}_i \hat{k}_j))$ without Lie-group integration.
+
+5. **B. Beckermann and A. Townsend**, *"On the singular values of matrices with displacement structure"*, SIAM Journal on Matrix Analysis and Applications (SIMAX), Vol. 38, No. 4, pp. 1227–1248, 2017; and *"Bounds on the singular values of matrices with displacement structure"*, SIAM Review, Vol. 61, No. 2, pp. 319–344, 2019 (arXiv:1609.09494).
+   - **Role in [proof.md](proof.md):** Framework connecting displacement operators, Zolotarev rational approximation, and rapid singular value decay for Cauchy/Hankel/Löwner/structured matrices. Directly inspires the exact displacement proof for rational kernels $F_{ij}/Q(q_i k_j)$ in Theorem 4.5, clarifying why finite-degree rational kernels bypass the $\|A\|_2$ barrier at $h \ge 2$ whereas entire exponential kernels do not have a finite-rank exact annihilator.
+
+6. **J. Alman and Z. Song**, *"Fast Attention Requires Bounded Entries"*, Advances in Neural Information Processing Systems (NeurIPS) 36, 2023 (arXiv:2302.13214).
+   - **Role in [proof.md](proof.md):** Establishes the polynomial-approximation / low-rank threshold for $\exp(Q K^T)$ at entry scale $B = \Theta(\sqrt{\log N})$ vs $B = O(\log N)$ for multi-dimensional dot products ($d = O(\log N)$). In our 1D score-product setting ($|q_i k_j| \le O(\log N)$), polynomial truncation gives rank $O(\log N)$ for bounded norm; our Theorem 3.1 extends this to arbitrary unbounded diagonal scalings $a_i, b_j$ conditioned only on $\sigma_{h+1}(E) \le 1$, and Theorem 4.4 handles signed prefactors up to $\|A\|_2 \le \exp(\operatorname{poly}(h, \log N))$.
+
+7. **M. Hopkins, D. M. Kane, S. Lovett, and G. Mahajan**, *"Point location and active learning: Learning halfspaces almost optimally"*, FOCS 2020 (arXiv:2004.11380).
+   - **Role in motivating context ([curvature.md](../curvature.md)):** Used in `sprint/curvature.md` to locate all sign thresholds of $\sum_i e^{s(q, z_i)}(v(z_i) - \theta)$ once approximated to $N^{-\Omega(1)}$ error using low-dimensional polynomial/rank statistics; rank-tail bounds on $A_{ij} = a_i b_j (v_j - t_i)\exp(q_i k_j)$ target the multi-layer / deep Match3 analogue where a rank-$h$ component may be unbounded relative to $\sigma_{h+1}$.

@@ -1,0 +1,14 @@
+[PASS] Width-4 Rank-1 (all-active): N=3, M=2, active=4, V=385b, L=5 (192L=960b), |S|=14 <= 19
+[PASS] Width-4 Rank-1 (parity+recv, incl c=(2,2)): N=4, M=2, active=3, V=412b, L=5 (192L=960b), |S|=15 <= 22
+[PASS] Width-4 Rank-1 (full 3-symbol, 18 hists): N=3, M=3, active=8, V=3479b, L=37 (192L=7104b), |S|=20 <= 26
+[PASS] Width-3 Rank-1 (in (1/S)Z, all-active): N=3, M=2, active=4, V=511b, L=6 (192L=1152b), |S|=12 <= 20
+[PASS] Width-3 Rank-1 (in (1/S)Z, parity+recv, incl c=(2,2)): N=4, M=2, active=3, V=593b, L=7 (192L=1344b), |S|=16 <= 27
+[PASS] Width-3 Rank-1 (in (1/S)Z, full 3-symbol, 18 hists): N=3, M=3, active=8, V=4036b, L=43 (192L=8256b), |S|=21 <= 27
+[PASS] Counterexample u_0=1, u_1=3 at N=4, c=(2,2): D_(0,c) | D_(1,c) identically (no private prime).
+[PASS] Edge case N=3, M=2, a=1, t=0, c=(1,2): max elim const = 9 < 256N = 768.
+[PASS] Odd-prime exponents u=(3,5,7), N=4, M=3, reducible balanced c=(2,2,0): private prime p=1033 via Phi_6(X,b_1), avoids all 29 other histograms.
+[INFO] N=3, M=N^4=81 (H=269,001, log2 H=18.04):
+       precision.md (rank-2):        log2(bit_prec) ~ 40.8  (bit_prec ~ 2^40.8)
+       rank-1 odd-prime (u_t=p_t):   log2(bit_prec) ~ 97.1  (bit_prec ~ 2^97.1)
+       rank-1 pow2 sharpened:        log2(bit_prec) ~ 304.1 (bit_prec ~ 2^304.1)
+       rank-1 pow2 naive K!:         log2(bit_prec) > 2^80 (bit_prec > 2^(2^80), doubly exp in M)

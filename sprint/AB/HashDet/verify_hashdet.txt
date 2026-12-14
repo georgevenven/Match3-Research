@@ -1,0 +1,16 @@
+=== TEST 1: Theorem 1 (Non-adaptive fixed family lower bound) ===
+  Verified Holder (m_e^3 <= N_e^2 p^2) on all 24 directed tests; sum m_e=598, sum N_e=31546, max_L=7, adv_false_hits=8 (N=6). PASS
+=== TEST 2: Theorem 2 (Oracle-adaptive global pool dichotomy) ===
+  Verified light-bucket bound sum m_e^light=41 <= 2*P0*M*p*tau=9720 <= 2*M*p*(N-3)=9720; verified 60 killer supports U(t*,y*,z*). PASS
+=== TEST 3: Theorem 3 (Injective Sidon counterexample to per-trial statistics) ===
+  Constructed U_false (0 true triples, 8/8 false hits on (t,y)) and U_true (1 true triple): both size 10, 100% injective, Sidon (E+=190), and exact triple-count=1 on ALL 8 trials. PASS
+=== TEST 4: Theorem 4 (Failure of global L1 & per-sender marginal minimization) ===
+  Good seed: L1_total=6054, max_marg=108, max_pair=5.
+  Bad  seed: L1_total=5682, max_marg=106, max_pair=10 (>= R=8).
+  L1/marginal minimization picks the BAD seed over the GOOD seed! PASS
+=== TEST 5: Theorem 5 (Exact FullHead.head one-sided error & scale ladder) ===
+  Exact FullHead.head (S=2^10176, L_sc=8): 0 false negatives even on BROKEN seed, 0 false positives on GOOD seed; multi-seed AND passed 30/30 random mult instances. PASS
+=== TEST 6: Theorem 6 (Rank extraction, Bit-Split Certificate, Circle-Arc Sweep, N-Role Bucket Check) ===
+  Verified 2-layer FullHead.head rank extraction (4 multiset inputs), Bit-Split Certificate (rejects U_false, accepts U_true), Circle-Arc Sweep, and N-role exp-kernel bucket check. PASS
+
+ALL 6 VERIFICATION SUITES PASSED.

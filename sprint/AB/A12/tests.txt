@@ -1,0 +1,22 @@
+=== T1: Rank-2 stacked-M counterexample (omitted log(2 H2 m2) gap) ===
+  PASS: Exhaustive 256/256 inputs solved 100% exactly with max rank(M)=2 <= 2, p2=1, H2=256; realized D>0 faces = 513 = 2*H2+1.
+  CONFIRMED GAP: Without log(2 H2 m2), R=2, p2=1 gives O(log N) claimed advice while actual arrangement realizes 513 = Theta(2^(2P)) faces.
+=== T2: Ternary face bound, degenerate forms, ties/singletons, signed lambda ===
+  PASS: Generic affine 2D arrangement hits bound EXACTLY (33/33 faces); all degenerate/central tests <= bound; 5 signed-lambda tie/singleton cases decoded 100% exactly (6 D<=0 non-monotone faces cleanly filtered).
+=== T3: Full-rank M with R-column aggregate sum & per-input varying basis ===
+  PASS: 12 adversarial trials with rank(M) >= 9 (full/near-full rank) and varying basis size r_eff in {1,2} <= R=2 decoded 100% exactly.
+=== T4: Per-coordinate decoupling (target exp rank r_h, no log(H2 m2)) ===
+  PASS: H2=3, m2=3, r_h=2: stacked rank=12 <= 24; per-coordinate decoupled reconstruction used 24 basis cols and independent R^(2*r_h) arrangements (L_{h,o}=15 each), 100% exact.
+=== T5: Fixed-grid L2 two-stage exact reconstruction (zero row-index advice) ===
+  PASS: Two-stage fixed-grid FullHead.head reconstructed Z (rank 3<=3) and Y (rank 4<=4) 100% exactly with zero row-index advice, including Z=0 and negative values.
+=== T6: Continuous rank-1 kernel blows up to full rank under flooring ===
+  PASS: Exact rank(E)=1 blows up to rank(floor(S*E))=8/8 and rank(P2)=8/8; query-quantized (Q=2) stays rank 2 <= 2.
+=== T7: Marginal 2/3 parallel-rep + Hamming correction & randomized-rank trap ===
+  alpha=0.1    -> odd k= 65, eps_k=2.737e-03, H2(2*eps_k)=4.901e-02 <= alpha/2=5.000e-02
+  alpha=0.01   -> odd k=107, eps_k=1.865e-04, H2(2*eps_k)=4.787e-03 <= alpha/2=5.000e-03
+  alpha=0.0001 -> odd k=189, eps_k=1.154e-06, H2(2*eps_k)=4.653e-05 <= alpha/2=5.000e-05
+  PASS: Correlated-error sim (t=60, k=31) hit E <= 3 on 0.958 >= 0.5; rank-failure trap verified (eta=1/3 -> cond acc=1/2; eta=1/12 -> cond acc >= 7/11 > 1/2).
+=== T8: Direct-product embedding (mod N^4) & r=1 tightness check ===
+  PASS: Arithmetic embedding mod N^4 exact across 45 random instances (with reuse); r=1 uniform-pooling upper bound (W1=O(log N), W2=O(t)) verified exact on 20 instances.
+
+ALL 8 TEST GROUPS PASSED.

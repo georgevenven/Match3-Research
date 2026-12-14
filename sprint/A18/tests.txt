@@ -1,0 +1,59 @@
+==============================================================================
+SUITE 1: Theorem 1 — 1-Layer Radix-Polarized NTT, 2-Layer Conv-3SUM,
+         & 1-Head Stirling-Lagrange Exact Unnormalized Group Sum
+==============================================================================
+[1A] 1-Layer Radix-Polarized NTT (L=16, d=2, b=4, Q=113): 100% EXACT (FullHead & RealHead), H=3, m=31, R_eff/N=1.0000 (>= e^-0.5)
+[1A] 1-Layer Radix-Polarized NTT (L= 8, d=3, b=2, Q=113): 100% EXACT (FullHead & RealHead), H=5, m=41, R_eff/N=1.0000 (>= e^-0.5)
+[1B] 2-Layer Conv-3SUM (L= 8, d=3, b=2): 6/6 cases BIT-EXACT (FullHead & RealHead, D=2, R_eff/N=1.0000)
+[1B] 2-Layer Conv-3SUM (L=16, d=2, b=4): 6/6 cases BIT-EXACT (FullHead & RealHead, D=2, R_eff/N=1.0000)
+[1C] 1-Layer Stirling-Lagrange Exact Group Sum (N=12, M=20736, d=4, b=12): 12/12 EXACT (incl. 4 empty groups -> 0), H=2, m=53
+[1D] 2-Layer Conv-3SUM / Radix-NTT Asymptotic Cost W = m*p*H*D (exponent -> 0 as N -> inf):
+     log2(N)= 32: d= 4, b=   256, H=     9, p=  11520, log2(W)/log2(N)=0.9683 (>= 0.50 (pre-asymptotic))
+     log2(N)= 64: d= 6, b=  1626, H=    33, p=  40960, log2(W)/log2(N)=0.6204 (>= 0.50 (pre-asymptotic))
+     log2(N)=100: d= 8, b=  5793, H=   129, p= 100000, log2(W)/log2(N)=0.4714 (< 0.50)
+     log2(N)=144: d= 9, b= 65536, H=   257, p= 174240, log2(W)/log2(N)=0.3722 (< 0.50)
+     log2(N)=256: d=12, b=2642246, H=  2049, p= 501760, log2(W)/log2(N)=0.2612 (< 0.50)
+     log2(N)=512: d=16, b=4294967296, H= 32769, p=1658880, log2(W)/log2(N)=0.1712 (< 0.50)
+
+==============================================================================
+SUITE 2: Theorem 2 — 2-Layer Sparse-Sumset All-Target Match3 mod N^4
+==============================================================================
+[2A-1] Exact 2-Layer PosFree (FullHead & RealHead) on N=10, M=10000, d=7, p_hash=53, D0=4, L_ntt=128: 10/10 EXACT (incl. Delta=1 outlier & duplicates!)
+[2A-2] Adversarial empty-slot control: T-discounted certificate detected 3/4 occupied slots -> ABSTAINED (0 false commits)
+[2A-3] Adversarial forced-collision control (p_hash=17 | (4095-202), C0>0): Cauchy-Schwarz rejected 100% -> 0 FALSE POSITIVES!
+[2B] Theorem 2 Tradeoff Exponents (D = 2, K = N^{1+gamma}, worst-case over all d in [1,N]):
+     gamma=0.00 (K=N^1.00): worst-case d exp = 0.3333 (< 0.50), full-diversity (d=N) exp = 0.0000
+     gamma=0.15 (K=N^1.15): worst-case d exp = 0.3833 (< 0.50), full-diversity (d=N) exp = 0.1500
+     gamma=0.25 (K=N^1.25): worst-case d exp = 0.4167 (< 0.50), full-diversity (d=N) exp = 0.2500
+     gamma=0.35 (K=N^1.35): worst-case d exp = 0.4500 (< 0.50), full-diversity (d=N) exp = 0.3500
+     gamma=0.45 (K=N^1.45): worst-case d exp = 0.4833 (< 0.50), full-diversity (d=N) exp = 0.4500
+
+==============================================================================
+SUITE 3: Theorem 3 — 2-Layer High-Witness-Degree Match3 mod N^4
+         (Farey Recovery + Cauchy-Binet Local Rejection + Super-sqrt(N) Hash)
+==============================================================================
+[3A] Farey / Continued-Fraction Normalized-Moment & Empty-Safe Mixture Recovery: 40/40 EXACT (incl. 8 empty bins, FullHead & RealHead, ZERO width-q count heads!)
+[3B] Cauchy-Binet Hankel Det Exact Match: det(H_3) = 864 == CB(864) > 0; random primes rejected 100/100 adversarial overfull bins locally in L1!
+[3C-micro] FULL bit-exact 2-Layer PosFree (FullHead & RealHead + Farey + BM) on N=12, M=20736: 12/12 EXACT (pos=True, neg=False, 0 FP, ZERO width-q count heads!)
+[3C] 2-Layer High-Degree Match3 (N= 64, d= 52, D0= 8, q=22 > sqrt(N)= 8, B_cap=18): t_pos hits=23/28, t_neg=False, FP=0
+[3C] 2-Layer High-Degree Match3 (N=128, d=101, D0= 4, q=22 > sqrt(N)=11, B_cap=36): t_pos hits=26/36, t_neg=False, FP=0
+[3C] 2-Layer High-Degree Match3 (N=256, d=209, D0=16, q=64 > sqrt(N)=16, B_cap=24): t_pos hits=20/28, t_neg=False, FP=0
+[3C] 2-Layer High-Degree Match3 (N=512, d=428, D0=64, q=181 > sqrt(N)=22, B_cap=18): t_pos hits=17/24, t_neg=False, FP=0
+
+==============================================================================
+SUITE 4: Theorem 4 — Razor-Sharpness of repeated.md at K = N + 1
+         & Phase Tests Hidden in Normalization
+==============================================================================
+[4A] repeated.md Hard Distribution (N= 64, d<=14): 1-Layer H=1 Uniform Solver at K=65 outcomes recovered 100% EXACT multiset (D=1, C=0, 28 bucket collisions cleanly rejected!)
+[4A] repeated.md Hard Distribution (N=128, d<=18): 1-Layer H=1 Uniform Solver at K=129 outcomes recovered 100% EXACT multiset (D=1, C=0, 32 bucket collisions cleanly rejected!)
+[4B] Phase Tests Hidden in Normalization: S=1 (K=N) exact mod-N gate verified for N in {15, 32, 64}; dyadic S=2^16 odd-factor mod-15 gate verified 30/30 (1-tick unstable!)
+
+==============================================================================
+SUITE 5: Theorem 5 — Unrestricted Match3 mod N^4 Conservation Laws & Walls
+==============================================================================
+[5A] Reuse Polarity-B Linear-Readout Wall (M= 16, Q=163): strictly lower-triangular full rank = 7 == floor((M-1)/2) (forces S >= Omega(N^4)!)
+[5A] Reuse Polarity-B Linear-Readout Wall (M= 81, Q=811): strictly lower-triangular full rank = 40 == floor((M-1)/2) (forces S >= Omega(N^4)!)
+[5A] Reuse Polarity-B Linear-Readout Wall (M=256, Q=2579): strictly lower-triangular full rank = 127 == floor((M-1)/2) (forces S >= Omega(N^4)!)
+[5B] Conservation Laws at N=4096: Coded Rendezvous min width = 64.0 >= sqrt(N)=64; Asymmetric Label Conditioning min T*W_trial = 4096.0 >= N=4096
+
+ALL 5 SUITES PASSED BIT-EXACTLY (ZERO FLOATS IN POSFREE SEMANTICS).

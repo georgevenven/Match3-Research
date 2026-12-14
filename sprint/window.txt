@@ -1,0 +1,39 @@
+Blaschke identity & strip checks 135
+Cauchy disk containment checks 1
+Cauchy-Schwarz list-bound checks 4
+F2 fingerprint exact distribution checks 1
+Gaussian multiplier identity checks 42
+Rolle chain step checks 2
+Schwarz lemma interpolation checks 4
+asymptotic N^(6/7) balance checks 4
+common-denominator clearing checks 4
+contour exponent bound checks 1
+cyclotomic residue-vanishing checks 4
+deterministic band-cutoff (eq. 5) checks 5
+end-to-end multi-stage protocol checks 16
+exact public-list enumeration checks 2
+exact tie & near-tie ambiguity checks 2
+full contour moment-window checks 6
+mismatched-suffix exact recovery checks 3
+moment-shift operator checks 1
+multi-stage interval-overlap checks 5
+narrow-band tail-leakage attack checks 1
+nontrivial kernel pinning checks 1
+positive annihilator identity checks 1
+positive-gap contradiction checks 1
+post-deletion shift checks 9
+residue-matrix & Gram bound checks 4
+shortcut-counterexample: PG(2,3) v^2 < pu failure 1
+shortcut-counterexample: [0,1] interval failure 1
+shortcut-counterexample: cyclotomic threshold failure 1
+shortcut-counterexample: missing common denominator 1
+shortcut-counterexample: prefix approximation loss 1
+shortcut-counterexample: receiver-dependent cuts 1
+shortcut-counterexample: skipping kernel coordinates 1
+shortcut-counterexample: unannihilated positive exp 1
+shortcut-counterexample: unshifted tolerance failure 1
+terminal exact-prefix & Taylor repair checks 24
+tight overlap-2 witness checks 1
+transition-band cancellation attack checks 1
+transition-band fractional-leakage checks 1
+PASS

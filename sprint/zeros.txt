@@ -1,0 +1,7 @@
+paired floor signs 129
+polarity, error and rounding controls 3
+shifted and perturbed means 650
+short ordered ratio pairs 8100
+subspace membership via coefficient energies 120
+weighted disjointness entries 21844
+PASS

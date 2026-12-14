@@ -1,0 +1,6 @@
+interpolation inequalities 1971
+nontrivial filler collisions 80
+sharp ternary run bounds 465
+tagged target bits 3586
+triangular count vectors 3840
+PASS

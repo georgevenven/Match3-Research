@@ -1,0 +1,39 @@
+==============================================================================
+PASS 1: Theorem 1 -- Dense-Score Implicit Lop-AE-SparseTri & Witness Extraction
+==============================================================================
+  [1A] PASS: 1-layer FullHead Paired-Prony exact on N=16, D=5, K=3, Q=17
+       Recovered 14/14 witness (j, payload) pairs (including 2 multi-witness (XY)>=2 hits), 0 errors.
+       TraceWords.BlockOK alphabet size |S|=55, log2(S_grid)=15.
+       Floor #3 strictly s<=0 (max logit=-0.4844) binary-bit exact: got 1 == 1.
+  [1B] PASS (RealHead): O(log N)=5-layer s<=0 binary-search witness extraction exact on N=32, D=8 (30/31 witnesses + 1 empty row, 0 errors).
+  [1B] PASS (FullHead): O(log N)=5-layer s<=0 binary-search witness extraction exact on N=32, D=8 (30/31 witnesses + 1 empty row, 0 errors).
+  [1B] PASS (float64 ): O(log N)=5-layer s<=0 binary-search witness extraction exact on N=32, D=8 (30/31 witnesses + 1 empty row, 0 errors).
+  [1C] PASS: Monotone next-witness peeling via <=log2(N)=5 exact dyadic-prefix heads exact on multi-witness (XY)>=2 rows (and naive inequality trap confirmed: score=125 >= 64).
+
+==============================================================================
+PASS 2: Theorem 2 -- Dual-Regime P = N^{1.5+delta} Bloom Reduction & Butterfly Sort
+==============================================================================
+  [2A] PASS (Random+Planted(reuse)): 100% exact all-output Match3 mod 65536 (YES=8/16, max butterfly load L1=7, Ans=8, 0 FP, 0 FN).
+  [2A] PASS (ArithProg+Planted    ): 100% exact all-output Match3 mod 65536 (YES=16/16, max butterfly load L1=9, Ans=17, 0 FP, 0 FN).
+  [2A] PASS (HighRepetition       ): 100% exact all-output Match3 mod 65536 (YES=5/16, max butterfly load L1=5, Ans=7, 0 FP, 0 FN).
+  [2A] PASS (PureNO-Sidon         ): 100% exact all-output Match3 mod 65536 (YES=0/16, max butterfly load L1=9, Ans=0, 0 FP, 0 FN).
+  [2B] Scaling audit for P = N^{1.5 + delta} (delta = 0.15 -> K ~ N^{0.35} << sqrt(N)):
+       N= 64, P=   967, mu=N^0.35= 4.24, k=4, r= 25 (r/sqrt(N)=3.12 -> O(N^-0.15 log N)), avg_true= 3.72, avg_FP= 2.81
+       N=128, P=  2999, mu=N^0.35= 5.46, k=5, r= 40 (r/sqrt(N)=3.54 -> O(N^-0.15 log N)), avg_true= 6.19, avg_FP= 9.91
+       N=256, P=  9413, mu=N^0.35= 6.96, k=6, r= 61 (r/sqrt(N)=3.81 -> O(N^-0.15 log N)), avg_true= 7.03, avg_FP= 9.12
+       N=512, P= 29537, mu=N^0.35= 8.88, k=6, r= 77 (r/sqrt(N)=3.40 -> O(N^-0.15 log N)), avg_true= 9.16, avg_FP=10.38
+  [2B] PASS: Adversarial p_bad-multiple input (single-prime deg=128) collapses to max best-of-14-parallel-primes deg=1 <= O(N^0.35), strictly O(log N) depth.
+
+==============================================================================
+PASS 3: Theorem 3 -- Multi-Prime Dense-Score Conservation Laws & AVW Audit
+==============================================================================
+  [3A-i]  PASS: k=5 primes (s=2, s^2=4 << P_r in [40,100]): 1-prime FPs=29/500 vs 5-prime FPs=0/500 (exponential decay).
+  [3A-ii] PASS: Exhaustive exponent sweep over 4 * 21^4 = 777924 tuples (k, s, B_C, d_1, d_2):
+          Case A (rectangle score) min max(mH, FP_words) exponent = 0.5000 >= 0.5000
+          Case B (row-stored C_b)  min (mH) exponent              = 0.5000 >= 0.5000
+  [3B]    PASS: AVW (tmp/geometry/avw.txt Table 2) audit across all 6 rows:
+          Min box space exponent   = 1.9963 >> 1.5000 (width/row >= N^0.9963)
+          Min witness-scan exponent= 1.9430 >> 1.5000 (scans/row >= N^0.9430)
+  [3C]    PASS: Target-oblivious non-bilinear sketch conservation m * FP = N verified.
+
+ALL PASSES (1A, 1B, 1C, 2A, 2B, 3A, 3B, 3C) SUCCEEDED 100%.

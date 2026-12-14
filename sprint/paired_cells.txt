@@ -1,0 +1,25 @@
+Two learned rows and dense signed thresholds
+exact internal-floor intervals 31712
+exact quartic embeddings 774
+floor-control target answers 2536
+independence ablations 6
+light graph second moments 6056
+negative alternative completions 348087
+negative diagonal comparisons 105
+negative support controls 5
+nontrivial large rectangles 1003
+opposite-bit lookups 168256
+posterior energy increments 108
+posterior flag contrasts 160
+priority overrides 16368
+priority power identities 16
+priority rectangle entropies 70
+signed block second moments 260
+simultaneous sign menus 6080
+tensor event pairs (exact) 65536
+threshold equalities 2385
+two-point inequalities 10086
+unbounded cancellation controls 5
+uniform error recurrence 1024
+worker unions 3060
+PASS

@@ -1,0 +1,6 @@
+1. Weighted minors, singular minors, projection identities, matrices: 202 22 40 24
+2. Exact variance over all samples with replacement: 536
+3. Determinant divisibility and Walsh rank separation: 358 5
+4. Two-stage ticks, negative products, zero denominators and CRT: 1056
+5. Shifted grid means, exact ties, unsafe near-upper cuts: 4440
+PASS

@@ -1,0 +1,3 @@
+Every step used exactly N source rows, N=1..31, d=0..7 (selected cases).
+Fixed-grid floors plus both endpoints of output-rounded enclosures.
+PASS {'coordinates': 13194, 'grid differs from a real endpoint': 12185, 'queries': 2428, 'max fractional bits': 3861, 'batches': 468, 'mixed contractions': 275}

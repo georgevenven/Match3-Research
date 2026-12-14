@@ -1,0 +1,25 @@
+=== TEST 0: Mixed-Radix + Role-Tag Match3 Embedding ===
+  [OK] Exhaustive check of all 35 role triples mod 64: ONLY (A, C, D1) within dist <= 1 of 0.
+  [OK] N=64, n=16, s=2, G=4, M_tag=4096, M=16777216<=N^4: exact=98/98, distinct=97/100, acc_at_C_T=2
+  [OK] N=144, n=36, s=3, G=4, M_tag=46656, M=429981696<=N^4: exact=100/100, distinct=99/100, acc_at_C_T=0
+  [OK] N=256, n=64, s=4, G=4, M_tag=262144, M=4294967296<=N^4: exact=100/100, distinct=100/100, acc_at_C_T=0
+
+=== TEST 1: 5-Line 2-Query LDC Reduction + Dvir-Gopi GridPayload Counterexample ===
+  [OK] Grolmusz MVF built: n_mvf=210, t=56 < n_mvf.
+  [OK] s=4 (4x4 matrix, G=4, 64 Type-D workers): exact=16/16, FPs=0, FNs=0, pairs_checked=1024, sketch_bits=(T:456, W:228)
+  [OK] s=8 (8x8 matrix, G=2, 128 Type-D workers): exact=64/64, FPs=0, FNs=0, pairs_checked=8192, sketch_bits=(T:684, W:342)
+
+=== TEST 2: 1-Round Label-Bucketed Attack 2 & Katz-Trevisan Conservation Law ===
+  [OK] Attack 2 (1-round simultaneous, n=64, s=4, sqrt(n/s)=4.0): TP=101, FN=1, TN=98, FP=0 (completeness=0.990, 0 FPs)
+  [OK] Tight-Group Katz-Trevisan Conservation Law verified: n and s cancel identically to (log s)/sqrt(c).
+
+=== TEST 3: Adversarial Parity Pitfall (Prop 1D) vs Exact Fiber Coupling ===
+  [OK] 5-bit dummy T_T reconstructs 100% of 4x4 B_J (16 bits) when (u_-I, v_-T, B_-J) fixed;
+       yet conditional on T_T = tau (fiber coupling), u_I is EXACTLY uniform on [4] (d_TV = 0).
+
+=== TEST 4: L1 Crossing Bound, Exact Fiber Coupling Identity, & Fano Budget ===
+  [OK] 3-line L1 crossing bound p(S) <= 24 * D_KL(p || u) verified across 900 skewed laws (max ratio = 9.869 <= 24).
+  [OK] Exact fiber-resampling coupling identity verified: 0.723722414532 == 0.723722414532.
+  [OK] Theorem 3 Fano constant budget: e_bar=0.2374, 1-H2(e_bar)=0.2093, LHS >= 0.1883 * s^2 vs RHS <= 151 * s * h^2 => h >= sqrt(0.001247 * s) = Omega(N^0.25).
+
+ALL GRIDPAYLOAD VERIFICATION & ADVERSARIAL TESTS PASSED.

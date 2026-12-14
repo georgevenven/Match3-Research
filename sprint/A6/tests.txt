@@ -1,0 +1,6 @@
+[PASS 1] Universal E,F,G bound verified across 7 mask families: max(ratio to m/N^2) = 0.982132 <= 1.000000.
+[PASS 2] Real M=N^4 (N=64, m=173): avg |P_0(m)|=20.9 (theory 19.8), |CRT inter|=2, AND-of-ORs FP(q=0.5)=1.00 vs FP(q=0.05)=0.068.
+[PASS 3] Bootstrapping rho^2*(z1/rho)^2 = z1^2 exact; simultaneous NO-instance (N=48, M=N^4) has min_row_fp >= 0.29 * N^2/p across all 21 primes in [11,99].
+[PASS 4] Exponent audit certified: for m < N^1.5 at D=N, T*B >= N^1.00 (and max(T,B) >= N^0.50); block-modular hybrid >= N^0.50.
+
+ALL SPRINT A6 VERIFICATION & ADVERSARY CHECKS PASSED.

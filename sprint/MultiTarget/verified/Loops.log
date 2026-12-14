@@ -1,0 +1,5 @@
+'MultiTarget.trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.all_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.probability_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.looped_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.integer_test' depends on axioms: [propext, Classical.choice, Quot.sound]

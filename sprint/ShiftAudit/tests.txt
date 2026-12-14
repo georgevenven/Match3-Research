@@ -1,0 +1,12 @@
+[OK] Test 1 (§1 tie-breaking & list-order): PASS (0 implication violations over 60000 trials; max fail/bound = 0.727 <= 1.0)
+[OK] Test 2 (§5 rare-tie & empty-eligible): PASS (worst empirical fail = 0.0539 vs exact bound 1/(T+1) = 0.0625)
+[OK] Test 3 (§2 tag-sum modulus arithmetic): PASS (all 6 triple types verified for N in [4..200]; distinct and arbitrary index conventions identical)
+[OK] Test 4 (§5 shifted Taylor & max-vol basis): PASS (d=2 1e25-cancellation err/R=1.39e-11, max basis form/R=1.00<=4; d=1 max-vol |c|=1.000000<=1, err/R=7.25e-05<=bound 2.48e-03)
+[OK] Test 5 (§3 small-spread & sender bias): PASS (no-bias spread=1.00<=1; with bias d=2: old thr 1/(2d) gives spread=1.50>1, fixed thr 1/(2(d+1)) gives 1.00<=1)
+[OK] Test 6 (§4 curvature, rigidity & zero leak): PASS (0 rounding leaks in 500 trials, 250 straddles all inside (5); integer det=0, |perturbed det|=1.28e-06<1)
+[OK] Test 7 (Thm A: J=Omega((rT)^e) barrier): PASS (e=1 J=rT=24: min group fail=0.293, avg=0.323; e=2 anisotropic 6x96 grid J=(rT)^2=576: fail=0.377 >= 1/(8e)=0.0625)
+[OK] Test 8 (Thm B: 1D endpoint vs primary barrier): PASS (fixed-z 1D endpoint miracle: max bad intervals=2<=3 out of J=80; T0*r primary-piece barrier hits 30/30 intervals!)
+[OK] Test 9 (Thm C: 2D annulus T-gon barrier): PASS (J=1296, T=12: convex T-gon crosses 840 cells = 1.94 * T*sqrt(J) >> sqrt(J)=36)
+[OK] Test 10 (Constants, budgets & exponents): PASS (error budget 109/300<2/5; e=1: (1)=1/2, (7)=1/2, match for r<=N^1; e=2: (1)=1/2, (7)=4/9, match for r<=N^3/7; e=3: (1)=1/2, (7)=4/13, match for r<=N^3/11)
+
+ALL 10 ADVERSARIAL AUDIT TESTS PASSED.

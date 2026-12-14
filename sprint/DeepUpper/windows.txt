@@ -1,0 +1,15 @@
+PASS independent exact exponential enclosures 25
+PASS exact formal coefficient extraction 3751
+PASS marked multisets 236993 no variation 7082
+PASS scale coverage for every N from 3 through 4000
+PASS literal all marked histograms N=3 M=2 count=6 internal_bits=6144 width=8
+PASS literal all marked histograms N=3 M=3 count=18 internal_bits=9216 width=8
+PASS literal all marked histograms N=3 M=4 count=40 internal_bits=12288 width=8
+PASS literal all marked histograms N=4 M=3 count=30 internal_bits=10176 width=8
+PASS literal all marked histograms N=5 M=3 count=45 internal_bits=10944 width=8
+PASS literal all marked histograms N=6 M=2 count=12 internal_bits=7680 width=8
+PASS literal all marked histograms N=11 M=2 count=22 internal_bits=8832 width=4
+PASS literal examples N=3 M=81 internal_bits=248064 answers(sorted support)=1,011,111,011,111,11,11,100,111,0
+PASS literal examples N=11 M=7 internal_bits=30912 answers(sorted support)=111,10,011,110
+PASS literal examples N=23 M=9 internal_bits=46656 answers(sorted support)=111,100,110,111
+PASS removing the product floors makes a yes/no pair indistinguishable

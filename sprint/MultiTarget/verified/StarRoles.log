@@ -1,0 +1,2 @@
+'StarMasks.Letter.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarMasks.Letter.layout_tags' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,21 @@
+=== Test 1: Multi-head top-k ranked layer -> decision list (Line 49) ===
+  PASS: Exact match on all 2^N inputs across Layer 1 (top-2 + top-1) & Layer 2, with and without dummies.
+=== Test 2: Switching lemma encoder/decoder injectivity & exact tail (Lines 43-47) ===
+  PASS w=1: Exhaustive 3^6=729 restrictions, 100% injective decode, exact tail <= 2*8^-s.
+  PASS w=2: Exhaustive 3^6=729 restrictions, 100% injective decode, exact tail <= 2*8^-s.
+  PASS w=3: Exhaustive 3^6=729 restrictions, 100% injective decode, exact tail <= 2*8^-s.
+=== Test 3: Moment identity & pair-dependence bound (Line 53) ===
+  PASS: Exact identity holds; E[live_both]=0.3438 <= 2*E[len(len-1)]=0.5156 <= 4*E[depth^2]=3.9707.
+=== Test 4: Whole-cube induction from 2-faces (Lines 57-61) ===
+  PASS Part A (unbiased M=3 D=2 top-1): 33 valid instances (33 with propagated non-marked deps), all 2^3 vertices exact.
+  PASS Part A (near-threshold M=3 D=3 top-1): 185 valid instances (101 with propagated non-marked deps), all 2^3 vertices exact.
+  PASS Part A (adversarial M=4 D=3 multi-head [[2,1],[2],[1]]): 7 valid instances (5 with propagated non-marked deps), all 2^4 vertices exact.
+  PASS Part B: Confirmed unenriched top-3 state breaks 2-face->111 induction while enriched record prevents it.
+  PASS Part C: Confirmed deletion blocker counterexample (Line 115).
+=== Test 5: Deterministic reveal rule & charging bound (Lines 78-85) ===
+  PASS: 1280 adversarial executions (D_prefix=2, M=5), total reveals=5120 (max 4), 0 violations of always-flip or charging bound.
+=== Test 6: 5-cube pairwise independence (Line 95) & matching upper bound ===
+  PASS Part A: Exact pairwise uniformity verified for all C(5,2)=10 pairs mod 7.
+  PASS Part B: Deterministic 2-layer ranked upper bound (b_1=2*sqrt(N), b_2=1) verified on N=16,25,36.
+
+ALL 6 STRESS TESTS PASSED!

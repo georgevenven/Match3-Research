@@ -1,0 +1,42 @@
+========================================================================
+SUITE 1 (Theorem 1): Wrap-Term Anatomy & Multiplicative Wrap Elimination
+========================================================================
+  [PASS] 1A: All 9 cases matched 100% (Additive Q in (2M, 3M) AND Multiplicative 0-wrap Q=kM+1).
+  [PASS] 1B: Razor-sharpness of Q > 2M verified (Q=10103 fails R_1; exact boundary Q=2M-1=2591 fails R_2 on (1,0,0)).
+  [PASS] 1C: Both w=1 and w=2 strictly necessary in additive F_Q.
+  [PASS] 1D: Z/N^4 Z nilpotent collapse verified (16/16 = 100% false positives on all-negative input).
+
+========================================================================
+SUITE 2 (Theorem 2): Positive Upper-Side Algebraic PosFree Constructions
+========================================================================
+  [PASS] 2A: Distributed P_X(T) product tree (Q=12289, M=4096) & PosFree RealHead/FullHead routing exact.
+  [PASS] 2B: Deterministic 0-wrap Trace+BM exact on AP (|U+U|=50), 2D-GAP (|U+U|=49),
+             Sidon overflow cleanly detected (L=31 > 30), and exact at s_max=55.
+  [PASS] 2C: Exact N=12-physical-row (with duplicates!) PosFree RealHead & FullHead discrete-log
+             aggregation recovered ALL 7/7 exact field values R_tilde(g^t) in F_103681
+             (3 zeros, 4 exact nonzeros, B=3, L=3, |S_alph|=39).
+
+========================================================================
+SUITE 3 (Theorem 3): Unavoidable Omega(N^2) Work & Representation Barriers
+========================================================================
+  [PASS] 3A: Exact Hankel rank C(d+1,2) verified for d=6,8,10; explicit prefix-blindness
+             at K=2s-1 (opposite pole status at g^{-t0}) & exp-vs-mod-P_X failure verified.
+  [PASS] 3B: CRT prime-saturation dichotomy (N=64, all-negative input):
+             q= 101: |U+U mod q|= 101/ 101 (100.0%), FP=64/64 (100.0%)
+             q= 257: |U+U mod q|= 257/ 257 (100.0%), FP=64/64 (100.0%)
+             q= 509: |U+U mod q|= 502/ 509 ( 98.6%), FP=63/64 ( 98.4%)
+             q=1009: |U+U mod q|= 888/1009 ( 88.0%), FP=56/64 ( 87.5%)
+             q=2003: |U+U mod q|=1287/2003 ( 64.3%), FP=31/64 ( 48.4%)
+             q=8209: |U+U mod q|=1796/8209 ( 21.9%), FP=13/64 ( 20.3%)
+  [PASS] 3C-i: Unconditional additive rank >= d-1 AND multiplicative rank >= nz-1 verified on all 4 diverse sets.
+  [PASS] 3C-ii: Exact dual-number Jacobian & Cauchy-squared 3-tensor identities verified (cut rank = 3/3).
+  [PASS] 3D: Modular-remainder tree invariant verified (min_{B,T} m*T = 4096 = N vs N^{2/3}=256.0, N^{1/2}=64.0).
+
+========================================================================
+SUITE 4 (Theorem 4): All-Positive Sidon Matching & N^{1.5} vs N^{5/3} Bounds
+========================================================================
+  [PASS] 4A: All-positive Sidon matching constructed (N=36, M=1679616, 12/12 unique disjoint triples,
+             0 spurious triples); half-masked decision bits matched 5/12 positives exactly;
+             200/200 random subsets obeyed pairs <= L^2/4 and triples <= (L/3)^3.
+
+ALL 4 SUITES PASSED 100% BIT-EXACTLY.

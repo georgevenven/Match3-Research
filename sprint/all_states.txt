@@ -1,0 +1,8 @@
+base graph: 45 vertices, 360 edges, 360 triangles, unique center and opposing edge
+quartic arithmetic: 30 full unordered-pair scans, 11360 zero triples, no cross-talk or reuse-only hits
+directed code distance: all nonzero differences up to 16384 arm labels
+directed mask check: N 18119393280 d 4096 R 256 guaranteed differing controls 127
+directed mask check: N 289910248479 d 16384 R 512 guaranteed differing controls 511
+directed mask check: N 1290466678019 d 34567 R 1024 guaranteed differing controls 1023
+negative controls: removing step 8 loses an opposing center, cyclic step set mod 7 admits a link cycle
+PASS

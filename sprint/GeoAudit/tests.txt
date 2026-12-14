@@ -1,0 +1,47 @@
+==========================================================================
+TEST 1: Geometry Audits (Lemma 1(1), Lemma 3 c_0, K_pub, Dyadic Shells)
+==========================================================================
+  [1a] Lemma 1(1) counterexample: Theta_p((0,0)) = (0, pi), mu(H_0^+)=1.0, mu(H_pi^+)=1.0, mu(H_eps^+)=0.02<0.05, mu(H_{pi-eps}^+)=0.02<0.05 => |J_p| = pi (NOT < pi!). CONFIRMED.
+  [1b] Lemma 3 c_0 bug: claimed c_0 = 1280, actual worst-case:
+       coreA+subdivB: delta/5120; arcCut+coreB2: delta/7200 (5.625x worse). CONFIRMED.
+  [1c] TwoDimensions K_pub bug (circle, N=10000, L=200): mu(cap)=0.0319, mu(cap & K_pub)=0.00070 (vanishes!), empirical mu_hat_U(cap)=0.0350 (repairs via VC-3). CONFIRMED.
+  [1d] Integer-grid dyadic shells (Q=50, near-rational w): max non-empty shells = 13 <= 3*log2(Q)+6 = 22 (even at B=infty). PASS.
+
+==========================================================================
+TEST 2: Large-Weights Rounding Bugs (m_t=1, U_0 sum(u_i)=0) & Repair
+==========================================================================
+  [2a] Fixed m_t=1 & missing v(t) in Theta_*: near-hit rate = 200/200 (100.0%, violates N^{o(1)}/b_3!). CONFIRMED.
+  [2b] w(t)=w(U_0)=1: max variation along sum(u_i)=0 is 0.00e+00 (FROZEN!), vs U_0-shifted direction e_i variation = 1.11e-06. CONFIRMED.
+  [2c] Repaired Budget-2 (m_t=1+c_t, U_0-shifted dirs): near-hit rate = 5/5000 (0.10% << 1/b_3=2.00%). REPAIR VERIFIED.
+
+==========================================================================
+TEST 3: FATAL Exposure Counterexample at H1=1, r=2 (Disproves Thm 2(1) Proof)
+==========================================================================
+  [3a] Heavy-Core Parabola-Pair passes GeoMix Lemma 3: branch=coreA+core, |SA|=394 (100% Parabola 2), |SB|=354 (100% Parabola 1), p'=0.00250, 0 violations.
+  [3a] EXACT CONFLICT COUNT (n=400, L=4000, H1=1, r=2): 81 conflicted public shields U_l, hitting 56 distinct Alice slots (out of ~160 in [0.005,0.045]) AND avg 39.3 Bob slots each! DISPROVED.
+  [3b] Pure-arcCut bump geometry: mu(K_{p/8})=0.0010 (<< p/4=0.02), branch=arcCut+core, |SA|=90, |SB|=118, C_0 in SA = 6/6 (100%!), 0 Lemma-3 violations => same Omega(n) exposure conflict without heavy core! CONFIRMED.
+  [3c] No-shield H1=1, r=1, K=2, v in {-1,0,+1}: Bob's active rows recover 59/59 (100%) nearest Alice bits with C=0! CONFIRMED.
+
+==========================================================================
+TEST 4: FATAL Multi-Head Dynamic-Coloring Crash (H1=2, Disproves Thm 2(2),(3))
+==========================================================================
+  [4a] Two independent circles pass Lemma 3 (H1=2): branches=(arcCut+core, coreA+core), |SA|=37, |SB|=200, 0 violations on BOTH heads.
+  [4b] Bi-sided public shields U_l (W=100 Alice/Bob windows, delta=0.2, L=50000): 1956 conflicted U_l (>> n), exact min vertex cover = 100/100 (100.0%!). DISPROVED.
+  [4c] Accounting audit: true exponent is c_0^{11 H1} (not c_0^{6 H1}), and with c_0=7200, c_2 <= 1/310.5 (claimed 1/153 is 2x too large!).
+       Thm 2(3) Barrier 1 bug: setting n=N^{1/2} at r=N^{1/8} gives n*r^7 = N^{11/8} >> N. CONFIRMED.
+
+==========================================================================
+TEST 5: Verification of Repaired H1=1, r=1 Regime (M_v Dichotomy)
+==========================================================================
+  [A_binary_P1         ] 50/50 trials verified, 0 conflicts  PASS
+  [B_zero_P1_dead_P2   ] 50/50 trials verified, 0 conflicts  PASS
+  [C_tiny_spread_P1    ] 50/50 trials verified, 0 conflicts  PASS
+  [D_sparse_spike_P1   ] 50/50 trials verified, 0 conflicts  PASS
+  [E_w0_1_v0_1_zero_P1 ] 50/50 trials verified, 0 conflicts  PASS
+  [F_w0_1_v0_0_bin_P1  ] 50/50 trials verified, 0 conflicts  PASS
+  TOTAL: 300/300 checks passed with 0 conflicts.
+TEST 5 PASSED.
+
+==========================================================================
+ALL 5 GEOAUDIT FORENSIC SUITES COMPLETED SUCCESSFULLY.
+==========================================================================

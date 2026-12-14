@@ -1,0 +1,19 @@
+Two-Pass Position-Free Randomized Boolean Match3 (Zero-False-Commit) Verification
+seed=20261213 (deterministic stdlib-only)
+[1] Micro direct N x N (both softmax semantics, compact 4L, wide 192L & 220-digit Decimal.exp): PASS runs=12 wide=4 dec_exp_channels=12 direct_scores=318313 direct_channels=1008924
+[2] Adversarial overfull-alias controls (binomial silent + partial-overlap + a=0 overflow): PASS checks=6 cases=B=2(N=10,silent_fake={1: 4, 3: 4}); B=3(N=34,silent_fake={1: 6, 3: 20, 5: 6}); partial(1in{1:5,3:4}); N=64(d=64>B=48)
+[3] Adversarial missing-coverage control (direct N x N): PASS checks=2 (nocov=FALSE_NEG, safe=ABSTAIN, +1draw=EXACT_COMMIT)
+[4] Adversarial carry controls (all 9 (w,c) in {0,1,2}^2 witnessed & ablated): PASS pairs=9/9
+[5] Adversarial empty-bin & route-gap controls: PASS runs=4 empty_req_queries=1960 req_eq_own_queries=4856
+[6] Both policies (reuse vs strict) & heavy duplicates: PASS runs=24 reuse!=strict_cases=5
+[7] High-diversity quartic (N=16..144, d>B overflows) & N=256 logical stats: PASS runs=25 q1_overflow_vetoes=62 decoder_calls=696
+    Low-draw zero-false-commit stress: 100 trials, committed_rows=3156, abstained_rows=860, false_commits=0
+    N=256 (M=256^4, q=16, B=96): bin<=B 80/80, sq_dev<2N 79/80, full_job_cov(Rg=24) 30/30
+[8] Exact (m, p, H, D) accounting for quartic M = N^4:
+    N=   16 P=131101 B=  24 scales=3 Rh= 8 Rg=17 | D=2 m=640403 H1=  4537 H2= 11041 p_compact= 156 p_wide= 5426 W_wide=76731122703596
+    N=   64 P=33554467 B=  48 scales=4 Rh=10 Rg=23 | D=2 m=2637427 H1= 10201 H2= 24881 p_compact= 221 p_wide= 7746 W_wide=1016613253829004
+    N=  256 P=8589934609 B=  96 scales=5 Rh=12 Rg=29 | D=2 m=9502343 H1= 19261 H2= 47041 p_compact= 285 p_wide=10067 W_wide=8999892303346442
+    N= 1024 P=2199023255579 B= 192 scales=6 Rh=14 Rg=35 | D=2 m=31309295 H1= 32509 H2= 79465 p_compact= 350 p_wide=12387 W_wide=61637541732633450
+    N=65536 P=36893488147419103363 B=1536 scales=9 Rh=20 Rg=53 | D=2 m=794419583 H1=105301 H2=257761 p_compact= 542 p_wide=19348 W_wide=7923794861828223448
+[9] Explicit copy-head, repeated-maximal-label & coord-underallocation controls: PASS max_label_runs=8 wide=1 dec_copy_channels=10 bare_floor_fails_both=6 underalloc_caught=6 no_retention_checks=2
+ALL PASS: alias_controls=6, carry_ablations=9, coord_underalloc_caught=6, copy_max_label_runs=8, coverage_controls=2, gap_runs=4, high_div_runs=25, low_draw_trials=100, micro_direct_runs=12, no_retention_controls=2, policy_dup_runs=24

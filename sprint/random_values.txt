@@ -1,0 +1,15 @@
+aborting splits 2
+certified splits 493
+deleted alternatives 252
+exact residual zeros 2
+far from constant 18
+log recovery 4064
+lower clipped tail 4
+monotonicity checks 20478
+nearly constant 10
+necessary key exposures 1
+singular Gram matrices 552
+splits repaired by revelation 84
+upper tail 2
+zero Gram matrices 99
+PASS

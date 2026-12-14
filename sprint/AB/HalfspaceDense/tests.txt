@@ -1,0 +1,6 @@
+[T1 PASS] 1D TV knots verified across extreme scales & heavy ties: max unnorm err/(gamma*N*V) = 0.1752 (bound 0.1875), max norm err/tau = 0.0869 (bound 0.4615); binary-level geometric series verified.
+[T2 PASS] Softmax vs 0/1 hard-threshold separation verified: 2-level rank <= d2+1, sharp ratio blowup exact, L=12 softmax margin=0.9199 (additive max|w| >= 2*F_12 = 288), 0/1 exact-tie clearing verified.
+[T3 PASS] Theorem 4A verified: literal PosFree.outputGrid L1 + single d2=1 (v in {-1,0,1}) and d2=3 (v in {0,1}) dense (>=0.5) tie-free (>=0.25) Layer 2 solves ALL N outputs of actual.md §2 and repetition.md with 0 error and full rank t.
+[T4 PASS] Theorem 4B verified: b1=0 (zero Layer 1), single d2=5 dense (>N/2) tie-free (>=0.5) head solves smoothing.md §2 across 160 instances with 0 error.
+[T5 PASS] Theorem 5 verified: U_N rigidity bounds exact, d2=5 point-line matrix (m=4,6) verified (gamma2 >= n^(1/6)/(2*sqrt(2)), rank-r Frob error >= n^(4/3)/8 for r<=n/32), 1-late-target BMM mod N^4 (t=6, k=2, N=26, t^2=36 > N) exact across all 4*36=144 targets.
+ALL 5 TEST SUITES PASSED.

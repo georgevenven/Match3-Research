@@ -1,0 +1,20 @@
+Ranked prefixes, all checks use exact integer states and comparisons
+all base vertices 14720
+between-block zero-query hits 4878
+correlated mate controls 6
+exact switching tails 189
+exponential-race and floor identities 162
+failed shortcuts 3
+injective restriction codes 24071
+old receiver 2192
+pairwise laws 60
+planted proper-face tests 232
+positional workers and targets 14400
+priority maximizer 786
+priority tuple labels 5952
+quota codes decoded 27755
+quota exact tails 162
+replay assignments 14720
+univariate cubes 2112
+zero-mass dummies 9
+PASS

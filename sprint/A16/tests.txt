@@ -1,0 +1,49 @@
+========================================================================
+TEST 1: Exact PosFree (FullHead & RealHead) D=2 Counterexample to
+        planted_xor.md / C14 Linear-Readout Lower Bound (W = O(log N))
+========================================================================
+Result: 64/64 exact passes (FullHead & RealHead, s <= 0)
+Model:  D=2, H=2, m=5 (constant!), max observed TraceWords log2|S| = 10.64 bits
+Contrast: planted_xor.md linear-readout bound forces h >= N^(1-o(1));
+          thresholded count 1[sum_j g_j > 0] solves exact instance at W = O(log N)!
+
+========================================================================
+TEST 2: Exact PosFree Zero-Congestion Batch Cell-Probe Compiler
+        (FullHead & RealHead, s <= 0, Duplicates + Max Hot-Spot Congestion)
+========================================================================
+  PASS prim=FullHead scenario=100%_HotSpot     N=10 (d=8, dup=2) layers=16 H=2 s<=0
+  PASS prim=FullHead scenario=2Round_Adaptive  N=10 (d=8, dup=2) layers=32 H=2 s<=0
+  PASS prim=RealHead scenario=100%_HotSpot     N=10 (d=8, dup=2) layers=16 H=2 s<=0
+  PASS prim=RealHead scenario=2Round_Adaptive  N=10 (d=8, dup=2) layers=32 H=2 s<=0
+Compiler verified: ANY R_adapt-round static cell-probe 3SUM-Indexing structure
+  (space S=Nm, probes T, arbitrary congestion) -> PosFree W = O~(max(R_adapt*S/N, T)).
+
+========================================================================
+TEST 3: LDD Linear-Span Collapse vs Injective Sketch, and
+        Universal Modular & Linear-Hash Saturation Adversary
+========================================================================
+  PASS 3A(i)  M=17: rank_F101(span{1_X*1_X : |X|<=2}) = 17 == M (forces S >= M = N^4)
+  PASS 3A(i)  M=31: rank_F101(span{1_X*1_X : |X|<=2}) = 31 == M (forces S >= M = N^4)
+  PASS 3A(ii) Random linear sketch S=16=4N << M=64: 0/500 collisions (injective, not locally decodable)
+  PASS 3B     N=40 (M= 2560000): ALL P in [2.. 54]: 53/53 100% saturated (max_empty=0); lin-hash P=54: 200/200 sat; at P_hi=216: empty=1
+  PASS 3B     N=60 (M=12960000): ALL P in [2..109]: 108/108 100% saturated (max_empty=0); lin-hash P=109: 200/200 sat; at P_hi=439: empty=7
+  PASS 3B     N=80 (M=40960000): ALL P in [2..182]: 181/181 100% saturated (max_empty=0); lin-hash P=182: 200/200 sat; at P_hi=730: empty=10
+
+========================================================================
+TEST 4: Hadamard Rigidity Conservation, Singer Sign-Rank vs Approx-Rank,
+        and Exact PosFree m=3, H=1 Saddle Counterexample to B15 Thm 5
+========================================================================
+  PASS 4A Hadamard U=16 s=2: Eckart-Young r_0.3 >= 13 >= (1-eps^2)U/(4s) = 1.82 (r*s =  26)
+  PASS 4A Hadamard U=16 s=4: Eckart-Young r_0.3 >= 12 >= (1-eps^2)U/(4s) = 0.91 (r*s =  48)
+  PASS 4A Hadamard U=32 s=2: Eckart-Young r_0.3 >= 27 >= (1-eps^2)U/(4s) = 3.64 (r*s =  54)
+  PASS 4A Hadamard U=32 s=4: Eckart-Young r_0.3 >= 26 >= (1-eps^2)U/(4s) = 1.82 (r*s = 104)
+  PASS 4B Singer q=2 (L= 7, m=3, |B|=1, P= 7, mu=0.429): Forster_LB=2.47, rank_{1/3}_LB= 4, empirical sign-rank <= 4 (vs L=7)
+  PASS 4B Singer q=2 (L= 7, m=3, |B|=2, P=21, mu=0.714): Forster_LB=2.33, rank_{1/3}_LB= 3, empirical sign-rank <= 5 (vs L=7)
+  PASS 4B Singer q=3 (L=13, m=4, |B|=1, P=13, mu=0.308): Forster_LB=2.60, rank_{1/3}_LB= 6, empirical sign-rank <= 6 (vs L=13)
+  PASS 4B Singer q=3 (L=13, m=4, |B|=2, P=78, mu=0.538): Forster_LB=3.47, rank_{1/3}_LB= 7, empirical sign-rank <= 9 (vs L=13)
+  PASS 4C Saddle m=3, H=1 (FullHead, K=4, N= 8): 64/64 exact, 16=N^2/4 isolated YES points, max_logit=0
+  PASS 4C Saddle m=3, H=1 (RealHead, K=4, N= 8): 64/64 exact, 16=N^2/4 isolated YES points, max_logit=0
+  PASS 4C Saddle m=3, H=1 (FullHead, K=8, N=16): 256/256 exact, 64=N^2/4 isolated YES points, max_logit=0
+  PASS 4C Saddle m=3, H=1 (RealHead, K=8, N=16): 256/256 exact, 64=N^2/4 isolated YES points, max_logit=0
+
+ALL A16 TESTS PASSED!

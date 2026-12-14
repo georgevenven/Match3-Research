@@ -1,0 +1,24 @@
+=== TEST 1 & 2: Exact Modular Jets (Theorem A & Theorem B / Case 1) ===
+  [PASS] Theorem A unsubtracted (t^2+1)y^2 - 1: exact mod-11 identity; (d_t^m G)(0) mod 11 = [4, 0, 7]
+  [PASS] Theorem A unsubtracted y^3 + (t+2)y - 1: exact mod-11 identity; (d_t^m G)(0) mod 11 = [7, 7]
+  [PASS] Theorem B Case 1 (a_k != 0, k=2, a_k=1/9, b_k=1/72): D^4(D-D^11)^m Delta G(0) exact mod 11
+  [PASS] Theorem B Case 1 (a_k == 0, k=1, b_k=-1/8): leading y-coeff c_d^(m)(0) extracted exact mod 11
+
+=== TEST 3: Exact Harmonic-Measure Threshold beta_*(I) = 1 / c_I ===
+  I=[1, 1.125] (n= 80): c_I = 0.4468866, beta_*(I) = 2.237704
+  I=[1, 1.125] (n=160): c_I = 0.4471234, beta_*(I) = 2.236519
+  I=[1, 1.125] (n=320): c_I = 0.4472419, beta_*(I) = 2.235926
+  I=[1, 2]     (n=160): c_I = 0.5924042, beta_*(I) = 1.688037
+  I=[1, 10]    (n=160): c_I = 0.6287564, beta_*(I) = 1.590441
+  I=[1, inf)   (exact): c_I = 0.6366198, beta_*(I) = 1.570796
+
+=== TEST 4: Adversarial Bounded-L1 Extremal Exponential Sums (Matching beta_*(I) = 2.2365) ===
+  K= 4 (grid 1/4): ||F||_I = 1.078e-4, beta = 2.28379, nnz = 4, ||c||_1 = 2.0000
+  K= 8 (grid 1/3): ||F||_I = 1.433e-8, beta = 2.25761, nnz = 6, ||c||_1 = 2.0000
+  K=12 (grid 1/2): ||F||_I = 2.196e-12, beta = 2.23705, nnz = 8, ||c||_1 = 2.0000
+  [PASS] Dyadic rounded K=12 (D_v=2^46, grid 1/2): F(0)=1 EXACT, ||c||_1=2.000000, ||F||_I=2.200e-12, beta=2.23687
+  K=16 (grid 1/2): ||F||_I = 3.566e-16, beta = 2.22311, nnz = 10, ||c||_1 = 2.0000
+
+=== TEST 5: Sparse-Shell Elimination (r=1) & Rational Riccati Obstruction ===
+  [PASS] Irrational (t^2+1)y^2 - 1, r=1: L1[(A - B phi)e^(mu t)] = -3.00e-74
+  [PASS] Rational Riccati obstruction verified: for phi(t)=1/(t+1), frozen Q(t, phi(t)) == 0 identically!

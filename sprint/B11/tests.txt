@@ -1,0 +1,34 @@
+=== Test 1: Theorem 1 — Pair-Membership Barrier & Boolean Match3 Separation ===
+  [PASS] N=27, k=3: exact pair-membership iff M_mat (0 unintended triples), b_exact >= 1.50, Boolean Match3 solved in 4 bits!
+  [PASS] N=48, k=4: exact pair-membership iff M_mat (0 unintended triples), b_exact >= 2.00, Boolean Match3 solved in 4 bits!
+  [PASS] N=75, k=5: exact pair-membership iff M_mat (0 unintended triples), b_exact >= 2.50, Boolean Match3 solved in 6 bits!
+  [PASS] Z-channel MI >= gamma/2 verified on 1000 grid points (min ratio = 1.000361 at gamma->0+).
+
+=== Test 2: Theorem 2A & 2B — Abelian Share Coupling & Whitened Bilinear SNR ===
+  [PASS] Discrete coupling sigma <= 3*delta (sym <= 2*delta) verified on 50 kernels (exact sym saturation ratio = 1.933333 -> 2.0!).
+  [PASS] L2 coupling E||sig||^2 <= 2*E||noise||^2 verified (exact saturation ratio = 2.000000 == 2.000000!).
+  [PASS] Whitened bilinear bound verified: E[|sig|/sqrt(Tr(S1S2))] = 0.2731 <= m=3; Monte Carlo (n=40) avg |mu_Q - mu_P|/std_P = 0.0188 vs bound m/sqrt(n(n-1)) = 0.0760.
+
+=== Test 3: Theorem 3A & 3B — Sub-Sqrt PosFree Mod-P Conv & CRT/Bloom Conservation ===
+  [PASS] PosFree exact-N-row Butterfly-NTT (N=8, B=P/N=2 < sqrt(N)=2.83, |X+X|=36): 100% exact mod-16 counts matched!
+  [PASS] PosFree exact-N-row Butterfly-NTT (N=16, B=P/N=2 < sqrt(N)=4.00, |X+X|=136): 100% exact mod-32 counts matched!
+  [PASS] PosFree exact-N-row Butterfly-NTT (N=16, B=P/N=4 < sqrt(N)=4.00, |X+X|=136): 100% exact mod-64 counts matched!
+  [PASS] Multi-prime Bloom saturation (N=64, p~230, avg bucket K=9.8 > m_bits=6, L=6 primes): 38/64 (59.4%) targets suffer false positives!
+
+=== Test 4: Theorem 4A & 4B — Homomorphic MV Collapse & 3SUM-Indexing Audit ===
+  [PASS] Homomorphic MV collapse verified (M=600, Z_6^8): every query has >= M/6 = 100 zero collisions!
+  [PASS] Non-homomorphic MV 2-way kernel matrix A_(x,y) = omega^<u(x+y),q> over F_7 (K=36): rank = 35/36 (blocks Layer-1 factorization)!
+  [AUDIT] 3SUM-Indexing -> PosFree.lean (S = N*m, m = N^a, 0 <= a <= 1, W >= m*T):
+    a=0.25: Fiat-Naor T=N^2.25, W>=N^2.50; Dinur-Golovnev (2512.04258) T=N^1.25, W>=N^1.50 (>> N^0.50!)
+    a=0.40: Fiat-Naor T=N^1.80, W>=N^2.20; Dinur-Golovnev (2512.04258) T=N^1.10, W>=N^1.50 (>> N^0.50!)
+    a=0.50: Fiat-Naor T=N^1.50, W>=N^2.00; Dinur-Golovnev (2512.04258) T=N^1.00, W>=N^1.50 (>> N^0.50!)
+    a=0.75: Fiat-Naor T=N^0.75, W>=N^1.50; Dinur-Golovnev (2512.04258) T=N^0.75, W>=N^1.50 (>> N^0.50!)
+
+=== Test 5: Theorem 5A & 5B — Behrend-RS Induced Matchings & 4/3*r F_2-Share Barrier ===
+  [PASS] Behrend-RS (base=5, dim=3, m=125, |B|=6): 0 3-APs; all 375 RS matchings M_w (750 triples, max |M_w|=6) verified 100% induced (0 cross-edges); linear Match3 on B collapses to 6 trivial triples vs 23438 unfiltered linear triples!
+  [PASS] F_2^{2x2}: verified exact count = 6 ordered rank-1 decompositions for all 36 rank-2 matrices tested!
+  [PASS] F_2^{3x3}: verified exact count = 6 ordered rank-1 decompositions for all 108 rank-2 matrices tested!
+  [PASS] Theorem 5B constant verified: c* = 0.422158 => log2(D) >= (4/3)r - 1.2441 (vs block-split upper bound (3/2)r)!
+  [PASS] EQ-Batch (n=8, 64/64 queries): 0 errors for BOTH b=1 non-monotone 1-head RealHead and 2-head bilinear Voronoi PosFree (m=6, H=2, D=1)!
+
+ALL SPRINT B11 VERIFICATION AND ADVERSARIAL TESTS PASSED.

@@ -1,0 +1,4 @@
+Exhaustive six-value multisets 4998
+{'instances': 5134, 'rows': 48516, 'direct': 125, 'depth four': 5134, 'wide': 237, 'strict positive': 23210, 'max groups': 8}
+{'head batches': 297772, 'direct score entries': 175396, 'nonempty queries': 536391, 'channels': 8663454}
+PASS

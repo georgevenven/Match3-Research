@@ -1,0 +1,4 @@
+[PASS] Counterfactual A: Exact mean + final rounding collapses all constant-value heads (Sec 1, 2, 4) identically.
+[PASS] Counterfactual B: Omitting companions shifts true partner y=2 from v_2=0 to v_2=730!=0 (mod 1031), destroying zero test.
+[PASS] Counterfactual C: Out of 64 binary (b+, b-) role assignments, EXACTLY 2 work: [((0, 0, 1), (1, 0, 1)), ((0, 1, 0), (1, 1, 0))] (unique up to companion/holder swap).
+[PASS] Counterfactual D: N>=3 is sharp: at N=2, Sec 1 gives N!-N=0 (collides with absent), and Sec 2 hits 2/3 boundary slots at a_i=0 (breaking 3-slot majority).

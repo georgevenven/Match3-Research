@@ -1,0 +1,7 @@
+DISJ product. All triples checked, distinct rows. cases 10816 public outputs 34860 true triples 17885
+Equality batch. unique query witnesses. cases 5482 queries 40024 positive 20065
+orientation, maximum zero-error signings by graph size 2 [16, 8, 4, 2, 2]
+orientation, maximum zero-error signings by graph size 3 [64, 32, 16, 8, 8, 4, 4, 2, 2, 2]
+orientation, maximum zero-error signings by graph size 4 [256, 128, 64, 32, 32, 16, 16, 8, 8, 8, 4, 4, 4, 2, 2, 2, 2]
+Negative control. Two one-bit replies and equality readout answered every query correctly.
+PASS

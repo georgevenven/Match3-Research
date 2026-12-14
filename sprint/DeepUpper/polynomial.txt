@@ -1,0 +1,8 @@
+1. All count residues, zero/full ambiguity and corrupted tie slots, N=3..99
+2. Exhaustive small multiset tests (symbolic field extraction), both conventions: 912
+3. Quartic planted, wraps, strict-only differences and duplicates (symbolic): 136
+4. Literal N=3 M=81 p=331 frac_bits=60480 packed_evaluations=254 reuse/strict=111/111,011/000,111/111,110/000,111/111
+4. Literal N=4 M=256 p=1031 frac_bits=92352 packed_evaluations=359 reuse/strict=1111/1111,1111/1110,1000/0000
+4. Literal N=5 M=625 p=2503 frac_bits=126720 packed_evaluations=315 reuse/strict=11111/11111,00000/00000
+4. Literal N=6 M=1296 p=5189 frac_bits=163008 packed_evaluations=246 reuse/strict=111000/111000
+PASS

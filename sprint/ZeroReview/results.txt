@@ -1,0 +1,5 @@
+Test 1 (Soundness, W-optimality, masked sharpness, M=N^4): PASS (W optimal at t=1/2, gamma_2(B)=2/sqrt(3), masked empty-head sharpness, M=N^4 embedding clean)
+Test 2 (Strengthening (b): Sherstov dual & VV counterexample): PASS (Sherstov duals verified up to u=100 & full 256x256 matrix; VV isolation >= 1/4 gives FN <= N^-c, FP=0 at r=O(c log^2 N))
+Test 3 (Strengthening (c): Real rank, symbolic compression, Q(sqrt2,sqrt3)): PASS (rank triangularity, symbolic compression on e^{ln 2}-2e^0, 2^{M-1} barrier, Q(sqrt2,sqrt3) AM-GM norm)
+Test 4 (Strengthening (a)&(d): PosFree models, 1-layer rank, hidden scales): PASS (PosFree reverse-polarity & r_round=1 & FullHead r=1 exact counterexamples; 1-layer rank bound; hidden scale invariance)
+ALL TESTS PASSED

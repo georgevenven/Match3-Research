@@ -1,0 +1,5 @@
+1. Minimal growth with zero divisors, weighted inequality and support: 1134 checks
+2. Peeling, including restriction-rank losses: 144 steps
+3. Singletons and empty-set differences under both index rules: 3800 cases
+4. Three diagonal evaluations and the two-index construction: 72 examples
+PASS

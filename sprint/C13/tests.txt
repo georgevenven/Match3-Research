@@ -1,0 +1,33 @@
+=== Test 1: Theorem 1 (Heavy-Light Frozen-Tail & Value-Weighted Split) ===
+  [1a] uniform           : p(>tau)=0.0000 <= 0.0300, max|err|=0.00938, mean S_light=0.02887
+  [1a] zipf_heavy        : p(>tau)=0.0300 <= 0.0300, max|err|=0.00602, mean S_light=0.00556
+  [1a] bimodal_k_spikes  : p(>tau)=0.0000 <= 0.0300, max|err|=0.05916, mean S_light=0.03060
+  [1a] exp_spikes        : p(>tau)=0.0300 <= 0.0300, max|err|=0.01598, mean S_light=0.02170
+  [1a] sparse_zeros      : p(>tau)=0.0150 <= 0.0300, max|err|=0.00000, mean S_light=0.00000
+  [1b] Value-weighted unbounded Pareto values: max err/bound = 0.9569 <= 1.0
+  [1c] mu_1 uncond corr=0.0095; emp reveals=300.72 <= bound 8294.40
+  Test 1 PASSED.
+=== Test 2: Theorem 2 (Asymmetric 2-Layer & Exact 10*eps Weight-Shift Lemma) ===
+  [2a] Tested 7497 valid extreme-range triples: max ||w111-w100||_1 / eps = 3.9766 <= 10.0
+  [2b] Adversarial 0.99-spike Layer-2 E_J[w(S_J^0)] = 0.13252 <= exact bound 0.13253
+  Test 2 PASSED.
+=== Test 3: Theorem 3 (Hellinger-Fisher Inequality & N-Cancelling Joint L2^2) ===
+  [3a] gaussian   (I0=1.00): max H^2 / ((I0/8)*d^2) = 1.0000 <= 1.0
+  [3a] laplace    (I0=1.00): max H^2 / ((I0/8)*d^2) = 0.9933 <= 1.0
+  [3a] logistic   (I0=0.33): max H^2 / ((I0/8)*d^2) = 1.0000 <= 1.0
+  [3a] c1_bump    (I0=10.00): max H^2 / ((I0/8)*d^2) = 0.9900 <= 1.0
+  [3b] N= 200: est joint sum_i (mu-mu_hat)^2 = 0.00988 (r/k=0.400, bound=204.8)
+  [3b] N= 600: est joint sum_i (mu-mu_hat)^2 = 0.01085 (r/k=0.400, bound=204.8)
+  [3b] N=1800: est joint sum_i (mu-mu_hat)^2 = 0.01777 (r/k=0.400, bound=204.8)
+  Test 3 PASSED.
+=== Test 4: Theorem 4 (Noiseless Hybrid Spike + 2-Level) & Prop 4B (Marginal vs Joint) ===
+  [4a] Exact Hybrid 2-party protocol: max|mu_true - mu_sim| = 3.33e-16, parity 40/40
+  [4b] Sparse-indivisible {0,1,2}: TV(w=0,2)=0.0503, TV(rare w=1)=0.1332; I(W;S_N)=0.01218 <= H(S_N)/N=0.10955
+  [4b] Random F_2 kernel (rank 20/20): exact marginal TV=0.0000, exact joint TV=1.0000
+  Test 4 PASSED.
+=== Test 5: Theorem 5 (End-to-End 2-Layer PosFree Exact-Inner-Product Dvir-Gopi) ===
+  [5a] Grolmusz m0=9: n=126 vectors in dim t=46 < n; off-diag mod 6 = [1, 3, 4]
+  [5b] End-to-end 2-layer PosFree exact-inner-product Dvir-Gopi: fixed R = 40/40 exact (0 errors), outputGrid R = 40/40 exact (0 errors)!
+  Test 5 PASSED.
+
+ALL 5 VERIFICATION SUITES PASSED WITH ZERO ERRORS.

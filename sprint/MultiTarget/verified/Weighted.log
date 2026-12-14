@@ -1,0 +1,3 @@
+'MultiTarget.weighted_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.residual_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

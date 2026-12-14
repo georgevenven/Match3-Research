@@ -1,0 +1,56 @@
+Sprint A20 Verification & Counterexample Suite
+Seed: 20261214
+==============================================================================
+SUITE 1: Exact Rounding Grid Boundary Extraction & Curvature.md Collapse
+==============================================================================
+  [PASS] Exhaustive n=4, N=18 (256/256 cases), mode=code : H=1, r=1, S=1, K=2, m=7, max_B=5.000 (B/ln N = 1.73)
+  [PASS] Exhaustive n=4, N=18 (256/256 cases), mode=quad1: H=1, r=1, S=1, K=2, m=5, max_B=45.000 (B/ln N = 15.57)
+  [PASS] Exhaustive n=4, N=18 (256/256 cases), mode=quad2: H=1, r=1, S=1, K=2, m=6, max_B=10.000 (B/ln N = 3.46)
+  [PASS] Variable-mult code n= 8, N= 40 (30/30 cases): m=11, rel_dist=0.500, max_B=6.000, B/ln N=1.63, K=2, |S_alph|<=9
+  [PASS] Variable-mult code n=16, N= 80 (20/20 cases): m=19, rel_dist=0.500, max_B=7.000, B/ln N=1.60, K=2, |S_alph|<=9
+  [PASS] Variable-mult code n=32, N=160 (10/10 cases): m=33, rel_dist=0.267, max_B=23.000, B/ln N=4.53, K=2, |S_alph|<=23
+  [PASS] Adversarial sharpness control: c0=0.05 << ln(N) triggers BOTH false positive and false negative as predicted.
+==============================================================================
+SUITE 2: Unbounded-Tick FullHead 2-Party Sim & 3-Party L-Bit Sum Comparison
+==============================================================================
+  [PASS] Unbounded-tick FullHead 2-party sim (50/50 trials, ticks up to 10^215, 4 exact-boundary cases): 100% bit-exact, max_comps=12 <= 2*ceil(log2(N*S))=22
+  [PASS] 3-party L=4096-bit sum comparison (500/500 trials incl. 200 adversarial carry-chain cases): 100% exact, max_prefix_queries=13 <= 14
+==============================================================================
+SUITE 3: Precomputed Residue-Table + Shared Adaptive Sparse Correction
+==============================================================================
+  [PASS] Distinct Sidon R0 Delta E (N=16, s=4, |A|=2, |D|=2, D=1): 100% exact vs O(N^3) oracle (3/16 positive targets)
+  [PASS] Multiplicity Sidon R0 Delta E (N=16, s=4, |A|=1, |D|=3, D=2): 100% exact vs O(N^3) oracle (5/16 positive targets)
+  [PASS] Adversarial overflow control (N=16, |A|=5 > s=4): cleanly rejected.
+  [PASS] Distinct Sidon R0 Delta E (N=24, s=5, |A|=2, |D|=2, D=1): 100% exact vs O(N^3) oracle (3/24 positive targets)
+  [PASS] Multiplicity Sidon R0 Delta E (N=24, s=5, |A|=1, |D|=3, D=2): 100% exact vs O(N^3) oracle (5/24 positive targets)
+  [PASS] Adversarial overflow control (N=24, |A|=6 > s=5): cleanly rejected.
+  [PASS] Multi-table dictionary (L_tbl=8 Sidon sets, N=16, s=3): uniquely identified u*=5 from shared uniform moments & solved 100% exact.
+  [WALL] Modular saturation N= 64, P= 223 (~N^1.3): |X+X mod P|/P = 223/223 (100.0%), target FP candidate rate = 100.0%
+  [WALL] Modular saturation N=128, P= 557 (~N^1.3): |X+X mod P|/P = 557/557 (100.0%), target FP candidate rate = 100.0%
+  [WALL] Modular saturation N=256, P=1361 (~N^1.3): |X+X mod P|/P = 1361/1361 (100.0%), target FP candidate rate = 100.0%
+==============================================================================
+SUITE 4: Complex Radix-Polarized DFT & Random-Frequency Energy Solver
+==============================================================================
+  [PASS] 1-layer Complex Radix-Polarized DFT (Q=37, d=2, K0=1024, FullHead==RealHead): max_err=4.07e-03 <= 4.69e-01
+  [PASS] 1-layer Complex Radix-Polarized DFT (Q=29, d=3, K0=256, FullHead==RealHead): max_err=3.54e-02 <= 2.81e+00
+  [PASS] Exhaustive xi_{w,r}=(alpha*w+beta_r) mod 17 (4624 states, T0=8): E[F_bar]=2.000000000000 == Delta=2, Var(F_bar)=3.148437 < Var(F)/T0=3.875000
+  [PASS] Energy-adaptive Match3 (N= 64, Delta0=16, |X+X|=2073, E2/N^2=2.04, t_freq=17, R=15): pos_min=14.84 > 8.0 > neg_max=3.54 (100% separation!)
+  [PASS] Energy-adaptive Match3 (N=128, Delta0=24, |X+X|=8245, E2/N^2=2.02, t_freq=15, R=15): pos_min=22.85 > 12.0 > neg_max=5.92 (100% separation!)
+  [WALL] High-energy AP counterexample (N=64, E2/N^2=42.7): emp_var=1087.8 vs E2/(2*T)=1365.5 (vs Sidon N^2/(2*T)=32.0)
+==============================================================================
+SUITE 5: Exponent Table & MPC Depth-Width Conservation Audit
+==============================================================================
+  Delta0 = N^0.20 (low E2): A18_Thm3 = N^0.400, A20_Thm4 = N^0.600+o(1)  -> better: A18 (Thm 3)
+  Delta0 = N^0.33 (low E2): A18_Thm3 = N^0.335, A20_Thm4 = N^0.340+o(1)  -> better: A18 (Thm 3)
+  Delta0 = N^0.35 (low E2): A18_Thm3 = N^0.325, A20_Thm4 = N^0.300+o(1)  -> better: A20 (Thm 4)
+  Delta0 = N^0.40 (low E2): A18_Thm3 = N^0.300, A20_Thm4 = N^0.200+o(1)  -> better: A20 (Thm 4)
+  Delta0 = N^0.45 (low E2): A18_Thm3 = N^0.275, A20_Thm4 = N^0.100+o(1)  -> better: A20 (Thm 4)
+  Delta0 = N^0.50 (low E2): A18_Thm3 = N^0.250, A20_Thm4 = N^0.000+o(1)  -> better: A20 (Thm 4)
+  MPC tradeoff m = N^0.0, D = N^1.0 => m*D = N^1.0 >= N^0.5
+  MPC tradeoff m = N^0.1, D = N^0.8 => m*D = N^0.9 >= N^0.5
+  MPC tradeoff m = N^0.2, D = N^0.6 => m*D = N^0.8 >= N^0.5
+  MPC tradeoff m = N^0.3, D = N^0.4 => m*D = N^0.7 >= N^0.5
+  MPC tradeoff m = N^0.4, D = N^0.2 => m*D = N^0.6 >= N^0.5
+  MPC tradeoff m = N^0.5, D = N^0.0 => m*D = N^0.5 >= N^0.5
+==============================================================================
+ALL SUITES PASSED.

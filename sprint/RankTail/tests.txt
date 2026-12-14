@@ -1,0 +1,7 @@
+PASS Lemma 1.1 (4 square/rectangular stress cases with 1e8 leading rank-h)
+PASS Lemma 2.1 (confluent LU exact for r=1..6; 25 two-sided minor bounds)
+PASS Theorem 3.1 (R-bound exact; 10x12 extreme-scale s1/s3=4.79e+19, s8/s3=3.74e-07)
+PASS Lemma 4.1 & Thms 4.2-4.5 (h=1 signed 11x13 s1/s2=3.26e+09, s11/s2=1.72e-06; rational h=2 s1/s3=1.44e+13, s11/s3=4.51e-60)
+PASS Prop 5.1 (h=1:s_2(A)=0.0e+00,min_c s_2(E1)=2.49e+11; h=2:s_3(A)=3.0e-48,min_c s_3(E1)=6.04e+09; h=3:s_4(A)=4.4e-48,min_c s_4(E1)=8.91e+07)
+PASS Lemma 5.3a & Thm 5.3 (isolation & elimination exact; 10x11 v,t~1e10 s1/s3=1.64e+08, s10/s3=1.88e-06)
+ALL CHECKS PASSED

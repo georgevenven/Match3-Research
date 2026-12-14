@@ -1,0 +1,149 @@
+EXACT RATIONAL COMBINATORIAL CHECK: FiberCount / ManyColors / Pencil / Fractional
+====================================================================================
+Total runtime: 13.97s (Python stdlib exact integers + fractions.Fraction; zero floats in checks)
+
+1. EXHAUSTIVE INTEGER PARAMETER SWEEPS
+------------------------------------------------------------------------------------
+[1A: General dense box (m=5)]  m=5, m^2=25, ceil(m^2/50)=1
+  tuples=15680, pos_den&(v,s)!=0=8400, thresh_sep=1374 (colliding=1246, v=0&s!=0=436, const_den=0), disj_only=1050 (colliding=562), overlap=5976
+  min |V| (thresh_sep): 15/25 (0.6000) at (a,b,u,v,r,s)=(-2, 2, -3, -1, 0, 1)
+  min |V| (disj_only) : 20/25 (0.8000) at (a,b,u,v,r,s)=(-1, 2, 1, 3, 0, 1)
+  min |V| (overlap)   : 1/25 (0.0400) at (a,b,u,v,r,s)=(-2, 1, -2, -2, 1, 1)
+  Pencil/Lines/ManyColors violations: 0
+[1B: General box with wider b for disjoint-only collisions (m=6)]  m=6, m^2=36, ceil(m^2/50)=1
+  tuples=11520, pos_den&(v,s)!=0=7695, thresh_sep=937 (colliding=891, v=0&s!=0=596, const_den=0), disj_only=1364 (colliding=1067), overlap=5394
+  min |V| (thresh_sep): 22/36 (0.6111) at (a,b,u,v,r,s)=(-1, 1, -1, -1, 0, 1)
+  min |V| (disj_only) : 26/36 (0.7222) at (a,b,u,v,r,s)=(-1, 6, 1, -1, 0, -1)
+  min |V| (overlap)   : 1/36 (0.0278) at (a,b,u,v,r,s)=(-1, 1, -1, -2, 1, 2)
+  Pencil/Lines/ManyColors violations: 0
+[1C: v=0, s!=0 sweep (m=8)]  m=8, m^2=64, ceil(m^2/50)=2
+  tuples=7200, pos_den&(v,s)!=0=4140, thresh_sep=2163 (colliding=2115, v=0&s!=0=2163, const_den=0), disj_only=274 (colliding=265), overlap=1703
+  min |V| (thresh_sep): 40/64 (0.6250) at (a,b,u,v,r,s)=(0, 1, -2, 0, 0, 1)
+  min |V| (disj_only) : 52/64 (0.8125) at (a,b,u,v,r,s)=(-2, 1, 1, 0, 0, 2)
+  min |V| (overlap)   : 1/64 (0.0156) at (a,b,u,v,r,s)=(0, 1, 0, 0, 0, 1)
+  Pencil/Lines/ManyColors violations: 0
+[1D: Constant denominator r=s=0 sweep (m=8)]  m=8, m^2=64, ceil(m^2/50)=2
+  tuples=441, pos_den&(v,s)!=0=420, thresh_sep=12 (colliding=0, v=0&s!=0=0, const_den=12), disj_only=100 (colliding=0), overlap=308
+  min |V| (thresh_sep): 64/64 (1.0000) at (a,b,u,v,r,s)=(0, 1, -10, -1, 0, 0)
+  min |V| (disj_only) : 64/64 (1.0000) at (a,b,u,v,r,s)=(0, 1, -10, -9, 0, 0)
+  min |V| (overlap)   : 8/64 (0.1250) at (a,b,u,v,r,s)=(0, 1, 0, -10, 0, 0)
+  Pencil/Lines/ManyColors violations: 0
+
+2. STRUCTURED THRESHOLD-SEPARATED FAMILIES (m up to 100; m^2/50 = 200 > m)
+------------------------------------------------------------------------------------
+Family                                                           m    |V|  |V|/m^2 50|V|/m^2  coll  ok
+F1: i/(1+j) [v=0, s!=0, high collisions, all i=0 collapse]      10     60   0.6000     30.00    40 YES
+F1: i/(1+j) [v=0, s!=0, high collisions, all i=0 collapse]      50   1528   0.6112     30.56   972 YES
+F1: i/(1+j) [v=0, s!=0, high collisions, all i=0 collapse]     100   6048   0.6048     30.24  3952 YES
+F2: (6i+j-2)/(2i+2j+1) [all coeffs !=0, collisions, theta=1/2]  10     86   0.8600     43.00    14 YES
+F2: (6i+j-2)/(2i+2j+1) [all coeffs !=0, collisions, theta=1/2]  50   2059   0.8236     41.18   441 YES
+F2: (6i+j-2)/(2i+2j+1) [all coeffs !=0, collisions, theta=1/2] 100   8156   0.8156     40.78  1844 YES
+F3: (2i+j+1)/(i+j+1) [v!=0, s!=0, high collisions, theta=1]     10     60   0.6000     30.00    40 YES
+F3: (2i+j+1)/(i+j+1) [v!=0, s!=0, high collisions, theta=1]     50   1528   0.6112     30.56   972 YES
+F3: (2i+j+1)/(i+j+1) [v!=0, s!=0, high collisions, theta=1]    100   6048   0.6048     30.24  3952 YES
+F4: i/(m+i-j) [v=0, s=-1<0, collisions]                         10     60   0.6000     30.00    40 YES
+F4: i/(m+i-j) [v=0, s=-1<0, collisions]                         50   1528   0.6112     30.56   972 YES
+F4: i/(m+i-j) [v=0, s=-1<0, collisions]                        100   6048   0.6048     30.24  3952 YES
+F5: (2i-1)/(1+j) [v=0, s!=0, i=0 distinct, collisions on i>0]   10     86   0.8600     43.00    14 YES
+F5: (2i-1)/(1+j) [v=0, s!=0, i=0 distinct, collisions on i>0]   50   2059   0.8236     41.18   441 YES
+F5: (2i-1)/(1+j) [v=0, s!=0, i=0 distinct, collisions on i>0]  100   8156   0.8156     40.78  1844 YES
+F6: 1/(1+m*i+j) [u=v=0, s!=0, reversed threshold, injective]    10    100   1.0000     50.00     0 YES
+F6: 1/(1+m*i+j) [u=v=0, s!=0, reversed threshold, injective]    50   2500   1.0000     50.00     0 YES
+F6: 1/(1+m*i+j) [u=v=0, s!=0, reversed threshold, injective]   100  10000   1.0000     50.00     0 YES
+F7a: (m*i+j)/1 [const denom r=s=0, tight positive v]            10    100   1.0000     50.00     0 YES
+F7a: (m*i+j)/1 [const denom r=s=0, tight positive v]            50   2500   1.0000     50.00     0 YES
+F7a: (m*i+j)/1 [const denom r=s=0, tight positive v]           100  10000   1.0000     50.00     0 YES
+F7b: (m*i-j)/1 [const denom r=s=0, tight negative v]            10    100   1.0000     50.00     0 YES
+F7b: (m*i-j)/1 [const denom r=s=0, tight negative v]            50   2500   1.0000     50.00     0 YES
+F7b: (m*i-j)/1 [const denom r=s=0, tight negative v]           100  10000   1.0000     50.00     0 YES
+F7c: ((2m-1)*i+2j)/3 [const denom r=s=0, rational coeffs]       10    100   1.0000     50.00     0 YES
+F7c: ((2m-1)*i+2j)/3 [const denom r=s=0, rational coeffs]       50   2500   1.0000     50.00     0 YES
+F7c: ((2m-1)*i+2j)/3 [const denom r=s=0, rational coeffs]      100  10000   1.0000     50.00     0 YES
+F8: (m*i-j)/(2m+i-j) [v<0, s<0, collisions]                     10     98   0.9800     49.00     2 YES
+F8: (m*i-j)/(2m+i-j) [v<0, s<0, collisions]                     50   2496   0.9984     49.92     4 YES
+F8: (m*i-j)/(2m+i-j) [v<0, s<0, collisions]                    100   9993   0.9993     49.97     7 YES
+F9: (3i/2-1/2)/(1+3j/2) [v=0, s=3/2, Fraction coeffs, coll]     10     88   0.8800     44.00    12 YES
+F9: (3i/2-1/2)/(1+3j/2) [v=0, s=3/2, Fraction coeffs, coll]     50   2154   0.8616     43.08   346 YES
+F9: (3i/2-1/2)/(1+3j/2) [v=0, s=3/2, Fraction coeffs, coll]    100   8555   0.8555     42.77  1445 YES
+Total structured threshold-separated checks: 88 (violations: 0)
+
+3. RELAXATION: ARBITRARY DECODING (i=0 DISJOINT FROM i>0, NOT THRESHOLD-SEPARATED)
+------------------------------------------------------------------------------------
+Family                                                           m    |V|  |V|/m^2 50|V|/m^2  coll  ok
+R1: (j+1)/(p-i), p=next_prime(m) [interleaved, high coll, s=0]  10     68   0.6800     34.00    32 YES
+R1: (j+1)/(p-i), p=next_prime(m) [interleaved, high coll, s=0]  50   1585   0.6340     31.70   915 YES
+R1: (j+1)/(p-i), p=next_prime(m) [interleaved, high coll, s=0] 100   6137   0.6137     30.68  3863 YES
+R2: (p-i)/(j+1), p=next_prime(m) [interleaved, high coll, v=0]  10     68   0.6800     34.00    32 YES
+R2: (p-i)/(j+1), p=next_prime(m) [interleaved, high coll, v=0]  50   1585   0.6340     31.70   915 YES
+R2: (p-i)/(j+1), p=next_prime(m) [interleaved, high coll, v=0] 100   6137   0.6137     30.68  3863 YES
+R3: (2j+p-i+2)/(j+p-i+1) [interleaved, high coll, all !=0]      10     68   0.6800     34.00    32 YES
+R3: (2j+p-i+2)/(j+p-i+1) [interleaved, high coll, all !=0]      50   1585   0.6340     31.70   915 YES
+R3: (2j+p-i+2)/(j+p-i+1) [interleaved, high coll, all !=0]     100   6137   0.6137     30.68  3863 YES
+R4: (i+m*j)/1 [interleaved, const denom r=s=0, injective]       10    100   1.0000     50.00     0 YES
+R4: (i+m*j)/1 [interleaved, const denom r=s=0, injective]       50   2500   1.0000     50.00     0 YES
+R4: (i+m*j)/1 [interleaved, const denom r=s=0, injective]      100  10000   1.0000     50.00     0 YES
+R5: 1/(1+i+m*j) [interleaved, u=v=0, s!=0, injective]           10    100   1.0000     50.00     0 YES
+R5: 1/(1+i+m*j) [interleaved, u=v=0, s!=0, injective]           50   2500   1.0000     50.00     0 YES
+R5: 1/(1+i+m*j) [interleaved, u=v=0, s!=0, injective]          100  10000   1.0000     50.00     0 YES
+R6: (i+p)/(2i+2j+2p-1), p>2m-1 [i=0 flanks i>0, v=0, coll]      10     99   0.9900     49.50     1 YES
+R6: (i+p)/(2i+2j+2p-1), p>2m-1 [i=0 flanks i>0, v=0, coll]      50   2418   0.9672     48.36    82 YES
+R6: (i+p)/(2i+2j+2p-1), p>2m-1 [i=0 flanks i>0, v=0, coll]     100   9647   0.9647     48.23   353 YES
+R7: (2j-2*floor(m/2)-1)/(p-i) [signed interleaved, coll]        10     91   0.9100     45.50     9 YES
+R7: (2j-2*floor(m/2)-1)/(p-i) [signed interleaved, coll]        50   2079   0.8316     41.58   421 YES
+R7: (2j-2*floor(m/2)-1)/(p-i) [signed interleaved, coll]       100   8203   0.8203     41.02  1797 YES
+Total arbitrary-decoding relaxation checks: 56 (violations: 0)
+
+4. EMPIRICAL MINIMUM |V|/m^2 SEARCH OVER PROJECTIVE PENCIL CENTERS
+------------------------------------------------------------------------------------
+(Reference asymptotic visible-lattice constant: 6/pi^2 ~= 0.607927)
+m=20, m^2=400, ceil(m^2/50)=8:
+  min threshold-separated: |V|=248 (0.6200*m^2, 31.00x bound) at center (0, -1)
+  min disjoint-only      : |V|=269 (0.6725*m^2, 33.62x bound) at center (23, -1)
+m=30, m^2=900, ceil(m^2/50)=18:
+  min threshold-separated: |V|=548 (0.6089*m^2, 30.44x bound) at center (0, -1)
+  min disjoint-only      : |V|=570 (0.6333*m^2, 31.67x bound) at center (31, -1)
+m=50, m^2=2500, ceil(m^2/50)=50:
+  min threshold-separated: |V|=1528 (0.6112*m^2, 30.56x bound) at center (0, -1)
+  min disjoint-only      : |V|=1585 (0.6340*m^2, 31.70x bound) at center (53, -1)
+
+5. NEGATIVE CONTROLS ((v,s)=(0,0) AND NON-DISJOINT KERNEL CASES)
+------------------------------------------------------------------------------------
+Control                                                      m   |V|  m^2/50  bound lines_err
+NC1a: i/(1+i) [(v,s)=(0,0), threshold-separated]            10    10    2.00   HOLD      FAIL
+NC1a: i/(1+i) [(v,s)=(0,0), threshold-separated]            50    50   50.00   HOLD      FAIL
+NC1a: i/(1+i) [(v,s)=(0,0), threshold-separated]            51    51   52.02   FAIL      FAIL
+NC1a: i/(1+i) [(v,s)=(0,0), threshold-separated]           100   100  200.00   FAIL      FAIL
+NC1b: i/1 [(v,s)=(0,0), const denom, threshold-separated]   50    50   50.00   HOLD      FAIL
+NC1b: i/1 [(v,s)=(0,0), const denom, threshold-separated]   51    51   52.02   FAIL      FAIL
+NC1b: i/1 [(v,s)=(0,0), const denom, threshold-separated]  100   100  200.00   FAIL      FAIL
+NC1c: (2i-1)/(3i+2) [(v,s)=(0,0), threshold-separated]      50    50   50.00   HOLD      FAIL
+NC1c: (2i-1)/(3i+2) [(v,s)=(0,0), threshold-separated]      51    51   52.02   FAIL      FAIL
+NC1c: (2i-1)/(3i+2) [(v,s)=(0,0), threshold-separated]     100   100  200.00   FAIL      FAIL
+NC2a: (i+j)/1 [(v,s)=(1,0)!=0, NOT disjoint, kernel (1,-1)  50    99   50.00   HOLD      FAIL
+NC2a: (i+j)/1 [(v,s)=(1,0)!=0, NOT disjoint, kernel (1,-1)  99   197  196.02   HOLD      FAIL
+NC2a: (i+j)/1 [(v,s)=(1,0)!=0, NOT disjoint, kernel (1,-1) 100   199  200.00   FAIL      FAIL
+NC2a: (i+j)/1 [(v,s)=(1,0)!=0, NOT disjoint, kernel (1,-1) 120   239  288.00   FAIL      FAIL
+NC2b: (i+j)/(1+i+j) [(v,s)=(1,1)!=0, NOT disjoint, kernel   50    99   50.00   HOLD      FAIL
+NC2b: (i+j)/(1+i+j) [(v,s)=(1,1)!=0, NOT disjoint, kernel  100   199  200.00   FAIL      FAIL
+NC2b: (i+j)/(1+i+j) [(v,s)=(1,1)!=0, NOT disjoint, kernel  120   239  288.00   FAIL      FAIL
+NC2c: 1/(1+j) [(v,s)=(0,1)!=0, NOT disjoint, kernel (1,0)]  50    50   50.00   HOLD      FAIL
+NC2c: 1/(1+j) [(v,s)=(0,1)!=0, NOT disjoint, kernel (1,0)]  51    51   52.02   FAIL      FAIL
+NC2c: 1/(1+j) [(v,s)=(0,1)!=0, NOT disjoint, kernel (1,0)] 100   100  200.00   FAIL      FAIL
+
+6. FRACTIONAL.LEAN RATIO / CHART / VANISH CONSISTENCY CHECKS
+------------------------------------------------------------------------------------
+Frac1: paid_y=0, mass_y=1 (v=0, s!=0)                    L=100 m=51 |V|=1580 Short=False Solves=True Chart=True VanishOK=True
+Frac2: paid_y=1, mass_y=2 (both !=0)                     L=100 m=51 |V|=2122 Short=False Solves=True Chart=True VanishOK=True
+Frac3: paid_y=1, mass_y=0 (const mass_y)                 L= 60 m=31 |V|= 961 Short=False Solves=True Chart=True VanishOK=True
+Frac4: negative control paid_y=0, mass_y=0 (Short at L=100) L=100 m=51 |V|=  51 Short=True  Solves=True Chart=True VanishOK=True
+Frac5: negative control paid_y=0, mass_y=0 (boundary L=98) L= 98 m=50 |V|=  50 Short=False Solves=True Chart=True VanishOK=True
+
+7. SEEDED NON-INTEGER RATIONAL STRESS TEST (m=12)
+------------------------------------------------------------------------------------
+Valid disjoint rational instances tested: 974 (thresh_sep=513, colliding=421; disj_only=461, colliding=307)
+Min |V|/m^2 observed: 0.6111 (violations: 0)
+  at (a,b,u,v,r,s)=(-1/2, 4/3, 1, -1/2, 3, 4/3), thresh_sep=True, |V|=88/144
+
+OVERALL VERDICT
+------------------------------------------------------------------------------------
+PASS: Zero counterexamples or invariant violations across all threshold-separated and disjoint-only (arbitrary-decoding) exact rational tests; negative controls behave as predicted (failing m^2/50 for m >= 51 when (v,s)=(0,0), and for m >= 51 or m >= 100 when disjointness fails).

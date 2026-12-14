@@ -1,0 +1,15 @@
+[PASS] Test 1 (Branch 1 Exact Max-Vol Basis & Receiver-Adapted Shifts):
+       2D exact huge-key (10^15) rank=14/30: max|alpha|<=1 & shift identity EXACT;
+       1D 35-pt/26-dim l=12 (60 random q): max(M_all/(2*t0*M_basis))=0.0192 <= 1, max(err/cert)=1.2914e-04 <= 1, M_basis=0 exact
+[PASS] Test 2 (Iterative Pruning & Conditional Tail Bound w/ Heavy Ties): min|Y_j^clean|=113/120 > 60, emp E[M/J]=0.0214 <= theory 1/(gamma*(T-1))=0.3077
+[PASS] Test 3 (Rich-Sum Matching Density): |P_good|=2797 >= k^2/3=1200.0, max_px=0.0200 <= 3/k=0.0500, max_py=0.0200 <= 3/k=0.0500, Case-1 hit=0.0797 <= 3*gamma=0.3000
+[PASS] Test 4 (Variants A & B, s^(1)-only, v-gap=1e-50): VarA ratio=5.28e-133 <= 1.06e-132 << N^(-4a-14)=1.00e-44; VarB generic-cut collision=0.0199 ~ 2*eta0=0.0200
+[PASS] Test 5 (Parabola D2 & 4 Adversarial Counterexamples):
+       (a) Parabola: unshifted spread=200.0>>Delta, peak/ref=8103.1, D2 shifted-log rel_err=1.27e-15
+       (b) Score-Value Tilt: log(W_bad|v_bad|/R_0)=+200.0 (quantile trimming removes 0 pts)
+       (c) Anti-Diagonal Pareto: 500/500 (100%) undominated
+       (d) Triangular-Block (r=30, T=3r=90): fail_prob=0.9077, One-Hot E[failed_coords]=9.50 = Theta(r^2/T)
+[PASS] Test 6 (Single-Cut Curvature, Tag Arithmetic, Exponents): max single-cut hits/line=1 <= 1, tag check exact for N=4..20, VarA/B hits 1/2 for e<=3, VarC hits 1/3 for e<=5
+[PASS] Test 7 (End-to-End 2D Dual Simulation, 200 Random q): Branch1=143, Branch2=56, Failed(B2->BinSearch)=1, SettledCuts=2189 (0 sign errors), UnresolvedCuts=0
+
+ALL 7 SENDER-PARTITION TESTS PASSED.

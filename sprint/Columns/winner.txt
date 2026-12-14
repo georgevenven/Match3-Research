@@ -1,0 +1,8 @@
+Tag checks, including every pair with replacement and cross-target collisions 990420
+Signed relations, monotonicity and exact subset-sum capacity 1120
+All event pairs for the correlated-mask inequality 65536
+Hyperedge cover, same-pool pairs and extra fixed lists 113
+Every omitted-slot move in two three-worker pools, including ties 139968
+Negative control for replacing a joint compensator by individual ones
+Rational coefficient rounding and margin recovery
+PASS

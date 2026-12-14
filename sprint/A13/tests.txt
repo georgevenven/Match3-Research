@@ -1,0 +1,7 @@
+--- SUITE 1: BPP26 (arXiv:2612.15483) Exact Stage, PosFree Engine, & Obstructions ---
+PASS 1: BPP26 Lemma 5/7/8/11 exact (64/64 inputs, 0 err); 1-layer PosFree low-deg aggregate exact; non-shiftability verified; prefix rank=12 >= rk(F)(12)-|T|(4)=8.
+--- SUITE 2: Degree Partition & Randomized Clipping in PosFree.lean (M = N^4) ---
+PASS 2: High-deg SeedVerify exact (20/20, K=5<sqrt(40), 0 FPs); PosFree Sidon Global-OR exact (N=49, |X+X|=1225, L_max=4<sqrt(49)=7, found in 2 trials); 0/50 FPs on NO controls; Paley-Zygmund & hub-star sharpness verified.
+--- SUITE 3: k x k Randomized Clipping (Raw-Learned Pair-OR) vs Cayley-Cover & Spectral Laws ---
+PASS 3: k x k Raw-Learned Pair-OR exact at L_cap=5<<sqrt(400)=20 (0 FPs); Cayley-cover greedy=[(0.6, 28, 5, 18, 0.45), (0.7, 49, 7, 33, 0.589), (0.8, 84, 9, 54, 0.75)]; Forster LB=4.25 (s=5, op/sqrt(N_col)=0.812); NTT conservation exact.
+ALL A13 TESTS PASSED | sliding.Layer telemetry: Counter({'channels': 863009, 'direct score entries': 256478, 'nonempty queries': 62234, 'head batches': 4173})

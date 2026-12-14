@@ -1,0 +1,1 @@
+[PASS] Position-free equivariance verified across all 6 permutations x 3 N=3 inputs x 2 variants (36 exact runs).

@@ -1,0 +1,19 @@
+affine obstruction 1
+ambiguous signs 6
+covered count vectors 1436
+embedded instances 340
+enclosures 886
+exact hits 554
+first differences 3289
+four-point determinants 1518
+graphs reconstructed 48
+integer progressions 1692
+perturbed hits 1108
+second differences 2765
+settled exact ties 10
+signed divisors 1662
+unbounded anchor and directions 972
+unneeded lines 494
+zero directions omitted 2
+zero-width cases 133
+PASS

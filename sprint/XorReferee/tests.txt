@@ -1,0 +1,20 @@
+adaptive_switching_protocols: 1
+asymmetric_k3_induction_checks: 50
+b_4k_positivity: 25
+cap_violation_blowup: 3
+delta_k_identity_checks: 80
+discrete_taylor_checks: 160
+dom_E_a_checks: 4562
+markov_14prime_checks: 4
+moment_ineq_3_checks: 32
+new_11_invariants: 9190
+new_13_invariants: 11930
+noisy_binary_search_trials: 400
+non_product_falsification: 1
+parity_maj_protocols: 4
+quantitative_weighted_7: 3
+recurrence_7_checks: 50
+sparse_mobius_exact: 1
+tiny_aW_branch: 11629
+weighted_clip_checks: 20000
+ALL_REFEREE_TESTS_PASS

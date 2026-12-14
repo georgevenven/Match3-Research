@@ -1,0 +1,17 @@
+maximum L1 residual in amplified examples 3.38159E-8 limit 1e-5
+broad cases 156
+concentrated cases 152
+distinct tagged inputs 160
+exact cutoff amplification 260
+exact cutoff evaluations 786
+exact tier gates with unchecked lower occupancies 4000
+geometric polynomial coordinates 6750
+injectivity flags in signed differences 16627
+joint-budget decoders 144
+missing-mass controls 4
+partial-range and default heads 2321
+signed majority checks 486
+strengthened truncation at v 20
+wide-value sample failures 48
+wrong without suppression 156
+PASS

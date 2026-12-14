@@ -1,0 +1,9 @@
+[Test 1 (Dual Matrix & Pairing)] PASS: W agrees with U on DISJ_n, (D^{-1}WD^{-1})^2 = (3/4)I_2, exact pairing verified for n=1..4.
+[Test 2 (Rounded Mean Staircase & Full Rank)] PASS: Rounded exact mean satisfies no-checkerboard, gives full rank 2^n for n=2,3,4, and scrambled u=v resists all 1-dim coordinate subcubes at n=2.
+[Test 3 (Theorem 1 & Degree-2 Impossibility)] PASS: Exact linear-algebra proof that degree-<=2 tables in (x_i y_i) cannot realize Z*DISJ_3 for ANY Z > 0 (rank 7 vs 8).
+[Test 4 (Theorem 2: K-Linear Scale Collapse)] PASS: K-linear projection phi(beta_t)=1 preserves P = Z*DISJ_n exactly while collapsing unbounded generator ratios to [1, 3].
+[Test 5 (Theorem 3: Quantile + Rect Deletion + Annihilation)] PASS: Quantile lemma, marginal bound (mu(A^c)=1/27), and exact annihilation Q = Z*1_{AxB}*1_{C_tau=0}*DISJ_3 verified on all 64 pairs (E[Q]=16/3).
+[Test 6 (Theorem 4: Lagrange Interpolation & Rare Restriction)] PASS: Lagrange interpolation q(Z)*P = DISJ_3 exact for full-rank Z (range 10^20); exhaustive restriction identity exact for (n,k)=(4,2),(5,2); two-scale dichotomy witness verified (Z constant on C_rho cap DISJ_2 while heavy on DISJ_2=0); constants c_gamma2=0.12827, c_plane=0.18708.
+[Test 7 (Barriers 1-3 & Counterexamples 1-3)] PASS: Physical 2-scale reduction (C=10^12, |v|<=2) exact for n=2,3; Barrier 2 & 3 verified; Counterexamples 1 (eps=10^-100, full rank), 2 (Z>=0, r=1,p=2, full rank), 3 (non-monotone base-4, r=1,p=1) all exact.
+
+ALL 7 EXACT AUDIT SUITES PASSED.

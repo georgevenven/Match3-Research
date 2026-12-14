@@ -1,0 +1,3 @@
+'MultiTarget.Signed.Solves.swing_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Solves.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Solves.equal' depends on axioms: [propext, Classical.choice, Quot.sound]

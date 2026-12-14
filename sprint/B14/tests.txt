@@ -1,0 +1,43 @@
+=== Test 1: Construction 1 (Rank-2 Floor #2, No Pad, PosFree + TraceWords + RealHead Contrast) ===
+  n= 4 (N= 9): 13 cases + all-target EXACT; log2(S)=15 (4.73lgN), log2(Kmax)=31, |UnionAlph|=39 (p_tw=6 bits), max_t=10.50; RealHead*S: hit=0, decoy=-1
+  n= 8 (N=17): 21 cases + all-target EXACT; log2(S)=17 (4.16lgN), log2(Kmax)=35, |UnionAlph|=72 (p_tw=7 bits), max_t=11.90; RealHead*S: hit=0, decoy=-1
+  n=16 (N=33): 37 cases + all-target EXACT; log2(S)=19 (3.77lgN), log2(Kmax)=39, |UnionAlph|=142 (p_tw=8 bits), max_t=13.29; RealHead*S: hit=0, decoy=-1
+[PASS] Test 1: Construction 1 breaks paired_cells.md at H=2, m=5, D=2, log2(S)~2*log2(N).
+
+=== Test 2: Construction 2 (Rank-2 Floor #3: ALL logits <= 0, ALL values in [0, 1]) ===
+  n= 4 (N= 9): all 7 shifts EXACT, max_t=0.000 <= 0, log2(S)=27 (8.52lgN), |Alph|=15 (p_tw=4 bits)
+  n= 8 (N=17): all 15 shifts EXACT, max_t=0.000 <= 0, log2(S)=30 (7.34lgN), |Alph|=25 (p_tw=5 bits)
+  n=16 (N=33): all 31 shifts EXACT, max_t=0.000 <= 0, log2(S)=33 (6.54lgN), |Alph|=36 (p_tw=6 bits)
+  [LEAN GRID] Exact Grid.q (2^1) (S = 2^192): all 8 slots X_i learn exact Y_{t-i}!
+[PASS] Test 2: Strictly non-positive logits (e_j in [0,1]) and v_j in [0,1] work at log2(S) ~ 3*log2(N).
+
+=== Test 3: Construction 3 (Rank-3 Near-Integer Step: ALL logits O(1) in [0, 3], near-uniform p_j) ===
+  n= 4 (padless O(1)-logit): EXACT, logits in [0.000, 1.946], Z0=32, log2(S)=15 (4.73lgN), p_alph=5 bits
+  n= 4 (with pad 13K      ): EXACT, logits in [0.000, 1.792], Z0=32, log2(S)=15 (4.52lgN), p_alph=6 bits
+  n= 8 (padless O(1)-logit): EXACT, logits in [0.000, 1.946], Z0=64, log2(S)=18 (4.40lgN), p_alph=6 bits
+  n= 8 (with pad 13K      ): EXACT, logits in [0.000, 1.792], Z0=64, log2(S)=18 (4.32lgN), p_alph=6 bits
+  n=12 (padless O(1)-logit): EXACT, logits in [0.000, 2.303], Z0=128, log2(S)=20 (4.31lgN), p_alph=6 bits
+  n=12 (with pad 13K      ): EXACT, logits in [0.000, 2.197], Z0=128, log2(S)=20 (4.25lgN), p_alph=6 bits
+  [SHARPNESS] n=8: S=2^10 -> Rank-3 EXACT, Rank-2 FAILS (quad Taylor); S=2^9 -> Rank-3 FAILS (cubic Taylor)!
+[PASS] Test 3: Rank-3 near-integer step works with O(1) logits and near-uniform attention weights.
+
+=== Test 4: Unrestricted Match3 mod N^4 (Designated-Target & K-Target, 2 Layers PosFree.fixed) ===
+  4A Unrestricted 1-target N= 8 (M= 4096): 12 trials exact counts (strict & reuse), H=6, m=4, D=2, log2(S)=27 (9.00lgN)
+  4A Unrestricted 1-target N=12 (M=20736): 12 trials exact counts (strict & reuse), H=6, m=4, D=2, log2(S)=29 (8.09lgN)
+  4B Unrestricted K=3-target N=10 (M=10000): EXACT counts for all K targets in D=2, m=7=O(1), H=6K!
+[PASS] Test 4: Unrestricted designated & K-target Match3 mod N^4 solved in 2 layers of FullHead.
+
+=== Test 5: 2-Round NIH Simulation Exactness & All-Target Pair-OR Barrier ===
+  5A 2-round 3-party NIH simulation matches FullHead.head BIT-EXACTLY (-1.38631248474121093750 == -1.38631248474121093750).
+  5B All-Target Pair-OR interactive barrier (N=18, M=104976): exact at 37 bits/pair = O(log N)!
+
+  Resource Scaling Table (paired_cells.md tagged input, N = 2n + 1):
+  n    N    RealHead_LB(sqrtN/lg^2N)  C1_Floor2_log2S  C2_Floor3(t<=0)_log2S  C3_O(1)Logit_log2S
+    8   17                      0.16               17                     30                  17
+   16   33                      0.16               19                     33                  20
+   32   65                      0.16               21                     36                  23
+   64  129                      0.18               23                     39                  26
+  128  257                      0.20               25                     42                  29
+[PASS] Test 5: Verified 2-round NIH exactness and interactive all-target pair-OR barrier.
+
+ALL B14 CHECKS PASSED.

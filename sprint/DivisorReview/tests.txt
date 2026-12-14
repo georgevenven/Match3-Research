@@ -1,0 +1,9 @@
+[PASS] Test 1 (Exact Q Leverage + U_0 bug): checked=30, max_ratio=0.158114 <= 1.0; unchecked U_0 breaks rho=0 exactness (spread_U=0, |s(z)-s(U_0)|=1).
+[PASS] Test 2 (Direction choice): 2000 trials passed with |u.w|>=rho, |u.w(v-mu)|>=Delta/(2N^a); outlier mu=100 outside [0,1] zeroes ALL 3 directions (u1.w(v-mu)=0).
+[PASS] Test 3 (Taylor ratio factor & super-log B): ratio error amplifies per-row tau_0 by n*W/N = 1.00E+5x; one-line bound d=ceil(10eB + 10(a+3)ln N) holds even at B=50 >> a ln N.
+[PASS] Test 4 (Möbius + V0 shift + divisors + rho=0): hits=15, |A0_raw|=6.0e+31 (blowup vs |A0_shift|=0), H_raw==H_shift=-12960, 2*tau(|H|)=120; rho=0 affine gives 101/101 hits (100%).
+[PASS] Test 5 (Symbolic perturbation): recovered exact ternary signs on 200 hyperplanes (102 exact zeros) from strict-sign oracle.
+[PASS] Test 6 (Falsifications): 6A arbitrary K=N+1 gives 51/51 (100%) unresolved; 6B unbounded range H=lcm(1..30)=2.33e+12 gives 30/30 (100%) exact grid hits; 6C geometric logits give |f-0|=7.07e-43 on 100% of c2>=1.
+[PASS] Test 7 (Deterministic tag design): zero accidental hits (including reuse) for N=20,50,100; gives r(C+rR) >= N^{1-o(1)} without fixed-value restriction.
+
+ALL 7 ADVERSARIAL VERIFICATION & FALSIFICATION TESTS PASSED.

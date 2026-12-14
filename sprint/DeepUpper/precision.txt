@@ -1,0 +1,8 @@
+Checking the alphabet-only construction.
+Exact floor enclosures and two layers on {0,1,80} mod 81: 3 3 scale bits 2880 distinct readouts 6 6
+All 64 equivariant Boolean maps at N=3, M=2: rational certificates PASS
+Random table 3 3 cases 18 active 10 scale bits 4032
+Random table 4 3 cases 30 active 17 scale bits 10944
+Random table 5 3 cases 45 active 21 scale bits 20736
+Random table 4 4 cases 80 active 41 scale bits 69504
+PASS. Internal scale is not logarithmic.

@@ -1,0 +1,78 @@
+
+==============================================================================
+TEST 1: Slope Identity, Match3 Embedding, Baseline vs Sampling, Correlated k_c, Bernstein
+==============================================================================
+[1A] Slope identity verified on 10,000 trials: min(Delta * A) = 1.001305 >= 1.0
+[1B] Shared k_1=k_2 slope cancellation: slope_b1=0.250, slope_b2_on_c1(w=1)=-1.000, exact_zero_combined=0.000000
+[1C] Match3 mod N^4 (N=64, M=16777216, n_pairs=27): unintended target triples in 0/200 trials (theory <= O(1/N^2) ~ 0.00139)
+[1D] All-intersecting (q=n=500, 2n=1000) sum error:
+     IID public baseline (0 bits):   mean=7.47 (~O(sqrt(N))=31.6)
+     Random sample (s=40 bits):      mean=42.30 (~O(N/sqrt(s))=158.1)
+     Random sample (s=200 bits):     mean=18.80 (~O(N/sqrt(s))=70.7)
+[1E] Bernstein with self-spike 10^6 (excluded) + sparse 20x spikes (A_inf=40, A_2~1.56):
+     mean |err| = 9.60, p95 = 26.50 (vs Hoeffding A_inf*sqrt(N) = 1264.9)
+
+==============================================================================
+TEST 2: Taylor Rank Phase Transition, Logit Range Sharpening, & Auerbach Conditioning
+==============================================================================
+[2A] Taylor rank log2(binom(m1+d, d)) vs log2(N):
+  Regime                                  log2N     m1      lnA     d     log2R           R/N
+  BUG: m1=(log2N)^2, A=2                     20    400     0.69     7     48.31     2^(+28.3)
+  BUG: m1=(log2N)^2, A=2                     40   1600     0.69    11     91.89     2^(+51.9)
+  BUG: m1=(log2N)^2, A=2                    100  10000     0.69    22    222.44    2^(+122.4)
+  OK:  m1=log2N, A=2                         40     40     0.69    11     35.47      2^(-4.5)
+  OK:  m1=log2N, A=2                        100    100     0.69    22     79.64     2^(-20.4)
+  OK:  m1=log2N, lnA=sqrt(lnN)               40     40     5.27    25     59.18     2^(+19.2)
+  OK:  m1=log2N, lnA=sqrt(lnN)            10000  10000    83.26  2321   8594.09   2^(-1405.9)
+  SHARP: m1=4, A=N^10 (lnA=10lnN)            40      4   277.26   616     32.51      2^(-7.5)
+  SHARP: m1=4, A=N^10 (lnA=10lnN)            60      4   415.89   925     34.84     2^(-25.2)
+  SHARP: m1=4, A=N^10 (lnA=10lnN)           100      4   693.15  1542     37.79     2^(-62.2)
+  BORDER: m1=(log2N)^1.5, lnA=sqrt          100   1000     8.33    51    290.26    2^(+190.3)
+
+[2B] Auerbach max-volume factorization (rank k=4, B=0.4853):
+     Raw ||Q_bad||_inf=9.13e+11, ||K_bad||_inf=9.49e-01
+     Auerbach ||U||_inf=1.000000 (<=1), ||V||_inf=0.434434 (<=B=0.485265), recon_err=2.78e-16
+[2C] Taylor + dithering (d=5, A=2.64, N*eps=3.60e-03 < 1/(10A)=3.79e-02):
+     max uncertain k_c per (u,c,theta) across 1000 trials = 1 (theory <= 1)
+
+==============================================================================
+TEST 3: Tightness of K >= N, Tightness of r^2, and Distinct-Symbol Wall
+==============================================================================
+[3A] K = N+1 adversarial test (N=120, b=20, A=1+2e-12, E_approx=1e-09):
+     Uncertain (u, k_1) pairs = 2520/2520 (100.0%!)
+[3B] r^2 tightness (B_tot=60, r=6):
+     Disjoint blocks sum_c max_m P(k_c=m) = 0.5455
+     Uniform simplex sum_c max_m P(k_c=m) = 0.5455
+     Cauchy-Schwarz lower bound r^2/(B+r) = 0.5455
+[3C] Distinct-symbol wall (r=2, v_1=v_2=(100N)^x, A=2): B_2 step=1.00e+08 << data fluctuation=2.50e+10 (ratio=250.0x!)
+
+==============================================================================
+TEST 4: PosFree.fixed (FullHead.head) Fine-Grid Transfer vs Coarse-Grid Breakdown
+==============================================================================
+[4A] Fine grid (N=100, S=N^3=1000000, A=4.0):
+     max |y_grid - y_exact| = 8.56e-05 <= 2N/S = 2.00e-04
+     max Z*|y_grid - y_exact| = 5.38e-03 <= 2N^2/S = 2.00e-02 << 1/(10A)=2.50e-02
+[4B] Coarse grid breakdown (N=120, S=N, A=1.75<=2, r=2, b=10, K=2, theta=0.25):
+     Z=180.00 -> y_grid in [0.5000, 0.5000] (ALL >= 0.25!)
+     Z=180.75 -> y_grid in [0.0000, 0.0000] (ALL <  0.25!)
+     100% of k_1 in 0..10 flip on a 0.75 change in Z (<< sqrt(N)=11.0)!
+
+==============================================================================
+TEST 5: Randomized Solvers — Trap & Cancellation Attacks + IID Kolmogorov-Rogozin Rescue
+==============================================================================
+[5A] Trap-symbol attack (N=100, M=N^4=100000000): worst-input err <= 1.0e-06, after-omega-dither err = 100.0%
+[5B] Density-1/N cancellation attack (N=400, A=8, r=1, K=2, delta_u=1e-12):
+     Uncertain rate on IID uniform X = 0.364 (theory e^(-1) = 0.368)
+[5C] Positive IID Uniform + Taylor + Kolmogorov-Rogozin (worst-case discrete atom + continuous weights):
+     N= 200: discrete_atom P=0.0527 (P*sqrt(N)=0.746, theory=0.798); cont_w P=0.0000
+     N= 800: discrete_atom P=0.0265 (P*sqrt(N)=0.750, theory=0.798); cont_w P=0.0000
+     N=3200: discrete_atom P=0.0158 (P*sqrt(N)=0.891, theory=0.798); cont_w P=0.0000
+
+==============================================================================
+TEST 6: Depth >= 3 Softmax Dithering Obstruction & Exact-Rank D-Layer Recovery
+==============================================================================
+[6A] 3-layer dithering obstruction (N=600, b1=100, b2=50):
+     Mean Layer-1 data rows flipping as k^(2) varies 0..b2 = 178.4 (theory ~ 450*b2/b1 = 225.0 >> b2=50!)
+[6B] 3-layer exact rank-R (R=3, K=1000000 >> N=80): Layer 1 & Layer 2 exact match on all 141 candidate rows (0 errors)!
+
+ALL 6 AUDIT & ADVERSARIAL TEST SUITES PASSED.

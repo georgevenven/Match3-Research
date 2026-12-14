@@ -1,0 +1,96 @@
+== B5.1 exhaustive literal FullHead simulation ==
+  exhaustive N=3 M=7 sigma=4416 bits: instances=121 receivers=281 yes=176 wrong=0 prediction_failures=0 max|eta|NQ=2.778e-03 max_output_alphabet=2 time=2.0s
+    ablation [no +1 baseline (B=C)]: 105/241 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 0/136 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 0/136 missed nontrivial YES receivers
+    ablation [pair windows only]: 0/136 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 38/136 missed nontrivial YES receivers
+  exhaustive N=3 M=8 sigma=4992 bits: instances=168 receivers=399 yes=222 wrong=0 prediction_failures=0 max|eta|NQ=2.778e-03 max_output_alphabet=2 time=3.7s
+    ablation [no +1 baseline (B=C)]: 177/350 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 0/173 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 0/173 missed nontrivial YES receivers
+    ablation [pair windows only]: 0/173 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 42/173 missed nontrivial YES receivers
+  exhaustive N=3 M=9 sigma=5568 bits: instances=216 receivers=527 yes=344 wrong=0 prediction_failures=0 max|eta|NQ=2.778e-03 max_output_alphabet=2 time=5.6s
+    ablation [no +1 baseline (B=C)]: 183/349 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 0/166 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 0/166 missed nontrivial YES receivers
+    ablation [pair windows only]: 0/166 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 51/166 missed nontrivial YES receivers
+  exhaustive N=3 M=12 sigma=7296 bits: instances=432 receivers=1098 yes=554 wrong=0 prediction_failures=0 max|eta|NQ=2.778e-03 max_output_alphabet=2 time=18.9s
+    ablation [no +1 baseline (B=C)]: 544/823 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 0/279 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 0/279 missed nontrivial YES receivers
+    ablation [pair windows only]: 0/279 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 65/279 missed nontrivial YES receivers
+  exhaustive N=4 M=8 sigma=5376 bits: instances=390 receivers=1109 yes=744 wrong=0 prediction_failures=0 max|eta|NQ=3.125e-03 max_output_alphabet=3 time=13.7s
+    ablation [no +1 baseline (B=C)]: 351/970 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 35/605 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 43/605 missed nontrivial YES receivers
+    ablation [pair windows only]: 78/605 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 161/605 missed nontrivial YES receivers
+  exhaustive N=4 M=10 sigma=6528 bits: instances=790 receivers=2389 yes=1444 wrong=0 prediction_failures=0 max|eta|NQ=3.125e-03 max_output_alphabet=3 time=44.8s
+    ablation [no +1 baseline (B=C)]: 926/2147 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 49/1202 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 73/1202 missed nontrivial YES receivers
+    ablation [pair windows only]: 122/1202 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 326/1202 missed nontrivial YES receivers
+  exhaustive N=4 M=13 sigma=8448 bits: instances=1918 receivers=6161 yes=3317 wrong=0 prediction_failures=0 max|eta|NQ=n/a max_output_alphabet=3 time=24.9s
+    ablation [no +1 baseline (B=C)]: 2818/5689 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 79/2845 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 157/2845 missed nontrivial YES receivers
+    ablation [pair windows only]: 236/2845 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 768/2845 missed nontrivial YES receivers
+  exhaustive N=5 M=9 sigma=6528 bits: instances=1334 receivers=4603 yes=3802 wrong=0 prediction_failures=0 max|eta|NQ=n/a max_output_alphabet=4 time=20.6s
+    ablation [no +1 baseline (B=C)]: 801/3062 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 0/2261 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 0/2261 missed nontrivial YES receivers
+    ablation [pair windows only]: 2/2261 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 0/2261 missed nontrivial YES receivers
+  exhaustive N=6 M=7 sigma=5376 bits: instances=971 receivers=3363 yes=2980 wrong=0 prediction_failures=0 max|eta|NQ=n/a max_output_alphabet=5 time=10.7s
+    ablation [no +1 baseline (B=C)]: 383/2887 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 20/2504 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 91/2504 missed nontrivial YES receivers
+    ablation [pair windows only]: 115/2504 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 145/2504 missed nontrivial YES receivers
+  exhaustive N=4 M=16 sigma=10176 bits: instances=4002 receivers=13380 yes=6034 wrong=0 prediction_failures=0 max|eta|NQ=n/a max_output_alphabet=3 time=68.2s
+    ablation [no +1 baseline (B=C)]: 7314/12545 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 115/5199 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 211/5199 missed nontrivial YES receivers
+    ablation [pair windows only]: 326/5199 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 1484/5199 missed nontrivial YES receivers
+  exhaustive N=5 M=11 sigma=7872 bits: instances=3061 receivers=11210 yes=7957 wrong=0 prediction_failures=0 max|eta|NQ=n/a max_output_alphabet=4 time=62.7s
+    ablation [no +1 baseline (B=C)]: 3253/10195 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 0/6942 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 0/6942 missed nontrivial YES receivers
+    ablation [pair windows only]: 6/6942 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 0/6942 missed nontrivial YES receivers
+== B5.1 at the quartic modulus M = N^4 (random, planted Sidon, adversarial) ==
+  M=N^4 N=3 M=81 sigma=46080 bits: instances=480 receivers=1372 yes=559 wrong=0 prediction_failures=0 max|eta|NQ=2.778e-03 max_output_alphabet=2 time=450.9s
+    ablation [no +1 baseline (B=C)]: 813/1318 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 0/505 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 0/505 missed nontrivial YES receivers
+    ablation [pair windows only]: 0/505 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 19/505 missed nontrivial YES receivers
+  M=N^4 N=4 M=256 sigma=156288 bits: instances=32 receivers=113 yes=29 wrong=0 prediction_failures=0 max|eta|NQ=3.125e-03 max_output_alphabet=3 time=499.7s
+    ablation [no +1 baseline (B=C)]: 80/113 wrong bits among non-local receivers
+    ablation [no head B (dbl windows)]: 0/29 missed nontrivial YES receivers
+    ablation [no fixed-point windows]: 0/29 missed nontrivial YES receivers
+    ablation [pair windows only]: 0/29 missed nontrivial YES receivers
+    ablation [decoder uses j=1 only]: 25/29 missed nontrivial YES receivers
+  stored alphabet N=3 M=81: features<=326 logits=13122 (<=2M^2=13122) value entries=24 head outputs<=96; total<=13570
+  stored alphabet N=4 M=16: features<=66 logits=512 (<=2M^2=512) value entries=24 head outputs<=120; total<=724
+Scale table (no simulation): sigma = log2 S of Theorem B5.1 at M=N^4
+  N=  3 M=     81 Q=  5 log2G= 16 sigma~       47072 bits  (= 367 N^4 log2N)  value coords=24
+  N=  4 M=    256 Q=  5 log2G= 17 sigma~      157104 bits  (= 307 N^4 log2N)  value coords=24
+  N=  5 M=    625 Q=  7 log2G= 19 sigma~      427964 bits  (= 295 N^4 log2N)  value coords=36
+  N=  6 M=   1296 Q=  7 log2G= 20 sigma~      933600 bits  (= 279 N^4 log2N)  value coords=36
+  N=  8 M=   4096 Q= 11 log2G= 22 sigma~     3244544 bits  (= 264 N^4 log2N)  value coords=60
+  N= 10 M=  10000 Q= 11 log2G= 23 sigma~     8280528 bits  (= 249 N^4 log2N)  value coords=60
+  N= 16 M=  65536 Q= 17 log2G= 25 sigma~    58982960 bits  (= 225 N^4 log2N)  value coords=96
+TOTAL wrong=0 prediction_failures=0
+ALL PASS
+
+real	20m34.357s
+user	20m14.119s
+sys	0m1.787s

@@ -1,0 +1,16 @@
+=== Test 1: Tag arithmetic, pair-sampling atom bound, random-tape disclosures ===
+  [PASS] Tags verified (both reuse modes); exact atoms: same<=2.627/L^2, diff<=1.402/L^2; random-tape E[disclosures]=1.4033 <= 7.8375
+=== Test 2: Section 3 basis & two-branch error radii under extreme stress ===
+  [PASS] All 5 Section-3 stress regimes passed (huge spread +/-80, tiny gaps 1e-100 + offset 1e80, mixed-scale rho~1, exact ties, threshold handoff).
+=== Test 3: Curvature 5-direction lemma & integer rigidity at rho=1e-80, G=1e-80 ===
+  [PASS] 5-direction & curvature inequalities passed at rho=1e-80, G=1e-80; Mobius integer rigidity & divisor eq (6) verified (9 exact hits dividing -506250000).
+=== Test 4: Ranked two-binary-search protocol (ties, zero-width intervals, huge offsets) ===
+  [PASS] Two binary searches (3+3 comparisons) recovered all ternary signs including 1e-120 gaps & exact ties.
+=== Test 5: Fatal counterexample if exact score rank d is dropped or approximated ===
+  [PASS] Counterexample verified on ALL 1280 runs (256 inputs x 5 count vectors): 100% EXACT with r=2, a=1, R=1 (P==1), E=empty, eta=1e-120! Grid hits: 3840 exact-on-cut (no match), 1280 within eta*eps below cut (match) -> defeats curvature without exact/relative d!
+=== Test 6: Strengthenings (A) relative score-diff rank, (B) min score gap, & uncentered trap ===
+  [PASS] Strengthening A (relative score-diff rank) & B (min score gap, no d) verified; uncentered (W_xy-W_xz) blowup ratio = 2.69e+43 confirms why two branches are needed.
+=== Test 7: Sharp examples for cross_rank.md boundaries ===
+  [PASS] Sharp examples verified: (7a) low score rank d<=4 Gaussian (all 256 inputs), (7b) single anti-diagonal omega=1/L (needs E=empty for aligned), (7c) unbounded value range solves Match3 at d=0, R=1, omega=0, r=1.
+
+ALL 7 ADVERSARIAL & VERIFICATION TEST SUITES PASSED.

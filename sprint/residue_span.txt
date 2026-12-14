@@ -1,0 +1,42 @@
+3-layer candidate-table simulations 192
+absent out-of-range keys dropped 106
+absent spread-violating candidates frozen 32
+absent unoccupied inside keys kept 87
+accidental unforced zero-residue checks 8
+asymptotic threshold and prime-count checks 3
+attack: composite moduli in eq(3) 1
+attack: dependent projection rows fail 1
+attack: drop P(1)=0 4
+attack: keeping out-of-range absent key 1
+attack: non-common rescaling 1
+attack: reconstruct c_A individually 1
+attack: reused fingerprint probe collision 1
+attack: sub-threshold multiplicity breaks eq(3) 1
+attack: undeduplicated columns break Gram bound 1
+attack: unexcluded y0 and high-jet failure 1
+disjointness encoding checks 3
+duplicate-key collapses 192
+dyadic scale tradeoff Blaschke checks 1
+empty-party rescaling checks 1
+end-to-end PTE eq(2)-holds reconstructions 1
+exact sparse-projection reconstructions 17
+exact y0 ties across 3 layers 192
+fingerprint collision-rate calibration checks 3
+forced cyclotomic zero-residue primes 10
+hidden common-rescaling recoveries 3
+huge-bit moment fingerprint checks 8
+huge-grid j_star fingerprint binary searches 1
+huge-key forced residue checks 3
+moment-divisibility equivalence checks 4
+non-integral reconstructor height checks 1
+nontrivial kernel instances 14
+orthonormal kernel basis checks 12
+prefix-fingerprint rank comparisons 30
+random factor-product cyclotomic checks 30
+reconstructed y0 local sign checks 4
+residue Gram and nullity checks 18
+small-multiplicity dense equality boundary 8
+small-multiplicity sparse odd-product boundary 5
+small-scale jet contour checks 1
+unforced nonzero cyclotomic boundary checks 10
+PASS

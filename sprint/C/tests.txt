@@ -1,0 +1,11 @@
+[OK] Embedding exactness verified across all test cases (including index reuse and padding).
+log2(19683/16384) = 0.264663
+log2(81/16)       = 2.339850
+c_pen / c_root    = 8.840882
+9 * log2(100)     = 59.794706
+net_per_tr        = 0.030678
+h / (t*r) >=      = 0.00051305 (1 / 1949.14)
+t * H * m * p >= N / 4872.85
+K * H * m * p >= N / 97456.92 (safely N / 100000)
+[OK] Model M1 constants verified.
+[OK] Exhaustive t=2, r=1, K=1 leaf check: max z^9/(ab)^5 = 256.00 <= 1296.00 (and root = 369.47).

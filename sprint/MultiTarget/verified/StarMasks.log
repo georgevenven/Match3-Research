@@ -1,0 +1,3 @@
+'StarMasks.meet_at' depends on axioms: [propext]
+'StarMasks.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarMasks.total' depends on axioms: [propext, Classical.choice, Quot.sound]

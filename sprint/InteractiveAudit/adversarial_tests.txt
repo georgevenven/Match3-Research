@@ -1,0 +1,37 @@
+=== Test 1: Section 1 one-target Match3 embedding ===
+PASS: All 4n+2 candidate symbols distinct, filler>=1, reuse & distinct Match3 == NonDisj.
+
+=== Test 2: Section 2 vector prefix audits ===
+  2a (normalized w~1): flagged=0/12, flagged_rank=0, unflagged_err=0
+  2a (tiny w=1e-40):   flagged=12/12, flagged_rank=8 (FULL RANK FLOOD!)
+  2a (huge w=1e30, near-cut): |G|=2.51e+16 > tol=1e-20 => flagged=False, sign(F)=-1, sign(G)=1
+  2b (missing filler): inactive q passes private basis=True, filler |q.(k_F-k_*)|=1000000 >> dB=2
+  2c (max-volume basis sharpness): |q.(k_i-k_*)| = d*B achieved tightly for d=2,3,4.
+
+=== Test 3: Fixed d=2 unrestricted-spread counterexample (r=1, C=O(log^2 N)) ===
+  N= 32, n= 4: 40/40 exact matches with d=2, r=1, 2 cuts L1 / 1 cut L2 (height O(N^4), B=Theta(N^4))
+  N= 64, n= 8: 40/40 exact matches with d=2, r=1, 2 cuts L1 / 1 cut L2 (height O(N^4), B=Theta(N^4))
+  N=128, n=16: 40/40 exact matches with d=2, r=1, 2 cuts L1 / 1 cut L2 (height O(N^4), B=Theta(N^4))
+
+=== Test 4: Hypothetical-receiver value-cut gap & Dirichlet obstruction ===
+  4a (no gap on inactive cut): |S(t)| <= 1e-40 at ALL nodes for 128/128 count vectors (prob=1.0 >> (h+1)*2^-(h-1)=0.2188)
+  4b (Dirichlet): pi, sqrt(2), phi all violate |v - p/q| >= N^{-a} for q <= N^a (separate gap exponent a_2 > a_1 is forced).
+
+=== Test 5: High-logit perturbation & anchor change (Section 3) ===
+  5a (naive anchor x_1): fails at ALL nodes for 4/8 = 0.50 of counts!
+  5b (Rolle identity + high logit lambda_1=1000): max identity err=2.00e-1197, max |E_j^(l)|=3.57e-109 (no blowup!)
+  5c (Claim sharpness): h cancelling top levels + low tail hit |S(t)|<=tau everywhere with exact prob 2^{-h}.
+  5d (triangular recovery): distinct count vectors separate in some |F_j(3/2)| by >= 1, proving uniqueness.
+
+=== Test 6: Run sharpness constructions ===
+  6a (parabolic envelope, k=8): 7 sign changes (8 runs) for 256/256 count vectors; log(c_max/c_min)=735.0 ~ 15*k^2.
+  6b (replicated Chebyshev, k=3, M=2,000,000/level): 200/200 trials achieved all 3 sign changes (4 runs); coeff ratio=3.90e+3.
+  6b (replicated Chebyshev, k=4, M=50,000,000/level): 200/200 trials achieved all 4 sign changes (5 runs); coeff ratio=6.21e+4.
+  6b (replicated Chebyshev, k=5, M=1,500,000,000/level): 200/200 trials achieved all 5 sign changes (6 runs); coeff ratio=9.83e+5.
+
+=== Test 7: Basis protocol (ties + huge entries), cut accounting, recurrence ===
+  7a (basis protocol + +/-eta ternary): rkA=3, rkB=3, pub_rank=3, 12/12 ternary signs exact (zeros=4) at entry scale exp(300).
+  7b (cut partition): worst infrequent flagged pairs = (d+1)*M_nonhor = 60; frequent cuts strictly <= d=5.
+  7c (recurrence sharpening): few-shared-cuts interactive bound improves r^{2^{D-1}-1} to (rK)^{D-1} for D>=3 (both linear at D=2).
+
+ALL 7 ADVERSARIAL AUDIT TESTS COMPLETED SUCCESSFULLY.

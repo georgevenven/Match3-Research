@@ -1,0 +1,43 @@
+=== Test 1: Deterministic Behrend-Softmax 3-Cylinder Reduction & Sparse-2-Path Solver ===
+  N= 6, M= 1296, h=12, L=4: exact disjoint 0/1 match on all 216 triples (true=13, active_colors=13, K_total=352917).
+  N= 8, M= 4096, h=20, L=4: exact disjoint 0/1 match on all 512 triples (true=13, active_colors=12, K_total=1052757).
+  N=10, M=10000, h=32, L=3: exact disjoint 0/1 match on all 1000 triples (true=13, active_colors=13, K_total=700596).
+  PosFree exactness verified (dim_quad=21, |err_full|=0.00e+2, |err_real|=0.00e+2); 2-layer Prony recovered supp=[5] -> local H hit=True.
+[PASS] Test 1 passed.
+
+=== Test 2: Universal 2-Path Sparsity Conservation & Low-Multiplicity Explosion ===
+  Exact-N subgroup (N=15, K= 5): sum_c s_c = 31.0 >= N=15, sum_c P_c = 795 >= N^3/K = 675.0.
+  Exact-N subgroup (N=25, K= 5): sum_c s_c = 72.0 >= N=25, sum_c P_c = 3525 >= N^3/K = 3125.0.
+  Exact-N subgroup (N=35, K= 6): sum_c s_c = 111.0 >= N=35, sum_c P_c = 8505 >= N^3/K = 7145.8.
+  Random N=24 in Z_67 (K=8): mean 2-paths=2008.7 (LB=1518.0), mean supp=1398.5 (LB=34.5), mean Var/color=68.00 (scaling LB~27.00).
+[PASS] Test 2 passed.
+
+=== Test 3: Nonlinear Softmax Chi-Squared Barrier & sprint/implicit.py Tensor Collapse ===
+  sprint/implicit.py (N=12, r=5, d=1): exact recovery OK, bits=log2(G)=166 (scales as O(d^2 log N)).
+  sprint/implicit.py (N=12, r=5, d=2): exact recovery OK, bits=log2(G)=301 (scales as O(d^2 log N)).
+  sprint/implicit.py (N=12, r=5, d=3): exact recovery OK, bits=log2(G)=481 (scales as O(d^2 log N)).
+  sprint/implicit.py (N=12, r=5, d=4): exact recovery OK, bits=log2(G)=703 (scales as O(d^2 log N)).
+  Neighborhood sketch barrier (L=64, |N_H|=|N_G|=32, m=128, sigma^2=8.0): chi2=0.0021, TV<=0.0228; Bayes-optimal softmax & Z^1..Z^3 all have SNR < 0.15.
+  Sym^2(F^4) tensor collapse check: exact GF(p) rank({T_j}) = 10 == C(r+d-1, d) = 10.
+  Sym^2(F^5) tensor collapse check: exact GF(p) rank({T_j}) = 15 == C(r+d-1, d) = 15.
+  Sym^3(F^4) tensor collapse check: exact GF(p) rank({T_j}) = 20 == C(r+d-1, d) = 20.
+  Sym^3(F^5) tensor collapse check: exact GF(p) rank({T_j}) = 35 == C(r+d-1, d) = 35.
+[PASS] Test 3 passed.
+
+=== Test 4: Color Weak Factorization Barriers (Exact, One-Sided, Approx, Mod-p) ===
+  Slice-rank barriers (N=24): one-sided arbitrary-weight GF(p) rank = 24; Eckart-Young LB at eps=1/(2*sqrt(N)) gives R >= 18 = 0.75*N.
+  Mod-2 Behrend sphere (N=40, L=3): exact rank(H_p)=2 <= p^L=8, but FP rate = 0.490 (~1/2 -> floods sum_{j,k}).
+  Mod-3 Behrend sphere (N=40, L=3): exact rank(H_p)=18 <= p^L=27, but FP rate = 0.352 (~1/3 -> floods sum_{j,k}).
+  Mod-5 Behrend sphere (N=40, L=3): exact rank(H_p)=34 <= p^L=125, but FP rate = 0.194 (~1/5 -> floods sum_{j,k}).
+  Turan one-sided randomized slice rank verified on N=60: exact GF(p) rank >= ceil(N/(2*s+1)).
+[PASS] Test 4 passed.
+
+=== Test 5: Coded Group Testing & Pooled Block-Testing Conservation ===
+  Coded pool (N=256, K=32, B=8, G=2, prime P= 17): single-target FP=100.0%, full-pool FP=100.0% (0 true triples!).
+  Coded pool (N=256, K=32, B=8, G=2, prime P= 31): single-target FP=100.0%, full-pool FP=100.0% (0 true triples!).
+  Coded pool (N=256, K=32, B=8, G=2, prime P= 61): single-target FP= 99.5%, full-pool FP=100.0% (0 true triples!).
+  Coded pool (N=256, K=32, B=8, G=2, prime P=127): single-target FP= 85.0%, full-pool FP=100.0% (0 true triples!).
+  Coded pool (N=256, K=32, B=8, G=2, prime P=251): single-target FP= 70.5%, full-pool FP=100.0% (0 true triples!).
+[PASS] Test 5 passed.
+
+ALL SPRINT B9 VERIFICATION & ADVERSARIAL TESTS PASSED.

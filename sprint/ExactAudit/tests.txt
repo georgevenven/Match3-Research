@@ -1,0 +1,75 @@
+=== Test 1: Case 2 edge case (differing v only at q's score) ===
+  N=2, t=2: target=C(2,1)=2, b=1: 1, b in {0,1}: 2, all b>=0: 2  <-- OFF-BY-ONE if only b=1 is used!
+  N=2, t=3: target=C(2,2)=1, b=1: 1, b in {0,1}: 2, all b>=0: 2
+  N=3, t=2: target=C(3,1)=3, b=1: 2, b in {0,1}: 3, all b>=0: 4  <-- OFF-BY-ONE if only b=1 is used!
+  N=3, t=3: target=C(3,2)=3, b=1: 3, b in {0,1}: 4, all b>=0: 5
+  N=3, t=4: target=C(3,3)=1, b=1: 4, b in {0,1}: 5, all b>=0: 6
+  N=4, t=2: target=C(4,1)=4, b=1: 3, b in {0,1}: 4, all b>=0: 7  <-- OFF-BY-ONE if only b=1 is used!
+  N=4, t=3: target=C(4,2)=6, b=1: 6, b in {0,1}: 7, all b>=0: 11
+  N=4, t=4: target=C(4,3)=4, b=1: 10, b in {0,1}: 11, all b>=0: 16
+  N=4, t=5: target=C(4,4)=1, b=1: 15, b in {0,1}: 16, all b>=0: 22
+  N=5, t=2: target=C(5,1)=5, b=1: 4, b in {0,1}: 5, all b>=0: 11  <-- OFF-BY-ONE if only b=1 is used!
+  N=6, t=2: target=C(6,1)=6, b=1: 5, b in {0,1}: 6, all b>=0: 16  <-- OFF-BY-ONE if only b=1 is used!
+
+=== Test 2: Exact symbolic M(x), P(x), and K >= C(N, t-1) (distinct & repeated-weight cases) ===
+  distinct t=3, e^{0,1,2}, v=(0,1,0): deg(P)=1, P(x) = -x2
+    N=2 (t<=N+1): |simplex|=3, P!=0: 1, exact K=2, C(2,2)=1
+    N=3 (t<=N+1): |simplex|=6, P!=0: 3, exact K=4, C(3,2)=3
+    N=4 (t<=N+1): |simplex|=10, P!=0: 6, exact K=7, C(4,2)=6
+  distinct t=4, e^{0,1,2,3}, v=(0,1,0,1) [Resultant]: deg(P)=2, P(x) = -x1*x4 + x2*x3
+    N=3 (t<=N+1): |simplex|=10, P!=0: 5, exact K=8, C(3,3)=1
+    N=4 (t<=N+1): |simplex|=20, P!=0: 12, exact K=16, C(4,3)=4
+    N=5 (t<=N+1): |simplex|=35, P!=0: 26, exact K=31, C(5,3)=10
+  distinct t=4, e^{0,1,2,3}, v=(0,X,0,X^2) [v in Q(X)]: deg(P)=2, P(x) = x1*x2 - x2^2
+    N=3 (t<=N+1): |simplex|=10, P!=0: 2, exact K=8, C(3,3)=1
+    N=4 (t<=N+1): |simplex|=20, P!=0: 6, exact K=17, C(4,3)=4
+    N=5 (t<=N+1): |simplex|=35, P!=0: 14, exact K=31, C(5,3)=10
+  distinct t=4, 1,X,Y,XY, v=(0,1,1,0) [2D monomials]: deg(P)=2, P(x) = -x1*x3
+    N=3 (t<=N+1): |simplex|=10, P!=0: 4, C(3,3)=1
+    N=4 (t<=N+1): |simplex|=20, P!=0: 10, C(4,3)=4
+    N=5 (t<=N+1): |simplex|=35, P!=0: 20, C(5,3)=10
+  distinct t=5, e^{0,1,2,3,4}, v=(0,1,0,1,0): deg(P)=3, P(x) = -x1*x4^2 - x2^2*x5 + x2*x3*x4
+    N=4 (t<=N+1): |simplex|=35, P!=0: 18, exact K=25, C(4,4)=1
+    N=5 (t<=N+1): |simplex|=70, P!=0: 45, exact K=56, C(5,4)=5
+    N=6 (t<=N+1): |simplex|=126, P!=0: 85, exact K=101, C(6,4)=15
+  repeated at q: t=3, e^{0,0,1}, v=(0,1,0): deg(P)=1, P(x) = -x2
+    N=2 (t<=N+1): |simplex|=3, P!=0: 1, exact K=2, C(2,2)=1
+    N=3 (t<=N+1): |simplex|=6, P!=0: 3, exact K=4, C(3,2)=3
+    N=4 (t<=N+1): |simplex|=10, P!=0: 6, exact K=7, C(4,2)=6
+  repeated off q: t=4, e^{0,1,1,2}, v=(0,0,1,0): deg(P)=2, P(x) = x3^2
+    N=3 (t<=N+1): |simplex|=10, P!=0: 4, exact K=5, C(3,3)=1
+    N=4 (t<=N+1): |simplex|=20, P!=0: 10, exact K=11, C(4,3)=4
+    N=5 (t<=N+1): |simplex|=35, P!=0: 20, exact K=21, C(5,3)=10
+  repeated off q (rational v): t=4, e^{0,1,1,2}, v=(X,0,X^2,1): deg(P)=2, P(x) = x1*x2 - x2^2 - 2*x2*x3 + x2*x4 - x3^2 + x3*x4
+    N=3 (t<=N+1): |simplex|=10, P!=0: 6, exact K=9, C(3,3)=1
+    N=4 (t<=N+1): |simplex|=20, P!=0: 13, exact K=18, C(4,3)=4
+    N=5 (t<=N+1): |simplex|=35, P!=0: 27, exact K=33, C(5,3)=10
+
+=== Test 3: Falsification without algebraicity & verification of algebraic-free lower bound ===
+  ell=3, N=6: K=11 == (ell-1)(N-1)+1 << C(6,2)=15 (alg-free LB >= 6)
+  ell=3, N=8: K=15 == (ell-1)(N-1)+1 << C(8,2)=28 (alg-free LB >= 8)
+  ell=3, N=10: K=19 == (ell-1)(N-1)+1 << C(10,2)=45 (alg-free LB >= 10)
+  ell=4, N=6: K=16 == (ell-1)(N-1)+1 << C(6,3)=20 (alg-free LB >= 6)
+  ell=4, N=8: K=22 == (ell-1)(N-1)+1 << C(8,3)=56 (alg-free LB >= 8)
+  ell=4, N=10: K=28 == (ell-1)(N-1)+1 << C(10,3)=120 (alg-free LB >= 10)
+  ell=5, N=6: K=21 == (ell-1)(N-1)+1 << C(6,3)=20 (alg-free LB >= 6)
+  ell=5, N=8: K=29 == (ell-1)(N-1)+1 << C(8,4)=70 (alg-free LB >= 8)
+  ell=5, N=10: K=37 == (ell-1)(N-1)+1 << C(10,4)=210 (alg-free LB >= 10)
+  ell=6, N=6: K=26 == (ell-1)(N-1)+1 << C(6,3)=20 (alg-free LB >= 6)
+  ell=6, N=8: K=36 == (ell-1)(N-1)+1 << C(8,4)=70 (alg-free LB >= 8)
+  ell=6, N=10: K=46 == (ell-1)(N-1)+1 << C(10,5)=252 (alg-free LB >= 10)
+  N=2, arbitrary ell: w_j=j, v_1=0, v_j=1+1/j gives K = 2 for ALL ell!
+  40 adversarial/random trials (N in [3..6], ell in [3..6]): all satisfy K >= max(N, 0.5*sqrt((N-2)(ell-1))), min ratio = 2.000
+
+=== Test 4: Falsification for post-rounded (PosFree.outputGrid) and summed raw ===
+  PosFree.outputGrid(2^2): s_j=-400*j, v_j=j, N=100, ell=100 => all mu < 1.88e-170 < 2.54e-116 => K_rounded=1.
+  Summed raw (PosFree.raw): two heads with v^(2)=-v^(1) and same algebraic scores => K_raw=1 for ell=N.
+
+=== Test 5: Depth-2 PosFree (no residual!) counterexample to omitting +C ===
+  Verified: H1=1, m1=2, ell1=2, R1=3, K_per_q=N gives H1*m1*R1*log(N*K)=O(log N) << N,
+  while strictly recovering every row's symbol q for Layer 2 (even without residual connection!).
+  => At depth D >= 2, the +C term (Layer >= 2 cost) is REQUIRED.
+
+=== Test 6: Verification of Case-2 value-partition count-only protocol (removes Omega_d!) ===
+  Exact count-only reconstruction of ALL (count, full value-vector sum) pairs PASSED!
+  => Removes Omega_d dependence: H * min(N, C(m+d-1, d-1)) * ((d+1)*log(2N) + m*log(2K)) + C = Omega(N).

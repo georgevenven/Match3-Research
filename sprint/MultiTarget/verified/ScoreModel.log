@@ -1,0 +1,3 @@
+'MultiTarget.Signed.Sketch.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Sketch.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Sketch.kernel_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,58 @@
+
+========================================================================
+TEST 1: Planted distribution marginals, unique hit & 2/p lifting
+========================================================================
+Unique-hit violations over 40000 samples: 0
+Marginal Pr[2 in M_X, X_2=1 | i=1, j] across j=1..6:
+  j=1: 0.1400 (exact theory = 0.1250, N=1143)
+  j=2: 0.1088 (exact theory = 0.1250, N=1131)
+  j=3: 0.1362 (exact theory = 0.1250, N=1094)
+  j=4: 0.1271 (exact theory = 0.1250, N=1086)
+  j=5: 0.1261 (exact theory = 0.1250, N=1094)
+  j=6: 0.1095 (exact theory = 0.1250, N=1114)
+Exact tightness check of lifting factor 2/p: 8.0000 == 8.0000 [PASS]
+
+========================================================================
+TEST 2: Sharp hypercontractivity exponent 1 - p vs 1 - sqrt(p)
+========================================================================
+p=  0.5: max(LHS-RHS) = +0.00e-46 <= 0, K'(z) <= 0 [PASS]
+p=  0.4: max(LHS-RHS) = +0.00e-47 <= 0, K'(z) <= 0 [PASS]
+p= 0.25: max(LHS-RHS) = +0.00e-47 <= 0, K'(z) <= 0 [PASS]
+p=  0.1: max(LHS-RHS) = +0.00e-47 <= 0, K'(z) <= 0 [PASS]
+p= 0.01: max(LHS-RHS) = +0.00e-47 <= 0, K'(z) <= 0 [PASS]
+p=0.001: max(LHS-RHS) = +0.00e-47 <= 0, K'(z) <= 0 [PASS]
+Sharpness check at p=0.05: alpha=0.95010 > 1-p=0.95000 VIOLATED: E[fg]=1.0000000526 > ||f||_q||g||_q=1.0000000525 [PASS]
+Exact m=40, p=0.1 opposite-halfspace test: min effective exponent = 0.92112 >= 1-p = 0.90000 (attained at sumA>=12, sumB<=0, PrEF=1.461e-05, PrE*PrF=5.629e-06) [PASS]
+
+========================================================================
+TEST 3: Forcing graph bounds, hub-necessity of greedy removal & general N
+========================================================================
+Counting lemma exact check on sparse-fiber b=1 encoder: 2^-k <= 2^(b-k) [PASS]
+Hub adversarial test (n=100, a=2): raw min |I_z|=42 (O(a*sqrt(n)) blowup without greedy),
+  after greedy removal: |Z_bad|=1, |E_exc|=42 <= 160, max |I'_z|=2 <= 8 [PASS]
+General-N scaling check (b_lower = n/(sqrt(N)*ln n) vs block upper bound b_upper = n/sqrt(N)):
+  N=        1: D=10000.0, q_T=0.0001, q_W=1.000000, E[|S|]=     3.0 (<=4sqrt(N)=4.0), block b_upper=10000
+  N=      100: D= 1000.0, q_T=0.0010, q_W=0.200000, E[|S|]=    40.0 (<=4sqrt(N)=40.0), block b_upper=1000
+  N=    10000: D=  100.0, q_T=0.0100, q_W=0.020000, E[|S|]=   400.0 (<=4sqrt(N)=400.0), block b_upper=100
+  N=    30000: D=   57.7, q_T=0.0173, q_W=0.011547, E[|S|]=   692.8 (<=4sqrt(N)=692.8), block b_upper=58
+  N=  1000000: D=   10.0, q_T=0.1000, q_W=0.002000, E[|S|]=  4000.0 (<=4sqrt(N)=4000.0), block b_upper=10
+  N=100000000: D=    1.0, q_T=1.0000, q_W=0.000200, E[|S|]= 40000.0 (<=4sqrt(N)=40000.0), block b_upper=1
+
+========================================================================
+TEST 4: Two-sided error adversarial counterexamples
+========================================================================
+4A (1/N OR-Collapse, M=8, N=16, b=1): TP=1.0000, FP=0.0625 (=1/N),
+   max_z |Pr[X_1=1|X^w_z]-0.5| = 0.00e+00, max_z I(X_1; X^w_z) = 0.00e+00 bits [PASS]
+4B (eps=1/3 linear-mixing): P11=0.667, P10=0.333, P01=0.333, P11-P10-P01 = 0.00e+00 [PASS]
+4C (Parity sensitivity blowup, b=1): min_X |Sens(X)| = 8 == M=8 [PASS]
+
+========================================================================
+TEST 5: Normalized softmax — O(log n)-bit binary-value FFT & depth-2 gadget
+========================================================================
+5A (Binary-v FFT Softmax, n=16, N= 34<=3n, b=48 bits, R<=3): errors=0, max_neg=0.50000000, min_pos=0.50091912, gap=9.191e-04 (theory=9.191e-04) [PASS]
+5A (Binary-v FFT Softmax, n=32, N= 66<=3n, b=56 bits, R<=3): errors=0, max_neg=0.50000000, min_pos=0.50023674, gap=2.367e-04 (theory=2.367e-04) [PASS]
+5A (Binary-v FFT Softmax, n=64, N=130<=3n, b=64 bits, R<=3): errors=0, max_neg=0.50000000, min_pos=0.50006010, gap=6.010e-05 (theory=6.010e-05) [PASS]
+5B (Depth-2 Softmax Decision List on 4A): max_neg=0.01575, min_pos=0.99900, gap=0.98325 > 0.98, 0 errors, Level-1 MI = 0 [PASS]
+5C (1-bit majority tightness on Razborov, n=200): P11=0.2779, P10=0.2410, P01=0.2400, P00=0.2073, adv=0.0369 (adv*sqrt(n)=0.522) [PASS]
+
+ALL AUDIT & ADVERSARIAL TESTS PASSED.

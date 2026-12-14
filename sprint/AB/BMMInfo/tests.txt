@@ -1,0 +1,21 @@
+=== T1: Lemma 1 — Distinct-Token BMM Mod N^4 Embedding (0 Spurious Triples, Reuse=Strict) ===
+  PASS [T1]: 24 BMM instances exhaustively verified (all N tokens distinct, 3*max_lp < K, 48K+3N < N^4, reuse == strict, all N outputs exact).
+=== T2: Theorem 1A (Literal PosFree.outputGrid Collapse) & Theorem 1B (Sketch Conditioning Barrier) ===
+  PASS [2a]: Bucket invariant sum_u L_A(u)*L_B(u) <= N verified across all homogeneous & adversarial heterogeneous laws for N in [10, 1e12].
+  PASS [2b]: Literal 2-layer PosFree.outputGrid (220-digit Decimal exact softmax + Grid.q R) solved 8/8 shuffled N=40 BMM instances with 0 errors across ALL 320 outputs.
+  PASS [2c]: Theorem 1B verified: 1-layer 2n-head PosFree.outputGrid exact at small n; empty-sketch conditioning error jumps from 4^{-n} to 1.0 on rare slice.
+=== T3: Theorem 2 — D_ind / D_mask Correlation Inequality, Exact TV, Pr[U_ab], Reverse Inequality ===
+  PASS [3a]: D_mask single-coordinate correlation inequality E[fg] <= ||f||_q ||g||_q verified (max ratio = 1.00000000 <= 1).
+  PASS [3b]: Exact 3^m TV(P_10, P_00) verified against binomial-variance bound (m=8: exact TV=0.39339 <= 0.52028).
+  PASS [3c]: Pr[U_{a,b}] -> (ln 2)/4 = 0.17329 verified (at k=2000: 0.17319 > 0.15).
+  PASS [3d]: Lemma 3 exact rectangle reverse inequality P_- <= 16 P_+ verified across 31 exact rectangles (max P_-/P_+ = 6.0896 <= 16).
+=== T4: Theorems 3A & 3B — Multi-Head Weight-<=1 Reduction & BMM D_mask Packing Constants ===
+  PASS [4a]: All 56 weight-<=1 truth tables for K in {2,3,4} verified with 0 logical leakage in all 4 reduction implications.
+  PASS [4b]: BMM D_mask explicit regime verified at N=1e80, 1e96: q<lam^2, mu_p<=0.1, corr_fac=1.3486<2, 2-block add_err<N^-20, Infreq/Pop=0.0085<0.05, Simul=1.22e-08<0.05.
+=== T5: Theorem 4 — Exact Finite Verification of D_ind lambda-Holder & Target Self-Term Bounds ===
+  PASS [T5]: Exact enumeration over all 100 Alice D_ind states verified: max sum_u P_u = 0.28899 <= 1.38629, max P_u = 0.16667 <= 0.34657, max sum P_u Q_u = 0.04176 <= 0.48045.
+=== T6: Theorem 5 — Triple-Masked Synergy, 1-Sided Packing Saturation, Constant-Error OR Curvature ===
+  PASS [6a]: Exact 2^8 enumeration verified: I(X_{*,0}; A_r) = I(X_{*,0}; A_{T_a}) = 0.000000 exactly, yet A_r XOR A_{T_a} = X_{a,0} for all t=4 rows (b=1).
+  PASS [6b]: Explicit 1-sided infrequent marking graph on D_ind (N=768, |S_A|=128, D=4, workers=512<=N) achieves 100% coverage with a_0=1.
+  PASS [6c]: Constant-error OR curvature barrier verified with exact Fractions (at N=120, g=40: Delta_g=0.03333 < 6/g << 1/sqrt(g)=0.15811).
+ALL 6 VERIFICATION SUITES PASSED.

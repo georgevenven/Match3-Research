@@ -1,0 +1,8 @@
+completed integer minors 90
+critical Wronskians skipped 10
+group rank caps 6
+nonzero polynomial Wronskians 50
+one lost direction 7
+public basis enclosures 80
+retained parameters 440
+PASS

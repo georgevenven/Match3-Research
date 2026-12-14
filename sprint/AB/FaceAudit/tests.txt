@@ -1,0 +1,86 @@
+========================================================================
+TEST 1: Small m (m=1,2,3,4), d=0,1,2 across F_2, F_4, F_3, F_5, Q
+        including tight Condition (1) and asymmetric sparse factors
+========================================================================
+  [F_2] (n=4,m=1,d=0,r= 3) dimL= 3/ 3 good= 3/ 4 | orig_nz=   4/  12 | imp_nz=   4/  12 | van_h=0 T_used=1
+  [F_2] (n=6,m=3,d=1,r= 2) dimL=13/14 good=20/20 | orig_nz=  24/ 112 | imp_nz=  16/  64 | van_h=4 T_used=2
+  [F_2] (n=6,m=3,d=2,r=19) dimL=19/19 good=20/20 | orig_nz=  28/ 361 | imp_nz=  39/ 133 | van_h=1 T_used=5
+  [F_2] (n=6,m=4,d=3,r=14) dimL=14/14 good=15/15 | orig_nz=  41/ 910 | imp_nz=  37/ 210 | van_h=11 T_used=8
+  [F_4] (n=4,m=1,d=0,r= 3) dimL= 3/ 3 good= 4/ 4 | orig_nz=   8/  24 | imp_nz=   8/  24 | van_h=0 T_used=1
+  [F_4] (n=6,m=3,d=1,r= 2) dimL=14/14 good=20/20 | orig_nz=  32/ 224 | imp_nz=  32/ 128 | van_h=4 T_used=4
+  [F_4] (n=6,m=3,d=2,r=19) dimL=19/19 good=20/20 | orig_nz=  48/ 361 | imp_nz=  62/ 133 | van_h=0 T_used=6
+  [F_4] (n=6,m=4,d=3,r=14) dimL=14/14 good=15/15 | orig_nz=  52/ 910 | imp_nz=  52/ 210 | van_h=8 T_used=13
+  [F_3] (n=4,m=1,d=0,r= 3) dimL= 3/ 3 good= 4/ 4 | orig_nz=  12/  18 | imp_nz=  12/  18 | van_h=0 T_used=1
+  [F_3] (n=6,m=3,d=1,r= 2) dimL=14/14 good=20/20 | orig_nz=  40/ 224 | imp_nz=  12/ 128 | van_h=4 T_used=2
+  [F_3] (n=6,m=3,d=2,r=19) dimL=19/19 good=20/20 | orig_nz=  33/ 361 | imp_nz=  58/ 133 | van_h=0 T_used=6
+  [F_3] (n=6,m=4,d=3,r=14) dimL=14/14 good=15/15 | orig_nz=  79/ 910 | imp_nz=  73/ 210 | van_h=9 T_used=10
+  [F_5] (n=4,m=1,d=0,r= 3) dimL= 3/ 3 good= 4/ 4 | orig_nz=  18/  36 | imp_nz=  18/  36 | van_h=0 T_used=1
+  [F_5] (n=6,m=3,d=1,r= 2) dimL=14/14 good=20/20 | orig_nz= 116/ 224 | imp_nz=  84/ 128 | van_h=0 T_used=4
+  [F_5] (n=6,m=3,d=2,r=19) dimL=19/19 good=20/20 | orig_nz=  53/ 361 | imp_nz=  68/ 133 | van_h=0 T_used=6
+  [F_5] (n=6,m=4,d=3,r=14) dimL=14/14 good=15/15 | orig_nz=  72/ 910 | imp_nz=  98/ 210 | van_h=5 T_used=12
+  [Q  ] (n=4,m=1,d=0,r= 3) dimL= 3/ 3 good= 4/ 4 | orig_nz=  14/  24 | imp_nz=  14/  24 | van_h=0 T_used=1
+  [Q  ] (n=6,m=3,d=1,r= 2) dimL=14/14 good=20/20 | orig_nz= 128/ 224 | imp_nz=  76/ 128 | van_h=0 T_used=4
+  PASSED all 42 exact field x parameter runs! (Strict realized orig_nz > bound_imp observed in 0 runs.)
+
+========================================================================
+TEST 2: Adversarial Vanishing Intermediate Rows (h(z)=0 & B(z,y)=0)
+        over F_2, F_4, F_5, and Q
+========================================================================
+  [2A F_2] Forced vanishing h(z) rows = 4/7, vanishing disjoint B(z,y) = 9, max_deg_T=1 -> EXACT R_m recovered!
+  [2B F_2] Extreme all-nonzero-disjoint-vanishing column y={0,1} (w/ intersecting monomial z_0 z_1) -> EXACT R_4 recovered!
+  [2A F_4] Forced vanishing h(z) rows = 4/7, vanishing disjoint B(z,y) = 13, max_deg_T=1 -> EXACT R_m recovered!
+  [2B F_4] Extreme all-nonzero-disjoint-vanishing column y={0,1} (w/ intersecting monomial z_0 z_1) -> EXACT R_4 recovered!
+  [2A F_5] Forced vanishing h(z) rows = 4/7, vanishing disjoint B(z,y) = 9, max_deg_T=1 -> EXACT R_m recovered!
+  [2B F_5] Extreme all-nonzero-disjoint-vanishing column y={0,1} (w/ intersecting monomial z_0 z_1) -> EXACT R_4 recovered!
+  [2A Q  ] Forced vanishing h(z) rows = 2/7, vanishing disjoint B(z,y) = 6, max_deg_T=1 -> EXACT R_m recovered!
+  [2B Q  ] Extreme all-nonzero-disjoint-vanishing column y={0,1} (w/ intersecting monomial z_0 z_1) -> EXACT R_4 recovered!
+  PASSED Test 2!
+
+========================================================================
+TEST 3: Strict Realized Sparsity Improvement (2') vs (2),
+        A3 Adversary 3 (Complete Annihilation), Part-1 Tightness,
+        and r=2 Barrier at m > n/2
+========================================================================
+  [3A Strict Sparsity Separation] F_5, (n=6,m=3,d=2,r=2,a=1): orig realized nz = 32 (bound 38) > imp bound = 14 >= imp realized nz = 12!
+  [3B A3-Adversary-3 Defeated] F_5: W=1+sum(x_{2t-1}y_{2t}+x_{2t}y_{2t-1}) (n=6,r=7,m=3,d=2): good=20/20, orig_nz=44/133, imp_nz=22/49
+  [3B A3-Adversary-3 Defeated] Q: W=1+sum(x_{2t-1}y_{2t}+x_{2t}y_{2t-1}) (n=6,r=7,m=3,d=2): good=20/20, orig_nz=44/133, imp_nz=22/49
+  [3C Part-1 Sharpness] F_2, (n=4,m=2,d=0,r=4): ALL 6/6 m-sets are BAD (0 good sets), dim(L)=11 >= C(4,2)=6!
+  [3D r=2 Barrier at m > n/2] F_2: (n=6, m=5), ALL 6 sets S require deg(h) >= m - n/2 = 2!
+  [3D r=2 Barrier at m > n/2] F_5: (n=6, m=5), ALL 6 sets S require deg(h) >= m - n/2 = 2!
+  PASSED Test 3!
+
+========================================================================
+TEST 4: Independent Verification of Certificate.lean Dependencies
+        (Ternary char-2 gadget over F_4, Sandwich/Star inequalities,
+        asymmetry invariance, and small-m vacuity thresholds)
+========================================================================
+  [4A] Ternary.lean char-2 gadget verified exactly over F_4 (all 9 pairs)!
+       Note: F_2 has no primitive cube root of unity (x^3=1 => x=1), confirming
+       Certificate.lean's AlgebraicClosure F baseChange is genuinely necessary.
+  [4B] Certificate.lean first nontrivial m (where RHS > 4 for ab=1):
+       odd_bound:    m >= 9 (so n >= 36 at m=floor(n/4), n >= 18 at m=floor(n/2))
+       degree_bound: m >= 12 (so n >= 48 at m=floor(n/4), n >= 24 at m=floor(n/2))
+  PASSED Test 4!
+
+========================================================================
+TEST 5: Exact Finite-n Condition (1) Verification & Exponent Optimization
+========================================================================
+  [5A] face.md m=floor(n/4), d=ceil(log_3 r) < m: strict LHS < (1/2)C(n,m) verified on ALL 4950 (n, d) pairs for n in [4, 200]!
+  [5B] Improved low-rank m=floor(n/2) Hoeffding recipe verified strictly on all 2931 (n, r) pairs for n in [4, 500]!
+
+  [5C] Asymptotic Exponent Summary:
+       Low-rank (log2 r = o(n)), log2(ab)/n:
+         odd char: face.md (m=n/4) = 0.029508  ->  improved (m=n/2) = 0.059017  (2.000x)
+         all char: face.md (m=n/4) = 0.023385  ->  improved (m=n/2) = 0.046770  (2.000x)
+       Uniform dichotomy log2(2rab)/n (odd char):
+         face.md (alpha=0.25, with 2^i): c = 0.004468 (delta=0.01120)
+         improved (no 2^i, opt alpha):   c = 0.005049 (alpha=0.2550, delta=0.01270, 1.130x)
+       Uniform dichotomy log2(2rab)/n (all char):
+         face.md (alpha=0.25, with 2^i): c = 0.003405 (delta=0.00855)
+         improved (no 2^i, opt alpha):   c = 0.003831 (alpha=0.2545, delta=0.00965, 1.125x)
+
+  [5D] Finite-n uniform check (all char, improved (2'), n in [1, 3999]):
+       worst_n0 = 0 -> log2(2rab) >= 0.003000*n verified for ALL n in [1, 3999]!
+  PASSED Test 5!
+
+ALL 5 RIGOROUS INDEPENDENT TEST SUITES PASSED!

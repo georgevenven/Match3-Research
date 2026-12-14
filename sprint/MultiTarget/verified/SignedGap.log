@@ -1,0 +1,3 @@
+'MultiTarget.Signed.Correct.suppression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Correct.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Correct.grid' depends on axioms: [propext, Classical.choice, Quot.sound]

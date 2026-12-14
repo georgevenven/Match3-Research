@@ -1,0 +1,54 @@
+==============================================================================
+INDEPENDENT BRUTE-FORCE VERIFICATION OF sprint/MultiTarget/BatchTags.lean
+==============================================================================
+Python: 3.14.4 (standard library only)
+
+[1] Core encoding bounds, match_code equivalence, and modulus N^4 > 48*n^3
+  PASS: low/high/want range & injectivity verified for n = 1..6
+  PASS: match_code verified exhaustively on all 67,171 triples for n = 1..6
+  PASS: modulus 48*n^3 < (3*n^2 + d)^4 verified for n = 1..50, d = 0..20 (1,050 pairs)
+        Tightest N^4 case (n=1, d=0): 48*1^3 = 48 < 3^4 = 81
+
+[2] Exhaustive enumeration of ALL Boolean matrix pairs at n = 1 and n = 2
+  PASS: n=1, ALL 4 pairs x d in [0, 1, 2, 5, 10] at M = N^4: 20 instances, 1,132 triples checked, asymmetric instances=0, max ordered-pair count=2 (= 2*1)
+  PASS: n=1, ALL 4 pairs x d in [0, 1, 2] at M = 48*n^3 + 1 = 49: 12 instances, 200 triples checked
+  PASS: n=2, ALL 256 pairs x d in [0, 1, 2, 5] at M = N^4: 1024 instances, 817,152 triples checked, asymmetric instances=552, max ordered-pair count=4 (= 2*2)
+  PASS: n=2, ALL 256 pairs x d in [0, 1] at M = 48*n^3 + 1 = 385: 512 instances, 320,512 triples checked
+  PASS: Both query-index conventions explicitly cross-checked on all 256 n=2 pairs: target(j,i) on (X,Y) == target(i,j) on (Y^T,X^T) == 2*(X*Y)[i][j]
+
+[3] Near-boundary structured cases for n >= 3 (n = 3, 4, 5, 6, 7)
+  PASS: n=3 (19 structured cases): M=N^4 (d in [0, 1, 5], 57 inst), M=48*n^3+1=1297 (d in [0, 2], 38 inst), 702,297 triples checked, asymmetric=20
+  PASS: n=4 (19 structured cases): M=N^4 (d in [0, 2], 38 inst), M=48*n^3+1=3073 (d in [0], 19 inst), 2,160,832 triples checked, asymmetric=9
+  PASS: n=5 (19 structured cases): M=N^4 (d in [0, 3], 38 inst), M=48*n^3+1=6001 (d in [0], 19 inst), 8,233,650 triples checked, asymmetric=9
+  PASS: n=6 (8 structured cases): M=N^4 (d in [0, 2], 16 inst), M=48*n^3+1=10369 (d in [0], 8 inst), 10,203,264 triples checked, asymmetric=9
+  PASS: n=7 (4 structured cases): M=N^4 (d in [0], 4 inst), M=48*n^3+1=16465 (d in [], 0 inst), 4,235,364 triples checked, asymmetric=1
+
+[4] Deterministic random examples for n >= 3 (seed = 20261214)
+  PASS: n=3: 50 random instances at M=N^4 (d in [0, 1, 3, 7]) + 4 at M=48*n^3+1, 431,190 triples checked, asymmetric=38
+  PASS: n=4: 20 random instances at M=N^4 (d in [0, 1, 3, 7]) + 4 at M=48*n^3+1, 991,776 triples checked, asymmetric=18
+  PASS: n=5: 8 random instances at M=N^4 (d in [0, 1, 4]) + 4 at M=48*n^3+1, 1,748,800 triples checked, asymmetric=8
+  PASS: n=6: 4 random instances at M=N^4 (d in [0, 2]) + 0 at M=48*n^3+1, 1,711,008 triples checked, asymmetric=4
+
+[5] Below-threshold modulus boundary checks (confirming oracle detects failures)
+  PASS: n=1: M_dd=32 triggers dummy+dummy spurious matches (nonstrict=4, strict=2, reused=2); M_tt=24 (all-ones, d=0) triggers target+target reused match (reused=1, strict_spurious=0); M=48*n^3=48 clean (0 spurious)
+  PASS: n=2: M_dd=255 triggers dummy+dummy spurious matches (nonstrict=64, strict=56, reused=8); M_tt=213 (all-ones, d=0) triggers target+target reused match (reused=1, strict_spurious=0); M=48*n^3=384 clean (0 spurious)
+  PASS: n=3: M_dd=862 triggers dummy+dummy spurious matches (nonstrict=324, strict=306, reused=18); M_tt=726 (all-ones, d=0) triggers target+target reused match (reused=1, strict_spurious=0); M=48*n^3=1296 clean (0 spurious)
+  PASS: n=4: M_dd=2045 triggers dummy+dummy spurious matches (nonstrict=1024, strict=992, reused=32); M_tt=1725 (all-ones, d=0) triggers target+target reused match (reused=1, strict_spurious=0); M=48*n^3=3072 clean (0 spurious)
+
+[6] Scope & caveat checks
+  NOTE 1 (Designated queries only): Only target rows target(d, z) = .inr(.inr(.inl z)) carry query semantics; active X/Y rows naturally form 3-sums with their matching partner and target (verified on n=2).
+  NOTE 2 (Query index transposition): Per BatchTags.lean, target(d, (j, i)) queries (X * Y)[i][j] (e.g. for X=E_{0,0}, Y=E_{0,1}: (X*Y)[0][1]=1 gives count 2 at target(1, 0) and count 0 at target(0, 1)). Passing (Y^T, X^T) places (X*Y)[i][j] at target(i, j).
+  NOTE 3 (n = 0 boundary): BatchTags.modulus and BatchTags.proper explicitly require hn : 0 < n (at n=0, d=0: N=0, M=0); BatchTags.quartic_batch is vacuously true at n=0 because Edge 0 = Fin 0 x Fin 0 is empty.
+
+==============================================================================
+SUMMARY
+==============================================================================
+Status:                      ALL CHECKS PASSED (0 errors)
+Total full instances tested: 1,899
+Total ordered triples tested:31,557,177
+Asymmetric product instances:668
+Reused-index matches found:  0 (strict=False == strict=True on every query)
+Spurious matches found:      0 (every ordered pair is an exact X/Y witness)
+Count identity verified:     ordered_pairs(target(j, i)) == 2 * (X_Z * Y_Z)[i][j]
+Elapsed wall time:           5.062 s
+==============================================================================

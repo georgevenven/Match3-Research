@@ -1,0 +1,8 @@
+[PASS] N= 3, M=    81: Layers 1 & 2 exact at S_bits=9 (true O(log N) bits!) across 20 histograms.
+[PASS] N= 4, M=   256: Layers 1 & 2 exact at S_bits=12 (true O(log N) bits!) across 20 histograms.
+[PASS] N= 5, M=   625: Layers 1 & 2 exact at S_bits=13 (true O(log N) bits!) across 20 histograms.
+[PASS] N= 6, M=  1296: Layers 1 & 2 exact at S_bits=14 (true O(log N) bits!) across 20 histograms.
+[PASS] N= 8, M=  4096: Layers 1 & 2 exact at S_bits=17 (true O(log N) bits!) across 20 histograms.
+[PASS] N=12, M= 20736: Layers 1 & 2 exact at S_bits=19 (true O(log N) bits!) across 20 histograms.
+[PASS] N=16, M= 65536: Layers 1 & 2 exact at S_bits=22 (true O(log N) bits!) across 20 histograms.
+[PASS] Total 140 histograms verified for true O(log N)-bit Layers 1 & 2.

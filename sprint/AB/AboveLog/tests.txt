@@ -1,0 +1,75 @@
+
+==============================================================================
+TEST 1: Geometric Obstructions (One-Threshold & Multi-Ref Domination)
+==============================================================================
+  [1a] d= 4: max 2nd-diff(log cap)=-1.00e-06 <= 0, max prod=8.253e-03, cap(pi/4)^2=8.253e-03, d*2^d*cap(pi/4)^2=0.5282
+  [1a] d= 8: max 2nd-diff(log cap)=-2.56e-06 <= 0, max prod=2.747e-04, cap(pi/4)^2=2.747e-04, d*2^d*cap(pi/4)^2=0.5625
+  [1a] d=16: max 2nd-diff(log cap)=-5.70e-06 <= 0, max prod=5.638e-07, cap(pi/4)^2=5.638e-07, d*2^d*cap(pi/4)^2=0.5912
+  [1a] d=32: max 2nd-diff(log cap)=-1.20e-05 <= 0, max prod=4.446e-12, cap(pi/4)^2=4.446e-12, d*2^d*cap(pi/4)^2=0.6110
+  [1a] d=64: max 2nd-diff(log cap)=-2.46e-05 <= 0, max prod=5.278e-22, cap(pi/4)^2=5.278e-22, d*2^d*cap(pi/4)^2=0.6231
+
+  [1b] Harper hypercube bound |A|*|B| / M^2 <= 2^{-0.37744 d}:
+       d= 8: exact ball^2/M^2 = 2.089e-02 <= 2^(-0.37744*8) = 1.233e-01
+       d=16: exact ball^2/M^2 = 1.475e-03 <= 2^(-0.37744*16) = 1.521e-02
+       d=24: exact ball^2/M^2 = 1.283e-04 <= 2^(-0.37744*24) = 1.875e-03
+       d=32: exact ball^2/M^2 = 1.225e-05 <= 2^(-0.37744*32) = 2.313e-04
+
+  [1c] S^31 multi-ref domination test (|X'|=|Y'|=120, T=20): violations = 1738/14400 (12.1%)
+
+==============================================================================
+TEST 2: Chebyshev h(u) Sharpening, Bessel Bound & d=3 Rational Obstruction
+==============================================================================
+  [2a] Exact Bessel tail e^{-z} sum_{j>=D} I_j(z) vs 3-line Chernoff bound:
+       Delta= 20.0, D= 25 (1.25*Delta): exact_tail=2.752e-12 <= chernoff=2.926e-11, 4*Delta*chernoff=2.340e-09 vs e^-Delta=2.061e-09
+       Delta= 40.0, D= 50 (1.25*Delta): exact_tail=5.727e-23 <= chernoff=8.559e-22, 4*Delta*chernoff=1.369e-19 vs e^-Delta=4.248e-18
+       Delta= 80.0, D=100 (1.25*Delta): exact_tail=3.477e-44 <= chernoff=7.325e-43, 4*Delta*chernoff=2.344e-40 vs e^-Delta=1.805e-35
+       Delta=120.0, D=150 (1.25*Delta): exact_tail=2.432e-65 <= chernoff=6.270e-64, 4*Delta*chernoff=3.009e-61 vs e^-Delta=7.668e-53
+
+  [2b] Chebyshev P_D(u)=u*C_{D-1}(u) at Delta=20.0, D=26:
+       P_D(0) = 0.0e+00 (exact zero!)
+       max rel err on [-Delta, -1e-15] = 7.478e-13 <= e^-Delta (2.061e-09)
+       same-degree Taylor max rel err  = 7.145e+06 (catastrophic!)
+
+  [2c] d=3 Circle Rational-Approximation Obstruction (n=32, rank(U)=3, U<=0):
+       max|W_exact - I_n| = 1.114e-11, min singular value = 1.000000
+       max|R_rat   - I_n| = 1.114e-11, min singular value = 1.000000
+
+==============================================================================
+TEST 3: Sweet-Spot Table Obstruction (Gram, Singular Values & Entropy)
+==============================================================================
+  [3a] Sweet-spot table (d=120, n=240, m=24, r0=3, sigma=1.732):
+       empirical coherence tau = 0.2417, (m-1)*tau^r0 = 0.3246
+       exact lambda_min(G_pop) = 334.0844 >= Schur-Gershgorin = 61.0466
+       sample W (n x m): sigma_min(W)/sqrt(n) = 4.8518, sigma_max(W)/sqrt(n) = 30.6675
+
+  [3b] Paired-key PosFree table with ADVERSARIAL P (N=2048, n_pub=1860, eps=1/N=4.88e-04):
+       max_A (n_pub*w_pub / sum W_AB) = 44811.7
+       sigma_min(W_AB)/sqrt(n) = 4.2475
+       distinct rounded Layer-1 outputs = 1000/1000 (empirical H_2 >= 9.97 bits)
+
+  [3c] 100% i.i.d. UNPAIRED table (n=180, m=12, 800 distinct Y's):
+       sigma_{m-1}(U_tilde)/sqrt(n) = 6.8516, sigma_m(U_tilde)/sqrt(n) = 4.7962
+       distinct nonlinear softmax outputs = 800/800
+
+==============================================================================
+TEST 4: Positive Theorems P1 (Sparse) & P2 (Spiked + Cancellation)
+==============================================================================
+  [4a] Theorem P1 (d=1000, s=2, d'=100): surviving frac=0.0097 vs exact C(d',s)/C(d,s)=0.0099, max score err=0.00e+00
+
+  [4b] Theorem P2 adversarial cancellation (u1~-1, u2~+1, true rho=1.00e-12):
+       Naive factored error / (rho * R*)    = 1.63e+06  (FAILS!)
+       Branch-2 actual err                  = 0.000e+00 <= radius 1.648e-20
+       Branch-2 radius / (rho * R*)         = 4.002e-08  (PASSES! preserves rho!)
+
+  [4b] Theorem P2 adversarial cancellation (u1~-1, u2~+1, true rho=1.00e-07):
+       Naive factored error / (rho * R*)    = 1.63e+01  (FAILS!)
+       Branch-2 actual err                  = 7.494e-15 <= radius 1.648e-10
+       Branch-2 radius / (rho * R*)         = 4.000e-03  (PASSES! preserves rho!)
+       Exact tie rho=0 check: B_2 = 0.0, radius = 0.0 (exact!)
+
+  [4c] Unconditional threshold comparison (H=1, m_1=1): logarithmic.md vs Sharpened:
+       a=1: logarithmic.md c = 0.0484*log2(N)  -->  sharpened c = 0.1268*log2(N)  (2.62x gain)
+       a=2: logarithmic.md c = 0.0472*log2(N)  -->  sharpened c = 0.1191*log2(N)  (2.52x gain)
+       a=4: logarithmic.md c = 0.0455*log2(N)  -->  sharpened c = 0.1099*log2(N)  (2.42x gain)
+
+ALL 4 VERIFICATION SUITES PASSED!

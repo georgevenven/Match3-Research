@@ -1,0 +1,59 @@
+=== TEST 1: Block UB, Rank LB, Basis Impossibility & E[wt_H(Phi(XY^T))] >= n^2/4 ===
+  n=4, W=4: block dict size d=10 (b=4 <= 2*sqrt(n)=4), rank LB b>=3
+  n=9, W=9: block dict size d=50 (b=6 <= 2*sqrt(n)=6), rank LB b>=4
+  n=3 (N=9): min empirical E[wt_H(Phi(XY^T))] over 25 random bases = 3.1250 >= N/4 = 2.2500
+  n=4 (N=16): min empirical E[wt_H(Phi(XY^T))] over 25 random bases = 6.7500 >= N/4 = 4.0000
+  Verified: 200/200 random nonzero bilinear pairs (A,B) at n=3 have simultaneous 1-witness.
+  [PASS] Test 1
+
+=== TEST 2: Affine Subspace Packing Bound & Cell-Sampling Wall ===
+  n=2: max |R1 cap (u0+U)| / 2^(n + d/n) = 1.7500 <= n+1 = 3 (tight at extremal row-kill!)
+  n=3: max |R1 cap (u0+U)| / 2^(n + d/n) = 1.8750 <= n+1 = 4 (tight at extremal row-kill!)
+  Extremal tightness n=4, s=2 (d=8): exact count = 76, 2^(n+d/n) = 64
+  [PASS] Test 2
+
+=== TEST 3: Rank-2 Binary Difference Counts (F_2 vs R, F_p) & W=2 Constant ===
+  Field F_2: max ordered (R1,R2) per rank-2 T=R1-R2 = 6 (dist={6: 294})
+  Field R  : max ordered (R1,R2) per rank-2 T=R1-R2 = 3 (dist={3: 144, 1: 1332})
+  Field F_3: max ordered (R1,R2) per rank-2 T=R1-R2 = 3 (dist={3: 144, 1: 1332})
+  Field F_5: max ordered (R1,R2) per rank-2 T=R1-R2 = 3 (dist={3: 144, 1: 1332})
+  Field F_7: max ordered (R1,R2) per rank-2 T=R1-R2 = 3 (dist={3: 144, 1: 1332})
+  W=2 constants: F_2 c*=0.422158 (log2=-1.2441); R/F_p(p>=3) c*=3^(-2/3)=0.480750 (log2=-1.0566)
+  [PASS] Test 3
+
+=== TEST 4: Exact Concave Envelope E[(log2(1/p))^2] <= b^2 & Interactive Pinsker Check ===
+  Concave envelope tangency p* = 0.20318787 (1/p* = 4.9216 < 5 <= 2^3)
+  b=3 (M= 8): max empirical E[(log2(1/p))^2] = 8.944731 <= b^2 = 9
+  b=4 (M=16): max empirical E[(log2(1/p))^2] = 15.760625 <= b^2 = 16
+  b=5 (M=32): max empirical E[(log2(1/p))^2] = 24.559019 <= b^2 = 25
+  Interactive n=4, b=3 protocol: E[(sum u_i^2)(sum v_j^2)] = 2.0000 <= (ln 2)^2 b^2 = 4.3241
+  [PASS] Test 4
+
+=== TEST 5: Separated Hyperbolic Bound, MDS/RS Barrier & Linear-Encoder Walsh-Hadamard ===
+  n= 6, W=2: min(bA+bB) from S_A cap S_B != empty = 9 (4n/(W+1) = 8.00)
+  n= 6, W=3: min(bA+bB) from S_A cap S_B != empty = 6 (4n/(W+1) = 6.00)
+  n= 6, W=4: min(bA+bB) from S_A cap S_B != empty = 5 (4n/(W+1) = 4.80)
+  n=10, W=2: min(bA+bB) from S_A cap S_B != empty = 15 (4n/(W+1) = 13.33)
+  n=10, W=3: min(bA+bB) from S_A cap S_B != empty = 10 (4n/(W+1) = 10.00)
+  n=10, W=4: min(bA+bB) from S_A cap S_B != empty = 9 (4n/(W+1) = 8.00)
+  n=16, W=2: min(bA+bB) from S_A cap S_B != empty = 24 (4n/(W+1) = 21.33)
+  n=16, W=3: min(bA+bB) from S_A cap S_B != empty = 16 (4n/(W+1) = 16.00)
+  n=16, W=4: min(bA+bB) from S_A cap S_B != empty = 14 (4n/(W+1) = 12.80)
+  MDS/RS barrier: [6,3,4]_7 code has 2*d=8 > W=6 => S_A cap S_B != empty at b=log2(7)=2.81!
+  Verified: Walsh-Hadamard orthogonality & subspace-support theorem hold identically over F_3, F_5, F_7!
+  [PASS] Test 5
+
+=== TEST 6: Sharp Characteristic-2 Separation over F_2 (n=3,4) ===
+  n=3: 7 orthogonal pairs (U, U^perp) of dim (2,1): IP_3 NOT in sum(U x U^perp), YET IP_3 IN sum F_w over F_2 (rank=25)!
+  n=4: 35 orthogonal pairs (U, U^perp) of dim (2,2): IP_4 NOT in sum(U x U^perp), YET IP_4 IN sum F_w over F_2 (rank=105)!
+  [PASS] Test 6
+
+=== TEST 7: All-Sumsets DISJ_n Exact Rank = 2^n & Fixed-Size Z_{N^4} Embedding ===
+  n=2 (2^n= 4): rank(DISJ_n)=4, rank(1-DISJ_n)=3 verified over F_2, F_3, F_5, F_7
+  n=3 (2^n= 8): rank(DISJ_n)=8, rank(1-DISJ_n)=7 verified over F_2, F_3, F_5, F_7
+  n=4 (2^n=16): rank(DISJ_n)=16, rank(1-DISJ_n)=15 verified over F_2, F_3, F_5, F_7
+  Verified exact fixed-size |A|=|B|=8 embedding in Z_{N^4} (M=83521): all 256 pairs match 1-DISJ_4!
+  Verified: single-query X^T M Y collapses to bA=1, bB=1 (total b=2) for arbitrary M in F_2^{8x8}.
+  [PASS] Test 7
+
+ALL SPRINT/DICTIONARY VERIFICATION AND ADVERSARIAL TESTS PASSED.

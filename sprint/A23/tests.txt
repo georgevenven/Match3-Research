@@ -1,0 +1,19 @@
+=== SUITE 1: Theorem 1 (Gaussian Interval Stabbing & Curvature-Peak Wall) ===
+  [PASS] 1A-bool (Rank-3 self-anchored, S=1, H=2, N=19, skewed reps): 31/31 exact
+  [PASS] 1A-wit  (Rank-2 H=1 tie-broken witness, exact tie at q=25): 19/19 exact, 0 averaged witnesses
+  [PASS] 1B-fp   (Curvature-peak obstruction at N=1024, G=8.318): float64 overflows at ell=175 (theory 2*709.78/G = 170.7)
+=== SUITE 2: Theorem 2 (Adaptive-Denominator FullHead Separation & K-Target Bound) ===
+  [PASS] 2A-1 (D=2, d=2, s<=0 Floor #3 FullHead on interactive_depth m in {1,2}): 20/20 exact, max_spread=13.20
+  [PASS] 2A-2 (D=3, d=3, CONST spread B<=3, arbitrary reps m_i in [1..20]): 20/20 exact, max_B=1.553<=3, N*p_j in [0.297, 1.688]
+  [PASS] 2A-3 (B14 Thm 4 repetition stress-test at m_a=2): unfixed_B14=0 (FAILS!), fixed_Layer1_cancel: pos=1, neg=0 (EXACT)
+  [PASS] 2B   (Asymmetric (n,n,K) Worker-OR bound scaling): h_all=Omega(sqrt(K)) & h_partner=Omega(K) verified across K in {1,16,64,300}
+=== SUITE 3: Theorem 3 (Punctured-Interval Batched Implicit Join & Stress Tests) ===
+  [PASS] 3A-lemma (Punctured-interval inclusion-exclusion exactness): 50/50 random trials exact
+  [PASS] 3B-micro (Bit-exact FullHead == RealHead, s<=0, reps + x=0 + wrap + float64 16/16): 18/18 rows exact (s=3, intervals=8)
+  [PASS] 3B-scale (d=512, s=31, h=6, e=180>d^0.75=107.6, |X+X|=19323>d^1.54=14869, Delta=1 pos=1 & hole-miss=0): 542/542 exact; ours=5.51 << sqrt(d)=22.63 < naive_split=44.1
+  [PASS] 3C-shift (Adversarial shift audit): wrap additive shift exact (s=3); unknown mult automorphism x->13579x shatters clusters s=3->13/13 (confirmed)
+=== SUITE 4: Theorem 4 (Sidon Run-Count Optimality & Sparse Disjoint Triples) ===
+  [PASS] 4A-runs  (Sidon alternating-hole clusters): exact sumset runs == binom(s+1,2)*(h+1) for (s,h) in {(4,3),(6,4),(8,5)}
+  [PASS] 4B-sparse (Sparse disjoint triples N=60, k=10): exact 60/60, confirms s=60=d & intervals=1830>=binom(N+1,2) -> triggers two_pass fallback
+
+ALL 4 SUITES PASSED 100% BIT-EXACTLY.

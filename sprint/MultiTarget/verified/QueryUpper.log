@@ -1,0 +1,3 @@
+'MultiTarget.Signed.QueryBits.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Narrow.mask_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiTarget.Signed.Narrow.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]

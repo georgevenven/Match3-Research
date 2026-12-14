@@ -1,0 +1,7 @@
+Multiple cover rounds {'cases': 480, 'free': 2623, 'discard': 2948}
+Exact reservoir tests, including empty and dependent masks 4032
+Overlapping, jointly decodable five-view system, two-at-a-time protection 20000
+Adaptive argmax transcripts on full product inputs with ties 480
+Control, two common workers reveal all four markers
+Physical budgets and logarithmic exponent comparisons
+PASS

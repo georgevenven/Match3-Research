@@ -1,0 +1,3 @@
+'StarMasks.Grid.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarMasks.Grid.mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarMasks.Grid.grid_large' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+=== Test 1: Exact Multi-Layer Multi-Row Möbius Inversion ===
+  [PASS] D=3, N=5, B=2: exact 2-layer Möbius identity verified across active sizes [0, 1, 2].
+  [PASS] Geometric telescoping weight bound <= (2N+1)^((B+1)^(D-1)-1) verified.
+  [PASS] Counterexample 4 verified: single non-ancestor row violating |A_j|<=B causes Möbius blowup (+6 at B=1, +15 at B=2).
+=== Test 2: Exact gamma_2 Bounds (GT_n, Telescoping, Kraft) ===
+  [PASS] Prefix-equality factorization of GT_n verified exact for n=2..5 (gamma_2 <= n; Mathias opt at n=5 is 3.169).
+  [PASS] Strict & weak real comparisons reduced exactly to strict GT via rank doubling.
+  [PASS] Multivariate telescoping verified exact; at p=3, L=2, r=100: 2.04e+06 vs binary-search 7.21e+13 (35295273.1x tighter).
+  [PASS] Interactive Kraft gamma_2 bound verified: achieved 2.6011 <= 2^(c/2) = 4.0000.
+=== Test 3: Sherstov Pattern Matrix, Parity Dual (Omega(N)), Tensor Scaling ===
+  [PASS] Exact embedding of (n,k)-pattern matrix of NOR_n into DISJ_{2kn} verified for (2,2), (2,4), (3,2).
+  [PASS] Exact ||M_S||_op = sqrt(|X||Y|) k^(-|S|/2) and parity dual verified (n=1, k=8: exact LB=2.8284, eps=2^-n LB=1.4142 == 2^(n/2)).
+  [PASS] Tensor-power dual Psi = psi_0^(x m) verified exact: corr0=3/4, corr(m=2)=9/32 == 2*(corr0/2)^2.
+=== Test 4: Chebyshev l1-Rectangle Upper Bound nu_eps(DISJ_r) <= 2^{O(sqrt(r))} ===
+  [PASS] r= 16, D0= 8: max_err=0.0336 < 0.05, log2(nu_eps) <= 15.49 (3.87 * sqrt(r)).
+  [PASS] r= 64, D0=16: max_err=0.0359 < 0.05, log2(nu_eps) <= 35.40 (4.43 * sqrt(r)).
+  [PASS] r=256, D0=32: max_err=0.0364 < 0.05, log2(nu_eps) <= 75.86 (4.74 * sqrt(r)).
+=== Test 5: Sharp Counterexamples (1-3) & Full-Softmax Extension ===
+  [PASS] Counterexample 1 (non-monotone rounding): D=1, H=1, m=1, p=1 solves all 1024 DISJ_5 inputs with 0 errors.
+  [PASS] Counterexample 2 (UDISJ_6): D=2, B=1, H=1, m=1, p=1 pair-local solves all 2187 UDISJ inputs with 0 errors.
+  [PASS] Counterexample 3 (non-pair-local normalized FullHead): D=2, normalized-support=1, H=1, m=1, p=1 solves all 4096 TOTAL DISJ_6 inputs with 0 errors.
+  [PASS] Full-softmax pair-local gapped heavy-hitter equivalence verified (|mu_full - mu_trunc| <= 0.02 across 50 trials).
+
+ALL SPARSE REVIEW VERIFICATIONS PASSED.
