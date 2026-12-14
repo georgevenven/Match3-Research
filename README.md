@@ -22,6 +22,7 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 | Can limited triadic attention see every match? | With one sender-distance window, exact normalized reads obey $N\le w+2+512Hmp$. | [Window theorem](sprint/Triadic/README.md) |
 | What does the matrix exponent imply? | A shared separated-product zero test on the unpadded Boolean product family requires $R\ge t^{9/4}$ for $N=3t^2$. This counts products. | [Matrix argument](sprint/Arithmetic/matrix.md) · [Lean certificate](sprint/Arithmetic/Rank/Checked.lean) · [Verification](verification/rank.txt) |
 | Can a diagonal tensor certify a two-layer bound? | An explicit low-cost model solves a promise whose rejection tensor contains an exponential diagonal. This obstructs a general conversion based on that restriction alone. | [Arithmetic tensor geometry](sprint/Arithmetic/README.md) · [Lean certificate](sprint/Arithmetic/Model/EndToEnd.lean) |
+| How much do simultaneous Euclidean and modular errors buy? | For one three-party diagonal with fixed relative error $0<\rho<1$, minimum slice rank scales as $1+d/(1+b/q)$. This is a bound on the decoded table. | [Short proof](sprint/Arithmetic/syndrome.md) · [Rank and wire exponents](sprint/Arithmetic/digit-tradeoff.md) · [Finite Lean bound](sprint/Arithmetic/Robust/RobustNet.lean) |
 
 ## Read by topic
 

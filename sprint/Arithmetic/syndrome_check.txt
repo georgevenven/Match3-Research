@@ -1,0 +1,3 @@
+PASS bit planes, conditional variances, entropy and determinant bounds 37464 vectors
+PASS positive-gain collisions with matrix rank above residual slice count 33480
+PASS matching slice blocks at fixed minimum tolerance 360

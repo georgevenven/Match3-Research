@@ -40,6 +40,7 @@ After the modular build, run one notebook group at a time. [The replay helper](.
 ```sh
 python3 -B tools/lean_replay.py arithmetic --list
 (cd work && lake env python3 -B ../tools/lean_replay.py arithmetic)
+(cd work && lake env python3 -B ../tools/lean_replay.py robust)
 (cd work && lake env python3 -B ../tools/lean_replay.py triadic)
 (cd work && lake env python3 -B ../tools/lean_replay.py columns)
 (cd work && lake env python3 -B ../tools/lean_replay.py quartic)
@@ -49,6 +50,7 @@ python3 -B tools/lean_replay.py arithmetic --list
 | Group | Local modules | Scope |
 | --- | ---: | --- |
 | `arithmetic` | 19 | Encodings, word accounting, cyclic counterexample, exact floor obstruction, signed reduction and wire arithmetic. `SquareFloor` and the spectral inequality remain premises where used. |
+| `robust` | 20 | Dyadic slice-rank bound, wire accounting, rank-one blocks, progression-free packing and the actual two-layer network. The sharper entropy bound is a separate paper proof. |
 | `triadic` | 4 | Pair masks, public gap, exact normalized reads and the bounded integer protocol. |
 | `columns` | 5 | Repetition, clone rows, sparse pivots and reference selection. The analytic arguments in the accompanying notes go further than the Lean declarations. |
 | `quartic` | 52 | Root-level notebook modules, including the linear-modulus corollary, adaptive reductions, reporting and the verification entry point. |
@@ -108,6 +110,7 @@ Lean's standard axioms in this collection are `propext`, `Classical.choice` and 
 | CPU training | A fresh fit of row zero reproduced both held-out input and logit digests | [Replay](../verification/row0.txt) |
 | Modular core | Lean 4.24.0 ran `Verify.lean` against the existing compiled modules. The 972 reports matched the archived modular log byte for byte. | [Modular log](../foundations/additive-matching-i-v/verification/modular.log) |
 | Arithmetic reductions | All 19 Lean 4.24.0 modules compiled with 234 axiom reports. The spectral inequality and `SquareFloor` remain explicit hypotheses where used. | [Arithmetic record](../verification/arithmetic.txt) |
+| Two-error diagonal, finite bound | All 20 Lean 4.24.0 modules compiled with 155 explicit axiom reports. | [Robust diagonal record](../verification/robust.txt) |
 | Sliding-window triadic attention | All four Lean 4.24.0 modules compiled and produced 17 axiom reports. | [Pair-window record](../verification/triadic.txt) |
 | Matrix rank with an explicit exponent premise | 8 Lean 4.34.1 modules compiled, with 82 axiom reports. This version retains the exponent hypothesis. | [Rank premise](../verification/rank-premise.txt) |
 | Matrix rank with the exponent proved | All 9 local Lean 4.34.1 modules compiled against the upstream `FieldFormula` and `Rectangle.Dual`. All 89 axiom reports passed, including `omega_eq` and the five application theorems. | [Closed rank proof](../verification/rank.txt) |

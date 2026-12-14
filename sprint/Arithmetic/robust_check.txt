@@ -1,0 +1,11 @@
+PASS border determinants 84
+PASS graded bordered tests 10
+PASS graded tensor entries 2160
+PASS induced triangle labels 220
+PASS integer-energy graphs 320
+PASS leading alternating words 162
+PASS nonsingular borders 83
+PASS nonzero graded determinants 8
+PASS orbit tests 55
+PASS rank-one grid entries 28080
+PASS truncated binomial sums 10912

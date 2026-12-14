@@ -1,0 +1,187 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking sprint/Arithmetic/Robust/CubePacking.lean
+'Arithmetic.CubePacking.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.CubePacking.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/ModSlice.lean
+'Arithmetic.ModSlice.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.reduceFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.lower_of_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/Dyadic.lean
+'Arithmetic.ModSlice.over_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.congruent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.split_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.clean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/BadTriples.lean
+'Arithmetic.ModSlice.clear_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.corrupted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.finite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/Energy.lean
+'Arithmetic.ModSlice.diag_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.off_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.two_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/Triangle.lean
+'Arithmetic.ModSlice.Triangle.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.Triangle.cut_bound' depends on axioms: [propext]
+'Arithmetic.ModSlice.supply_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.triangle_two_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/Budget.lean
+'Arithmetic.ModSlice.half_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.half_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.half_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Model/BucketNet.lean
+'BucketNet.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Bucket/Bucket.lean
+'Arithmetic.Bucket.RowBucket.fullHead_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_err_lt_len_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_err_le_two_len_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_err_le_one_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_or_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_or_uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_decodeThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_nearest_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_copy_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_copy_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_err_lt_len_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_err_le_two_len_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_err_le_one_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_or_bucket_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_or_uniform_iff_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_or_uniform_iff_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_decodeThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_nearest_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_copy_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_copy_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.quadKey_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.flag_AC0_B0_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC0_B1_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC1_B0_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC1_B1_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC1_of_b_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC0_of_b_iff' does not depend on any axioms
+'Arithmetic.Bucket.promise_AC_eq_count' does not depend on any axioms
+'Arithmetic.Bucket.uniformOR_fullHead_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.uniformOR_realHead_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.twoLayer_fullHead_or_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.twoLayer_realHead_or_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Model/Physical.lean
+'BucketNet.detects_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.detects_outputGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.physical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Cycle/Cycle.lean
+'ArithmeticCycle.slotLabel_injective' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.hasMixedBucket_iff' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.noMixedBucket_iff_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.existsUnique_mixed_at_nonunanimous' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.card_mixedPartiesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.card_activePartiesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.card_mixedBuckets_eq_card_nonunanimousBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.card_activeSlots_eq_two_mul_mixedBuckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.card_activeSlots_eq_two_mul_nonunanimousBits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithmeticCycle.card_bucketRows_eq_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.sum_card_bucketRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.noHitSlots_iff_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.tag_injective' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.numericSlotLabel_injective' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.numericRowLabel_injective' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.tag_hit_sum' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.tag_sum_eq_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.tag_sum_dvd_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.exists_numericSlot_sum_eq_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.exists_numericSlot_dvd_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.exists_numericRow_sum_eq_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.exists_numericRow_dvd_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Reject/Reject.lean
+Checking sprint/Arithmetic/Model/Promise.lean
+'CycleNet.key_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.all_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.rejection_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Model/Words.lean
+'BucketNet.words_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.words_card_500' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.zero_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.first_score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.last_score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fixed_eval_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.outputGrid_eval_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_outputGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Floors/Floors.lean
+Try this:
+  ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'Arithmetic.Floors.rank_flattenCut_sum_wireRes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.rank_unitLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.rank_ge_half_of_strictTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.exists_tie_matrix_rank_eq_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.floor_obstruction_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.dyadic_floor_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.grid_q_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.centeredLinMat_entrywise_err_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.rank_gridFloorMat_shiftedLinMat_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.offsetLinMat_rel_err_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.rank_gridFloorMat_offsetLinMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.normalized_row_denom_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.softmaxMean3_anchored_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.grid_q_logitSoftmax_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.rank_any_rounding_scaledLinMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.rank_any_rounding_logitSoftmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.rank_any_rounding_shifted_logitSoftmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.no_low_wire_compilation_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.no_low_wire_compilation_grid_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.no_low_wire_compilation_scaled_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.no_low_wire_compilation_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Floors.centeredLinMat_pow_two_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Model/EndToEnd.lean
+'CycleNet.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.reject_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.diag_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.cut_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.no_small_compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/RobustNet.lean
+'CycleNet.residual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.robust_compiler_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.certified_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/AP/AP.lean
+'Arithmetic.AP.apFreeMap_iff' depends on axioms: [propext, Quot.sound]
+'Arithmetic.AP.match_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.acceptWith_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.accept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.accept_iff_of_injective_threeAPFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.accept_fin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.accept_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.accept_quartic_of_le_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.accept_quartic_of_le_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.pullback_acceptFin_eq_zeroSumFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.pullback_zeroSumFin_eq_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.pullback_acceptFin_eq_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.fullAcceptTensor_embedRows_eq_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.triple_eq_sum_zeroSumFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.triple_eq_sum_acceptTensorFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.pullback_quartic_eq_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.cantor_apFree' depends on axioms: [propext, Quot.sound]
+'Arithmetic.AP.base2To3_apFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.accept_cantor_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.accept_cantorFin_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.AP.pullback_cantorFin_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/TriangleAP.lean
+'Arithmetic.ModSlice.pack_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.ap_consistency' depends on axioms: [propext, Quot.sound]
+'Arithmetic.ModSlice.ap_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Robust/RankOne.lean
+'Arithmetic.ModSlice.table_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.tick_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.tick_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.ModSlice.rank_one_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS robust • 20 modules • 155 explicit axiom reports

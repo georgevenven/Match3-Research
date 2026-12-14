@@ -6,6 +6,16 @@ The two-error bound gives a quantitative lower bound **after** an arithmetic rep
 
 The companion [matrix argument](matrix.md) gives a positive result for a different representation. It uses *weighted* matrix multiplication rank and handles a Boolean zero test, plus some signed thresholds. The two methods charge different resources.
 
+## Finite bounds for a diagonal
+
+Take a three-party equality table on $d$ labels. Allow both arbitrary entrywise multiples of $2^q$ and a Frobenius error at most $\rho\sqrt d$. The remaining tensor must be on the $2^{-b}$ grid. The scales $q\ge1$ and $b\ge0$ are integers.
+
+* The [short proof](syndrome.md) bounds complex slice rank below by $(1-\rho^2)d/(36(1+b/q))$. For fixed $0<\rho<1$ an explicit block construction matches the dependence on precision up to a constant.
+* The [digit argument](digit-tradeoff.md) and its [bordered determinant lemma](robust-diagonal.md) give an independent approach. Progression-free blocks in the digit argument also match the **ordinary rank and three-site wire cost at the exponent level**.
+* [Lean certificate](Robust/RobustNet.lean) and [replay log](../../verification/robust.txt) cover the separate finite bound $3n\le3r+2p+6b+6$ for a sum of at most $2^r$ triangle restrictions of volume at most $2^p$ each, $d=2^n$ and $\rho^2\le1/2$. This includes the physical network and its stored alphabet. The sharper estimates above have mathematical proofs and finite checks.
+
+The network in [Section 4](#4-exponential-diagonal-for-rejection-with-a-small-actual-network) computes the table with logarithmic cost on a promise. Its existence rules out transferring these wire bounds to width solely from promise correctness.
+
 ## 1. Source and formal interfaces
 
 We checked the [manuscript source](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L302) and the [accompanying Lean scope](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md). The repository calls the preprint directory December 11. All links here pin commit `0a7d702ba75db81ba09de7600adeefcd637588c1`.
