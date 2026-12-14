@@ -110,5 +110,6 @@ Lean's standard axioms in this collection are `propext`, `Classical.choice` and 
 | Arithmetic reductions | All 19 Lean 4.24.0 modules compiled with 234 axiom reports. The spectral inequality and `SquareFloor` remain explicit hypotheses where used. | [Arithmetic record](../verification/arithmetic.txt) |
 | Sliding-window triadic attention | All four Lean 4.24.0 modules compiled and produced 17 axiom reports. | [Pair-window record](../verification/triadic.txt) |
 | Matrix rank with an explicit exponent premise | 8 Lean 4.34.1 modules compiled, with 82 axiom reports. This version retains the exponent hypothesis. | [Rank premise](../verification/rank-premise.txt) |
+| Matrix rank with the exponent proved | All 9 local Lean 4.34.1 modules compiled against the upstream `FieldFormula` and `Rectangle.Dual`. All 89 axiom reports passed, including `omega_eq` and the five application theorems. | [Closed rank proof](../verification/rank.txt) |
 
 Absolute paths in verification output have been shortened to repository paths or executable names. Deprecation warnings from using common Lean sources across the two toolchains are preserved.

@@ -20,7 +20,7 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 | Does changing the alphabet change eventual subpower feasibility? | The $N+1$, $N^3$ and $N^4$ versions are equivalent for the specified exact-mean output-quantizer families. | [Transfer](work/AlphabetTransfer.lean) |
 | What can an OR of separate summaries recover? | For simultaneous Boolean matrix product with at most $3t^2$ workers and equal side budgets, $t\le 48p^2+96$. | [Summary model](sprint/MultiTarget/README.md) |
 | Can limited triadic attention see every match? | With one sender-distance window, exact normalized reads obey $N\le w+2+512Hmp$. | [Window theorem](sprint/Triadic/README.md) |
-| What does the matrix exponent imply? | A shared separated-product zero test on the unpadded Boolean product family requires $R\ge t^{9/4}$ for $N=3t^2$. This counts products. | [Matrix argument](sprint/Arithmetic/matrix.md) |
+| What does the matrix exponent imply? | A shared separated-product zero test on the unpadded Boolean product family requires $R\ge t^{9/4}$ for $N=3t^2$. This counts products. | [Matrix argument](sprint/Arithmetic/matrix.md) · [Lean certificate](sprint/Arithmetic/Rank/Checked.lean) · [Verification](verification/rank.txt) |
 | Can a diagonal tensor certify a two-layer bound? | An explicit low-cost model solves a promise whose rejection tensor contains an exponential diagonal. This obstructs a general conversion based on that restriction alone. | [Arithmetic tensor geometry](sprint/Arithmetic/README.md) · [Lean certificate](sprint/Arithmetic/Model/EndToEnd.lean) |
 
 ## Read by topic

@@ -2,6 +2,8 @@
 
 The balanced simultaneous Boolean matrix product is still a candidate for Track A. At length \(N=3t^2\), a shared decomposition into products of separate functions followed by a zero test needs at least \(t^{9/4}\) products. This includes answers that differ from the arithmetic product on every YES input. For a strict signed threshold there is a second result below, under a hypothesis on the mixed coefficients. Neither claim yet covers arbitrary two-layer attention.
 
+**Machine check.** [Checked.lean](Rank/Checked.lean) imports `FieldFormula` and discharges `SquareFloor` for every field. [The Lean 4.34.1 record](../../verification/rank.txt) includes `omega_eq`, `checked_zero`, `checked_zero_workers`, `checked_partial`, `checked_signed` and `checked_signed_workers`. The two signed statements require characteristic zero and the indicated anchor and separation hypotheses. The derivation assumes the specified decoder form throughout.
+
 ## 1. Finite rank, including weights
 
 Fix a field \(F\). Let \(x=(a,i),\, y=(j,b),\,z=(r,s)\) index three copies of \([t]^2\). Put
