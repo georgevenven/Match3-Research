@@ -1,0 +1,49 @@
+# Match3 transformer complexity
+
+For each row $i$ of a sequence of $N$ residues modulo $M$, output one bit.
+
+$$ y_i = \mathbf 1\{\exists j,k \text{ such that } x_i+x_j+x_k=0 \pmod M\}. $$
+
+This repository collects the research papers, Lean proofs, proof drafts, referee reports and finite checks for that question. The main case is $M=N^4$ with no positional information. The default allows repeated indices. Results for distinct indices say so explicitly.
+
+**Two questions remain open here.** Can every deterministic two-layer model at the quartic modulus be proved to require $W\ge N^{0.01}$? Can a worst-case solver with logarithmic depth and genuinely logarithmic precision beat $N^{1/2}$ by a fixed power? The restricted results below do not settle either question.
+
+[Results and scope](docs/results.md) · [Reproduce the checks](docs/reproduce.md) · [Corrections](docs/corrections.md) · [Full catalog](docs/catalog.md)
+
+## Start with a result
+
+| Question | What this collection establishes | First source |
+| --- | --- | --- |
+| When do two layers suffice? | With public row positions and $N<M\le CN$, a two-layer construction costs $O(C^2\log^3 N)$ in the stated model. | [Linear-modulus theorem](sprint/LinearModuli.lean) |
+| What works without positions at $M=N^4$? | Five-layer constructions solve Boolean matching and exact counts with $O(\sqrt N\log N)$ cost. | [Decision](work/FiveSafe.lean) · [Counts](work/CountSafe.lean) |
+| Does changing the alphabet change eventual subpower feasibility? | The $N+1$, $N^3$ and $N^4$ versions are equivalent for the specified exact-mean output-quantizer families. | [Transfer](work/AlphabetTransfer.lean) |
+| What can an OR of separate summaries recover? | For simultaneous Boolean matrix product with at most $3t^2$ workers and equal side budgets, $t\le 48p^2+96$. | [Summary model](sprint/MultiTarget/README.md) |
+| Can limited triadic attention see every match? | With one sender-distance window, exact normalized reads obey $N\le w+2+512Hmp$. | [Window theorem](sprint/Triadic/README.md) |
+| What does the matrix exponent imply? | A shared separated-product zero test on the unpadded Boolean product family requires $R\ge t^{9/4}$ for $N=3t^2$. This counts products. | [Matrix argument](sprint/Arithmetic/matrix.md) |
+| Can a diagonal tensor certify a two-layer bound? | An explicit low-cost model solves a promise whose rejection tensor contains an exponential diagonal. This obstructs a general conversion based on that restriction alone. | [Arithmetic tensor geometry](sprint/Arithmetic/README.md) · [Lean certificate](sprint/Arithmetic/Model/EndToEnd.lean) |
+
+## Read by topic
+
+- **[Foundations](foundations/README.md)** contains the original positional proof and five volumes, with PDF and Typst sources.
+- **[Lean core](work/README.md)** contains 349 modules and a [single-file edition](work/standalone/README.md). Start with the [model](work/PosFree.lean), the [word budget](work/TraceWords.lean) and the [declaration list](work/Verify.lean).
+- **[Track A](docs/track-a.md)** covers lower bounds, communication, geometry, restricted final layers and the limits of rank arguments.
+- **[Track B](docs/track-b.md)** covers general and promise-class algorithms, precision accounting, and failed constructions.
+- **[Research notebooks](sprint/README.md)** include exact counterexamples, adversarial audits, runnable finite experiments and the [multi-target study](sprint/MultiTarget/README.md).
+- **[Training snapshot](experiments/README.md)** reports held-out results of 192 completed two-layer fits. It is separate from the complexity results.
+
+## Check the repository
+
+From the repository root with Python 3.11 or newer, run
+
+```sh
+python3 -B tools/check_repository.py
+python3 -B tools/smoke.py
+```
+
+The first command checks the archive, links and import coverage. The second reruns selected finite tests in temporary directories. [Lean replay](docs/reproduce.md) separates the Lean 4.24 project from the Lean 4.34.1 extensions. No compiler caches or model checkpoints are distributed here.
+
+## How to interpret a claim
+
+$W=mpHD$ charges feature width, word precision, number of heads and depth in the stated attention model. Local computation time and the number of evaluated scores are separate quantities. The cardinality of a stored alphabet can conceal a much larger internal arithmetic scale.
+
+An axiom audit checks dependencies of the declarations printed by Lean. Hypotheses in those declarations still matter. Research notes and AI-assisted audits are working documents. Finite experiments can refute a proposed lemma or catch implementation errors. They cannot establish an asymptotic theorem. Read the [correction register](docs/corrections.md) alongside the older reports.

@@ -1,0 +1,103 @@
+Lean 4.34.1 • openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+Checking sprint/Arithmetic/BMM/BMM.lean
+sprint/Arithmetic/BMM/BMM.lean:143:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+sprint/Arithmetic/BMM/BMM.lean:154:17: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+sprint/Arithmetic/BMM/BMM.lean:154:29: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+sprint/Arithmetic/BMM/BMM.lean:165:17: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+sprint/Arithmetic/BMM/BMM.lean:165:29: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+sprint/Arithmetic/BMM/BMM.lean:175:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+sprint/Arithmetic/BMM/BMM.lean:180:19: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+sprint/Arithmetic/BMM/BMM.lean:180:31: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+sprint/Arithmetic/BMM/BMM.lean:186:19: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+sprint/Arithmetic/BMM/BMM.lean:186:31: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+'Arithmetic.BMM.card_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.right_sub_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.target_sub_safe' depends on axioms: [propext, Quot.sound]
+'Arithmetic.BMM.label_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.labelFin_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.label_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.labelFin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.label_injective_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.zero_triple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.zero_triple_sum_eq_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.zero_triple_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_strict_iff_reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_left_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_right_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_all_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_labelFin_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_labelFin_target_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_left_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_right_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.label_range_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.label_injective_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_iff_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_singleton_iff_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Rank/Separated.lean
+'Arithmetic.Rank.edge_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.zeroRead_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.zeroRead_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.per_worker' depends on axioms: [propext, Quot.sound]
+'Arithmetic.Rank.unpadded_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/ThreeHits/ThreeHits.lean
+'ThreeHits.BilinearForm.score_union_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.BilinearForm.score_union_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.BilinearForm.score_union_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.BilinearForm.score_insert_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.BilinearForm.score_insert_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.BilinearForm.score_insert_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.BilinearForm.score_second_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.anchor_bound_ge_card_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.anchor_bound_ge_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.anchor_bound_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.fin_k_anchor_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.fin_k_anchor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.fin_k_anchor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_hits_fin_sum_leftGain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_hits_fin_sum_rightGain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_hits_fin_double_insert_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_hits_fin_score_add_diag_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_hits_fin_bounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_hits_fin_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_hits_bounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_hits_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.three_diag_sum_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.not_three_nonpos_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.two_diag_sum_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.not_two_nonpos_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.diag_sum_ge_card_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.card_nonpos_diag_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.card_filter_nonpos_diag_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.card_nonpos_diag_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHits.card_filter_nonpos_diag_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/OffRows/OffRows.lean
+'Arithmetic.OffRows.sum_abs_le_of_score_bounds_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.OffRows.sum_abs_le_of_score_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.OffRows.row_powerset_abs_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.OffRows.card_le_of_sum_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.OffRows.offRows_card_le_of_sum_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.OffRows.offRows_card_le_of_sum_abs_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.OffRows.card_le_of_score_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.OffRows.offRows_card_le_of_score_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.OffRows.offRows_card_le_of_score_bounds_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Rank/Lines.lean
+'Arithmetic.Rank.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.exceptional_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Rank/OffPatch.lean
+sprint/Arithmetic/Rank/OffPatch.lean:52:63: warning: `if_true` has been deprecated: Use `ite_true` instead
+'Arithmetic.Rank.sep_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.Sep.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Rank/Signed.lean
+'Arithmetic.Rank.fixed_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.signed_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.signed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.signed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.signed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Rank/Upstream.lean
+'Arithmetic.Rank.oai_weighted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.square_of_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Rank.partial_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS rank-premise • 8 modules • 82 explicit axiom reports

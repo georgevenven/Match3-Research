@@ -1,0 +1,19 @@
+Input digest matches. Exact logit digest match = True
+{
+  "balanced_accuracy": {
+    "archived": 0.5907287330607155,
+    "fresh": 0.5907287330607155
+  },
+  "accuracy": {
+    "archived": 0.5911865234375,
+    "fresh": 0.5911865234375
+  },
+  "exact": {
+    "archived": 0.041015625,
+    "fresh": 0.041015625
+  },
+  "bce": {
+    "archived": 0.6573230120899239,
+    "fresh": 0.6573230120899239
+  }
+}

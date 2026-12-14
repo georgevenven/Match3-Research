@@ -31,4 +31,3 @@ python3 -B experiments/repeat.py 0
 [The summary](summary.txt) validates the design, confusion counts, accuracy identities and paired digests. [The replay](repeat.py) accepts a zero-based row from 0 to 191. Its predictions and checkpoint stay in a temporary directory. It checks the input digest, reports whether the logit digest matches and prints the archived and new metrics. Floating-point implementations can differ across machines.
 
 During packaging, the source and prediction file hashes were checked against the completed trial records. An independent pair-sum implementation recomputed all 491,520 label bits across the 16 distinct test sets. All 192 metric rows were reconstructed from the saved predictions. Each input digest uses row-major little-endian int64 and each logit digest uses row-major little-endian float32. Raw runs, host logs and checkpoints are excluded. This snapshot covers only the completed two-layer grid.
-

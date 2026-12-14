@@ -1,0 +1,92 @@
++ python3 -B match3_oracle.py
+OK: verified 10 hand-calculated examples and 18 cases.
++ python3 -B match3_fixed.py
+distinct = False counts = (3, 2, 2, 0, 2) Match3 = (1, 1, 1, 0, 1)
+distinct = True counts = (2, 2, 2, 0, 0) Match3 = (1, 1, 1, 0, 0)
++ python3 -B sweep.py
+OK: verified 18 oracle cases (+reversed), 17 edge cases, and 43 deterministic random/large-M cases.
++ python3 -B check_floor.py
+Lean floor-rounding certified end-to-end check (check_floor.py)
+===============================================================
+Status: PASS
+Total cases: 563
+Total output entries checked: 2005
+Convention: Lean Grid.q floor rounding, reuse=True (match3_oracle distinct=False)
+Checks: exact count match, Network.match3 threshold (re > 1/2 <=> count > 0), 2*(|re - c*S| + |im|) < S
+
+Certified constants & exponentials:
+- N=2, M=4, L=2, K=96, S=2^384: q(0)=0 & q(1)=1 exact; 97 weights certified unique (prec=2656b); 249 distinct nonzero exp scores certified unique (max_prec=928b)
+- N=3, M=6, L=3, K=144, S=2^576: q(0)=0 & q(1)=1 exact; 145 weights certified unique (prec=3856b); 998 distinct nonzero exp scores certified unique (max_prec=1328b)
+- N=4, M=8, L=3, K=144, S=2^576: q(0)=0 & q(1)=1 exact; 145 weights certified unique (prec=3856b); 1369 distinct nonzero exp scores certified unique (max_prec=1328b)
+- N=5, M=10, L=4, K=192, S=2^768: q(0)=0 & q(1)=1 exact; 193 weights certified unique (prec=5056b); 2536 distinct nonzero exp scores certified unique (max_prec=1728b)
+
+Suites:
+- exhaustive_N2_M4: 16 cases, 32 entries, max_L1=3.219233e-54 (bits=207/384), 0.19s
+- exhaustive_N3_M6: 216 cases, 648 entries, max_L1=7.649837e-89 (bits=284/576), 9.54s
+- multisets_N4_M8: 330 cases, 1320 entries, max_L1=1.158803e-72 (bits=338/576), 24.20s
+- target_N5_M10: 1 case, 5 entries, max_L1=1.746431e-113 (bits=394/768), 0.44s
+    xs=[2, 3, 5, 1, 9] -> counts=[3, 2, 2, 0, 2] (decisions=[True, True, True, False, True])
+
+Largest raw residual L1:
+  approx: 3.219233e-54
+  numerator_bits: 207 / 384 (L=2)
+  integer_bound_check: 2*num < S -> True
+  location: suite=exhaustive_N2_M4, xs=[3, 3], M=4, index=0
+Elapsed: 34.37s
++ python3 -B check_fixed.py
+match3_fixed verification summary
+================================
+Status: PASS
+Total inputs: 107
+Total convention runs (distinct=False,True): 214
+Total output entries checked: 816
+Checks per run: exact count equality; integer numerator test 2 * (|re - c*S| + |im|) < S
+Suites:
+- oracle_cases: 18 inputs, 36 runs, 224 entries, max_L1=2.990825e-60 (bits=187/384, L=2), 58.07s
+- exhaustive_n2_m3: 9 inputs, 18 runs, 36 entries, max_L1=7.470121e-60 (bits=188/384, L=2), 0.44s
+- exhaustive_n3_m4: 64 inputs, 128 runs, 384 entries, max_L1=7.243285e-54 (bits=208/384, L=2), 4.90s
+- random_n_le_8_seed_20261213: 16 inputs, 32 runs, 172 entries, max_L1=4.927849e-60 (bits=187/384, L=2), 20.46s
+Largest raw residual L1:
+  approx: 7.243285e-54
+  exact_num: 285399970428959368999936814068119942300340451916973799752807227
+  exact_scale: 2^384 (L=2)
+  numerator_bits: 208 / 384
+  integer_bound_check: 2*num < scale -> True
+  location: suite=exhaustive_n3_m4, xs=(3, 3, 3), M=4, distinct=False, index=0
+Elapsed: 83.88s
++ python3 -B certify_constants.py
+match3_fixed constants ball-arithmetic certification
+====================================================
+Status: PASS
+Backend: python-flint 0.9.0 (Arb/Acb finite ball arithmetic)
+Acceptance rule: rigorous finite arb inequalities only (no float acceptance; fails on uncertainty/non-finite)
+Ball guard self-test: PASS (rejects NaN, inf, infinite radius, overlap, out-of-bounds)
+
+1. Public head coefficients parameters(L) for L = 2..6 (bound: <= 1 tick = 2^(-192*L)):
+   Total head pairs certified: 965 (1930 real/imag components)
+   - L=2: heads= 97, prec=2656b, max_|err|<=[0.494324 +/- 1.77e-7] ticks, max_rad<=[3.009e-616 +/- 1.56e-620] ticks
+   - L=3: heads=145, prec=3856b, max_|err|<=[0.495646 +/- 1.53e-7] ticks, max_rad<=[6.506e-885 +/- 1.13e-889] ticks
+   - L=4: heads=193, prec=5056b, max_|err|<=[0.496206 +/- 3.92e-7] ticks, max_rad<=[2.094e-1153 +/- 2.51e-1157] ticks
+   - L=5: heads=241, prec=6256b, max_|err|<=[0.499865 +/- 2.65e-7] ticks, max_rad<=[6.806e-1422 +/- 4.68e-1426] ticks
+   - L=6: heads=289, prec=7456b, max_|err|<=[0.499364 +/- 4.94e-7] ticks, max_rad<=[2.018e-1690 +/- 3.51e-1694] ticks
+
+2. Exponential tables exponential_table(L, M) for all check_fixed.py sizes:
+   Tables certified: 15 (base factors: 2751, recurrence/range entries: 234523, direct arb.exp entries: 234523)
+   Checks: slope rounding & slope<=0; 0<=val<=S & monotone; exact nearest recurrence;
+           T=1 factor |factor - S*exp(slope/S)| <= 1 tick;
+           all entries direct arb.exp at 400*L+128b: |val - S*exp(T*slope/S)| <= 2*T+1 ticks and |val - S*exp(-T*h/(4*L*M))| <= 3*T ticks.
+   - (L=2, M= 3):  97x  7 (  679 entries), prec=928b, T=1_err<=[0.48178 +/- 1.76e-6], max_q/T<=[0.52190 +/- 1.85e-6], max_ex/T<=[0.58756 +/- 4.47e-6], rad<=[2.760e-164 +/- 3.72e-168]
+   - (L=2, M= 4):  97x  9 (  873 entries), prec=928b, T=1_err<=[0.49328 +/- 2.94e-6], max_q/T<=[0.57811 +/- 4.08e-6], max_ex/T<=[0.57811 +/- 4.08e-6], rad<=[1.764e-164 +/- 3.37e-168]
+   - (L=3, M= 5): 145x 16 ( 2320 entries), prec=1328b, T=1_err<=[0.49799 +/- 3.40e-6], max_q/T<=[0.50813 +/- 1.98e-6], max_ex/T<=[0.81717 +/- 3.36e-6], rad<=[6.810e-227 +/- 1.36e-231]
+   - (L=3, M= 6): 145x 19 ( 2755 entries), prec=1328b, T=1_err<=[0.49171 +/- 3.80e-6], max_q/T<=[0.62449 +/- 2.42e-6], max_ex/T<=[0.79868 +/- 1.51e-6], rad<=[6.817e-227 +/- 1.41e-231]
+   - (L=3, M= 7): 145x 22 ( 3190 entries), prec=1328b, T=1_err<=[0.49651 +/- 2.67e-6], max_q/T<=[0.67944 +/- 4.96e-6], max_ex/T<=[0.84853 +/- 3.25e-6], rad<=[6.822e-227 +/- 1.55e-231]
+   - (L=3, M= 8): 145x 25 ( 3625 entries), prec=1328b, T=1_err<=[0.49171 +/- 3.80e-6], max_q/T<=[0.62449 +/- 2.42e-6], max_ex/T<=[0.76235 +/- 1.66e-6], rad<=[6.826e-227 +/- 7.74e-232]
+   - (L=4, M= 9): 193x 37 ( 7141 entries), prec=1728b, T=1_err<=[0.49975 +/- 4.14e-6], max_q/T<=[0.62309 +/- 1.89e-6], max_ex/T<=[0.94832 +/- 4.18e-6], rad<=[1.660e-289 +/- 2.43e-293]
+   - (L=4, M=11): 193x 45 ( 8685 entries), prec=1728b, T=1_err<=[0.49957 +/- 2.14e-6], max_q/T<=[0.65965 +/- 3.97e-6], max_ex/T<=[0.83400 +/- 2.78e-6], rad<=[1.661e-289 +/- 2.32e-294]
+   - (L=4, M=12): 193x 49 ( 9457 entries), prec=1728b, T=1_err<=[0.49957 +/- 2.14e-6], max_q/T<=[0.62381 +/- 2.77e-6], max_ex/T<=[0.86238 +/- 2.07e-6], rad<=[1.661e-289 +/- 3.17e-293]
+   - (L=4, M=13): 193x 53 (10229 entries), prec=1728b, T=1_err<=[0.49957 +/- 2.14e-6], max_q/T<=[0.61227 +/- 3.98e-6], max_ex/T<=[0.95072 +/- 2.06e-6], rad<=[1.662e-289 +/- 4.36e-293]
+   - (L=4, M=15): 193x 61 (11773 entries), prec=1728b, T=1_err<=[0.49957 +/- 2.14e-6], max_q/T<=[0.64515 +/- 3.87e-6], max_ex/T<=[0.94844 +/- 2.55e-6], rad<=[1.662e-289 +/- 3.85e-294]
+   - (L=5, M=17): 241x 86 (20726 entries), prec=2128b, T=1_err<=[0.49972 +/- 3.43e-6], max_q/T<=[0.61914 +/- 3.33e-7], max_ex/T<=[0.91779 +/- 4.62e-6], rad<=[4.042e-352 +/- 1.48e-356]
+   - (L=5, M=24): 241x121 (29161 entries), prec=2128b, T=1_err<=[0.49940 +/- 2.00e-6], max_q/T<=[0.62926 +/- 1.07e-6], max_ex/T<=[0.93159 +/- 5.21e-7], rad<=[4.040e-352 +/- 4.74e-358]
+   - (L=5, M=29): 241x146 (35186 entries), prec=2128b, T=1_err<=[0.49872 +/- 3.23e-6], max_q/T<=[0.68339 +/- 3.05e-6], max_ex/T<=[0.94788 +/- 4.45e-6], rad<=[4.044e-352 +/- 3.11e-356]
+   - (L=6, M=51): 289x307 (88723 entries), prec=2528b, T=1_err<=[0.49989 +/- 9.43e-7], max_q/T<=[0.72951 +/- 3.55e-7], max_ex/T<=[1.1086 +/- 1.66e-5], rad<=[9.732e-415 +/- 2.54e-419]

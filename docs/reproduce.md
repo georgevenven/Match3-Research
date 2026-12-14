@@ -1,0 +1,111 @@
+# Reproduction and verification
+
+Work from the repository root unless a command changes directories. The fast checks use Python 3.11 or newer. They require no network access, Lean installation or training dependencies.
+
+```sh
+python3 -B tools/check_repository.py
+python3 -B tools/smoke.py
+```
+
+[The integrity checker](../tools/check_repository.py) validates the core module graph, all 419 digests in the integrated release manifest, the two archived sets of 972 axiom reports, the nine standalone source digests, Python syntax, local Markdown file links and Lean replay plans. It does not test remote URLs, line anchors or mathematical correctness. [The smoke suite](../tools/smoke.py) uses disposable directories. It runs the original positional examples, the training summary, the window and diagonal tests, seven column tests and both versions of the matrix compiler checks. Reproducing a historical test can expose its limited coverage. In particular, [RankVerify](../sprint/AB/RankVerify/REPORT.md) must be read with [the later counterexamples](../sprint/AB/RankCompilerAudit/REPORT.md).
+
+The [catalog](catalog.md) is generated from notebook headings and filenames. After adding a notebook, run `python3 -B tools/catalog.py --write` and rerun the integrity check.
+
+## Numerical and empirical checks
+
+Use an isolated environment with the [pinned numerical requirement](../foundations/additive-matching-i-v/checks/requirements.txt). Keep one job on constrained machines.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r foundations/additive-matching-i-v/checks/requirements.txt
+.venv/bin/python -B foundations/additive-matching-i-v/verify.py numeric --jobs 1
+.venv/bin/python -B foundations/two-layer-positional/verify.py numeric
+```
+
+The first runner copies each check to a new directory. Some [core scripts](../work/README.md) overwrite a reference file when invoked directly. For a selected check use `.venv/bin/python -B foundations/additive-matching-i-v/checks/run_tests.py blocks`. For neural training use [the separate experiment instructions](../experiments/README.md).
+
+## Lean 4.24.0
+
+The [toolchain](../work/lean-toolchain) and [Lake manifest](../work/lake-manifest.json) pin the core environment. Install Lean via elan and obtain the matching mathlib cache before building. The first run can require significant disk space. The modular and standalone editions audit the same declaration set using two layouts.
+
+```sh
+export LEAN_NUM_THREADS=1
+(cd work && lake exe cache get)
+python3 -B foundations/additive-matching-i-v/verify.py modular
+python3 -B foundations/additive-matching-i-v/verify.py standalone
+```
+
+After the modular build, run one notebook group at a time. [The replay helper](../tools/lean_replay.py) checks the Lean version, topologically orders local imports, compiles fresh modules into a temporary directory and checks the printed axiom lists. It leaves upstream dependencies untouched. The `--list` flag only prints the plan.
+
+```sh
+python3 -B tools/lean_replay.py arithmetic --list
+(cd work && lake env python3 -B ../tools/lean_replay.py arithmetic)
+(cd work && lake env python3 -B ../tools/lean_replay.py triadic)
+(cd work && lake env python3 -B ../tools/lean_replay.py columns)
+(cd work && lake env python3 -B ../tools/lean_replay.py quartic)
+(cd work && lake env python3 -B ../tools/lean_replay.py valiant)
+```
+
+| Group | Local modules | Scope |
+| --- | ---: | --- |
+| `arithmetic` | 19 | Encodings, word accounting, cyclic counterexample, exact floor obstruction, signed reduction and wire arithmetic. `SquareFloor` and the spectral inequality remain premises where used. |
+| `triadic` | 4 | Pair masks, public gap, exact normalized reads and the bounded integer protocol. |
+| `columns` | 5 | Repetition, clone rows, sparse pivots and reference selection. The analytic arguments in the accompanying notes go further than the Lean declarations. |
+| `quartic` | 52 | Root-level notebook modules, including the linear-modulus corollary, adaptive reductions, reporting and the verification entry point. |
+| `valiant` | 5 | Separate probe, fingerprint, shift and regularity lemmas. |
+
+## Lean 4.34.1 and external statements
+
+The remaining groups use a separate environment. Keep its compiled files off the 4.24 search path. Use the [pinned upstream checkout](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean) and its mathlib revision. No upstream source tree or prebuilt binary is redistributed. Prepare the imports you need in a separate checkout. Building the full upstream dependency graph can be expensive.
+
+```sh
+repo="$PWD"
+upstream="$(mktemp -d)"
+git clone https://github.com/openai/math.git "$upstream/math"
+git -C "$upstream/math" checkout --detach 0a7d702ba75db81ba09de7600adeefcd637588c1
+cd "$upstream/math/lean"
+lake exe cache get
+lake build OAI.LinearAlgebra.MatrixExponent.Rectangle.Dual
+lake env python3 -B "$repo/tools/lean_replay.py" rank-premise
+lake build OAI.LinearAlgebra.MatrixExponent.FieldFormula
+lake env python3 -B "$repo/tools/lean_replay.py" rank
+```
+
+The [premise version](../sprint/Arithmetic/Rank/Upstream.lean) identifies the local weighted decomposition with the upstream predicate and accepts the equality $\omega(K)=9/4$. The [closed version](../sprint/Arithmetic/Rank/Checked.lean) imports `OAI.LinearAlgebra.MatrixExponent.omega_eq` through the matrix-exponent namespace to remove that premise. Its hypotheses about the representation of the solver still apply.
+
+For the [multi-target modules](../sprint/MultiTarget/README.md), continue in the same upstream Lean directory. The extended group uses two additional external imports.
+
+```sh
+lake env python3 -B "$repo/tools/lean_replay.py" multi
+lake build OAI.LinearAlgebra.MatrixExponent.Rectangle.Weights OAI.LinearAlgebra.SpectralBooks.Tensor
+lake env python3 -B "$repo/tools/lean_replay.py" multi-all
+```
+
+For [planar geometry](../sprint/Geometry/README.md), prepare the imported `FiniteFourier` modules using Lake. The conditional replay takes the spectral-plane statement as a parameter. The full replay additionally needs `OAI.LinearAlgebra.SpectralBooks.EveryField`. Run the following from the upstream Lean directory, with `repo` still defined.
+
+```sh
+lake build OAI.LinearAlgebra.FiniteFourier.CharacterSaturation OAI.LinearAlgebra.FiniteFourier.PhaseRegroup OAI.LinearAlgebra.FiniteFourier.PhaseValueLaws OAI.LinearAlgebra.FiniteFourier.RadialPlaneLaws OAI.LinearAlgebra.FiniteFourier.RectanglePoint OAI.LinearAlgebra.FiniteFourier.RectangleWidth OAI.LinearAlgebra.FiniteFourier.Transform
+bash "$repo/sprint/Geometry/replay.sh" "$PWD" conditional
+lake env python3 -B "$repo/tools/lean_replay.py" geometry-probes
+lake build OAI.LinearAlgebra.SpectralBooks.EveryField
+bash "$repo/sprint/Geometry/replay.sh" "$PWD" full
+```
+
+## Reading the evidence
+
+The [core archive](../foundations/additive-matching-i-v/verification) supplies the modular and standalone axiom logs. The [geometry record](../sprint/Geometry/verification.txt) ends at the conditional boundary. The [multi-target records](../sprint/MultiTarget/verified) contain nonempty reports from the original build. These are historical evidence. The steps above allow a fresh replay. Coverage of the current checks is recorded separately below.
+
+Lean's standard axioms in this collection are `propext`, `Classical.choice` and `Quot.sound`. An axiom report identifies logical dependencies of a particular declaration. It does not prove its assumptions. In particular, the [wire inequalities](../sprint/Arithmetic/Wire/Wire.lean) assume the manuscript's spectral inequality. The [two-error analysis](../sprint/Arithmetic/README.md) explains how that differs from the compiled model obstruction.
+
+
+## Current replay record
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Seven column tests, the two matrix compiler tests, both new encoding tests, the positional examples and the experiment summary | All 13 suites passed, including 12 output comparisons | [Smoke transcript](../verification/smoke.txt) |
+| Independent interval and numerical checks of Volumes I–V | 24 of 24 passed | [Core transcript](../verification/series-numeric.txt) |
+| Positional implementation | Oracle, fixed implementation, sweep, floors, interval checks and constants passed | [Positional transcript](../verification/pos-numeric.txt) |
+| CPU training | A fresh fit of row zero reproduced both held-out input and logit digests | [Replay](../verification/row0.txt) |
+| Matrix rank with an explicit exponent premise | 8 Lean 4.34.1 modules compiled, with 82 axiom reports. This version retains the exponent hypothesis. | [Rank premise](../verification/rank-premise.txt) |
+
+Absolute paths in verification output have been shortened to repository paths or executable names. Deprecation warnings from using common Lean sources across the two toolchains are preserved.

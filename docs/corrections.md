@@ -1,0 +1,38 @@
+# Corrections and scope
+
+The numbered drafts are retained so that a reader can reproduce the failed step. A later audit may refute one claim and leave others intact. Use the linked corrections when citing a result. An audit means an independent analysis or a set of counterexamples. It does not imply publication, external peer review or Lean verification.
+
+## Lower bounds
+
+| Earlier argument | What to use now |
+| --- | --- |
+| [A2, sharp and smooth heads](../sprint/AB/A2/REPORT.md) | [A9](../sprint/AB/A9/report.md) gives counterexamples to the tail estimates at logarithmic dimension and to the aligned-restriction encoding. Its repairs require the stated dimension, temperature and precision conditions. |
+| [A4, private block bits](../sprint/AB/A4/REPORT.md) and the stacked-rank extension | [A12](../sprint/AB/A12/report.md) explains the missing output-count term in a stacked-rank version. Read [actual columns](../sprint/Columns/actual.md) for the per-coordinate formulation, input bits of guessed columns and success quantifiers. |
+| [Smoothing by multiplicity](../sprint/Columns/smoothing.md) | [Smoothing audit](../sprint/AB/SmoothingAudit/REPORT.md) shows why a margin on a normalized read alone gives no polynomial bound on the cleared summands. Check the dynamic-range condition and the order of tape fixing. |
+| [Approximate span](../sprint/Columns/approximate.md) | [Approximation audit](../sprint/AB/ApproxAudit/REPORT.md) records the compactness argument needed for exact cuts at zero tolerance. Finite scaled approximants can stay on the wrong side of an exact cut. |
+| [Unknown masks](../sprint/Columns/pivots.md), [duplicates](../sprint/Columns/repetition.md) and [hybrids](../sprint/Columns/hybrid.md) | Consult the [pivot](../sprint/AB/PivotAudit/REPORT.md), [repetition](../sprint/AB/RepeatAudit/AUDIT.md) and [hybrid](../sprint/AB/HybridAudit/REPORT.md) audits for locality, caps, duplicate accounting and tighter constants. |
+| [Priority game](../sprint/Columns/winner.md) | The [audit](../sprint/AB/WinnerGameAudit/REPORT.md) covers singleton target edges with zero worker vertices, the nonnegative-weight approximation bound and the loss in transfer to output-grid sketches. A priority selector is a special final decision. |
+| [Face restriction](../sprint/Geometry/face.md) | The [face audit](../sprint/AB/FaceAudit/REPORT.md) and [extensions](../sprint/AB/FacePlus/REPORT.md) address low-rank completion or bounded incidence. [A10](../sprint/AB/A10/proof.md) gives obstructions to unrestricted compression. |
+| [Logarithmic dimension](../sprint/Columns/logarithmic.md) | [The referee report](../sprint/AB/LogReview/REPORT.md) addresses ties, list sizes and conditioning. The [higher-dimensional extensions](../sprint/AB/AboveLog/REPORT.md) have extra structure outside the stated logarithmic range. |
+
+## Boolean matrix multiplication
+
+[The original barrier argument](../sprint/AB/BMMBreak/REPORT.md) and [the halfspace discussion](../sprint/AB/HalfspaceDense/REPORT.md) invoked the possibility of matrix exponent two. The [upstream exponent result](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/107.md) gives $9/4$. The implication to an exponent above two therefore supplies no reason to discard the balanced family.
+
+- The [finite reduction](../sprint/Arithmetic/matrix.md) uses weighted rank on the exact support. It applies to shared separated products with zero NO scores. Its extension to signed thresholds charges extra coefficients. No universal transformer lower bound follows.
+- [RankVerify `1](../sprint/AB/RankVerify/REPORT.md) omitted sentinel collisions, leakage, accurate self-copy and full-domain word bounds. [RankCompilerAudit](../sprint/AB/RankCompilerAudit/REPORT.md) supplies counterexamples and a repaired construction for each fixed $\varepsilon>0$. The precision constant depends on $\varepsilon$. Taking a limit in the exponent does not establish a uniform short-word bound.
+- An exponent of zero in the excess rank budget at $t=N^{4/9}$ with padding allows a subpower overhead. It does not guarantee a polylogarithmic one. Duplicate padding also cannot supply arbitrarily many distinct workers in a position-free model.
+
+## Algorithms and precision
+
+| Draft | Correction |
+| --- | --- |
+| [B1, overlapping transforms](../sprint/AB/B1/REPORT.md) | [B9](../sprint/AB/B9/report.md) checks all-output coverage, fixed network shape, hidden-modulus discovery and wraparound. Use its sorted-block alternative with the stated square-root cost. |
+| [B3, CRT detector](../sprint/AB/B3/REPORT.md) | [B6](../sprint/AB/B6/REPORT.md) distinguishes a valid identity for a single pair from an efficient aggregate over all pairs. |
+| [B4, sparse pair labels](../sprint/AB/B4/REPORT.md) | [B7](../sprint/AB/B7/REPORT.md) and [B8](../sprint/AB/B8/report.md) cover the missing factor oracle, fixed randomness on adversarial inputs, clone rows and absent residual connections. |
+| [B5, digit windows](../sprint/AB/B5/REPORT.md) | [B10](../sprint/AB/B10/REPORT.md), the [four-coordinate calculation](../sprint/DeepUpper/windows.md) and [strict extension](../sprint/AB/StrictWindow/REPORT.md) address receiver information, offsets, signs and strictness. Internal grid precision remains an explicit cost. |
+| [Polynomial zero test](../sprint/DeepUpper/polynomial.md) | [PolyAudit](../sprint/AB/PolyAudit/REPORT.md) gives the constant-degree placement correction $D=55N$ and the missing copy of $P(r_j)$ for tie handling. Apply these whenever using a version with $D=54N+d$ or without the copy. |
+| [Packing an arbitrary lookup](../sprint/DeepUpper/precision.md) and [rank-one variants](../sprint/DeepUpper/scalar.md) | [A5](../sprint/AB/A5/REPORT.md) and [A7 checks](../sprint/AB/A7/audit_a7.py) verify limited mechanisms. A polynomial alphabet can sit on a grid with exponentially many bits of precision. |
+| [Hash windows](../sprint/DeepUpper/hashes.md) | [HashAudit](../sprint/AB/HashAudit/REPORT.md) distinguishes success over random tapes for each input, universal deterministic success, and validity of the stored alphabet on every tape. |
+
+[Back to results](results.md) · [Full catalog](catalog.md) · [Reproduction guide](reproduce.md)
