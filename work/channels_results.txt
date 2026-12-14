@@ -1,0 +1,46 @@
+=== Carry-Split Fourier Channel Identity Verification ===
+Deterministic seed: 20261213 | Elapsed: 1.93s | Status: ALL VALID SUITES PASS, ALL CONTROLS DETECTED
+
+Valid Identity Test Suites:
+  1. Exhaustive small multisets: 8916 instances across 16 (N,Q) grids (N=2..6, Q=1..5) -> PASS
+  2. Arbitrary low collisions: 34 instances (constant low, boundary buckets, mixed) -> PASS
+  3. Duplicate full values & peak-magnitude stress: 45 instances (up to c1=14400) -> PASS
+  4. Sparse cubic/quartic & adversarial planted: 25 instances (up to N=64, Q=262144) -> PASS
+  5. Unknown palettes: 5 instances (huge Q up to 1e6+3, shuffled & oversized palettes) -> PASS
+  6. Q divisible by 3 (& 3-torsion): 17 instances (all N mod 3, Q up to 300k) -> PASS
+  7. All wraps & carries: 21 targeted instances; all 7 feasible (u,w) sectors covered -> PASS
+  8. K regimes (K=1, K~N^(1/3) up to N=216, K=N up to N=64): 27 instances -> PASS
+  9. Row/palette permutations & direct-exp check: 30 permutations + 4 direct-exp runs -> PASS
+
+Aggregate Correctness (Valid Identity Only):
+  Total instances:      9130
+  Total rows checked:   42276 (positive=12992, zero=29284)
+  Total readouts:       380484 (9 per row: 3 channels x 3 carries)
+  Exact mismatches:     0
+  False positives:      0
+  False negatives:      0
+
+Numerical Error Tracking (Valid Identity Only):
+  Max readout |Re(z)-exact|:   1.940e-11
+  Max readout |Im(z)|:         4.345e-12
+  Max readout |z-exact|:       1.940e-11  (rounding margin: 0.5)
+  Max per-channel |z-exact|:   ch1=1.940e-11, ch2=7.585e-14, ch3=7.585e-14
+  Max combined |unrnd-oracle|: 1.713e-11
+  Worst readout case:          num_stress_all80_N120_Q1 (N=120, Q=1, ch=1, w=0, exact=0)
+
+Wrap/Carry Sector Coverage (u = high-wrap in {0,1,2}, w = low-carry in {0,1,2}):
+  Distinct ordered hits: (u=0,w=0):4164, (u=1,w=0):7146, (u=1,w=1):1714746, (u=1,w=2):6066, (u=2,w=0):1842, (u=2,w=1):8688, (u=2,w=2):1703124
+  Diag-2 (2x_i+x_k=0):   (u=0,w=0):6237, (u=1,w=0):2103, (u=1,w=1):18870, (u=1,w=2):1588, (u=2,w=0):1271, (u=2,w=1):2052, (u=2,w=2):17870
+  Diag-3 (x_i+2x_j=0):   (u=0,w=0):6237, (u=1,w=0):2103, (u=1,w=1):18870, (u=1,w=2):1588, (u=2,w=0):1271, (u=2,w=1):2052, (u=2,w=2):17870
+  Self-3 (3x_i=0):       (u=0,w=0):3561, (u=1,w=0):641, (u=1,w=1):697, (u=1,w=2):47, (u=2,w=0):600, (u=2,w=1):42, (u=2,w=2):692
+
+Adverse Controls (excluded from identity error stats; all must fail):
+  - B=N instead of 3N           : FAILED as expected (mismatched_rows=27, FP=10, FN=1, neg=0; e.g. w012_mix[i=5]: got=0 vs oracle=2)
+  - B=2N instead of 3N (bonus)  : FAILED as expected (mismatched_rows=7, FP=2, FN=0, neg=2; e.g. diag_only[i=2]: got=-2 vs oracle=0)
+  - Skip all diagonal terms     : FAILED as expected (mismatched_rows=21, FP=5, FN=0, neg=0; e.g. w012_mix[i=0]: got=3 vs oracle=2)
+  - Skip diag2 (weight-2 term)  : FAILED as expected (mismatched_rows=18, FP=3, FN=0, neg=0; e.g. w012_mix[i=0]: got=4 vs oracle=2)
+  - Skip diag3 (weight-1 term)  : FAILED as expected (mismatched_rows=13, FP=4, FN=0, neg=0; e.g. w012_mix[i=0]: got=3 vs oracle=2)
+  - Skip +2*[3x_i=0] IE term    : FAILED as expected (mismatched_rows=9, FP=0, FN=5, neg=1; e.g. w012_mix[i=0]: got=0 vs oracle=2)
+  - Skip carries w=1,2 (w=0)    : FAILED as expected (mismatched_rows=21, FP=0, FN=19, neg=0; e.g. w012_mix[i=3]: got=0 vs oracle=2)
+  - Skip carry w=1 (w=0,2)      : FAILED as expected (mismatched_rows=15, FP=0, FN=11, neg=0; e.g. w1_carry[i=0]: got=0 vs oracle=2)
+  - Skip carry w=2 (w=0,1)      : FAILED as expected (mismatched_rows=8, FP=0, FN=6, neg=0; e.g. w012_mix[i=3]: got=0 vs oracle=2)

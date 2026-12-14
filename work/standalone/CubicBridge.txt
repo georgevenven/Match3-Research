@@ -1,0 +1,47 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 25 axiom reports
+SHA-256  74a84a6fc705aec8157d7fb722f86c8cda1908abceb83a494354dfcb9958738a
+
+HashReduction.probability {M B K N : ℕ} [NeZero M] [NeZero B] (P : HashReduction.Policy N)
+  (s : HashCollision.Size M B K) (r : ℕ) (x : Fin N → ZMod M) {W : ℕ} (hw : ∀ (i : Fin N), (P i).card ≤ W) :
+  ↑(HashReduction.errors P B K r x).card / ↑M ^ r ≤ ↑N * (5 * ↑W / ↑B) ^ r
+HashReduction.cubic {N : ℕ} [NeZero N] (hn : ∃ b, N = 2 ^ b) (r : ℕ) (x : Fin N → ZMod (N ^ 4)) :
+  ↑(HashReduction.errors (HashReduction.reuse N) (N ^ 3) N r x).card / ↑(N ^ 4) ^ r ≤
+    ↑N * (5 * (↑N + 1) / (2 * ↑N ^ 2)) ^ r
+FixedSeeds.obstruction {M B K N r : ℕ} [NeZero M] [NeZero B] [NeZero N] (s : HashCollision.Size M B K) (hk : 2 ≤ K)
+  (hr : r + 2 ≤ N) (U : Fin r → ZMod M) :
+  ∃ x,
+    (∀ (i : Fin N),
+        ¬HashReduction.oracle (HashReduction.reuse N) x i ∧ ¬HashReduction.oracle (HashReduction.strict N) x i) ∧
+      HashReduction.result (HashReduction.strict N) B K x U 0 ∧ HashReduction.result (HashReduction.reuse N) B K x U 0
+HashAdaptive.lower {N B M K r : ℕ} [NeZero N] [NeZero M] [NeZero B] (s : HashCollision.Size M B K) (hk : 2 ≤ K)
+  (A : ZMod M → HashAdaptive.Tree N M B r) (P : HashReduction.Policy N)
+  (hp : P = HashReduction.reuse N ∨ P = HashReduction.strict N)
+  (correct : ∀ (x : Fin N → ZMod M), HashAdaptive.play K x (A (x 0)) ↔ HashReduction.oracle P x 0) : N < 12 * r + 10
+UniversalList.exists_list {N : ℕ} [NeZero N] (hn : ∃ b, N = 2 ^ b) (hN : 32 ≤ N) (P : HashReduction.Policy N) :
+  ∃ U, ∀ (x : Fin N → ZMod (N ^ 4)) (i : Fin N), HashReduction.result P (N ^ 3) N x U i ↔ HashReduction.oracle P x i
+'DyadicShift.exists_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicShift.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicSplit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryExceptional.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryExceptional.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPacking.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashCollision.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPairs.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPairs.twice_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatBound.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.usual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.no_false_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.per_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSeeds.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashSupport.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashAdversary.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashAdaptive.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashAdaptive.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalList.exists_list' depends on axioms: [propext, Classical.choice, Quot.sound]

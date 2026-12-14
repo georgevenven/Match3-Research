@@ -1,0 +1,107 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 73 axiom reports
+SHA-256  ecb07e756620e0c44bc2d90cf764763b13874f898864b6a766468fed633553bf
+
+CountOracle.implements {N : ℕ} (r : CountOracle.Rule N) (C : ℕ) (O : CountOracle.Oracle N) : Prop
+Deterministic.transfer (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ↑(Deterministic.queries N) < ↑N ^ δ ∧
+      (∀ (M : ℕ) (a : PrimeRound.Stage) (x : ℕ),
+          (∀ (q : PrimeRound.Early (PrimeBudget.R (PrimeGrowth.scale N))), PrimeRound.early (N ^ 3) M a q x < N ^ 3) ∧
+            ∀ (q : PrimeRound.Late (PrimeBudget.Q (PrimeGrowth.scale N))), PrimeRound.late (N ^ 3) M a q x < N ^ 3) ∧
+        ∀ M ≤ N ^ 4,
+          ∀ (r : CountOracle.Rule N) (O : CountOracle.Oracle N),
+            CountOracle.implements r (N ^ 3) O → CountOracle.implements r M (Deterministic.reduce M O)
+Deterministic.quartic {N : ℕ} (hn : 2 ^ 27 ≤ N) (d : Bool) (O : CountOracle.Oracle N)
+  (ho : CountOracle.implements (CountOracle.policy d) (N ^ 3) O) :
+  CountOracle.implements (CountOracle.policy d) (N ^ 4) (Deterministic.reduce (N ^ 4) O)
+'CountOracle.wraps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTags.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTags.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.ask_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.probe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.refine_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePool.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePool.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLoss.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLoss.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBudget.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBudget.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.clean_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.solve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.transfer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGrowth.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGrowth.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.valid' does not depend on any axioms
+'PrimeRound.loop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.algorithm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCalls.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCalls.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadraticBridge.transfer (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ↑(QuadraticBridge.queries N) < ↑N ^ δ ∧
+      QuadraticBridge.batches N ≤ 8 * Nat.log 2 N ∧
+        (∀ (M : ℕ) (a : PrimeRound.Stage) (x : ℕ),
+            (∀ (q : PrimeRound.Early (PrimeBudget.R (PrimeGrowth.scale N))), PrimeRound.early (N ^ 2) M a q x < N ^ 2) ∧
+              ∀ (q : PrimeRound.Late (PrimeBudget.Q (PrimeGrowth.scale N) ^ 2)),
+                PrimeRound.late (N ^ 2) M a q x < N ^ 2) ∧
+          ∀ M ≤ N ^ 4,
+            ∀ (r : CountOracle.Rule N) (O : CountOracle.Oracle N),
+              CountOracle.implements r (N ^ 2) O → CountOracle.implements r M (QuadraticBridge.reduce M O)
+QuadraticBridge.cubic {N : ℕ} (hn : 2 ^ 64 ≤ N) (d : Bool) (O : CountOracle.Oracle N)
+  (ho : CountOracle.implements (CountOracle.policy d) (N ^ 2) O) :
+  CountOracle.implements (CountOracle.policy d) (N ^ 3) (QuadraticBridge.reduce (N ^ 3) O)
+QuadraticBridge.quartic {N : ℕ} (hn : 2 ^ 64 ≤ N) (d : Bool) (O : CountOracle.Oracle N)
+  (ho : CountOracle.implements (CountOracle.policy d) (N ^ 2) O) :
+  CountOracle.implements (CountOracle.policy d) (N ^ 4) (QuadraticBridge.reduce (N ^ 4) O)
+'PrimeCertify.refine_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCertify.iff_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveRows.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveRows.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTrial.outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTrial.active_qty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTrial.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTrial.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBudget.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBudget.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBudget.gone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBudget.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retry.scalar' depends on axioms: [propext, Quot.sound]
+'Retry.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retry.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retry.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.magnitude' depends on axioms: [propext, Quot.sound]
+'Quadratic.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticCalls.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticCalls.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.greedy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.local_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.decide_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.once_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.sweep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.algorithm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

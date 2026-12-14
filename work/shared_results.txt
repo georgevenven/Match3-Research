@@ -1,0 +1,26 @@
+Fixed-grid shared-moment distinct two-layer check (check_shared.py)
+====================================================================
+Status: PASS
+Cases: 6 (k>N: 2) | Entries: 21 (pos=12, neg=9)
+Checks: exact unordered distinct subset counts, threshold (re > 1/2 <=> count > 0), 2*(|re - c*S| + |im|) < S, Blend.value_bound
+
+Closed-form vs direct shared weight cross-check:
+- L=4, B=2, t=1 (K=192): 193 weights exact match (closed 1856b vs direct 5056b)
+- L=4, B=2, t=2 (K=192): 193 weights exact match (closed 1856b vs direct 5056b)
+
+Case results:
+- cyclic_Z5_N3_k2: Z_5, N=3, M=5, P=5, k=2 (d=1), C=2, B=3, L=6, K=288, S=2^1152 | Z_5, N=3, k=2, C=2 padded, self-reuse=0 neg + pos
+    xs=[0, 2, 3] -> counts=[0, 1, 1], dec=[False, True, True], max_L1=5.957737e-106 (bits=803/1152), w_prec=2656b, exp=1391 (max=1664b), 0.24s
+- cyclic_Z6_N4_k3_dup: Z_6, N=4, M=6, P=6, k=3 (d=2), C=2, B=3, L=9, K=432, S=2^1728 | Z_6, N=4, k=3, duplicate target, pos + neg
+    xs=[2, 2, 2, 1] -> counts=[1, 1, 1, 0], dec=[True, True, True, False], max_L1=4.339473e-160 (bits=1199/1728), w_prec=3856b, exp=2047 (max=2432b), 0.76s
+- prod_Z2xZ3_N4_k3_dup: Z_2xZ_3, N=4, M=6, P=6, k=3 (d=2), C=2, B=3, L=9, K=432, S=2^1728 | Z_2xZ_3, N=4, k=3, duplicate target, pos + neg
+    xs=[(1, 1), (1, 1), (0, 1), (0, 2)] -> counts=[1, 1, 1, 0], dec=[True, True, True, False], max_L1=4.374204e-160 (bits=1199/1728), w_prec=3856b, exp=1879 (max=2432b), 1.02s
+- xor_Z2_3_N5_k3_dup: Z_2^3, N=5, M=8, P=2, k=3 (d=2), C=2, B=3, L=9, K=432, S=2^1728 | Z_2^3 XOR (P=2), N=5, k=3, mult-3 dup target, counts 0/2/3
+    xs=[1, 1, 1, 0, 4] -> counts=[2, 2, 2, 3, 0], dec=[True, True, True, True, False], max_L1=7.852590e-160 (bits=1200/1728), w_prec=3856b, exp=432 (max=2432b), 0.96s
+- cyclic_Z5_N2_k3_kgtN: Z_5, N=2, M=5, P=5, k=3 (d=2), C=3, B=3, L=9, K=432, S=2^1728 | Z_5, N=2, k=3>N, C=3 padded, ordered-match neg
+    xs=[2, 1] -> counts=[0, 0], dec=[False, False], max_L1=2.565064e-160 (bits=1198/1728), w_prec=3856b, exp=1702 (max=2432b), 0.74s
+- xor_Z2_2_N3_k4_kgtN: Z_2^2, N=3, M=4, P=2, k=4 (d=3), C=2, B=3, L=12, K=576, S=2^2304 | Z_2^2 XOR (P=2), N=3, k=4>N, nonzero dup ordered-match neg
+    xs=[1, 1, 1] -> counts=[0, 0, 0], dec=[False, False, False], max_L1=3.698565e-214 (bits=1595/2304), w_prec=5056b, exp=576 (max=3200b), 0.84s
+
+Largest raw residual L1: 5.957737e-106 (bits=803/1152, L=6, 2*num<S=True, case=cyclic_Z5_N3_k2, group=Z_5, N=3, M=5, k=2, idx=0)
+Elapsed: 4.67s

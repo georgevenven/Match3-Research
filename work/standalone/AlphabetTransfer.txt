@@ -1,0 +1,72 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 55 axiom reports
+SHA-256  fc04c6e2c1d13f388f688fd148868bb24eeaaca4ccf43bba76b99559a7876c69
+
+AlphabetTransfer.equivalence (A : AlphabetTransfer.Allowed) (task : LengthBridge.Task) :
+  ((AlphabetTransfer.easy A task fun n => n + 1) ↔ AlphabetTransfer.easy A task fun n => n ^ 3) ∧
+    ((AlphabetTransfer.easy A task fun n => n ^ 3) ↔ AlphabetTransfer.easy A task fun n => n ^ 4)
+AlphabetTransfer.upward {task : LengthBridge.Task} {A : AlphabetTransfer.Allowed} {U : ℕ → ℕ}
+  (hu : ∀ᶠ (n : ℕ) in Filter.atTop, n ≤ U n) (he : AlphabetTransfer.easy A task U) : AlphabetTransfer.allPoly A task
+LengthBridge.linear {F H : Type} [Fintype F] [Fintype H] {n M : ℕ} {P P' : PosFree.Primitive} {S : Finset ℝ}
+  {task : LengthBridge.Task} {T : PosFree.Model F H} (hn : 1 ≤ n) (hm : M ≤ n ^ 4)
+  (hp : ReplicateLayers.Mirrors P P' n (LengthBridge.copies n)) (hz : 0 ∈ S)
+  (hf : TraceWords.Fits S P T (LengthBridge.size n) (LengthBridge.size n + 1))
+  (h : LengthBridge.solve P T task (LengthBridge.size n) (LengthBridge.size n + 1)) (p : ℕ) :
+  have T' := LengthBridge.compile T task (LengthBridge.copies n) (LengthBridge.size n + 1) M;
+  LengthBridge.solve P' T' task n M ∧
+    TraceWords.Fits S P' T' n M ∧ T'.blocks.length = T.blocks.length ∧ PosFree.cost T' p = 9 * PosFree.cost T p
+'TargetShift.iff_target' depends on axioms: [propext, Quot.sound]
+'TargetShift.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateCounts.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateCounts.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateCounts.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateDiagonal.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateDiagonal.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridReplication.replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridReplication.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PosFree.grid_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PosFree.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.coord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWords.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWords.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWords.uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWords.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileWords.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileWords.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileWords.uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileWords.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.bit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.positive' depends on axioms: [propext, Quot.sound]
+'LengthBridge.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.stored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.dimensions' depends on axioms: [propext, Quot.sound]
+'LengthBridge.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResizeCost.resize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResizeCost.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.resize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.shape' depends on axioms: [propext, Quot.sound]
+'AlphabetTransfer.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]

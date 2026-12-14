@@ -1,0 +1,19 @@
+Newton Elementary Symmetric & Target Exclusion Numerical Verification
+=====================================================================
+Status: PASS (tolerance = 1.0e-10, IEEE-754 float64)
+Scope note: Finite numerical check over tested groups/multisets; not a general proof.
+Totals: multisets=7523 (with_duplicates=6120, all_equal=209)
+Exact check counts: total=589423 (newton_ej=358558, global_ed=41505, target_excl=189360, of_which_k_gt_N=35335)
+Max residuals: newton_ej=1.697e-14, global_ed=2.305e-14, target_excl=2.174e-14
+
+Suites:
+  - Cyclic exhaustive (N=2..5, N<M<=2N, k=1..N+1): multisets=5658 (dup=5029, all_eq=88), checks=477668 (newton=284728, global=32942, excl=159998, k>N_excl=27284), max_err=(newton=1.08e-14, global=2.30e-14, excl=2.17e-14), 2.40s
+  - XOR exhaustive (Z_2^2 N=2..3, Z_2^3 N=2..4, k=1..N+2): multisets=516 (dup=352, all_eq=32), checks=35604 (newton=22352, global=2864, excl=10388, k>N_excl=3664), max_err=(newton=7.89e-31, global=2.20e-15, excl=1.10e-15), 0.12s
+  - Product exhaustive (Z_2xZ_3, Z_2xZ_4, Z_3xZ_3, Z_2xZ_2xZ_3): multisets=1341 (dup=731, all_eq=84), checks=75141 (newton=50841, global=5640, excl=18660, k>N_excl=4299), max_err=(newton=3.20e-15, global=5.48e-15, excl=5.27e-15), 0.42s
+  - Targeted duplicates, all-equal, k>N (cyclic, Z_2^4, mixed): multisets=8 (dup=8, all_eq=5), checks=1010 (newton=637, global=59, excl=314, k>N_excl=88), max_err=(newton=1.70e-14, global=2.04e-14, excl=1.24e-14), 0.01s
+
+Value-vs-index deletion failure examples (index deletion matches; value deletion fails):
+  - Z_5 partial duplicate: G=(5,), x=[1, 1, 2, 2, 3], k=3 (d=2), target i=0 (x_i=1): index-del=2 [(1, 4), (2, 3)], value-del=1 [(2, 3)], Fourier/Newton=2.000000-4.4e-16j (|err_idx|=4.44e-16, |err_val|=1.00e+00)
+  - Z_6 all-equal: G=(6,), x=[2, 2, 2], k=3 (d=2), target i=0 (x_i=2): index-del=1 [(1, 2)], value-del=0 [], Fourier/Newton=1.000000-9.4e-16j (|err_idx|=9.37e-16, |err_val|=1.00e+00)
+
+Elapsed: 2.95s

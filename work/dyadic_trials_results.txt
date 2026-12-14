@@ -1,0 +1,92 @@
+Dyadic Trials & RandomQuadratic/ConstantBridge/RandomBatch Test Report
+======================================================================
+Status: PASS | seed=20261213 | elapsed=8.476s
+Totals: self_checks=60, micro_checks=4, schedule_runs=60 (rows=1620), fp_draws=850, bridge_standalone=6, pruned_zero_checks=108, random_batch_runs=6, sparse_O361_calls=5130, negative_controls=4.
+
+0. Self-checks & Exhaustive Micro-checks (HashedCounts, DyadicTrials.few, ConstantBatch p=8)
+  - oracle_mod vs brute_spec: 60/60 exact (reuse & strict).
+  - Exhaustive ZMod 256 (N=3,B=16,K=16): translate/dominates/clean/rate PASS (max_rate_ratio=0.1778 <= 1.0).
+  - Exhaustive ZMod 2048 (N=2,M=3,B=64,K=32,r=1): #failAt=400, 800 <= 12288 (DyadicTrials.few PASS).
+  - Unpruned vs Sparse ConstantBatch (N=19,C=361,b=3,p=8,B=8): reuse & strict, count & Boolean exact PASS.
+
+1. Actual Schedules N>=19 (N in {19,21,27,32,36}; M in {N^3,N^4,100003}; planted+nearmiss; reuse+strict; count+Boolean)
+  - All 60/60 runs (r=20): 0 undercounts, 0 FN, 100% exact Count & Boolean recovery.
+  N=19 M=N^3  (   6859) [reuse ] B= 4096 K=2^16 T=2^28 b= 3 r=20 sum_gt= 60 zeros= 7 exact=True
+  N=19 M=N^3  (   6859) [strict] B= 4096 K=2^16 T=2^28 b= 3 r=20 sum_gt= 30 zeros= 8 exact=True
+  N=19 M=N^4  ( 130321) [reuse ] B= 4096 K=2^21 T=2^33 b= 3 r=20 sum_gt= 60 zeros= 7 exact=True
+  N=19 M=N^4  ( 130321) [strict] B= 4096 K=2^21 T=2^33 b= 3 r=20 sum_gt= 30 zeros= 8 exact=True
+  N=19 M=unrel( 100003) [reuse ] B= 4096 K=2^20 T=2^32 b= 3 r=20 sum_gt= 60 zeros= 7 exact=True
+  N=19 M=unrel( 100003) [strict] B= 4096 K=2^20 T=2^32 b= 3 r=20 sum_gt= 30 zeros= 8 exact=True
+  N=21 M=N^3  (   9261) [reuse ] B= 8192 K=2^17 T=2^30 b= 3 r=20 sum_gt= 60 zeros= 9 exact=True
+  N=21 M=N^3  (   9261) [strict] B= 8192 K=2^17 T=2^30 b= 3 r=20 sum_gt= 30 zeros=10 exact=True
+  N=21 M=N^4  ( 194481) [reuse ] B= 8192 K=2^21 T=2^34 b= 3 r=20 sum_gt= 60 zeros= 9 exact=True
+  N=21 M=N^4  ( 194481) [strict] B= 8192 K=2^21 T=2^34 b= 3 r=20 sum_gt= 30 zeros=10 exact=True
+  N=21 M=unrel( 100003) [reuse ] B= 8192 K=2^20 T=2^33 b= 3 r=20 sum_gt= 60 zeros= 9 exact=True
+  N=21 M=unrel( 100003) [strict] B= 8192 K=2^20 T=2^33 b= 3 r=20 sum_gt= 30 zeros=10 exact=True
+  N=27 M=N^3  (  19683) [reuse ] B= 8192 K=2^18 T=2^31 b= 7 r=20 sum_gt= 60 zeros=15 exact=True
+  N=27 M=N^3  (  19683) [strict] B= 8192 K=2^18 T=2^31 b= 7 r=20 sum_gt= 30 zeros=16 exact=True
+  N=27 M=N^4  ( 531441) [reuse ] B= 8192 K=2^23 T=2^36 b= 7 r=20 sum_gt= 60 zeros=15 exact=True
+  N=27 M=N^4  ( 531441) [strict] B= 8192 K=2^23 T=2^36 b= 7 r=20 sum_gt= 30 zeros=16 exact=True
+  N=27 M=unrel( 100003) [reuse ] B= 8192 K=2^20 T=2^33 b= 7 r=20 sum_gt= 60 zeros=15 exact=True
+  N=27 M=unrel( 100003) [strict] B= 8192 K=2^20 T=2^33 b= 7 r=20 sum_gt= 30 zeros=16 exact=True
+  N=32 M=N^3  (  32768) [reuse ] B=16384 K=2^19 T=2^33 b= 9 r=20 sum_gt= 66 zeros=18 exact=True
+  N=32 M=N^3  (  32768) [strict] B=16384 K=2^19 T=2^33 b= 9 r=20 sum_gt= 36 zeros=19 exact=True
+  N=32 M=N^4  (1048576) [reuse ] B=16384 K=2^24 T=2^38 b= 9 r=20 sum_gt= 60 zeros=20 exact=True
+  N=32 M=N^4  (1048576) [strict] B=16384 K=2^24 T=2^38 b= 9 r=20 sum_gt= 30 zeros=21 exact=True
+  N=32 M=unrel( 100003) [reuse ] B=16384 K=2^20 T=2^34 b= 9 r=20 sum_gt= 60 zeros=20 exact=True
+  N=32 M=unrel( 100003) [strict] B=16384 K=2^20 T=2^34 b= 9 r=20 sum_gt= 30 zeros=21 exact=True
+  N=36 M=N^3  (  46656) [reuse ] B=16384 K=2^19 T=2^33 b=13 r=20 sum_gt= 60 zeros=24 exact=True
+  N=36 M=N^3  (  46656) [strict] B=16384 K=2^19 T=2^33 b=13 r=20 sum_gt= 30 zeros=25 exact=True
+  N=36 M=N^4  (1679616) [reuse ] B=16384 K=2^24 T=2^38 b=13 r=20 sum_gt= 60 zeros=24 exact=True
+  N=36 M=N^4  (1679616) [strict] B=16384 K=2^24 T=2^38 b=13 r=20 sum_gt= 30 zeros=25 exact=True
+  N=36 M=unrel( 100003) [reuse ] B=16384 K=2^20 T=2^34 b=13 r=20 sum_gt= 60 zeros=24 exact=True
+  N=36 M=unrel( 100003) [strict] B=16384 K=2^20 T=2^34 b=13 r=20 sum_gt= 30 zeros=25 exact=True
+
+2. Insufficient-Trial False-Positive Controls (actual schedules; 0 undercounts & 0 FN across all draws)
+  - r=1 summary: count overcounts in 211/250 draws, Boolean FPs in 211/250 draws; 0 undercounts, 0 FN.
+  N=19 M=   6859 [reuse ] r= 1 reps=25: over=21/25 bool_FP=21/25 under=0 FN=0 thm=1.00000
+  N=19 M=   6859 [reuse ] r= 2 reps=25: over=10/25 bool_FP=10/25 under=0 FN=0 thm=1.00000
+  N=19 M=   6859 [reuse ] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00005
+  N=19 M=   6859 [strict] r= 1 reps=25: over=17/25 bool_FP=17/25 under=0 FN=0 thm=1.00000
+  N=19 M=   6859 [strict] r= 2 reps=25: over= 6/25 bool_FP= 3/25 under=0 FN=0 thm=1.00000
+  N=19 M=   6859 [strict] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00005
+  N=21 M= 100003 [reuse ] r= 1 reps=25: over=18/25 bool_FP=18/25 under=0 FN=0 thm=1.00000
+  N=21 M= 100003 [reuse ] r= 2 reps=25: over= 8/25 bool_FP= 7/25 under=0 FN=0 thm=1.00000
+  N=21 M= 100003 [reuse ] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00006
+  N=21 M= 100003 [strict] r= 1 reps=25: over=14/25 bool_FP=14/25 under=0 FN=0 thm=1.00000
+  N=21 M= 100003 [strict] r= 2 reps=25: over= 3/25 bool_FP= 2/25 under=0 FN=0 thm=1.00000
+  N=21 M= 100003 [strict] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00006
+  N=27 M= 531441 [reuse ] r= 1 reps=25: over=24/25 bool_FP=24/25 under=0 FN=0 thm=1.00000
+  N=27 M= 531441 [reuse ] r= 2 reps=25: over=11/25 bool_FP=11/25 under=0 FN=0 thm=1.00000
+  N=27 M= 531441 [reuse ] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00008
+  N=27 M= 531441 [strict] r= 1 reps=25: over=25/25 bool_FP=25/25 under=0 FN=0 thm=1.00000
+  N=27 M= 531441 [strict] r= 2 reps=25: over=11/25 bool_FP=11/25 under=0 FN=0 thm=1.00000
+  N=27 M= 531441 [strict] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00008
+  N=32 M=  32768 [reuse ] r= 1 reps=25: over=24/25 bool_FP=24/25 under=0 FN=0 thm=1.00000
+  N=32 M=  32768 [reuse ] r= 2 reps=25: over= 9/25 bool_FP= 8/25 under=0 FN=0 thm=1.00000
+  N=32 M=  32768 [reuse ] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00009
+  N=32 M=  32768 [strict] r= 1 reps=25: over=22/25 bool_FP=22/25 under=0 FN=0 thm=1.00000
+  N=32 M=  32768 [strict] r= 2 reps=25: over= 8/25 bool_FP= 6/25 under=0 FN=0 thm=1.00000
+  N=32 M=  32768 [strict] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00009
+  N=36 M= 100003 [reuse ] r= 1 reps=25: over=24/25 bool_FP=24/25 under=0 FN=0 thm=1.00000
+  N=36 M= 100003 [reuse ] r= 2 reps=25: over=16/25 bool_FP=16/25 under=0 FN=0 thm=1.00000
+  N=36 M= 100003 [reuse ] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00010
+  N=36 M= 100003 [strict] r= 1 reps=25: over=22/25 bool_FP=22/25 under=0 FN=0 thm=1.00000
+  N=36 M= 100003 [strict] r= 2 reps=25: over=16/25 bool_FP=14/25 under=0 FN=0 thm=1.00000
+  N=36 M= 100003 [strict] r=20 reps=10: over= 0/10 bool_FP= 0/10 under=0 FN=0 thm=0.00010
+
+3. Exact N^2 Expansion on N=19 via Sparse p=32768 Table (ConstantBridge, ConstantBatch, RandomBatch)
+  - Pruning proof: By CubicTags.test + TaggedOracle.pair, (u,v) in pairs(p) yields tag-sum match iff {y_j%p,y_k%p}={u,v};
+    non-occurring (u,v) return exact 0 on every O_361 call, non-congruent rows are gated by localEntry. Full 810*32768^2*r never run.
+  - Standalone ConstantBridge.reduce (6 runs, reuse/strict, count/Boolean): 6/6 exact vs brute_spec(B=4096).
+  - Direct pruned-job O_361 verification (congruent non-occurring pairs): 108/108 returned exact 0.
+  N=19 M=N^3  (  6859) [reuse ] r=18: exact=True realize=True sparse_O361_calls= 807 (active_wuv=269 / nominal=15655155793920)
+  N=19 M=N^3  (  6859) [strict] r=18: exact=True realize=True sparse_O361_calls= 831 (active_wuv=277 / nominal=15655155793920)
+  N=19 M=N^4  (130321) [reuse ] r=18: exact=True realize=True sparse_O361_calls= 867 (active_wuv=289 / nominal=15655155793920)
+  N=19 M=N^4  (130321) [strict] r=18: exact=True realize=True sparse_O361_calls= 819 (active_wuv=273 / nominal=15655155793920)
+  N=19 M=unrel(100003) [reuse ] r=18: exact=True realize=True sparse_O361_calls= 861 (active_wuv=287 / nominal=15655155793920)
+  N=19 M=unrel(100003) [strict] r=18: exact=True realize=True sparse_O361_calls= 783 (active_wuv=261 / nominal=15655155793920)
+
+4. Negative Controls (broken hypotheses caught)
+  - Drop carry c=2: 40/40 runs had undercount; Drop shift w=2: 4/19 rows had undercount.
+  - Non-coprime b=4,p=8,B=8: 3/19 rows corrupted; Violated 90*b<=C (N=21,C=441,b=5): wrap hit=1.

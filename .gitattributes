@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+# Preserve historical transcript bytes for checksum verification
+*.log -text
+*.txt -text
+*.lean -text
+*.typ -text
+*.py -text

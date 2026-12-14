@@ -1,0 +1,52 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 35 axiom reports
+SHA-256  356927d8e0053f026c4cb32645c54906d80eba79052dccc9f773292d7c026443
+
+CountOracle.implements {N : ℕ} (r : CountOracle.Rule N) (C : ℕ) (O : CountOracle.Oracle N) : Prop
+Deterministic.transfer (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ↑(Deterministic.queries N) < ↑N ^ δ ∧
+      (∀ (M : ℕ) (a : PrimeRound.Stage) (x : ℕ),
+          (∀ (q : PrimeRound.Early (PrimeBudget.R (PrimeGrowth.scale N))), PrimeRound.early (N ^ 3) M a q x < N ^ 3) ∧
+            ∀ (q : PrimeRound.Late (PrimeBudget.Q (PrimeGrowth.scale N))), PrimeRound.late (N ^ 3) M a q x < N ^ 3) ∧
+        ∀ M ≤ N ^ 4,
+          ∀ (r : CountOracle.Rule N) (O : CountOracle.Oracle N),
+            CountOracle.implements r (N ^ 3) O → CountOracle.implements r M (Deterministic.reduce M O)
+Deterministic.quartic {N : ℕ} (hn : 2 ^ 27 ≤ N) (d : Bool) (O : CountOracle.Oracle N)
+  (ho : CountOracle.implements (CountOracle.policy d) (N ^ 3) O) :
+  CountOracle.implements (CountOracle.policy d) (N ^ 4) (Deterministic.reduce (N ^ 4) O)
+'CountOracle.wraps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTags.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTags.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.ask_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.probe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.refine_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePool.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePool.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLoss.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLoss.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBudget.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBudget.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.clean_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.solve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.transfer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGrowth.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGrowth.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.valid' does not depend on any axioms
+'PrimeRound.loop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.algorithm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCalls.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCalls.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

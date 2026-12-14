@@ -1,0 +1,78 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 29 axiom reports
+SHA-256  2f41a791f0faa9387750494389d872ce57701ab86f52fafd6dbf988434e16853
+
+@SameMask.Correct : {N : ℕ} → ℕ → SameMask.Boolean N → Prop
+@OracleCarry.solve : {F H : Type} →
+  {n : ℕ} → [Fintype F] → [Fintype H] → PosFree.Primitive → PosFree.Model F H → SameMask.Boolean n
+@Partners.Right : {N : ℕ} → ℕ → (Fin N → ℕ) → Fin N → ℕ → Prop
+@WitnessBridge.params : ∀ {n L : ℕ},
+  4 ≤ n → n ≤ 2 ^ L → 90 ≤ n ^ 4 ∧ ∃ p, Nat.Prime p ∧ n ^ 4 ≤ p ∧ 3 * n ≤ p ∧ p ≤ 2 ^ (24 * L)
+@WitnessBridge.network : {F H : Type} →
+  {p r : ℕ} →
+    [Fact (Nat.Prime p)] →
+      PosFree.Model F H →
+        ℕ →
+          (D : ℕ) →
+            (Fin r → AffineMasks.Draw p) →
+              PosFree.Model (OracleBatch.Wide (OracleCarry.Lanes (WitnessBatch.Jobs r D) D) F)
+                (OracleBatch.Wide (OracleCarry.Lanes (WitnessBatch.Jobs r D) D) H)
+@WitnessBridge.always : ∀ {F H : Type} {n M D p r : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : Fintype F]
+  [inst_2 : Fintype H] {P : PosFree.Primitive} {T : PosFree.Model F H} {x : Fin n → ℕ},
+  SameMask.Correct M (OracleCarry.solve P T) →
+    90 ≤ M →
+      M ≤ 2 ^ D →
+        (∀ (j : Fin n), x j < M) →
+          ∀ (U : Fin r → AffineMasks.Draw p) (i : Fin n),
+            PosFree.output P (WitnessBridge.network T M D U) x i = 1 ∨
+              Partners.Right M x i (PosFree.output P (WitnessBridge.network T M D U) x i)
+@WitnessBridge.simultaneous : ∀ {F H : Type} {n M D p : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : Fintype F]
+  [inst_2 : Fintype H] {P : PosFree.Primitive} {T : PosFree.Model F H} {x : Fin n → ℕ} {L : ℕ},
+  SameMask.Correct M (OracleCarry.solve P T) →
+    90 ≤ M →
+      M ≤ p →
+        3 * n ≤ p →
+          p ≤ 2 ^ D →
+            (∀ (j : Fin n), x j < M) →
+              n ≤ 2 ^ L →
+                (WitnessBridge.mistakes P T M p D (12 * L) x).card * n ^ 3 ≤
+                  Fintype.card (Fin (12 * L) → AffineMasks.Draw p)
+@WitnessBridge.same_words : ∀ {F H : Type} {n M p r : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : Fintype F]
+  [inst_2 : Fintype H] {P : PosFree.Primitive} {T : PosFree.Model F H} {S : Finset ℝ},
+  0 ∈ S →
+    90 ≤ M →
+      TraceWords.Fits S P T n M →
+        ∀ (D : ℕ) (U : Fin r → AffineMasks.Draw p), TraceWords.Fits S P (WitnessBridge.network T M D U) n M
+@WitnessBridge.resources : ∀ {F H : Type} {p r : ℕ} [inst : Fact (Nat.Prime p)] [inst_1 : Fintype F]
+  [inst_2 : Fintype H] (T : PosFree.Model F H) (M D b : ℕ) (U : Fin r → AffineMasks.Draw p),
+  (WitnessBridge.network T M D U).blocks.length = T.blocks.length ∧
+    PosFree.cost (WitnessBridge.network T M D U) b = WitnessBridge.lanes r D ^ 2 * PosFree.cost T b
+'SameMask.valid' does not depend on any axioms
+'SameMask.exact_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SameMask.tiny' depends on axioms: [propext, Quot.sound]
+'ReadBits.receiver' depends on axioms: [propext, Quot.sound]
+'ReadBits.read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Partners.pack_eq' depends on axioms: [propext, Quot.sound]
+'Partners.report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineMasks.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineMasks.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsolateMass.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsolateMass.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineSample.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineSample.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBatch.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBatch.cert_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBatch.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBatch.all_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OracleBatch.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OracleBatch.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OracleCarry.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OracleCarry.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OracleCarry.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBridge.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBridge.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBridge.always' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBridge.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBridge.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBridge.same_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessBridge.resources' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,54 @@
+Deterministic N^4 -> N^3 Prime-Bridge Reduction Test Report (check_prime_bridge.py)
+===================================================================================
+Status: PASS (all assertions passed, 0 unexpected mismatches, 0 false negatives on valid runs)
+Summary: runs=34 (certified_global=4, nontrivial_certified_F>0=4, actual_coverage_labeled=30, runs_with_>=2_greedy_stages=26), total_greedy_stages=57, max_|P|*F_child/(floor(log2(3M))*F_parent)=0.3651 <= 1.0, total_cubic_oracle_calls=2615076.
+Notes: Every valid run used ONLY the unweighted all-target ordered pair count oracle at C=N^3 (histogram O(U^2+n) <= O(n^2)), enforced 90*b <= C, verified every greedy/local count vs brute force, and explicitly distinguished CERTIFIED (#Q > F*log2(3M)) from ACTUAL_COVERAGE small-prime runs.
+
+0. Self-checks (histogram oracle vs O(n^3) naive, 3-target partition)
+  - Histogram oracle matched naive O(n^3) on 500 checks (reuse & strict, N=5..12, C in [125, 216, 512, 729, 1000, 1728, 3375, 13, 30, 90]).
+  - Exact sum over t in {0, M, 2M} matched mod-M 3SUM counts on 36 checks (reuse & strict).
+
+1. Nontrivial certified runs (CERTIFIED: #Q > F * log2(3M), F_final > 0, final phase removes false hits)
+  - cert1_reuse_N10_M1e4_tM [reuse] N=10 C=1000 M=10000 t=10000 P=[2, 3] stages=2 b:1->2->4 F:1000->244->1 T=0 | #Q=15(max_p=47,ov=[2]) F*log2(3M)=14.87 [CERTIFIED(global)] | FH:1->0 FN=0 exact=True max_shrink_ratio=0.035 calls=161925
+  - cert2_reuse_N12_div3_M12p4_t2M [reuse] N=12 C=1728 M=20736 t=41472 P=[2, 3] stages=3 b:1->2->4->8 F:1668->304->1->1 T=60 | #Q=16(max_p=53,ov=[2]) F*log2(3M)=15.92 [CERTIFIED(global)] | FH:1->0 FN=0 exact=True max_shrink_ratio=0.133 calls=204861
+  - cert3_strict_N9_div3_M5_t0 [strict] N=9 C=729 M=5 t=0 P=[2, 3] stages=2 b:1->2->4 F:504->276->6 T=0 | #Q=24(max_p=89,ov=[2]) F*log2(3M)=23.44 [CERTIFIED(global)] | FH:6->0 FN=0 exact=True max_shrink_ratio=0.365 calls=860265
+  - cert4_reuse_N15_div3_P3_M15p4_tM [reuse] N=15 C=3375 M=50625 t=50625 P=[2, 3, 5] stages=2 b:1->5->10 F:3297->1->1 T=78 | #Q=18(max_p=61,ov=[2, 5]) F*log2(3M)=17.21 [CERTIFIED(global)] | FH:1->0 FN=0 exact=True max_shrink_ratio=0.176 calls=314691
+
+2. Diverse workload suite (wraps, repetitions, distinct, adversarial, 3|C & nonpowers, N>=5, t=0,M,2M)
+  - multi_wrap_N12_t0 [reuse] N=12 C=1728 M=20736 t=0 P=[2, 3] stages=2 b:1->3->9 F:1701->549->253 T=27 | #Q=6(max_p=13,ov=[3]) F*log2(3M)=4028.98 [ACTUAL_COVERAGE(small-primes)] | FH:253->0 FN=0 exact=True max_shrink_ratio=0.061 calls=6285
+  - multi_wrap_N12_tM [reuse] N=12 C=1728 M=20736 t=20736 P=[2, 3] stages=2 b:1->3->9 F:1722->570->274 T=6 | #Q=6(max_p=13,ov=[3]) F*log2(3M)=4363.40 [ACTUAL_COVERAGE(small-primes)] | FH:274->0 FN=0 exact=True max_shrink_ratio=0.064 calls=6285
+  - multi_wrap_N12_t2M [reuse] N=12 C=1728 M=20736 t=41472 P=[2, 3] stages=2 b:1->3->9 F:1689->537->241 T=39 | #Q=6(max_p=13,ov=[3]) F*log2(3M)=3837.88 [ACTUAL_COVERAGE(small-primes)] | FH:241->0 FN=0 exact=True max_shrink_ratio=0.060 calls=6285
+  - multi_wrap_N12_t0 [strict] N=12 C=1728 M=20736 t=0 P=[2, 3] stages=2 b:1->3->9 F:1314->396->162 T=6 | #Q=6(max_p=13,ov=[3]) F*log2(3M)=2579.82 [ACTUAL_COVERAGE(small-primes)] | FH:162->0 FN=0 exact=True max_shrink_ratio=0.055 calls=6285
+  - multi_wrap_N12_tM [strict] N=12 C=1728 M=20736 t=20736 P=[2, 3] stages=2 b:1->3->9 F:1314->396->162 T=6 | #Q=6(max_p=13,ov=[3]) F*log2(3M)=2579.82 [ACTUAL_COVERAGE(small-primes)] | FH:162->0 FN=0 exact=True max_shrink_ratio=0.055 calls=6285
+  - multi_wrap_N12_t2M [strict] N=12 C=1728 M=20736 t=41472 P=[2, 3] stages=2 b:1->3->9 F:1308->390->156 T=12 | #Q=6(max_p=13,ov=[3]) F*log2(3M)=2484.27 [ACTUAL_COVERAGE(small-primes)] | FH:156->0 FN=0 exact=True max_shrink_ratio=0.053 calls=6285
+  - minN5_C125_t0 [reuse] N=5 C=125 M=625 t=0 P=[2] stages=0 b:1 F:125 T=0 | #Q=14(max_p=43,ov=[]) F*log2(3M)=1359.08 [ACTUAL_COVERAGE(small-primes)] | FH:125->0 FN=0 exact=True max_shrink_ratio=0.000 calls=128073
+  - minN5_C125_tM [reuse] N=5 C=125 M=625 t=625 P=[2] stages=0 b:1 F:119 T=6 | #Q=14(max_p=43,ov=[]) F*log2(3M)=1293.85 [ACTUAL_COVERAGE(small-primes)] | FH:119->0 FN=0 exact=True max_shrink_ratio=0.000 calls=128073
+  - minN5_C125_t2M [reuse] N=5 C=125 M=625 t=1250 P=[2] stages=0 b:1 F:113 T=12 | #Q=14(max_p=43,ov=[]) F*log2(3M)=1228.61 [ACTUAL_COVERAGE(small-primes)] | FH:113->0 FN=0 exact=True max_shrink_ratio=0.000 calls=128073
+  - minN5_C125_t0 [strict] N=5 C=125 M=625 t=0 P=[2] stages=0 b:1 F:60 T=0 | #Q=14(max_p=43,ov=[]) F*log2(3M)=652.36 [ACTUAL_COVERAGE(small-primes)] | FH:60->0 FN=0 exact=True max_shrink_ratio=0.000 calls=128073
+  - minN5_C125_tM [strict] N=5 C=125 M=625 t=625 P=[2] stages=0 b:1 F:54 T=6 | #Q=14(max_p=43,ov=[]) F*log2(3M)=587.12 [ACTUAL_COVERAGE(small-primes)] | FH:54->0 FN=0 exact=True max_shrink_ratio=0.000 calls=128073
+  - minN5_C125_t2M [strict] N=5 C=125 M=625 t=1250 P=[2] stages=0 b:1 F:54 T=6 | #Q=14(max_p=43,ov=[]) F*log2(3M)=587.12 [ACTUAL_COVERAGE(small-primes)] | FH:54->0 FN=0 exact=True max_shrink_ratio=0.000 calls=128073
+  - smallN6_C216_div3_tM [reuse] N=6 C=216 M=1296 t=1296 P=[2] stages=1 b:1->2 F:204->100 T=12 | #Q=6(max_p=13,ov=[2]) F*log2(3M)=1192.48 [ACTUAL_COVERAGE(small-primes)] | FH:100->0 FN=0 exact=True max_shrink_ratio=0.045 calls=6276
+  - smallN6_C216_div3_tM [strict] N=6 C=216 M=1296 t=1296 P=[2] stages=1 b:1->2 F:114->42 T=6 | #Q=6(max_p=13,ov=[2]) F*log2(3M)=500.84 [ACTUAL_COVERAGE(small-primes)] | FH:42->0 FN=0 exact=True max_shrink_ratio=0.033 calls=6276
+  - pow2_N8_C512_reps_tM [reuse] N=8 C=512 M=4096 t=4096 P=[2] stages=2 b:1->2->4 F:500->244->108 T=12 | #Q=7(max_p=17,ov=[2]) F*log2(3M)=1467.18 [ACTUAL_COVERAGE(small-primes)] | FH:108->0 FN=0 exact=True max_shrink_ratio=0.038 calls=10869
+  - pow2_N8_C512_reps_t2M [reuse] N=8 C=512 M=4096 t=8192 P=[2] stages=2 b:1->2->4 F:500->244->108 T=12 | #Q=7(max_p=17,ov=[2]) F*log2(3M)=1467.18 [ACTUAL_COVERAGE(small-primes)] | FH:108->0 FN=0 exact=True max_shrink_ratio=0.038 calls=10869
+  - pow2_N8_C512_reps_tM [strict] N=8 C=512 M=4096 t=4096 P=[2] stages=2 b:1->2->4 F:330->162->72 T=6 | #Q=7(max_p=17,ov=[2]) F*log2(3M)=978.12 [ACTUAL_COVERAGE(small-primes)] | FH:72->0 FN=0 exact=True max_shrink_ratio=0.038 calls=10869
+  - pow2_N8_C512_reps_t2M [strict] N=8 C=512 M=4096 t=8192 P=[2] stages=2 b:1->2->4 F:330->162->72 T=6 | #Q=7(max_p=17,ov=[2]) F*log2(3M)=978.12 [ACTUAL_COVERAGE(small-primes)] | FH:72->0 FN=0 exact=True max_shrink_ratio=0.038 calls=10869
+  - distinct_N10_C1000_tM [reuse] N=10 C=1000 M=10000 t=10000 P=[2, 3] stages=2 b:1->3->9 F:994->333->105 T=6 | #Q=6(max_p=13,ov=[3]) F*log2(3M)=1561.63 [ACTUAL_COVERAGE(small-primes)] | FH:105->0 FN=0 exact=True max_shrink_ratio=0.048 calls=6285
+  - distinct_N10_C1000_tM [strict] N=10 C=1000 M=10000 t=10000 P=[2, 3] stages=2 b:1->3->9 F:714->240->84 T=6 | #Q=6(max_p=13,ov=[3]) F*log2(3M)=1249.30 [ACTUAL_COVERAGE(small-primes)] | FH:84->0 FN=0 exact=True max_shrink_ratio=0.050 calls=6285
+  - distinct_N18_C5832_div3_P4_tM [reuse] N=18 C=5832 M=104976 t=104976 P=[2, 3, 5, 7] stages=2 b:1->7->49 F:5826->819->130 T=6 | #Q=10(max_p=29,ov=[7]) F*log2(3M)=2374.41 [ACTUAL_COVERAGE(small-primes)] | FH:130->0 FN=0 exact=True max_shrink_ratio=0.035 calls=37917
+  - distinct_N18_C5832_div3_P4_tM [strict] N=18 C=5832 M=104976 t=104976 P=[2, 3, 5, 7] stages=2 b:1->7->49 F:4890->690->96 T=6 | #Q=10(max_p=29,ov=[7]) F*log2(3M)=1753.41 [ACTUAL_COVERAGE(small-primes)] | FH:96->0 FN=0 exact=True max_shrink_ratio=0.031 calls=37917
+  - adv_smooth210_N15_C3375_t0 [reuse] N=15 C=3375 M=50625 t=0 P=[2, 3, 5] stages=3 b:1->2->4->8 F:3348->3348->1674->837 T=27 | #Q=6(max_p=13,ov=[2]) F*log2(3M)=14406.88 [ACTUAL_COVERAGE(small-primes)] | FH:837->0 FN=0 exact=True max_shrink_ratio=0.176 calls=6300
+  - adv_smooth210_N15_C3375_t0 [strict] N=15 C=3375 M=50625 t=0 P=[2, 3, 5] stages=3 b:1->2->4->8 F:2724->2724->1308->654 T=6 | #Q=6(max_p=13,ov=[2]) F*log2(3M)=11256.99 [ACTUAL_COVERAGE(small-primes)] | FH:654->0 FN=0 exact=True max_shrink_ratio=0.176 calls=6300
+  - otherM_prime997_N12_t2M [reuse] N=12 C=1728 M=997 t=1994 P=[2, 3] stages=2 b:1->3->9 F:1716->567->153 T=12 | #Q=7(max_p=17,ov=[3]) F*log2(3M)=1766.60 [ACTUAL_COVERAGE(small-primes)] | FH:153->0 FN=0 exact=True max_shrink_ratio=0.060 calls=10875
+  - otherM_prime997_N12_t2M [strict] N=12 C=1728 M=997 t=1994 P=[2, 3] stages=2 b:1->3->9 F:1314->432->108 T=6 | #Q=7(max_p=17,ov=[3]) F*log2(3M)=1247.01 [ACTUAL_COVERAGE(small-primes)] | FH:108->0 FN=0 exact=True max_shrink_ratio=0.060 calls=10875
+  - otherM_1e6_N20_C8000_P4_tM [reuse] N=20 C=8000 M=1000000 t=1000000 P=[2, 3, 5, 7] stages=2 b:1->7->49 F:7994->1152->147 T=6 | #Q=10(max_p=29,ov=[7]) F*log2(3M)=3162.93 [ACTUAL_COVERAGE(small-primes)] | FH:147->0 FN=0 exact=True max_shrink_ratio=0.027 calls=37917
+  - otherM_1e6_N20_C8000_P4_tM [strict] N=20 C=8000 M=1000000 t=1000000 P=[2, 3, 5, 7] stages=2 b:1->7->49 F:6834->966->126 T=6 | #Q=10(max_p=29,ov=[7]) F*log2(3M)=2711.08 [ACTUAL_COVERAGE(small-primes)] | FH:126->0 FN=0 exact=True max_shrink_ratio=0.027 calls=37917
+  - wrap_carry_c2_N10_tM [reuse] N=10 C=1000 M=10000 t=10000 P=[2, 3] stages=2 b:1->2->6 F:994->238->78 T=6 | #Q=6(max_p=13,ov=[2, 3]) F*log2(3M)=1160.07 [ACTUAL_COVERAGE(small-primes)] | FH:78->0 FN=0 exact=True max_shrink_ratio=0.047 calls=6285
+  - wrap_carry_c2_N10_tM [strict] N=10 C=1000 M=10000 t=10000 P=[2, 3] stages=2 b:1->2->6 F:714->210->72 T=6 | #Q=6(max_p=13,ov=[2, 3]) F*log2(3M)=1070.83 [ACTUAL_COVERAGE(small-primes)] | FH:72->0 FN=0 exact=True max_shrink_ratio=0.049 calls=6285
+
+3. Negative controls (failure modes when assumptions are violated, plus recovery)
+  - neg1_insufficient_primes (reuse, N=12, r=+72): Q=[2,3] -> local_brute=OK, FN=0, exact=False (false_hits_after=1 retained); recovery with Q=[2,3,5] -> exact=True (false_hits_after=0).
+  - neg1b_strict_smooth210 (strict, N=15, all r div by 210): Q=[2,3,5,7] -> FN=0, exact=False (all 654 false hits survive); adding p=13 -> exact=True (false_hits_after=0).
+  - neg2_budget_90b_div3 (C=216, b=5: 30*b=150<=C but 90*b=450>C, p=3): spurious wrap D=-72=-C/3 corrupts oracle -> reuse(oracle[0]=25 vs brute[0]=0), strict(oracle[0]=20 vs brute[0]=0).
+  - neg3_budget_30b_nondiv3 (C=125, b=10: 30*b=300>C, p=3): spurious wrap D=-125=-C corrupts oracle -> reuse(oracle[0]=16 vs brute[0]=0), strict(oracle[0]=12 vs brute[0]=0).
+  - neg4_drop_carry_c2 (strict, N=10, C=1000, b=4, t=10000): c in (0,1,2) -> Phase1 FN=0, Phase2(p=5) FN=0; dropping c=2 -> Phase1 FN=6, Phase2(p=5) FN=6 (misses all 6 perms of (3331,3335,3334)).

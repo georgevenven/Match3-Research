@@ -1,0 +1,100 @@
+DISJ -> Order-(d+1) Zero-Sum Reduction Verification
+Parameters: k = d + 1 (d >= 2), u_i = n + i (n = number of bits), proven sharp bound M >= 2*d^2*n, ordered N >= 2n + 1, distinct N >= 2n + d - 1 (excl. target 0), seed = 20261213
+
+=== SUITE 1: BRUTE-FORCE ORDERED-TUPLE CROSS-CHECK (SHARP M >= 2*d^2*n) ===
+Configs tested: 10 (each at sharp M=2*d^2*n composite & next_prime) | Instances: 416 (prime_M=208, composite_M=208) | Ordered tuples evaluated: 40018
+TP=212 TN=204 FP=0 FN=0 | Sumset-vs-bruteforce mismatches=0
+
+=== SUITE 2: EXHAUSTIVE SMALL n<=5, d=2..10 (MODULAR SUMSETS, M >= 2*d^2*n) ===
+Each (n, d) tested exhaustively over all 4^n bitstring pairs (a, b) at:
+  (a) sharp exact bound M = 2*d^2*n (composite), N = 2n + 1
+  (b) smallest prime M >= 2*d^2*n, N = 2n + 1
+  (c) padded sequence N = 2n + 4 at M = 2*d^2*n
+By n (aggregated over d=2..10 and modulus/padding modes):
+  n=1: total=   108 TP=    27 TN=   81 FP=0 FN=0
+  n=2: total=   432 TP=   189 TN=  243 FP=0 FN=0
+  n=3: total=  1728 TP=   999 TN=  729 FP=0 FN=0
+  n=4: total=  6912 TP=  4725 TN= 2187 FP=0 FN=0
+  n=5: total= 27648 TP= 21087 TN= 6561 FP=0 FN=0
+By d (aggregated over n=1..5 and modulus/padding modes):
+  d= 2: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+  d= 3: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+  d= 4: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+  d= 5: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+  d= 6: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+  d= 7: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+  d= 8: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+  d= 9: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+  d=10: total=  4092 TP=  3003 TN= 1089 FP=0 FN=0
+Exhaustive subtotal: total=36828 TP=27027 TN=9801 FP=0 FN=0
+
+=== SUITE 3: LARGER RANDOM d AND COMPOSITE/PRIME M >= 2*d^2*n (seed=20261213) ===
+Part 3A (larger d in [11, 100], bitset sumsets): total=320 (prime_M=128, composite_M=192)
+  max_d=100, max_M=466831, verified_witnesses=65 | TP=160 TN=160 FP=0 FN=0
+Part 3B (huge M up to 1073741827, sparse sumsets): total=48 (prime_M=24, composite_M=24)
+  TP=24 TN=24 FP=0 FN=0
+
+=== SUITE 4: ADVERSARIAL EXAMPLES (M >= 2*d^2*n) ===
+  all_zeros                             : total= 36 TP=  0 TN= 36 FP=0 FN=0
+  all_ones_left_only                    : total= 36 TP=  0 TN= 36 FP=0 FN=0
+  all_ones_right_only                   : total= 36 TP=  0 TN= 36 FP=0 FN=0
+  disjoint_half_split                   : total= 36 TP=  0 TN= 36 FP=0 FN=0
+  disjoint_alternating                  : total= 36 TP=  0 TN= 36 FP=0 FN=0
+  disjoint_near_collision_2low_vs_high  : total= 36 TP=  0 TN= 36 FP=0 FN=0
+  disjoint_near_collision_low_vs_high   : total= 36 TP=  0 TN= 36 FP=0 FN=0
+  disjoint_random_complement            : total= 36 TP=  0 TN= 36 FP=0 FN=0
+  intersect_all_ones_tight_N            : total= 36 TP= 36 TN=  0 FP=0 FN=0
+  intersect_single_at_0_rest_comp       : total= 36 TP= 36 TN=  0 FP=0 FN=0
+  intersect_single_at_last_rest_comp    : total= 36 TP= 36 TN=  0 FP=0 FN=0
+  intersect_extra_padding               : total= 36 TP= 36 TN=  0 FP=0 FN=0
+Adversarial subtotal: total=432 TP=144 TN=288 FP=0 FN=0
+Index-0 reuse necessity checks (d>=3, N=2n+1, a=b=1^n): 31/31 confirmed (0 zero-sums without reusing target index 0)
+
+=== SUITE 5: SHARP BOUNDARY M=2*d^2*n VS M=2*d^2*n-1 NEGATIVE CONTROLS ===
+Part 5A: Exhaustive scan over M in [2, 4*d^2*n] (all 4^n pairs per M):
+  (n=1, d=2): 2*d^2*n=  8, scan_upper= 16 | failing M count= 4, min_fail=2, min_fail(>d+1)=5, max_fail=7 (== 2*d^2*n - 1), failures in [2*d^2*n, 16]=0
+  (n=2, d=2): 2*d^2*n= 16, scan_upper= 32 | failing M count=10, min_fail=2, min_fail(>d+1)=4, max_fail=15 (== 2*d^2*n - 1), failures in [2*d^2*n, 32]=0
+  (n=3, d=2): 2*d^2*n= 24, scan_upper= 48 | failing M count=16, min_fail=2, min_fail(>d+1)=4, max_fail=23 (== 2*d^2*n - 1), failures in [2*d^2*n, 48]=0
+  (n=1, d=3): 2*d^2*n= 18, scan_upper= 36 | failing M count= 8, min_fail=2, min_fail(>d+1)=5, max_fail=17 (== 2*d^2*n - 1), failures in [2*d^2*n, 36]=0
+  (n=2, d=3): 2*d^2*n= 36, scan_upper= 72 | failing M count=23, min_fail=2, min_fail(>d+1)=5, max_fail=35 (== 2*d^2*n - 1), failures in [2*d^2*n, 72]=0
+  (n=1, d=4): 2*d^2*n= 32, scan_upper= 64 | failing M count=12, min_fail=2, min_fail(>d+1)=7, max_fail=31 (== 2*d^2*n - 1), failures in [2*d^2*n, 64]=0
+  (n=1, d=5): 2*d^2*n= 50, scan_upper=100 | failing M count=18, min_fail=2, min_fail(>d+1)=7, max_fail=49 (== 2*d^2*n - 1), failures in [2*d^2*n, 100]=0
+Part 5B: Sharpness sweep across d in 2..20 and large d in {25,32,48,64,80,100}:
+  (n, d) pairs checked=69 (d in [2..20] U {25,32,48,64,80,100}): M=2*d^2*n-1 false-positive confirmed=69/69 (prime M_neg=25, composite M_neg=44)
+  Matching valid checks: M=2*d^2*n (composite) passed=69/69, next_prime(2*d^2*n) passed=69/69
+Part 5C: Explicit verified M < 2*d^2*n failure witnesses (disjoint a, b with zero sum):
+  [trivial_padding_M=d+1] n=2, d=3, N=5, M=4 (comp, < 2*d^2*n=36): a=00, b=00 (disjoint) | seq=[1, 1, 1, 1, 1] | witness=(0, 0, 0) | sum=4 == 0 (mod 4) | M=2*d^2*n ok=True, next_prime=37 ok=True
+  [small_nontrivial_wrap] n=1, d=2, N=3, M=5 (prime, < 2*d^2*n=8): a=1, b=0 (disjoint) | seq=[1, 3, 1] | witness=(1, 0) | sum=5 == 0 (mod 5) | M=2*d^2*n ok=True, next_prime=11 ok=True
+  [small_prime_wrap] n=2, d=2, N=5, M=11 (prime, < 2*d^2*n=16): a=00, b=10 (disjoint) | seq=[1, 1, 1, 5, 1] | witness=(3, 3) | sum=11 == 0 (mod 11) | M=2*d^2*n ok=True, next_prime=17 ok=True
+  [sharp_boundary_M=2*d^2*n-1] n=1, d=2, N=3, M=7 (prime, < 2*d^2*n=8): a=0, b=1 (disjoint) | seq=[1, 1, 3] | witness=(2, 2) | sum=7 == 0 (mod 7) | M=2*d^2*n ok=True, next_prime=11 ok=True
+  [sharp_boundary_M=2*d^2*n-1] n=2, d=2, N=5, M=15 (comp, < 2*d^2*n=16): a=00, b=01 (disjoint) | seq=[1, 1, 1, 1, 7] | witness=(4, 4) | sum=15 == 0 (mod 15) | M=2*d^2*n ok=True, next_prime=17 ok=True
+  [sharp_boundary_M=2*d^2*n-1] n=1, d=3, N=3, M=17 (prime, < 2*d^2*n=18): a=0, b=1 (disjoint) | seq=[1, 1, 11] | witness=(2, 2, 2) | sum=34 == 0 (mod 17) | M=2*d^2*n ok=True, next_prime=19 ok=True
+  [sharp_boundary_M=2*d^2*n-1] n=3, d=3, N=7, M=53 (prime, < 2*d^2*n=54): a=000, b=001 (disjoint) | seq=[1, 1, 1, 1, 1, 1, 35] | witness=(6, 6, 6) | sum=106 == 0 (mod 53) | M=2*d^2*n ok=True, next_prime=59 ok=True
+  [sharp_boundary_M=2*d^2*n-1] n=4, d=5, N=9, M=199 (prime, < 2*d^2*n=200): a=0000, b=0001 (disjoint) | seq=[1, ..., seq[8]=159] (len=9) | witness=(8, 8, 8, 8, 8) | sum=796 == 0 (mod 199) | M=2*d^2*n ok=True, next_prime=211 ok=True
+  [sharp_boundary_M=2*d^2*n-1] n=5, d=10, N=11, M=999 (comp, < 2*d^2*n=1000): a=00000, b=00001 (disjoint) | seq=[1, ..., seq[10]=899] (len=11) | witness=(10,) * 10 | sum=8991 == 0 (mod 999) | M=2*d^2*n ok=True, next_prime=1009 ok=True
+  [sharp_boundary_M=2*d^2*n-1] n=10, d=20, N=21, M=7999 (comp, < 2*d^2*n=8000): a=0000000000, b=0000000001 (disjoint) | seq=[1, ..., seq[20]=7599] (len=21) | witness=(20,) * 20 | sum=151981 == 0 (mod 7999) | M=2*d^2*n ok=True, next_prime=8009 ok=True
+Verified small-M counterexamples: 10/10 | unexpected_errors=0
+
+=== SUITE 6: DISTINCT WITNESSES (N >= 2n + d - 1, d-2 EXTRA SENTINELS, EXCL. TARGET 0) ===
+Part 6A (combinations oracle vs subset DP, 13 configs at sharp & prime M): instances=1064, combinations_evaluated=28910
+  TP=638 TN=426 FP=0 FN=0 | DP-vs-combinations mismatches=0, verified_distinct_witnesses=288
+Part 6B (exhaustive subset DP, n=1..4, d=2..8 at M=2*d^2*n, next_prime, and padded N=2n+d+2):
+  By n:
+    n=1: total=   84 TP=   21 TN=  63 FP=0 FN=0
+    n=2: total=  336 TP=  147 TN= 189 FP=0 FN=0
+    n=3: total= 1344 TP=  777 TN= 567 FP=0 FN=0
+    n=4: total= 5376 TP= 3675 TN=1701 FP=0 FN=0
+  By d (with d-2 minimal extra sentinels):
+    d=2 (d-2=0): total=1020 TP= 660 TN=360 FP=0 FN=0
+    d=3 (d-2=1): total=1020 TP= 660 TN=360 FP=0 FN=0
+    d=4 (d-2=2): total=1020 TP= 660 TN=360 FP=0 FN=0
+    d=5 (d-2=3): total=1020 TP= 660 TN=360 FP=0 FN=0
+    d=6 (d-2=4): total=1020 TP= 660 TN=360 FP=0 FN=0
+    d=7 (d-2=5): total=1020 TP= 660 TN=360 FP=0 FN=0
+    d=8 (d-2=6): total=1020 TP= 660 TN=360 FP=0 FN=0
+  Exhaustive distinct subtotal: total=7140 TP=4620 TN=2520 FP=0 FN=0
+Part 6C (larger d in [10, 12, 16, 20, 25, 32, 40], subset DP): total=105 (prime_M=35, composite_M=70), verified_distinct_witnesses=30 | TP=42 TN=63 FP=0 FN=0
+Part 6D (padding sharpness negative control, d>=3, a=b=1^n): N=2n+d-2 fails completeness=26/26 (oracle cross-checks=14), N=2n+d-1 succeeds with all d-2 sentinels=26/26
+Part 6E (distinct small-M false-positive controls, M < 2*d^2*n): confirmed=5/5 (both DP & combinations oracle detect FP; M=2*d^2*n & next_prime pass)
+
+SUMMARY: valid_regime_instances=46685 (ordered=38340, distinct=8345), errors=0, status=PASS

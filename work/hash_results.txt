@@ -1,0 +1,106 @@
+Dyadic Hash-and-Shift Match3 Reduction Test Report (check_hash.py)
+==================================================================
+Status: PASS (all assertions passed, 0 false negatives across all suites)
+Reduction: M=B*K (powers of 2), a odd mod M, y_i=((a*x_i)%M)//K, OR over global shifts c*inv(3 mod B) for c=0,1,2, AND per target across seeds.
+Collision bound summary: B * #bad_multipliers <= 8 * #odd holds; improved bound 5 also holds (0 violations) and is sharp (ratio=5.0 attained at B=16,K=32 and B=32,K=32).
+
+0. Self-checks (oracles vs brute force, global translation 3^-1 mod B)
+  - Exact reuse/distinct oracles matched brute force on 1154 test vectors.
+  - Global translation y_i -> (y_i + c*inv3) mod B verified on 5352 triple-shift checks (B=2..32768).
+
+1. Exhaustive small lengths/moduli over all odd multipliers (reuse & distinct)
+  - ordered M= 4 B= 2 K= 2 N=1 (#odd= 2, vecs=    4): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=3/3, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/4, only_c1=0, only_c2=0)
+  - ordered M= 4 B= 2 K= 2 N=2 (#odd= 2, vecs=   16): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=14/14, only_c1=8, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/32, only_c1=0, only_c2=0)
+  - ordered M= 4 B= 2 K= 2 N=3 (#odd= 2, vecs=   64): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=45/45, only_c1=36, only_c2=0) | distinct(fp1=1.0000, all_odd_fp=144/144, only_c1=72, only_c2=0)
+  - ordered M= 4 B= 2 K= 2 N=4 (#odd= 2, vecs=  256): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=124/124, only_c1=112, only_c2=0) | distinct(fp1=1.0000, all_odd_fp=432/432, only_c1=160, only_c2=0)
+  - ordered M= 4 B= 4 K= 1 N=1 (#odd= 2, vecs=    4): FN=0/0 | reuse(fp1=0.6667, all_odd_fp=1/3, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/4, only_c1=0, only_c2=0)
+  - ordered M= 4 B= 4 K= 1 N=2 (#odd= 2, vecs=   16): FN=0/0 | reuse(fp1=0.8571, all_odd_fp=10/14, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/32, only_c1=0, only_c2=0)
+  - ordered M= 4 B= 4 K= 1 N=3 (#odd= 2, vecs=   64): FN=0/0 | reuse(fp1=0.9333, all_odd_fp=39/45, only_c1=0, only_c2=0) | distinct(fp1=0.6667, all_odd_fp=48/144, only_c1=0, only_c2=0)
+  - ordered M= 4 B= 4 K= 1 N=4 (#odd= 2, vecs=  256): FN=0/0 | reuse(fp1=0.9677, all_odd_fp=116/124, only_c1=0, only_c2=0) | distinct(fp1=0.9630, all_odd_fp=400/432, only_c1=0, only_c2=0)
+  - ordered M= 8 B= 2 K= 4 N=1 (#odd= 4, vecs=    8): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=7/7, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/8, only_c1=0, only_c2=0)
+  - ordered M= 8 B= 2 K= 4 N=2 (#odd= 4, vecs=   64): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=86/86, only_c1=32, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/128, only_c1=0, only_c2=0)
+  - ordered M= 8 B= 2 K= 4 N=3 (#odd= 4, vecs=  512): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=705/705, only_c1=384, only_c2=0) | distinct(fp1=1.0000, all_odd_fp=1344/1344, only_c1=576, only_c2=0)
+  - ordered M= 8 B= 2 K= 4 N=4 (#odd= 4, vecs= 4096): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=4684/4684, only_c1=2752, only_c2=0) | distinct(fp1=1.0000, all_odd_fp=10976/10976, only_c1=3520, only_c2=0)
+  - ordered M= 8 B= 4 K= 2 N=1 (#odd= 4, vecs=    8): FN=0/0 | reuse(fp1=0.7143, all_odd_fp=1/7, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/8, only_c1=0, only_c2=0)
+  - ordered M= 8 B= 4 K= 2 N=2 (#odd= 4, vecs=   64): FN=0/0 | reuse(fp1=0.9070, all_odd_fp=58/86, only_c1=32, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/128, only_c1=0, only_c2=0)
+  - ordered M= 8 B= 4 K= 2 N=3 (#odd= 4, vecs=  512): FN=0/0 | reuse(fp1=0.9660, all_odd_fp=615/705, only_c1=384, only_c2=0) | distinct(fp1=0.7143, all_odd_fp=336/1344, only_c1=576, only_c2=0)
+  - ordered M= 8 B= 4 K= 2 N=4 (#odd= 4, vecs= 4096): FN=0/0 | reuse(fp1=0.9863, all_odd_fp=4436/4684, only_c1=2752, only_c2=0) | distinct(fp1=0.9767, all_odd_fp=10032/10976, only_c1=3520, only_c2=0)
+  - ordered M= 8 B= 8 K= 1 N=1 (#odd= 4, vecs=    8): FN=0/0 | reuse(fp1=0.2857, all_odd_fp=0/7, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/8, only_c1=0, only_c2=0)
+  - ordered M= 8 B= 8 K= 1 N=2 (#odd= 4, vecs=   64): FN=0/0 | reuse(fp1=0.6512, all_odd_fp=8/86, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/128, only_c1=0, only_c2=0)
+  - ordered M= 8 B= 8 K= 1 N=3 (#odd= 4, vecs=  512): FN=0/0 | reuse(fp1=0.8255, all_odd_fp=324/705, only_c1=0, only_c2=0) | distinct(fp1=0.2857, all_odd_fp=0/1344, only_c1=0, only_c2=0)
+  - ordered M= 8 B= 8 K= 1 N=4 (#odd= 4, vecs= 4096): FN=0/0 | reuse(fp1=0.9052, all_odd_fp=3184/4684, only_c1=0, only_c2=0) | distinct(fp1=0.6356, all_odd_fp=1536/10976, only_c1=0, only_c2=0)
+  - ordered M=16 B= 2 K= 8 N=1 (#odd= 8, vecs=   16): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=15/15, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/16, only_c1=0, only_c2=0)
+  - ordered M=16 B= 2 K= 8 N=2 (#odd= 8, vecs=  256): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=422/422, only_c1=128, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/512, only_c1=0, only_c2=0)
+  - ordered M=16 B= 2 K= 8 N=3 (#odd= 8, vecs= 4096): FN=0/0 | reuse(fp1=1.0000, all_odd_fp=8361/8361, only_c1=3504, only_c2=0) | distinct(fp1=1.0000, all_odd_fp=11520/11520, only_c1=4032, only_c2=0)
+  - ordered M=16 B= 4 K= 4 N=1 (#odd= 8, vecs=   16): FN=0/0 | reuse(fp1=0.7333, all_odd_fp=1/15, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/16, only_c1=0, only_c2=0)
+  - ordered M=16 B= 4 K= 4 N=2 (#odd= 8, vecs=  256): FN=0/0 | reuse(fp1=0.9242, all_odd_fp=218/422, only_c1=128, only_c2=32) | distinct(fp1=0.0000, all_odd_fp=0/512, only_c1=0, only_c2=0)
+  - ordered M=16 B= 4 K= 4 N=3 (#odd= 8, vecs= 4096): FN=0/0 | reuse(fp1=0.9770, all_odd_fp=6951/8361, only_c1=3552, only_c2=336) | distinct(fp1=0.7333, all_odd_fp=1776/11520, only_c1=4608, only_c2=1152)
+  - ordered M=16 B= 8 K= 2 N=1 (#odd= 8, vecs=   16): FN=0/0 | reuse(fp1=0.3333, all_odd_fp=0/15, only_c1=0, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/16, only_c1=0, only_c2=0)
+  - ordered M=16 B= 8 K= 2 N=2 (#odd= 8, vecs=  256): FN=0/0 | reuse(fp1=0.7156, all_odd_fp=8/422, only_c1=192, only_c2=0) | distinct(fp1=0.0000, all_odd_fp=0/512, only_c1=0, only_c2=0)
+  - ordered M=16 B= 8 K= 2 N=3 (#odd= 8, vecs= 4096): FN=0/0 | reuse(fp1=0.8823, all_odd_fp=3564/8361, only_c1=5904, only_c2=0) | distinct(fp1=0.3333, all_odd_fp=0/11520, only_c1=4608, only_c2=0)
+  - sorted* M=16 B= 4 K= 4 N=4 (#odd= 8, vecs= 3876): FN=0/0 | reuse(fp1=0.9844, all_odd_fp=7964/8964, only_c1=3776, only_c2=240) | distinct(fp1=0.9706, all_odd_fp=10554/12920, only_c1=3792, only_c2=1080)
+  - sorted* M=16 B= 8 K= 2 N=4 (#odd= 8, vecs= 3876): FN=0/0 | reuse(fp1=0.9170, all_odd_fp=5256/8964, only_c1=6192, only_c2=0) | distinct(fp1=0.6765, all_odd_fp=1123/12920, only_c1=8328, only_c2=0)
+  - sorted* M=32 B= 8 K= 4 N=3 (#odd=16, vecs= 5984): FN=0/0 | reuse(fp1=0.8870, all_odd_fp=3408/14973, only_c1=8896, only_c2=2368) | distinct(fp1=0.3548, all_odd_fp=0/17391, only_c1=6528, only_c2=1728)
+  - sorted* M=32 B=16 K= 2 N=3 (#odd=16, vecs= 5984): FN=0/0 | reuse(fp1=0.6361, all_odd_fp=24/14973, only_c1=14032, only_c2=0) | distinct(fp1=0.1613, all_odd_fp=0/17391, only_c1=6528, only_c2=0)
+  *sorted covers every vector in Z_M^N up to coordinate permutation (total vectors tested=47544, seed-target-mode checks=2703584, total FN=0).
+
+2. Nontrivial no false negatives (carry c=1 and c=2 witnesses)
+  - reuse_only_c1: M=32 B=8 K=4 a=1 inv3=3 xs=[5, 7, 20] y=[1, 1, 5] -> shifts(c=0,1,2)=(False, True, False) (only c=1 witnesses target 0; OR=True, true=True)
+  - distinct_only_c1: M=32 B=8 K=4 a=1 inv3=3 xs=[5, 7, 20] y=[1, 1, 5] -> shifts(c=0,1,2)=(False, True, False) (only c=1 witnesses target 0; OR=True, true=True)
+  - reuse_only_c2: M=32 B=8 K=4 a=1 inv3=3 xs=[7, 7, 18] y=[1, 1, 4] -> shifts(c=0,1,2)=(False, False, True) (only c=2 witnesses target 0; OR=True, true=True)
+  - distinct_only_c2: M=32 B=8 K=4 a=1 inv3=3 xs=[7, 11, 14] y=[1, 2, 3] -> shifts(c=0,1,2)=(False, False, True) (only c=2 witnesses target 0; OR=True, true=True)
+  - distinct_only_c2_nontriv_a: M=256 B=64 K=4 a=5 inv3=43 xs=[3, 7, 246] y=[3, 8, 51] -> shifts(c=0,1,2)=(False, False, True) (only c=2 witnesses target 0; OR=True, true=True)
+  - distinct_only_c2_M4096: M=4096 B=512 K=8 a=13 inv3=171 xs=[3, 11, 4082] y=[4, 17, 489] -> shifts(c=0,1,2)=(False, False, True) (only c=2 witnesses target 0; OR=True, true=True)
+  - Exhaustive Suite 1 strictly-needed carry counts (true targets that would become FN if shift dropped): reuse(only_c1=52796, only_c2=2976), distinct(only_c1=46848, only_c2=3960); full c in {0,1,2} OR has FN=0.
+
+3. Representative N=2,4,8 cases (M=N^4, B=N^3 and B=N^2; all odd multipliers)
+  * N=2, M=16 (N^4), B=8 (N^3), K=2, #odd=8, instances=24
+    - reuse   : FN=0 (tp_targets=11, neg_targets=37) | single_seed_fp(avg=0.6791, max_target=1.0000) | all_odd_AND_fp=1/37 | rep_AND_fp[R=1:26/37, R=2:19/37, R=4:6/37, R=8:1/37]
+    - distinct: FN=0 (tp_targets=0, neg_targets=48) | single_seed_fp(avg=0.0000, max_target=0.0000) | all_odd_AND_fp=0/48 | rep_AND_fp[R=1:0/48, R=2:0/48, R=4:0/48, R=8:0/48] | diff_vs_reuse=11
+  * N=2, M=16 (N^4), B=4 (N^2), K=4, #odd=8, instances=24
+    - reuse   : FN=0 (tp_targets=16, neg_targets=32) | single_seed_fp(avg=0.8906, max_target=1.0000) | all_odd_AND_fp=12/32 | rep_AND_fp[R=1:30/32, R=2:22/32, R=4:20/32, R=8:12/32]
+    - distinct: FN=0 (tp_targets=0, neg_targets=48) | single_seed_fp(avg=0.0000, max_target=0.0000) | all_odd_AND_fp=0/48 | rep_AND_fp[R=1:0/48, R=2:0/48, R=4:0/48, R=8:0/48] | diff_vs_reuse=16
+  * N=4, M=256 (N^4), B=64 (N^3), K=4, #odd=128, instances=27
+    - reuse   : FN=0 (tp_targets=24, neg_targets=84) | single_seed_fp(avg=0.3543, max_target=0.4531) | all_odd_AND_fp=0/84 | rep_AND_fp[R=1:23/84, R=2:9/84, R=4:0/84, R=8:0/84, R=16:0/84]
+    - distinct: FN=0 (tp_targets=19, neg_targets=89) | single_seed_fp(avg=0.1265, max_target=0.1562) | all_odd_AND_fp=0/89 | rep_AND_fp[R=1:6/89, R=2:0/89, R=4:0/89, R=8:0/89, R=16:0/89] | diff_vs_reuse=5
+  * N=4, M=256 (N^4), B=16 (N^2), K=16, #odd=128, instances=27
+    - reuse   : FN=0 (tp_targets=23, neg_targets=85) | single_seed_fp(avg=0.8676, max_target=0.9609) | all_odd_AND_fp=0/85 | rep_AND_fp[R=1:72/85, R=2:59/85, R=4:41/85, R=8:19/85, R=16:8/85]
+    - distinct: FN=0 (tp_targets=19, neg_targets=89) | single_seed_fp(avg=0.4580, max_target=0.5234) | all_odd_AND_fp=0/89 | rep_AND_fp[R=1:37/89, R=2:17/89, R=4:5/89, R=8:2/89, R=16:0/89] | diff_vs_reuse=4
+  * N=8, M=4096 (N^4), B=512 (N^3), K=8, #odd=2048, instances=23
+    - reuse   : FN=0 (tp_targets=34, neg_targets=150) | single_seed_fp(avg=0.1697, max_target=0.2090) | all_odd_AND_fp=0/150 | rep_AND_fp[R=1:30/150, R=2:5/150, R=4:0/150, R=8:0/150, R=16:0/150]
+    - distinct: FN=0 (tp_targets=29, neg_targets=155) | single_seed_fp(avg=0.1043, max_target=0.1216) | all_odd_AND_fp=0/155 | rep_AND_fp[R=1:21/155, R=2:4/155, R=4:0/155, R=8:0/155, R=16:0/155] | diff_vs_reuse=5
+  * N=8, M=4096 (N^4), B=64 (N^2), K=64, #odd=2048, instances=23
+    - reuse   : FN=0 (tp_targets=27, neg_targets=157) | single_seed_fp(avg=0.7866, max_target=0.8521) | all_odd_AND_fp=0/157 | rep_AND_fp[R=1:137/157, R=2:115/157, R=4:87/157, R=8:31/157, R=16:4/157]
+    - distinct: FN=0 (tp_targets=23, neg_targets=161) | single_seed_fp(avg=0.6062, max_target=0.6616) | all_odd_AND_fp=0/161 | rep_AND_fp[R=1:108/161, R=2:66/161, R=4:32/161, R=8:4/161, R=16:0/161] | diff_vs_reuse=4
+
+4. Collision bound per fixed false tuple: B * #bad <= 8 * #odd (and improved 5)
+  - Bound B * #bad <= 8 * #odd holds: YES (violations=0). Improved bound B * #bad <= 5 * #odd holds: YES (violations=0).
+  - Fast exact formula cross-checked vs direct on 7447 tuples (exact match); odd-unit scaling invariance verified on all false tuples for M=16, B=8.
+  - Direct exhaustive (all sorted false tuples, all pow2 M<=32): 26595 tuples, max B*#bad/#odd=4.0000 (at B=4, K=1, tuple=(0, 0, 2)).
+  - Exact exhaustive over all B,K in {2..64} (K>=1, odd-unit reduced): 136680 residue classes checked, max B*#bad/#odd=5.0000.
+  - Direct verification on larger representative (M<=4096): 716 tuples, max B*#bad/#odd=5.0000 (at B=16, K=32, tuple=(10, 19, 499)).
+  - Improved constant 5 is SHARP (attained with equality, verified directly over all odd seeds):
+    * B=16, K=32, M= 512, tuple=(10, 19, 499) (S=16=K/2, distinct_vals=True): #bad=80, #odd=256, B*#bad=1280 = 5*#odd (5.0000)
+    * B=16, K=64, M=1024, tuple=(20, 38, 998) (S=32=K/2, distinct_vals=True): #bad=160, #odd=512, B*#bad=2560 = 5*#odd (5.0000)
+    * B=32, K=32, M=1024, tuple=(10, 19, 1011) (S=16=K/2, distinct_vals=True): #bad=80, #odd=512, B*#bad=2560 = 5*#odd (5.0000)
+    * B=32, K=64, M=2048, tuple=(12, 21, 2047) (S=32=K/2, distinct_vals=True): #bad=160, #odd=1024, B*#bad=5120 = 5*#odd (5.0000)
+  - Why 8 drops to 5: at B=16, K=4, S=2K=8, the coarse interval a*S mod M in [-2K, 3K-3] counts 16/32 odd seeds (ratio 8.0) via both -2K and +2K, but exact max #bad at S=2K is 8/32 (ratio 4.0) since -2K requires R=0 (K|x_i) while +2K requires R=2K.
+
+5. Interleaving witnesses between seeds (reuse & distinct)
+  - 2-seed N=4 (M=64, B=16, K=4, seeds=[5, 9]): xs=[1, 1, 11, 55] | true=all False | max_seeds_by_single_triple_at_0(reuse=1/2, distinct=1/2) | target0_AND(reuse=True, distinct=True) | witness_matrix=['10', '01']
+  - 3-seed N=5 (M=256, B=64, K=4, seeds=[5, 29, 73]): xs=[1, 1, 203, 51, 247] | true=all False | max_seeds_by_single_triple_at_0(reuse=1/3, distinct=1/3) | target0_AND(reuse=True, distinct=True) | witness_matrix=['100', '010', '001']
+  - 4-seed N=6 (M=256, B=64, K=4, seeds=[7, 37, 91, 149]): xs=[1, 1, 181, 171, 209, 187] | true=all False | max_seeds_by_single_triple_at_0(reuse=1/4, distinct=1/4) | target0_AND(reuse=True, distinct=True) | witness_matrix=['1000', '0100', '0010', '0001']
+  - Exhaustive natural interleaving scan (M=16, B=8, K=2, N=4, seeds=[1, 5]): pure-interleaving false targets found: reuse=2822, distinct=2926 (e.g. xs=[0, 0, 1, 2], target=0).
+
+6. Fixed seeds defeat derandomization + deterministic N=16 demo
+  - small_N4: N=4, M=16, B=8, K=2, R=2, pad_ones=0 | all_odd=True, true_triples=0 | mul_sum=1 mod M for all 2 witnesses | carries=[1, 1] | diag_only=True | max_seeds_any_triple(reuse=1/2, distinct=1/2) | AND_survivors(reuse=[0, 1, 2, 3], distinct=[0, 1, 3]) | fresh_seed=7 target0(reuse=True, distinct=True)
+  - padded_N6: N=6, M=64, B=16, K=4, R=3, pad_ones=1 | all_odd=True, true_triples=0 | mul_sum=1 mod M for all 3 witnesses | carries=[1, 2, 1] | diag_only=False | max_seeds_any_triple(reuse=2/3, distinct=2/3) | AND_survivors(reuse=[0, 1, 2, 3, 4, 5], distinct=[0, 1, 5]) | fresh_seed=11 target0(reuse=True, distinct=True)
+  - medium_N8: N=8, M=4096, B=512, K=8, R=6, pad_ones=0 | all_odd=True, true_triples=0 | mul_sum=1 mod M for all 6 witnesses | carries=[1, 2, 2, 2, 2, 2] | diag_only=True | max_seeds_any_triple(reuse=1/6, distinct=1/6) | AND_survivors(reuse=[0, 1], distinct=[0, 1]) | fresh_seed=53 target0(reuse=False, distinct=False)
+  - K=1 boundary check (N=4, M=16, B=16, K=1, seeds=[3, 5]): xs=[1, 1, 9, 11] -> dedicated triple sum is 1 mod 16, passes=False (confirms K>=2 is needed).
+  Deterministic N=16 demos:
+  - N16_M65536_B4096_R14: N=16, M=65536, B=4096, K=16, R=14, pad_ones=0 | all_odd=True, true_triples=0 | mul_sum=1 mod M for all 14 witnesses | carries=[1, 2, 1, 1, 2, 1, 2, 2, 1, 2, 1, 1, 2, 1] | diag_only=True | max_seeds_any_triple(reuse=1/14, distinct=1/14) | AND_survivors(reuse=[0, 1], distinct=[0, 1]) | fresh_seed=53 target0(reuse=False, distinct=False)
+    seeds(14) = [35, 4717, 9399, 14081, 18763, 23445, 28127, 32809, 37491, 42173, 46855, 51537, 56219, 60901]
+    x(16)     = [1, 1, 44937, 51043, 63749, 51455, 63585, 6075, 36381, 7191, 25273, 30355, 1717, 8111, 4753, 34795]
+  - N16_M65536_B256_R10_pad4: N=16, M=65536, B=256, K=256, R=10, pad_ones=4 | all_odd=True, true_triples=0 | mul_sum=1 mod M for all 10 witnesses | carries=[1, 1, 2, 1, 1, 2, 2, 1, 1, 2] | diag_only=True | max_seeds_any_triple(reuse=2/10, distinct=1/10) | AND_survivors(reuse=[0, 1, 12, 13, 14, 15], distinct=[0, 1, 12, 13, 14, 15]) | fresh_seed=53 target0(reuse=True, distinct=True)
+    x_pad(16) = [1, 1, 44937, 51043, 63749, 51455, 63585, 6075, 36381, 7191, 25273, 30355, 1, 1, 1, 1]
+  - N16_M65536_B32768_K2_R14: N=16, M=65536, B=32768, K=2, R=14, pad_ones=0 | all_odd=True, true_triples=0 | mul_sum=1 mod M for all 14 witnesses | carries=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] | diag_only=True | max_seeds_any_triple(reuse=1/14, distinct=1/14) | AND_survivors(reuse=[0, 1], distinct=[0, 1]) | fresh_seed=53 target0(reuse=False, distinct=False)

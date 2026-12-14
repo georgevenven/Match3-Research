@@ -1,0 +1,53 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 22 axiom reports
+SHA-256  cec79aa87172c89e4b99602a0aa255562b2d7a7c27154e35e040308f7eb9ddb7
+
+@PoolStep.Correct : {d : ℕ} → PoolStep.Relation d → PoolStep.Oracle d → Prop
+@PoolSearch.run : ∀ {d K D a t r : ℕ} {F P : ListCover.Family d K} {S : PoolStep.Relation d} {x : Fin d → ℕ}
+  {O : PoolStep.Oracle d},
+  PoolStep.Correct S O →
+    0 < D →
+      PoolStep.Words x D →
+        PoolStep.Good F P a t →
+          0 < t →
+            0 < a →
+              d ≤ a ^ (r + 1) →
+                ∀ (i : Fin d), PoolSearch.proper (Finset.image x (S i)) (PoolSearch.go O F P x D a t r Finset.univ i)
+PoolSize.masks : ℕ → ℕ → ℕ
+@PoolMatch.copies : ∀ {N M : ℕ} {O : SameMask.Boolean N} {x : Fin N → ℕ},
+  90 ≤ M →
+    SameMask.Correct M O →
+      (∀ (j : Fin N), x j < M) →
+        ∀ (f : Fin (PoolMatch.size x) → Bool) (i : Fin N),
+          PoolMatch.raw O M x f i ↔ PoolMatch.lift O M x f (PoolMatch.idx x i)
+@PoolMatch.quartic : ∀ {N : ℕ} {O : SameMask.Boolean N} {x : Fin N → ℕ},
+  4 ≤ N →
+    SameMask.Correct (N ^ 4) O →
+      (∀ (j : Fin N), x j < N ^ 4) →
+        ∀ (k : ℕ) (i : Fin N), Partners.Right (N ^ 4) x i (PoolMatch.run O (N ^ 4) k (4 * PoolSize.bits N) x i)
+@PoolMatch.budget : ∀ {N k : ℕ} {x : Fin N → ℕ},
+  2 ≤ k →
+    ∀ (i : Fin N),
+      PoolSize.masks (PoolMatch.size x) k ≤ 2 ^ 256 + BuildMasks.count (PoolSize.root N k) (PoolSize.bits N)
+'ImageTail.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseLists.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListCover.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListCover.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMasks.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMasks.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMasks.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuildMasks.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BuildMasks.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolStep.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolStep.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolSearch.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolSize.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolSize.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolSize.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SameMask.exact_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMatch.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMatch.lift_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMatch.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMatch.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMatch.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PoolMatch.budget' depends on axioms: [propext, Classical.choice, Quot.sound]

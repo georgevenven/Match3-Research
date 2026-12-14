@@ -1,0 +1,136 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 98 axiom reports
+SHA-256  e74895beda6d7454650e161677873b5f8f0d99f8207f6a0f54732c65223eb6ed
+
+'CrossGroups.two_pow_numberCrossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossGroups.two_pow_pairUnionCrossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossGroups.exists_joint_good_groups_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossGroups.exists_joint_good_groups_slotTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossGroups.exists_list_and_pruned_subset_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossGroups.exists_public_list_and_pruned_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinColumns.abs_det_mul_le_of_mul_col_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinColumns.prod_abs_le_abs_det_of_int_minor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinColumns.abs_det_mul_prod_abs_le_of_scaled_int_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThinColumns.card_lt_of_scaled_int_cols_bound_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCover.det_add_eq_sum_rowSelect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCover.abs_det_add_le_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCover.det_add_eq_zero_of_rank_le_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCover.exists_int_mulVec_eq_zero_of_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountForcing.card_le_succ_of_filler_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountForcing.card_smallStatSet_le_of_singleColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountForcing.card_smallStatSet_le_of_pairedColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountForcing.card_ratAffineSmallStatSet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountForcing.density_familySmallStatSet_le_vectorDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpEliminate.elimination_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpEliminate.exp_elimination_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpEliminate.kernel_two_block_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpEliminate.exp_two_block_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCycle.exists_positive_weights_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCycle.not_le_mul_sum_of_tp2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCycle.relKernelLowerBound_of_transpose_abs_inv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveCycle.relKernelLowerBound_inv_card_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusDivisors.signed_divisor_identity' depends on axioms: [propext, Quot.sound]
+'MobiusDivisors.card_le_two_mul_divisors_of_three_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusDivisors.card_le_two_mul_divisors_of_det_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MobiusDivisors.cramer_discriminant_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMobius.realHitMatrix_det_eq_zero_of_affine_mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMobius.abs_realHitMatrix_det_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMobius.hitMatrix4_det_eq_zero_of_near_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMobius.card_le_two_mul_divisors_of_near_affine_mobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneMarks.exists_pair_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneMarks.card_marked_le_one_of_det_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneMarks.card_marked_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneMarks.clipped_energy_univ_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneMarks.light_energy_univ_of_not_marked_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDirections.avg_sq_rademacher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDirections.avg_pow_four_rademacher_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDirections.card_good_rademacher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDirections.pairing_sq_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDirections.avg_sq_balancedSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDirections.avg_pow_four_balancedSigns_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDirections.card_good_balancedSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignDirections.card_bad_balancedSigns_tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedColumns.card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedColumns.relation_of_not_dissociated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedColumns.exists_dissociated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedColumns.sum_sign_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedColumns.transfer_of_leaf_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedColumns.exists_signed_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckerEnergy.cancellation_charging_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckerEnergy.cancellation_charging_sharp_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckerEnergy.factorial_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckerEnergy.factorial_deletion_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckerEnergy.passing_implies_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckerEnergy.abs_condParityMean_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkPacking.infrequent_pairs_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkPacking.infrequent_pairs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkPopular.popular_biUnion_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkPopular.exists_popular_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkPairs.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkPairs.paired_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkPairs.capacity_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GTCorruption.acceptSum_univ_le : ∀ {α β : Type} {h : ℕ} [inst : Fintype α] [inst_1 : Fintype β] [Nonempty α]
+  [Nonempty β] (w : α → β → ℝ) {L : ℝ},
+  0 ≤ L →
+    (∀ (A : Finset α) (B : Finset β),
+        GTCorruption.rectSum w A B ≤ L * (↑A.card / ↑(Fintype.card α) * (↑B.card / ↑(Fintype.card β))) ^ (7 / 12)) →
+      ∀ (tree : QueryTree.Tree α β Bool h), GTCorruption.acceptSum w tree Finset.univ Finset.univ ≤ 100 ^ h * L
+@DirectTags.qIdx_has_match_iff : ∀ {N t r : ℕ},
+  16 ≤ N →
+    0 < t →
+      0 < r →
+        ∀ (h : 2 * DirectTags.P t r + t ≤ N) (X Y : Fin (DirectTags.P t r) → Bool) (i : Fin t),
+          (∃ j k,
+              (DirectTags.encode N t r X Y (DirectTags.qIdx h i) + DirectTags.encode N t r X Y j +
+                    DirectTags.encode N t r X Y k) %
+                  N ^ 4 =
+                0) ↔
+            ∃ z, ↑z / r = ↑i ∧ X z = true ∧ Y z = true
+@WorkerBits.quartic : ∀ {b T N : ℕ},
+  4 ≤ N →
+    2 ≤ b →
+      ∀ (E : Fin N × Fin T → (Fin N → ℕ) → Fin (2 ^ b)),
+        WorkerBits.Certifies E ∨ WorkerBits.Names E → (N / 4) ^ 2 ≤ 4 * (N * T) * b ^ 2
+@RandomReport.GoodHalf : {N : ℕ} → {Ω : Type u_1} → [Fintype Ω] → (Ω → (Fin N → ℕ) → Prop) → Prop
+@RandomReport.Certifies : {b T N : ℕ} →
+  {Ω : Type u_1} → (Ω → (Fin N → ℕ) → Prop) → (Ω → Fin N × Fin T → (Fin N → ℕ) → Fin (2 ^ b)) → Prop
+@RandomReport.Names : {b T N : ℕ} →
+  {Ω : Type u_1} → (Ω → (Fin N → ℕ) → Prop) → (Ω → Fin N × Fin T → (Fin N → ℕ) → Fin (2 ^ b)) → Prop
+@RandomReport.quartic : ∀ {b T N : ℕ} {Ω : Type u_1} [inst : Fintype Ω] [Nonempty Ω],
+  4 ≤ N →
+    1 ≤ b →
+      ∀ (good : Ω → (Fin N → ℕ) → Prop),
+        RandomReport.GoodHalf good →
+          ∀ (E : Ω → Fin N × Fin T → (Fin N → ℕ) → Fin (2 ^ b)),
+            RandomReport.Certifies good E ∨ RandomReport.Names good E → (N / 4) ^ 2 ≤ 8 * (N * T) * (b + 1) ^ 2
+'OneSided.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstState.persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstState.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridRare.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstState.sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstState.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerBits.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerBits.reporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorkerBits.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomReport.reporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomReport.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomReport.nonvacuous_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomReport.of_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.encode_aIdx' depends on axioms: [propext, Quot.sound]
+'DirectTags.encode_bIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.encode_qIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.encode_padIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.encode_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.encode_zmod_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.qIdx_match_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.qIdx_has_match_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.zmod_triple_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.qIdx_match_zmod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.qIdx_has_match_zmod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.triple_zero_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTags.triple_zero_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTCorruption.acceptSum_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTCorruption.acceptSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTCorruption.acceptSum_density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GTCorruption.acceptSum_univ_le' depends on axioms: [propext, Classical.choice, Quot.sound]

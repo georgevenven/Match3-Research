@@ -1,0 +1,74 @@
+Two-layer position-free MeanRank exact check (work/check_means.py)
+==================================================================
+Status: PASS
+Elapsed: 4.48s (exhaustive=2.11s, matrix_equiv=0.77s, perm=0.08s, adversarial=1.51s)
+Coverage: cases=1123 (exhaustive=1064 incl. alt_radix=80, adversarial=59), entries=5702, heads=6894, queries=20614, channels=135715, hist_cells=103992
+Grid & tick weights: L in [2, 28] (S <= 2^5376), c in [1, 128], pow2_c=17456 (exact S%c==0: 17456), nonpow2_c=3158 (S%c>0: 3158)
+Error margins (exact int/Fraction): fixed |y-mu|/(1/4R) <= 1.21e-114 (>=378 bits below 1), boundary [T_min,T_max] |y-mu|/(1/4R) <= 1.00e-113 (>=375 bits below 1)
+Scaled rounding margins (< 1/4 vs 1/2 threshold): fixed max |c*y-V| = 2.28e-115, boundary max |c*y-V| = 1.87e-114; IntegerHistogram max rem/(N+1) = 11/16 (min slack N-rem = 1)
+Deterministic tick recovery: all endpoints [T_min, T_max] matched fixed-grid across 135715 channels; explicit all-tick enumeration checked 3813983 ticks across 749 tiny cases
+Direct O(N^2) matrix + real-softmax rational enclosure vs indexed: 36 cases (357 entries) exact match
+Permutation equivariance (position-free audit): 36 shuffled trials across 12 cases exact match
+
+Exhaustive tiny sweeps (independent brute + Counter + sorted ranks): 1064 cases, 3967 entries (N=1 M<=9; N=2 M<=6; N=3 M<=5; N=4 M<=4; N=5 M<=3; alt radix A=2,3)
+
+Adversarial suite (59 cases, 30 also brute-checked, 1735 entries):
+- N1_M1_zero: N=1, M=1, L=2, A=2, H=1, D=1, max_mult=1 [counter+ranks+brute] | N=1 minimal M=1, L=2, A=2, H=1
+- N1_M2_top: N=1, M=2, L=2, A=2, H=1, D=1, max_mult=1 [counter+ranks+brute] | N=1, M=2, x=A-1
+- N1_M16_top: N=1, M=16, L=4, A=2, H=4, D=1, max_mult=1 [counter+ranks+brute] | N=1, M=2^4, x=A^H-1
+- N1_M17_nonpow: N=1, M=17, L=5, A=2, H=5, D=1, max_mult=1 [counter+ranks+brute] | N=1, nonpower M=17, x=16 crosses A^4=16
+- N1_M1000_nonpow: N=1, M=1000, L=10, A=2, H=10, D=1, max_mult=1 [counter+ranks+brute] | N=1, nonpower M=1000, A=2, H=10
+- tight_N3_L2_x4: N=3, M=5, L=2, A=3, H=2, D=3, max_mult=1 [counter+ranks+brute] | N+1=4=2^L and max(x)=4=2^L (A=3, H=2)
+- tight_N7_L3_x8: N=7, M=9, L=3, A=3, H=3, D=6, max_mult=2 [counter+ranks+brute] | N+1=8=2^L and max(x)=8=2^L (A=3, H=3)
+- tight_N15_L4_x16: N=15, M=17, L=4, A=5, H=2, D=8, max_mult=4 [counter+ranks+brute] | N+1=16=2^L and max(x)=16=2^L with repeats
+- tight_N31_L5_x32: N=31, M=33, L=5, A=6, H=2, D=14, max_mult=8 [counter+ranks] | N+1=32=2^L and max(x)=32=2^L, mixed pow2 counts
+- alleq_N4_pow2: N=4, M=4, L=3, A=3, H=2, D=1, max_mult=4 [counter+ranks+brute] | all-equal N=4 (c=4 pow2)
+- alleq_N7_nonpow: N=7, M=11, L=4, A=3, H=3, D=1, max_mult=7 [counter+ranks+brute] | all-equal N=7 (c=7 nonpow, N+1=8=2^3)
+- alleq_N16_pow2: N=16, M=17, L=5, A=5, H=2, D=1, max_mult=16 [counter+ranks+brute] | all-equal N=16 (c=16 pow2, nonpow M=17)
+- alleq_N31_nonpow: N=31, M=37, L=6, A=6, H=3, D=1, max_mult=31 [counter+ranks] | all-equal N=31 (c=31 prime, N+1=32=2^5)
+- pow2_counts_N63: N=63, M=65, L=7, A=8, H=3, D=6, max_mult=32 [counter+ranks] | counts=[1,2,4,8,16,32] all pow2, N+1=64=2^6, radix boundaries A=8
+- pow2_counts_N64_tree: N=64, M=16, L=7, A=2, H=4, D=7, max_mult=32 [counter+ranks] | N=64=2^6, all multiplicities & prefix counts powers of two (A=2, H=4)
+- mixed_counts_N48: N=48, M=100, L=7, A=7, H=3, D=9, max_mult=9 [counter+ranks] | counts=[1,2,3,4,5,7,8,9,9], nonpow M=100, A=7 boundaries
+- hist_rem_prime31_N30: N=30, M=71, L=7, A=6, H=3, D=10, max_mult=3 [counter+ranks] | N=30 (N+1=31 prime), 10x mult=3, nonpow M=71
+- hist_rem_high_N31: N=31, M=29, L=5, A=6, H=2, D=3, max_mult=17 [counter+ranks] | N=31 (N+1=32), same bucket mults=[17,9,5], rem=22/32
+- hist_rem_high_N23: N=23, M=13, L=5, A=5, H=2, D=5, max_mult=5 [counter+ranks] | N=23 (N+1=24), mults=[5,5,5,5,3], rem=16/23
+- hist_rem_N15_all3: N=15, M=19, L=5, A=4, H=3, D=5, max_mult=3 [counter+ranks+brute] | N=15 (N+1=16), 5x mult=3, nonpow M=19
+- radix_bound_A5_H4: N=22, M=625, L=10, A=5, H=4, D=17, max_mult=2 [counter+ranks] | carries at 5^k +- 1 for k=1..4 with repeats
+- radix_bound_A3_nonpowM700: N=24, M=700, L=10, A=3, H=6, D=21, max_mult=2 [counter+ranks] | A=3 carries at 3^k+-1, nonpow M=700
+- radix_bound_A7_nonpowM300: N=25, M=300, L=9, A=7, H=3, D=15, max_mult=6 [counter+ranks] | A=7 prime carries + repeats, nonpow M=300
+- radix_bound_A10_primeM: N=24, M=99991, L=17, A=10, H=5, D=18, max_mult=4 [counter+ranks] | A=10 carries at 10^k+-1, prime M=99991
+- poly_N2_M_N3: N=2, M=8, L=3, A=2, H=6, D=2, max_mult=1 [counter+ranks+brute] | M=N^3=8, A=2, H=6, radix bounds+repeats
+- poly_N2_M_N4: N=2, M=16, L=4, A=2, H=8, D=2, max_mult=1 [counter+ranks+brute] | M=N^4=16, A=2, H=8, radix bounds+repeats
+- poly_N3_M_N3: N=3, M=27, L=5, A=2, H=6, D=3, max_mult=1 [counter+ranks+brute] | M=N^3=27, A=2, H=6, radix bounds+repeats
+- poly_N3_M_N4: N=3, M=81, L=7, A=2, H=8, D=3, max_mult=1 [counter+ranks+brute] | M=N^4=81, A=2, H=8, radix bounds+repeats
+- poly_N4_M_N3: N=4, M=64, L=6, A=3, H=6, D=3, max_mult=2 [counter+ranks+brute] | M=N^3=64, A=3, H=6, radix bounds+repeats
+- poly_N4_M_N4: N=4, M=256, L=8, A=3, H=8, D=3, max_mult=2 [counter+ranks+brute] | M=N^4=256, A=3, H=8, radix bounds+repeats
+- poly_N5_M_N3: N=5, M=125, L=7, A=3, H=6, D=4, max_mult=2 [counter+ranks+brute] | M=N^3=125, A=3, H=6, radix bounds+repeats
+- poly_N5_M_N4: N=5, M=625, L=10, A=3, H=8, D=4, max_mult=2 [counter+ranks+brute] | M=N^4=625, A=3, H=8, radix bounds+repeats
+- poly_N7_M_N3: N=7, M=343, L=9, A=3, H=6, D=4, max_mult=3 [counter+ranks+brute] | M=N^3=343, A=3, H=6, radix bounds+repeats
+- poly_N7_M_N4: N=7, M=2401, L=12, A=3, H=8, D=4, max_mult=3 [counter+ranks+brute] | M=N^4=2401, A=3, H=8, radix bounds+repeats
+- poly_N8_M_N3: N=8, M=512, L=9, A=3, H=6, D=5, max_mult=3 [counter+ranks+brute] | M=N^3=512, A=3, H=6, radix bounds+repeats
+- poly_N8_M_N4: N=8, M=4096, L=12, A=3, H=8, D=5, max_mult=3 [counter+ranks+brute] | M=N^4=4096, A=3, H=8, radix bounds+repeats
+- poly_N15_M_N3: N=15, M=3375, L=12, A=4, H=6, D=10, max_mult=4 [counter+ranks+brute] | M=N^3=3375, A=4, H=6, radix bounds+repeats
+- poly_N15_M_N4: N=15, M=50625, L=16, A=4, H=8, D=10, max_mult=4 [counter+ranks+brute] | M=N^4=50625, A=4, H=8, radix bounds+repeats
+- poly_N16_M_N3: N=16, M=4096, L=12, A=5, H=6, D=11, max_mult=4 [counter+ranks+brute] | M=N^3=4096, A=5, H=6, radix bounds+repeats
+- poly_N16_M_N4: N=16, M=65536, L=16, A=5, H=8, D=11, max_mult=4 [counter+ranks+brute] | M=N^4=65536, A=5, H=8, radix bounds+repeats
+- poly_N31_M_N3: N=31, M=29791, L=15, A=6, H=6, D=19, max_mult=8 [counter+ranks] | M=N^3=29791, A=6, H=6, radix bounds+repeats
+- poly_N31_M_N4: N=31, M=923521, L=20, A=6, H=8, D=19, max_mult=8 [counter+ranks] | M=N^4=923521, A=6, H=8, radix bounds+repeats
+- poly_N32_M_N3: N=32, M=32768, L=15, A=6, H=6, D=20, max_mult=8 [counter+ranks] | M=N^3=32768, A=6, H=6, radix bounds+repeats
+- poly_N32_M_N4: N=32, M=1048576, L=20, A=6, H=8, D=20, max_mult=8 [counter+ranks] | M=N^4=1048576, A=6, H=8, radix bounds+repeats
+- poly_N63_M_N3: N=63, M=250047, L=18, A=8, H=6, D=45, max_mult=8 [counter+ranks] | M=N^3=250047, A=8, H=6, radix bounds+repeats
+- poly_N63_M_N4: N=63, M=15752961, L=24, A=8, H=8, D=45, max_mult=8 [counter+ranks] | M=N^4=15752961, A=8, H=8, radix bounds+repeats
+- poly_N64_M_N3: N=64, M=262144, L=18, A=9, H=6, D=46, max_mult=8 [counter+ranks] | M=N^3=262144, A=9, H=6, radix bounds+repeats
+- poly_N64_M_N4: N=64, M=16777216, L=24, A=9, H=8, D=46, max_mult=8 [counter+ranks] | M=N^4=16777216, A=9, H=8, radix bounds+repeats
+- poly_N96_M_N3: N=96, M=884736, L=20, A=10, H=6, D=78, max_mult=8 [counter+ranks] | M=N^3=884736, A=10, H=6, radix bounds+repeats
+- poly_N96_M_N4: N=96, M=84934656, L=27, A=10, H=8, D=78, max_mult=8 [counter+ranks] | M=N^4=84934656, A=10, H=8, radix bounds+repeats
+- poly_N128_M_N3: N=128, M=2097152, L=21, A=12, H=6, D=110, max_mult=8 [counter+ranks] | M=N^3=2097152, A=12, H=6, radix bounds+repeats
+- poly_N128_M_N4: N=128, M=268435456, L=28, A=12, H=8, D=110, max_mult=8 [counter+ranks] | M=N^4=268435456, A=12, H=8, radix bounds+repeats
+- nonpow_N9_M1000: N=9, M=1000, L=10, A=4, H=5, D=6, max_mult=3 [counter+ranks+brute] | nonpower N=9, M=1000, A=4, H=5
+- nonpow_N13_M10007: N=13, M=10007, L=14, A=4, H=7, D=7, max_mult=4 [counter+ranks+brute] | nonpower N=13, M=10007, A=4, H=7
+- nonpow_N25_M65537: N=25, M=65537, L=17, A=6, H=7, D=17, max_mult=4 [counter+ranks] | nonpower N=25, M=65537, A=6, H=7
+- nonpow_N37_M100003: N=37, M=100003, L=17, A=7, H=6, D=29, max_mult=4 [counter+ranks] | nonpower N=37, M=100003, A=7, H=6
+- nonpow_N50_M1000003: N=50, M=1000003, L=20, A=8, H=7, D=42, max_mult=4 [counter+ranks] | nonpower N=50, M=1000003, A=8, H=7
+- nonpow_N65_M5000000: N=65, M=5000000, L=23, A=9, H=8, D=57, max_mult=4 [counter+ranks] | nonpower N=65, M=5000000, A=9, H=8
+- nonpow_N100_M123456789: N=100, M=123456789, L=27, A=11, H=8, D=92, max_mult=4 [counter+ranks] | nonpower N=100, M=123456789, A=11, H=8

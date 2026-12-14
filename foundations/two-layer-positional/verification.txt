@@ -1,0 +1,101 @@
+Certificate.subpower (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∃ (hn : 2 ≤ N) (_nz : NeZero N),
+      ↑(Separation.width 2 (FixedMatch.bits N) * (768 * FixedMatch.bits N) *
+                Fintype.card (WireCount.Head 2 (FixedMatch.bits N)) *
+              2) <
+          ↑N ^ δ ∧
+        ∀ (x : Fin N → ZMod (2 * N)),
+          (Certificate.Within (Balanced.halves hn) (FixedMatch.bits N) fun i => Transformer.first 2 i (x i)) ∧
+            Certificate.Within (Balanced.halves hn) (FixedMatch.bits N)
+                (Transformer.mid (Balanced.halves hn) (FixedMatch.bits N) 2 x) ∧
+              ∀ (i : Fin N),
+                1 / 2 < (Transformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔
+                  ∃ j k, x i + x j + x k = 0
+Certificate.two_layers {N M L C : ℕ} [NeZero N] [NeZero M] (hn : 2 ≤ N) (hL : 2 ≤ L) (hn' : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L)
+  (hc : M ≤ C * N) (hc' : C ≤ M) (x : Fin N → ZMod M) :
+  (Certificate.Within (Balanced.halves hn) L fun i => Transformer.first C i (x i)) ∧
+    Certificate.Within (Balanced.halves hn) L (Transformer.mid (Balanced.halves hn) L C x) ∧
+      ∀ (i : Fin N),
+        ‖Transformer.apply (Balanced.halves hn) L C x i - ↑(Match3.count x i)‖ < 1 / 2 ∧
+          (1 / 2 < (Transformer.apply (Balanced.halves hn) L C x i).re ↔ ∃ j k, x i + x j + x k = 0)
+Transformer.match3 {N : ℕ} [NeZero N] (hn : 2 ≤ N) (x : Fin N → ZMod (2 * N)) (i : Fin N) :
+  1 / 2 < (Transformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔ ∃ j k, x i + x j + x k = 0
+BoundaryTransformer.match3 {N : ℕ} [NeZero N] (hn : 2 ≤ N) (x : Fin N → ZMod (2 * N)) (i : Fin N) :
+  1 / 2 < (BoundaryTransformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔ ∃ j k, x i + x j + x k = 0
+BoundaryTransformer.count_error {N M L C : ℕ} [NeZero N] [NeZero M] (g : Balanced.Groups N) (hL : 2 ≤ L)
+  (hn : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L) (hc : M ≤ C * N) (hc' : C ≤ M) (x : Fin N → ZMod M) (i : Fin N) :
+  ‖BoundaryTransformer.apply g L C x i - ↑(Match3.count x i)‖ < 1 / 2
+'BoundaryTransformer.match3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTransformer.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealHead.keep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryLayer.read_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separation.near_linear {N M : ℕ} [NeZero N] [NeZero M] (hn : 2 ≤ N) (h₁ : N < M) (h₂ : M ≤ 2 * N) (x : Fin N → ZMod M)
+  (i : Fin N) :
+  1 / 2 < (Transformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔ ∃ j k, x i + x j + x k = 0
+Separation.upper {N : ℕ} [NeZero N] (hn : 2 ≤ N) :
+  (∀ (x : Fin N → ZMod (2 * N)) (i : Fin N),
+      1 / 2 < (Transformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔ ∃ j k, x i + x j + x k = 0) ∧
+    Separation.width 2 (FixedMatch.bits N) ≤ 600 * FixedMatch.bits N ∧
+      Fintype.card (WireCount.Head 2 (FixedMatch.bits N)) = 192 * FixedMatch.bits N + 5 ∧
+        Separation.width 2 (FixedMatch.bits N) * (768 * FixedMatch.bits N) *
+              Fintype.card (WireCount.Head 2 (FixedMatch.bits N)) *
+            2 ≤
+          200000000 * FixedMatch.bits N ^ 3
+OneLayer.lower {N p H m : ℕ} [NeZero N] (hN : 3 ≤ N) (R : ℝ) (t : OneLayer.Scores N H) (v : OneLayer.Values N H m)
+  (out : (Fin H → Fin m → ℝ) → Prop)
+  (massBound :
+    ∀ (x : Fin N → OneLayer.Token N), x 0 = 1 → ∀ (h : Fin H) (j : Fin N), |OneLayer.E R t h j (x j)| ≤ 2 ^ p)
+  (termBound :
+    ∀ (x : Fin N → OneLayer.Token N),
+      x 0 = 1 → ∀ (h : Fin H) (k : Fin m) (j : Fin N), |OneLayer.U R t v h k (OneLayer.denom R t x h) j (x j)| ≤ 2 ^ p)
+  (solves : ∀ (x : Fin N → OneLayer.Token N), x 0 = 1 → (out (OneLayer.result R t v x) ↔ ∃ j k, x 0 + x j + x k = 0)) :
+  Encoding.half N ≤ 2 * H * (m + 1) * (p + Nat.clog 2 N + 2)
+Separation.one_layer_fails {N H m p : ℕ} [NeZero N] (hn : 2 ^ 48 ≤ N) (hm : m ≤ 600 * FixedMatch.bits N)
+  (hp : p ≤ 768 * FixedMatch.bits N) (hh : H ≤ 192 * FixedMatch.bits N + 5) (R : ℝ) (t : OneLayer.Scores N H)
+  (v : OneLayer.Values N H m) (out : (Fin H → Fin m → ℝ) → Prop)
+  (massBound :
+    ∀ (x : Fin N → OneLayer.Token N), x 0 = 1 → ∀ (h : Fin H) (j : Fin N), |OneLayer.E R t h j (x j)| ≤ 2 ^ p)
+  (termBound :
+    ∀ (x : Fin N → OneLayer.Token N),
+      x 0 = 1 →
+        ∀ (h : Fin H) (k : Fin m) (j : Fin N), |OneLayer.U R t v h k (OneLayer.denom R t x h) j (x j)| ≤ 2 ^ p) :
+  ∃ x, x 0 = 1 ∧ ¬(out (OneLayer.result R t v x) ↔ ∃ j k, x 0 + x j + x k = 0)
+'Certificate.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transformer.match3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.near_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLayer.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.one_layer_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixHeads.bank_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseLayer.layer_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transformer.apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transformer.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireCount.param_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeadWords.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Encoding.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Network.all_moduli {N M C L : ℕ} [NeZero M] (hn : 2 ≤ N) (hL : 2 ≤ L) (hn' : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L)
+  (hc : M ≤ C * N) (hc' : C ≤ M) (x : Fin N → ZMod M) (i : Fin N) :
+  1 / 2 < (Network.compute (Balanced.halves hn) L C x i).re ↔ ∃ j k, x i + x j + x k = 0
+FixedMatch.count_error {N M L C : ℕ} {R : ℝ} [NeZero M] (g : Balanced.Groups N) (hL : 2 ≤ L) (hR : R = 2 ^ L)
+  (hn : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L) (hc : M ≤ C * N) (hc' : C ≤ M) (x : Fin N → ZMod M) (i : Fin N) :
+  ‖FixedMatch.result g R L C x i - ↑(Match3.count x i)‖ < 1 / 2
+'Network.match3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Network.all_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Network.keep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Network.logits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMatch.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullHead.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedScores.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packed.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseKernel.kernel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseKernel.weight_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Match3.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpGrid.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.exists_target_zmod_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBudget.qc_weight_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBudget.approxMoment_partial_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBudget.approxMoment_scaled_numerator_lt' depends on axioms: [propext, Classical.choice, Quot.sound]

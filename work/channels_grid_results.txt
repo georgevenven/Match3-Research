@@ -1,0 +1,73 @@
+Fixed-grid DigitJob.run + ChannelFilter certified-floor check (check_channels_grid.py)
+======================================================================================
+Status: PASS
+Elapsed: 51.79s | Cases: 15 | Cached banks: 10 | N covered: [2, 3, 4, 5]
+Rows: 57 | Target branch readouts (9*N): 513 | All-(K+1)-channel readouts: 2322
+Modes: reuse_pos=45, strict_pos=37, strict_zero=20, reuse!=strict rows=26, self_hits=6
+Coverage: pos_modes={'distinct_low': 5, 'public_pos': 5, 'unique_rank': 5}, regimes={'small_Q': 6, 'N4': 6, 'N3': 3}, K==#S cases=10, K>#S cases=5, strict_w2_cases=8
+Carry branch totals (w=0,1,2): all=[4, 31, 91], target=[4, 3, 13], other=[4, 3, 13]
+Algebraic GF(p) moment decoder: 15/15 exact support & multiplicity recoveries (0 mismatches; PaletteLayer grid verified)
+Shared-head & zero-reuse sanity: 1152 shared-head vector calls, 195 bit-for-bit scalar bank_int cross-checks (0 diffs), 3105 exact zero-channel reuses, 49644 certified exps
+Checks: DigitJob.run + ChannelFilter single-floor combine, unitize linear forms, packed synthesis, per-branch rounding, separate reuse/strict join vs O(N^3) oracle, 2*L1 < S, L1/S <= 1/R^5 + 1/R^4
+
+Cached arbitrary-grid banks:
+- (N=2, B=6, L=4): C=3, K_w=192, S=2^768, w_prec=1856b, exp_cert=1320 (max=1152b), shared_calls=87, scalar_xchecks=18, zero_reuses=186, cases=2
+- (N=3, B=9, L=4): C=3, K_w=192, S=2^768, w_prec=1856b, exp_cert=2544 (max=1152b), shared_calls=153, scalar_xchecks=21, zero_reuses=297, cases=2
+- (N=3, B=9, L=5): C=3, K_w=240, S=2^960, w_prec=2256b, exp_cert=2941 (max=1408b), shared_calls=30, scalar_xchecks=12, zero_reuses=96, cases=1
+- (N=3, B=9, L=7): C=3, K_w=336, S=2^1344, w_prec=3056b, exp_cert=4380 (max=1920b), shared_calls=45, scalar_xchecks=12, zero_reuses=111, cases=1
+- (N=4, B=12, L=5): C=3, K_w=240, S=2^960, w_prec=2256b, exp_cert=4997 (max=1408b), shared_calls=132, scalar_xchecks=12, zero_reuses=132, cases=1
+- (N=4, B=12, L=6): C=3, K_w=288, S=2^1152, w_prec=2656b, exp_cert=4521 (max=1664b), shared_calls=60, scalar_xchecks=15, zero_reuses=222, cases=1
+- (N=4, B=12, L=8): C=3, K_w=384, S=2^1536, w_prec=3456b, exp_cert=7382 (max=2176b), shared_calls=180, scalar_xchecks=30, zero_reuses=678, cases=2
+- (N=5, B=15, L=5): C=3, K_w=240, S=2^960, w_prec=2256b, exp_cert=4938 (max=1408b), shared_calls=249, scalar_xchecks=27, zero_reuses=315, cases=2
+- (N=5, B=15, L=7): C=3, K_w=336, S=2^1344, w_prec=3056b, exp_cert=6893 (max=1920b), shared_calls=84, scalar_xchecks=15, zero_reuses=345, cases=1
+- (N=5, B=15, L=10): C=3, K_w=480, S=2^1920, w_prec=4256b, exp_cert=9728 (max=2688b), shared_calls=132, scalar_xchecks=33, zero_reuses=723, cases=2
+
+Validation case results:
+- N2_Q3_small_distlow: N=2, Q=3, M=6, K=2 (#S=2), p=3, L=4 (S=2^768), pos=distinct_low, regime=small_Q | N=2, small Q=3, K=#S=2, p=Q=3, distinct lows, 3-torsion self-hit
+    xs=[0, 5], S_rec=[0, 2], D=[0, 2], pos=[0, 1]
+    reuse=[1, 0], strict=[0, 0], self_hits=[1, 0], w2_hits=(all=0, tgt=0, oth=0, strict_w2=0), max_L1=1.163482e-118 (allch=1.163482e-118, bits=377/768), 0.38s
+- N2_Q8_N4_dup: N=2, Q=8, M=16, K=2 (#S=1), p=11, L=4 (S=2^768), pos=public_pos, regime=N4 | N=2, M=N^4=16, K=2>#S=1, duplicate tokens, non-id public pos
+    xs=[11, 11], S_rec=[5], D=[5, 0], pos=[1, 0]
+    reuse=[0, 0], strict=[0, 0], self_hits=[0, 0], w2_hits=(all=0, tgt=0, oth=0, strict_w2=0), max_L1=1.897226e-118 (allch=1.897226e-118, bits=377/768), 0.12s
+- N3_Q4_small_distlow: N=3, Q=4, M=12, K=3 (#S=3), p=5, L=4 (S=2^768), pos=distinct_low, regime=small_Q | N=3, small even Q=4, K=#S=3, distinct lows, strict+reuse+3-torsion
+    xs=[2, 4, 6], S_rec=[0, 1, 2], D=[0, 1, 2], pos=[2, 1, 0]
+    reuse=[2, 3, 2], strict=[2, 2, 2], self_hits=[0, 1, 0], w2_hits=(all=0, tgt=0, oth=0, strict_w2=0), max_L1=2.332506e-116 (allch=2.332506e-116, bits=384/768), 1.09s
+- N3_Q5_small_hardneg: N=3, Q=5, M=15, K=2 (#S=2), p=5, L=4 (S=2^768), pos=unique_rank, regime=small_Q | N=3, small Q=5, K=#S=2, p=Q=5, repeated lows, hard-neg strict=0 & reuse>0 (w=2 self-hit)
+    xs=[0, 3, 5], S_rec=[0, 1], D=[0, 1], pos=[0, 1, 2]
+    reuse=[1, 0, 1], strict=[0, 0, 0], self_hits=[1, 0, 1], w2_hits=(all=1, tgt=1, oth=1, strict_w2=0), max_L1=1.512236e-116 (allch=1.512236e-116, bits=384/768), 0.25s
+- N3_Q9_N3_rank_w2: N=3, Q=9, M=27, K=3 (#S=3), p=11, L=5 (S=2^960), pos=unique_rank, regime=N3 | N=3, M=N^3=27, K=#S=3, unique tokens/repeated lows (2,2,2), strict carry w=2
+    xs=[2, 8, 17], S_rec=[0, 2, 5], D=[0, 2, 5], pos=[0, 1, 2]
+    reuse=[2, 2, 2], strict=[2, 2, 2], self_hits=[0, 0, 0], w2_hits=(all=6, tgt=0, oth=0, strict_w2=6), max_L1=1.142929e-147 (allch=1.142929e-147, bits=472/960), 0.59s
+- N3_Q27_N4_dup_w2: N=3, Q=27, M=81, K=3 (#S=2), p=29, L=7 (S=2^1344), pos=public_pos, regime=N4 | N=3, M=N^4=81, K=3>#S=2, duplicate tokens, strict carry w=2
+    xs=[26, 26, 29], S_rec=[8, 9], D=[8, 9, 0], pos=[2, 0, 1]
+    reuse=[4, 4, 4], strict=[2, 2, 2], self_hits=[0, 0, 0], w2_hits=(all=12, tgt=2, oth=2, strict_w2=6), max_L1=3.253953e-205 (allch=3.253953e-205, bits=665/1344), 1.48s
+- N4_Q3_small_distlow: N=4, Q=3, M=12, K=3 (#S=3), p=5, L=5 (S=2^960), pos=distinct_low, regime=small_Q | N=4, small Q=3 (3|Q, p>N>Q), K=#S=3, distinct lows, carry 0/1/2 + strict + self-hit
+    xs=[2, 5, 8, 11], S_rec=[0, 1, 2], D=[0, 1, 2], pos=[2, 1, 0, 3]
+    reuse=[4, 4, 4, 4], strict=[0, 2, 2, 2], self_hits=[0, 0, 1, 0], w2_hits=(all=3, tgt=1, oth=1, strict_w2=0), max_L1=3.508957e-147 (allch=3.959186e-147, bits=474/960), 3.60s
+- N4_Q16_N3_rank_w2: N=4, Q=16, M=64, K=4 (#S=4), p=17, L=6 (S=2^1152), pos=unique_rank, regime=N3 | N=4, M=N^3=64 (even Q two-root other), K=#S=4, repeated lows (2,3,2,3), strict+diag carry w=2
+    xs=[2, 15, 34, 47], S_rec=[0, 3, 8, 11], D=[0, 3, 8, 11], pos=[0, 1, 2, 3]
+    reuse=[2, 4, 2, 4], strict=[2, 2, 0, 2], self_hits=[0, 0, 0, 0], w2_hits=(all=12, tgt=2, oth=2, strict_w2=6), max_L1=3.000917e-176 (allch=3.000917e-176, bits=569/1152), 2.00s
+- N4_Q64_N4_dup_w2: N=4, Q=64, M=256, K=4 (#S=3), p=67, L=8 (S=2^1536), pos=public_pos, regime=N4 | N=4, M=N^4=256, K=4>#S=3 (0 in S + padding), duplicates, strict carry w=2
+    xs=[3, 99, 99, 154], S_rec=[0, 24, 38], D=[0, 24, 38, 0], pos=[3, 1, 0, 2]
+    reuse=[4, 2, 2, 4], strict=[4, 2, 2, 4], self_hits=[0, 0, 0, 0], w2_hits=(all=12, tgt=0, oth=0, strict_w2=12), max_L1=2.348246e-234 (allch=2.348246e-234, bits=760/1536), 3.45s
+- N4_Q64_N4_distlow_K4: N=4, Q=64, M=256, K=4 (#S=4), p=67, L=8 (S=2^1536), pos=distinct_low, regime=N4 | N=4, M=N^4=256, K=#S=4=N, distinct lows, strict w=1 + diag w=2, reuses (4,12,8) bank
+    xs=[2, 45, 84, 127], S_rec=[0, 11, 21, 31], D=[0, 11, 21, 31], pos=[2, 1, 0, 3]
+    reuse=[1, 2, 2, 4], strict=[0, 2, 2, 2], self_hits=[0, 0, 0, 0], w2_hits=(all=3, tgt=1, oth=1, strict_w2=0), max_L1=1.870645e-234 (allch=2.350708e-234, bits=760/1536), 5.98s
+- N5_Q3_small_distlow: N=5, Q=3, M=15, K=3 (#S=3), p=7, L=5 (S=2^960), pos=distinct_low, regime=small_Q | N=5, small Q=3 (3|Q), K=#S=3, distinct lows, strict w=1, diag w=2, self-hit
+    xs=[0, 2, 6, 13, 14], S_rec=[0, 1, 2], D=[0, 1, 2], pos=[0, 2, 1, 3, 4]
+    reuse=[3, 3, 0, 2, 2], strict=[2, 2, 0, 2, 0], self_hits=[1, 0, 0, 0, 0], w2_hits=(all=3, tgt=1, oth=1, strict_w2=0), max_L1=2.952405e-147 (allch=5.418723e-147, bits=475/960), 6.03s
+- N5_Q4_small_dup_w2: N=5, Q=4, M=20, K=4 (#S=3), p=7, L=5 (S=2^960), pos=public_pos, regime=small_Q | N=5, small Q=4, K=4>#S=3 (0 in S + padding), duplicates, strict carry w=2
+    xs=[4, 4, 12, 14, 19], S_rec=[0, 2, 3], D=[0, 2, 3, 0], pos=[4, 2, 0, 3, 1]
+    reuse=[4, 4, 5, 2, 0], strict=[2, 2, 2, 0, 0], self_hits=[0, 0, 0, 0, 0], w2_hits=(all=15, tgt=3, oth=3, strict_w2=6), max_L1=4.827494e-147 (allch=5.997213e-147, bits=475/960), 2.80s
+- N5_Q25_N3_rank_w2: N=5, Q=25, M=125, K=4 (#S=4), p=29, L=7 (S=2^1344), pos=unique_rank, regime=N3 | N=5, M=N^3=125, K=#S=4, unique tokens/repeated lows (4,4,2,3,3), strict carry w=2
+    xs=[14, 39, 72, 73, 103], S_rec=[2, 7, 14, 20], D=[2, 7, 14, 20], pos=[0, 1, 2, 3, 4]
+    reuse=[2, 2, 2, 0, 0], strict=[2, 2, 2, 0, 0], self_hits=[0, 0, 0, 0, 0], w2_hits=(all=6, tgt=0, oth=0, strict_w2=6), max_L1=2.239333e-205 (allch=2.239333e-205, bits=665/1344), 4.82s
+- N5_Q125_N4_rank_w2: N=5, Q=125, M=625, K=5 (#S=5), p=127, L=10 (S=2^1920), pos=unique_rank, regime=N4 | N=5, M=N^4=625, K=#S=5=N, unknown sparse highs, repeated lows, strict carry w=2
+    xs=[104, 214, 307, 418, 603], S_rec=[20, 42, 61, 83, 120], D=[20, 42, 61, 83, 120], pos=[0, 1, 2, 3, 4]
+    reuse=[2, 2, 2, 0, 0], strict=[2, 2, 2, 0, 0], self_hits=[0, 0, 0, 0, 0], w2_hits=(all=6, tgt=0, oth=0, strict_w2=6), max_L1=1.227626e-292 (allch=2.481845e-292, bits=952/1920), 12.21s
+- N5_Q125_N4_dup_w2: N=5, Q=125, M=625, K=4 (#S=3), p=127, L=10 (S=2^1920), pos=public_pos, regime=N4 | N=5, M=N^4=625, K=4>#S=3, duplicates, strict carry w=2, reuses (5,15,10) bank
+    xs=[19, 19, 587, 304, 304], S_rec=[3, 60, 117], D=[3, 60, 117, 0], pos=[2, 4, 1, 0, 3]
+    reuse=[4, 4, 4, 0, 0], strict=[2, 2, 2, 0, 0], self_hits=[0, 0, 0, 0, 0], w2_hits=(all=12, tgt=2, oth=2, strict_w2=6), max_L1=1.095780e-291 (allch=1.095780e-291, bits=954/1920), 6.99s
+
+Largest DigitJob.read residual L1: 2.332506e-116 (bits=384/768, L=4, 2*num<S=True, case=N3_Q4_small_distlow, N=3, Q=4, K=3, detail=('all', 1, 1, 2, 3))
+Largest all-channel residual L1:   2.332506e-116 (bits=384/768, L=4, 2*num<S=True, case=N3_Q4_small_distlow, N=3, Q=4, K=3, detail=('all', 1, 1, 2, 3))

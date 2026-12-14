@@ -1,0 +1,1 @@
+PASS {'cancellations': 175075, 'candidates': 403287, 'early_failure': 137, 'final_failure': 592, 'max_candidates': 2970, 'over_full_cap': 14, 'packed_products': 610745, 'policy_differences': 1896, 'rows': 3399, 'success': 551, 'tables': 7452, 'trials': 1280}

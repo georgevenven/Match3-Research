@@ -1,0 +1,20 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 3 axiom reports
+SHA-256  7e007047ba73eee9c4bfd0375beda9268ce48d1e08fb8e3c323997c6c65bad4f
+
+LinearModuli.linear_range {N M C : ℕ} [NeZero M] [NeZero N] (hn : 3 ≤ N) (hc : C ≤ N) (hlo : N < M) (hhi : M ≤ C * N) :
+  Good (CyclicChart.chart M (base N M) ⋯) C 2 (Equiv.refl (ZMod M)) ∧
+    resources N M C ≤ 10800000000 * C ^ 2 * FixedMatch.bits N ^ 3 ∧
+      ∀ (mode : FourierLayer.Mode) (x : Fin N → ZMod M) (i : Fin N),
+        1 / 2 <
+            (SharedNetwork.network (CyclicChart.chart M (base N M) ⋯) mode (Balanced.halves ⋯) (bits N M 2) C
+                (Equiv.refl (ZMod M)) (SharedRepeat.rule (bits N M 2) 2) x i).re ↔
+          ∃ j k, x i + x j + x k = 0
+LinearModuli.subpower (C : ℕ) (hC : 2 ≤ C) (δ : ℝ) (hd : 0 < δ) :
+  ∀ᶠ (N : ℕ) in atTop,
+    ∀ [inst : NeZero N] (M : ℕ) [inst_1 : NeZero M],
+      N < M →
+        M ≤ C * N → Good (CyclicChart.chart M (base N M) ⋯) C 2 (Equiv.refl (ZMod M)) ∧ ↑(resources N M C) < ↑N ^ δ
+'FiniteGroups.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearModuli.linear_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LinearModuli.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]

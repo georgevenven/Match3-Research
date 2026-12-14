@@ -1,0 +1,1637 @@
+Lean 4.24.0 and mathlib v4.24.0
+Standalone reconstruction · PASS · 972 axiom reports
+SHA-256  884fb7b45e9b2822d772221237d19292ec33e876236434b1cdeee69c4c08a895
+
+Certificate.subpower (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∃ (hn : 2 ≤ N) (_nz : NeZero N),
+      ↑(Separation.width 2 (FixedMatch.bits N) * (768 * FixedMatch.bits N) *
+                Fintype.card (WireCount.Head 2 (FixedMatch.bits N)) *
+              2) <
+          ↑N ^ δ ∧
+        ∀ (x : Fin N → ZMod (2 * N)),
+          (Certificate.Within (Balanced.halves hn) (FixedMatch.bits N) fun i => Transformer.first 2 i (x i)) ∧
+            Certificate.Within (Balanced.halves hn) (FixedMatch.bits N)
+                (Transformer.mid (Balanced.halves hn) (FixedMatch.bits N) 2 x) ∧
+              ∀ (i : Fin N),
+                1 / 2 < (Transformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔
+                  ∃ j k, x i + x j + x k = 0
+Certificate.two_layers {N M L C : ℕ} [NeZero N] [NeZero M] (hn : 2 ≤ N) (hL : 2 ≤ L) (hn' : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L)
+  (hc : M ≤ C * N) (hc' : C ≤ M) (x : Fin N → ZMod M) :
+  (Certificate.Within (Balanced.halves hn) L fun i => Transformer.first C i (x i)) ∧
+    Certificate.Within (Balanced.halves hn) L (Transformer.mid (Balanced.halves hn) L C x) ∧
+      ∀ (i : Fin N),
+        ‖Transformer.apply (Balanced.halves hn) L C x i - ↑(Match3.count x i)‖ < 1 / 2 ∧
+          (1 / 2 < (Transformer.apply (Balanced.halves hn) L C x i).re ↔ ∃ j k, x i + x j + x k = 0)
+Transformer.match3 {N : ℕ} [NeZero N] (hn : 2 ≤ N) (x : Fin N → ZMod (2 * N)) (i : Fin N) :
+  1 / 2 < (Transformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔ ∃ j k, x i + x j + x k = 0
+BoundaryTransformer.match3 {N : ℕ} [NeZero N] (hn : 2 ≤ N) (x : Fin N → ZMod (2 * N)) (i : Fin N) :
+  1 / 2 < (BoundaryTransformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔ ∃ j k, x i + x j + x k = 0
+BoundaryTransformer.count_error {N M L C : ℕ} [NeZero N] [NeZero M] (g : Balanced.Groups N) (hL : 2 ≤ L)
+  (hn : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L) (hc : M ≤ C * N) (hc' : C ≤ M) (x : Fin N → ZMod M) (i : Fin N) :
+  ‖BoundaryTransformer.apply g L C x i - ↑(Match3.count x i)‖ < 1 / 2
+'BoundaryTransformer.match3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryTransformer.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealHead.keep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryLayer.read_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separation.near_linear {N M : ℕ} [NeZero N] [NeZero M] (hn : 2 ≤ N) (h₁ : N < M) (h₂ : M ≤ 2 * N) (x : Fin N → ZMod M)
+  (i : Fin N) :
+  1 / 2 < (Transformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔ ∃ j k, x i + x j + x k = 0
+Separation.upper {N : ℕ} [NeZero N] (hn : 2 ≤ N) :
+  (∀ (x : Fin N → ZMod (2 * N)) (i : Fin N),
+      1 / 2 < (Transformer.apply (Balanced.halves hn) (FixedMatch.bits N) 2 x i).re ↔ ∃ j k, x i + x j + x k = 0) ∧
+    Separation.width 2 (FixedMatch.bits N) ≤ 600 * FixedMatch.bits N ∧
+      Fintype.card (WireCount.Head 2 (FixedMatch.bits N)) = 192 * FixedMatch.bits N + 5 ∧
+        Separation.width 2 (FixedMatch.bits N) * (768 * FixedMatch.bits N) *
+              Fintype.card (WireCount.Head 2 (FixedMatch.bits N)) *
+            2 ≤
+          200000000 * FixedMatch.bits N ^ 3
+OneLayer.lower {N p H m : ℕ} [NeZero N] (hN : 3 ≤ N) (R : ℝ) (t : OneLayer.Scores N H) (v : OneLayer.Values N H m)
+  (out : (Fin H → Fin m → ℝ) → Prop)
+  (massBound :
+    ∀ (x : Fin N → OneLayer.Token N), x 0 = 1 → ∀ (h : Fin H) (j : Fin N), |OneLayer.E R t h j (x j)| ≤ 2 ^ p)
+  (termBound :
+    ∀ (x : Fin N → OneLayer.Token N),
+      x 0 = 1 → ∀ (h : Fin H) (k : Fin m) (j : Fin N), |OneLayer.U R t v h k (OneLayer.denom R t x h) j (x j)| ≤ 2 ^ p)
+  (solves : ∀ (x : Fin N → OneLayer.Token N), x 0 = 1 → (out (OneLayer.result R t v x) ↔ ∃ j k, x 0 + x j + x k = 0)) :
+  Encoding.half N ≤ 2 * H * (m + 1) * (p + Nat.clog 2 N + 2)
+Separation.one_layer_fails {N H m p : ℕ} [NeZero N] (hn : 2 ^ 48 ≤ N) (hm : m ≤ 600 * FixedMatch.bits N)
+  (hp : p ≤ 768 * FixedMatch.bits N) (hh : H ≤ 192 * FixedMatch.bits N + 5) (R : ℝ) (t : OneLayer.Scores N H)
+  (v : OneLayer.Values N H m) (out : (Fin H → Fin m → ℝ) → Prop)
+  (massBound :
+    ∀ (x : Fin N → OneLayer.Token N), x 0 = 1 → ∀ (h : Fin H) (j : Fin N), |OneLayer.E R t h j (x j)| ≤ 2 ^ p)
+  (termBound :
+    ∀ (x : Fin N → OneLayer.Token N),
+      x 0 = 1 →
+        ∀ (h : Fin H) (k : Fin m) (j : Fin N), |OneLayer.U R t v h k (OneLayer.denom R t x h) j (x j)| ≤ 2 ^ p) :
+  ∃ x, x 0 = 1 ∧ ¬(out (OneLayer.result R t v x) ↔ ∃ j k, x 0 + x j + x k = 0)
+'Certificate.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transformer.match3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.near_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLayer.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.one_layer_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixHeads.bank_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseLayer.layer_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transformer.apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transformer.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WireCount.param_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeadWords.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Encoding.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Network.all_moduli {N M C L : ℕ} [NeZero M] (hn : 2 ≤ N) (hL : 2 ≤ L) (hn' : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L)
+  (hc : M ≤ C * N) (hc' : C ≤ M) (x : Fin N → ZMod M) (i : Fin N) :
+  1 / 2 < (Network.compute (Balanced.halves hn) L C x i).re ↔ ∃ j k, x i + x j + x k = 0
+FixedMatch.count_error {N M L C : ℕ} {R : ℝ} [NeZero M] (g : Balanced.Groups N) (hL : 2 ≤ L) (hR : R = 2 ^ L)
+  (hn : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L) (hc : M ≤ C * N) (hc' : C ≤ M) (x : Fin N → ZMod M) (i : Fin N) :
+  ‖FixedMatch.result g R L C x i - ↑(Match3.count x i)‖ < 1 / 2
+'Network.match3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Network.all_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Network.keep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Network.logits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMatch.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullHead.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedScores.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packed.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseKernel.kernel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseKernel.weight_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Match3.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpGrid.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.exists_target_zmod_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBudget.qc_weight_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBudget.approxMoment_partial_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBudget.approxMoment_scaled_numerator_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+DepthGap.separation :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero N] (M d : ℕ) [NeZero M] (hN : 2 ≤ N),
+      N < M →
+        M ≤ 2 * N →
+          2 ≤ d →
+            d + 1 ≤ FixedMatch.bits N →
+              OrderCertificate.cost 2 (OrderBudget.bits N M d) ≤ DepthGap.envelope N d ∧
+                (∀ (x : Fin N → ZMod M) (i : Fin N),
+                    MatchK.solves FourierLayer.Mode.boundary (Balanced.halves hN) (OrderBudget.bits N M d) 2 d x i ↔
+                      ∃ j, x i + ∑ t, x (j t) = 0) ∧
+                  ∀ (H m p : ℕ),
+                    H * m * p ≤ DepthGap.envelope N d → ∀ (L : Visible.Layer N M H m), L.bits p → ¬KLower.Solves L d
+OrderCertificate.certified {N M C : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (hN : 2 ≤ N) (hc : M ≤ C * N)
+  (hc' : C ≤ M) (d : ℕ) (x : Fin N → ZMod M) :
+  have L := OrderBudget.bits N M d;
+  have g := Balanced.halves hN;
+  OrderCertificate.cost C L ≤ 50000000 * C ^ 2 * L ^ 3 ∧
+    (OrderCertificate.safe mode g L fun j => Spectral.start C j (x j) (x j) 1) ∧
+      OrderCertificate.safe mode g L (Spectral.middle mode g L C (MatchK.φ M L d) x x fun x => 1) ∧
+        ∀ (i : Fin N),
+          ⌊(MatchK.result mode g L C d x i).re + 1 / 2⌋₊ = KIdentity.count x d i ∧
+            (MatchK.solves mode g L C d x i ↔ ∃ j, x i + ∑ t, x (j t) = 0)
+ExactMatch3.linear {N M H m p : ℕ} [NeZero N] [NeZero M] (hN : 8 ≤ N) (hm : N < M) (L : Visible.Layer N M H m)
+  (hb : L.bits p) (hs : ∀ (x : Fin N → ZMod M), x 0 = 1 → (L.answers x ↔ ∃ j l, x 0 + x j + x l = 0)) :
+  N ≤ 1024 * (H * m * p)
+KLower.linear {N M H m p d : ℕ} [NeZero N] (hd : 2 ≤ d) (hN : 4 * d * d ≤ N) (hm : N < M) (L : Visible.Layer N M H m)
+  (hb : L.bits p) (hs : KLower.Solves L d) : N ≤ 1024 * d * d * (H * m * p)
+Spectral.transfer {N M C L : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (g : Balanced.Groups N) (hL : 2 ≤ L)
+  (hn : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L) (hc : M ≤ C * N) (hc' : C ≤ M) (φ : ZMod M → ℂ → ℂ) (a b : Fin N → ZMod M)
+  (v : Fin N → ℂ) (hv : ∀ (j : Fin N), ‖v j‖ ≤ 4 * (2 ^ L) ^ 2)
+  (hb : ∀ (r : ZMod M), ‖Spectral.mapped mode g L φ b v r‖ ≤ 4 * (2 ^ L) ^ 2) (B : ZMod M → ℂ) (δ : ℝ)
+  (he : ∀ (r : ZMod M), ‖Spectral.mapped mode g L φ b v r - B r‖ ≤ δ) (i : Fin N) :
+  ‖Spectral.apply mode g L C φ a b v i - Match3.readout B (a i)‖ ≤ 1 / (2 ^ L) ^ 5 + δ
+FourierLayer.matrix {N M L C : ℕ} [NeZero M] (mode : FourierLayer.Mode) (g : Balanced.Groups N) (hL : 2 ≤ L)
+  (hn : N ≤ 2 ^ L) (hm : M ≤ 2 ^ L) (x : Fin N → MatrixHeads.Port N M C) (hp : ∀ (j : Fin N), (x j).pos = j) (i : Fin N)
+  (c : Fin C) (V : ℝ) (hV : V ≤ 4 * (2 ^ L) ^ 2) (hv : ∀ (j : Fin N), ‖(x j).val c‖ ≤ V) :
+  ‖Transformer.decodeBank g (FourierLayer.attend mode g L x i) c -
+        ∑ j, ZMod.stdAddChar ((x i).query c * (x j).source c) * (x j).val c‖ ≤
+    2 / (2 ^ L) ^ 24 + ↑N * (1 / (2 ^ L) ^ 10 * V)
+KernelRank.lower {M r : ℕ} [NeZero M] (x : ZMod M) (f g : Fin r → ZMod M → ℂ)
+  (h : ∀ (a b : ZMod M), ‖∑ t, f t a * g t b - if x + a + b = 0 then 1 else 0‖ < 1 / ↑M) : M ≤ r
+'DepthGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactMatch3.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLower.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KLower.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllEncoding.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealLower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealLower.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioProtocol.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GT.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCertificate.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderCertificate.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchK.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchK.registers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundedPower.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KIdentity.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierLayer.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelRank.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DistinctMatch.two_layers {N M C : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (hN : 2 ≤ N) (hc : M ≤ C * N)
+  (hc' : C ≤ M) (d : ℕ) (x : Fin N → ZMod M) (i : Fin N) :
+  have L := OrderBudget.bits N M d;
+  have y := DistinctLayer.result mode (Balanced.halves hN) L d C x i;
+  ⌊y.re + 1 / 2⌋₊ = DistinctIdentity.count x d i ∧ (1 / 2 < y.re ↔ ∃ u, u.card = d ∧ i ∉ u ∧ x i + ∑ j ∈ u, x j = 0)
+DistinctMatch.interfaces {N M C : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (hN : 2 ≤ N) (hC : 1 ≤ C) (d : ℕ)
+  (x : Fin N → ZMod M) :
+  have L := OrderBudget.bits N M d;
+  have g := Balanced.halves hN;
+  OrderCertificate.cost (DistinctLayer.lanes d C) L ≤ 50000000 * ((d + 1) * C) ^ 2 * L ^ 3 ∧
+    (OrderCertificate.safe mode g L fun j => DistinctLayer.start d C j (x j)) ∧
+      OrderCertificate.safe mode g L (DistinctLayer.middle mode g L d C x)
+'DistinctMatch.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctMatch.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctMatch.interfaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctLayer.middle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctLayer.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newton.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newton.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NewtonError.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctIdentity.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+BothGap.separation :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero N] (M d : ℕ) [inst_1 : NeZero M],
+      2 ≤ N →
+        N < M →
+          M ≤ 2 * N →
+            2 ≤ d →
+              d + 1 ≤ FixedMatch.bits N →
+                FiniteGroups.Good (CyclicChart.chart M (OrderBudget.base N M) ⋯) 2 d (Equiv.refl (ZMod M)) ∧
+                  SharedCertificate.cost (Fin (OrderBudget.base N M)) 2 (OrderBudget.bits N M d) ≤
+                      DepthGap.envelope N d ∧
+                    ∀ (H m p : ℕ),
+                      H * m * p ≤ DepthGap.envelope N d →
+                        ∀ (L : Visible.Layer N M H m), L.bits p → ¬KLower.Solves L d ∧ ¬DistinctLower.Solves L d
+FiniteGroups.Good {A J : Type} [AddCommMonoid A] [DecidableEq A] [Fintype J] {N M P : ℕ} [NeZero M] [NeZero P]
+  [NeZero N] (F : CharacterChart.Chart A J M P (OrderBudget.base N M)) (C d : ℕ) (code : A ≃ ZMod M) : Prop
+def FiniteGroups.Good : {A J : Type} →
+  [inst : AddCommMonoid A] →
+    [inst_1 : DecidableEq A] →
+      [inst_2 : Fintype J] →
+        {N M P : ℕ} →
+          [inst_3 : NeZero M] →
+            [inst_4 : NeZero P] →
+              [NeZero N] → CharacterChart.Chart A J M P (OrderBudget.base N M) → ℕ → ℕ → A ≃ ZMod M → Prop :=
+fun {A J} [AddCommMonoid A] [DecidableEq A] [Fintype J] {N M P} [NeZero M] [NeZero P] [NeZero N] F C d code =>
+  have L := OrderBudget.bits N M d;
+  SharedWidth.width J C L ≤ 300 * C * L ∧
+    SharedCertificate.cost J C L ≤ 50000000 * C ^ 2 * L ^ 3 ∧
+      ∃ s,
+        s.card ≤ 2 ^ (384 * L + 2) ∧
+          ∀ (mode : FourierLayer.Mode) (g : Balanced.Groups N) (x : Fin N → A),
+            have dist := SharedCorrect.noRepeat L d;
+            have rep := SharedRepeat.rule L d;
+            SharedCertificate.safe mode g (OrderBudget.base N M) P s (SharedNetwork.firstRows F L C code x) ∧
+              SharedCertificate.safe mode g (OrderBudget.base N M) P s
+                  (SharedNetwork.secondRows F mode g L C code dist x) ∧
+                SharedCertificate.safe mode g (OrderBudget.base N M) P s
+                    (SharedNetwork.secondRows F mode g L C code rep x) ∧
+                  ∀ (i : Fin N),
+                    have y := SharedNetwork.network F mode g L C code dist x i;
+                    have z := SharedNetwork.network F mode g L C code rep x i;
+                    (⌊y.re + 1 / 2⌋₊ = DistinctIdentity.count x d i ∧ (1 / 2 < y.re ↔ DistinctIdentity.matchAt x d i)) ∧
+                      ⌊z.re + 1 / 2⌋₊ = SharedRepeat.tuples x d i ∧ (1 / 2 < z.re ↔ ∃ j, x i + ∑ t, x (j t) = 0)
+FiniteGroups.abelian {N C : ℕ} (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] [NeZero N]
+  (hc : Fintype.card G ≤ C * N) (hc' : C ≤ Fintype.card G) : ∃ s F code, ∀ (d : ℕ), FiniteGroups.Good F C d code
+FiniteGroups.cyclic {N M C : ℕ} [NeZero M] [NeZero N] (hc : M ≤ C * N) (hc' : C ≤ M) (d : ℕ) :
+  FiniteGroups.Good (CyclicChart.chart M (OrderBudget.base N M) ⋯) C d (Equiv.refl (ZMod M))
+FiniteGroups.xor {N C : ℕ} [NeZero N] {b : ℕ} (hc : 2 ^ b ≤ C * N) (hc' : C ≤ 2 ^ b) (d : ℕ) :
+  FiniteGroups.Good (CharacterChart.xorChart b (OrderBudget.base N (2 ^ b)) ⋯) C d (CharacterChart.walshEquiv b).symm
+SharedNetwork.network_eq {A J : Type} [AddCommMonoid A] [DecidableEq A] [Fintype J] {N M P B L d : ℕ} [NeZero M]
+  [NeZero P] [NeZero N] (F : CharacterChart.Chart A J M P B) (mode : FourierLayer.Mode) (g : Balanced.Groups N)
+  (h : SharedRows.Budget N M P B L d) (C : ℕ) (code : A ≃ ZMod M) (φ : SharedRows.Rule d) (x : Fin N → A) (i : Fin N) :
+  SharedNetwork.network F mode g L C code φ x i = SharedRows.apply F mode g L C code φ x i
+DistinctLower.linear {N M H m p d : ℕ} [NeZero N] (hd : 2 ≤ d) (hN : 4 * d * d ≤ N) (hm : N < M)
+  (L : Visible.Layer N M H m) (hb : L.bits p) (hs : DistinctLower.Solves L d) : N ≤ 1024 * d * d * (H * m * p)
+'BothGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BothGap.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctLower.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctLower.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteGroups.abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteGroups.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteGroups.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteGroups.xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CharacterChart.abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CharacterChart.Chart.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CharacterChart.Chart.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortBasis.exists_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CharacterRoot.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Walsh.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Walsh.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicChart.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedWidth.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCertificate.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCertificate.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCertificate.second_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedMatrix.score_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedMatrix.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedMatrix.copy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedMatrix.copy_tok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedNetwork.second_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedNetwork.network_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCorrect.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCorrect.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedRepeat.repeat_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedPhase.grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedBank.analyze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blend.row_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blend.value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenericHead.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntervalLower.linear {N M H m p d : ℕ} [NeZero N] (hd : 2 ≤ d) (hN : 8 * d * (d + 1) ≤ N) (hm : N < M)
+  (A : Anchored.Family N M H m) (hb : Anchored.bits A p) (hs : IntervalLower.ordered A d ∨ IntervalLower.distinct A d) :
+  N ≤ 4096 * d * (H * m * p)
+'Anchored.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalTags.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalTags.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLower.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+HashReduction.probability {M B K N : ℕ} [NeZero M] [NeZero B] (P : HashReduction.Policy N)
+  (s : HashCollision.Size M B K) (r : ℕ) (x : Fin N → ZMod M) {W : ℕ} (hw : ∀ (i : Fin N), (P i).card ≤ W) :
+  ↑(HashReduction.errors P B K r x).card / ↑M ^ r ≤ ↑N * (5 * ↑W / ↑B) ^ r
+HashReduction.cubic {N : ℕ} [NeZero N] (hn : ∃ b, N = 2 ^ b) (r : ℕ) (x : Fin N → ZMod (N ^ 4)) :
+  ↑(HashReduction.errors (HashReduction.reuse N) (N ^ 3) N r x).card / ↑(N ^ 4) ^ r ≤
+    ↑N * (5 * (↑N + 1) / (2 * ↑N ^ 2)) ^ r
+FixedSeeds.obstruction {M B K N r : ℕ} [NeZero M] [NeZero B] [NeZero N] (s : HashCollision.Size M B K) (hk : 2 ≤ K)
+  (hr : r + 2 ≤ N) (U : Fin r → ZMod M) :
+  ∃ x,
+    (∀ (i : Fin N),
+        ¬HashReduction.oracle (HashReduction.reuse N) x i ∧ ¬HashReduction.oracle (HashReduction.strict N) x i) ∧
+      HashReduction.result (HashReduction.strict N) B K x U 0 ∧ HashReduction.result (HashReduction.reuse N) B K x U 0
+HashAdaptive.lower {N B M K r : ℕ} [NeZero N] [NeZero M] [NeZero B] (s : HashCollision.Size M B K) (hk : 2 ≤ K)
+  (A : ZMod M → HashAdaptive.Tree N M B r) (P : HashReduction.Policy N)
+  (hp : P = HashReduction.reuse N ∨ P = HashReduction.strict N)
+  (correct : ∀ (x : Fin N → ZMod M), HashAdaptive.play K x (A (x 0)) ↔ HashReduction.oracle P x 0) : N < 12 * r + 10
+UniversalList.exists_list {N : ℕ} [NeZero N] (hn : ∃ b, N = 2 ^ b) (hN : 32 ≤ N) (P : HashReduction.Policy N) :
+  ∃ U, ∀ (x : Fin N → ZMod (N ^ 4)) (i : Fin N), HashReduction.result P (N ^ 3) N x U i ↔ HashReduction.oracle P x i
+'DyadicShift.exists_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicShift.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicSplit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryExceptional.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarryExceptional.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitPacking.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashCollision.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPairs.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitnessPairs.twice_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatBound.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.usual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.no_false_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.per_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashReduction.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedSeeds.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashSupport.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashAdversary.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashAdaptive.translated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashAdaptive.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalList.exists_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+SparseAlgorithm.cubic {N : ℕ} [NeZero N] (distinct : Bool) (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < N ^ 3)
+  (i : Fin N) :
+  SparseAlgorithm.five distinct (N ^ 3) (SparseAlgorithm.bits N (N ^ 3)) (SparseAlgorithm.radix N) 6 x i ↔
+    SparseCheck.matchAt distinct (N ^ 3) x i
+SparseAlgorithm.quartic {N : ℕ} [NeZero N] (distinct : Bool) (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < N ^ 4)
+  (i : Fin N) :
+  SparseAlgorithm.five distinct (N ^ 4) (SparseAlgorithm.bits N (N ^ 4)) (SparseAlgorithm.radix N) 8 x i ↔
+    SparseCheck.matchAt distinct (N ^ 4) x i
+BlockBudget.budget {n m h o : ℕ} (hh : h ≤ 28) (ho : o ≤ SparseAlgorithm.bits n m + 2 * SparseAlgorithm.limit n + 14) :
+  Fintype.card (GatherMatrix.Feature (Fin h) (Fin o)) * (768 * SparseAlgorithm.bits n m) * h * 5 ≤
+    3010560 * (SparseAlgorithm.bits n m + 2 * SparseAlgorithm.limit n + 20) * SparseAlgorithm.bits n m
+'TickCount.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGather.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGather.size_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGather.gather_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatherMatrix.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatherMatrix.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntegerHistogram.exact_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRank.rows_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockShape.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockChain.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseCells.block_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseCheck.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseRoute.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAlgorithm.fourthPass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAlgorithm.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAlgorithm.block_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAlgorithm.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAlgorithm.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseAlgorithm.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockBudget.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockBudget.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockBudget.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockBudget.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiveMatrix.cubic {N : ℕ} [NeZero N] (mode : FourierLayer.Mode) (d : Bool) (x : Fin N → ℕ)
+  (hx : ∀ (i : Fin N), x i < N ^ 3) (i : Fin N) :
+  FiveMatrix.run mode d (N ^ 3) (SparseAlgorithm.bits N (N ^ 3)) (SparseAlgorithm.radix N) 6 x i ↔
+    SparseCheck.matchAt d (N ^ 3) x i
+FiveMatrix.quartic {N : ℕ} [NeZero N] (mode : FourierLayer.Mode) (d : Bool) (x : Fin N → ℕ)
+  (hx : ∀ (i : Fin N), x i < N ^ 4) (i : Fin N) :
+  FiveMatrix.run mode d (N ^ 4) (SparseAlgorithm.bits N (N ^ 4)) (SparseAlgorithm.radix N) 8 x i ↔
+    SparseCheck.matchAt d (N ^ 4) x i
+FiveSafe.certified (N M H : ℕ) : Prop
+FiveGap.separation :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero N] (M : ℕ) [NeZero M],
+      N < M →
+        M ≤ N ^ 4 →
+          FiveSafe.certified N M 8 ∧
+            ∀ (d : Bool) (H m p : ℕ) (A : Anchored.Family N M H m),
+              Anchored.bits A p → FiveGap.solves d A → FiveMatrix.cost N M 8 < H * m * p
+'FiniteSlots.job_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteSlots.test_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanMatrix.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanBound.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMean.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanOps.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanOps.sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanOps.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanRank.descend_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanRank.rows_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanCells.third_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanRoute.fourth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFive.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanFive.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveWire.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveRank.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveThird.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveFourth.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveLast.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMatrix.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMatrix.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMatrix.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMatrix.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMatrix.resource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveAlphabet.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatherWords.query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatherWords.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GatherWords.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveLimits.radix' depends on axioms: [propext, Quot.sound]
+'FiveLimits.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveLimits.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveLimits.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveSafe.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveSafe.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveSafe.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveGrowth.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleEquiv.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleEquiv.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveGap.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOracle.implements {N : ℕ} (r : CountOracle.Rule N) (C : ℕ) (O : CountOracle.Oracle N) : Prop
+Deterministic.transfer (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ↑(Deterministic.queries N) < ↑N ^ δ ∧
+      (∀ (M : ℕ) (a : PrimeRound.Stage) (x : ℕ),
+          (∀ (q : PrimeRound.Early (PrimeBudget.R (PrimeGrowth.scale N))), PrimeRound.early (N ^ 3) M a q x < N ^ 3) ∧
+            ∀ (q : PrimeRound.Late (PrimeBudget.Q (PrimeGrowth.scale N))), PrimeRound.late (N ^ 3) M a q x < N ^ 3) ∧
+        ∀ M ≤ N ^ 4,
+          ∀ (r : CountOracle.Rule N) (O : CountOracle.Oracle N),
+            CountOracle.implements r (N ^ 3) O → CountOracle.implements r M (Deterministic.reduce M O)
+Deterministic.quartic {N : ℕ} (hn : 2 ^ 27 ≤ N) (d : Bool) (O : CountOracle.Oracle N)
+  (ho : CountOracle.implements (CountOracle.policy d) (N ^ 3) O) :
+  CountOracle.implements (CountOracle.policy d) (N ^ 4) (Deterministic.reduce (N ^ 4) O)
+'CountOracle.wraps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTags.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTags.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.ask_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.probe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedOracle.refine_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePool.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimePool.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLoss.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLoss.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGreedy.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBudget.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBudget.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.clean_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.solve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.transfer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeBridge.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGrowth.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeGrowth.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.valid' does not depend on any axioms
+'PrimeRound.loop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.algorithm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeRound.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCalls.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCalls.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deterministic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadraticBridge.transfer (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ↑(QuadraticBridge.queries N) < ↑N ^ δ ∧
+      QuadraticBridge.batches N ≤ 8 * Nat.log 2 N ∧
+        (∀ (M : ℕ) (a : PrimeRound.Stage) (x : ℕ),
+            (∀ (q : PrimeRound.Early (PrimeBudget.R (PrimeGrowth.scale N))), PrimeRound.early (N ^ 2) M a q x < N ^ 2) ∧
+              ∀ (q : PrimeRound.Late (PrimeBudget.Q (PrimeGrowth.scale N) ^ 2)),
+                PrimeRound.late (N ^ 2) M a q x < N ^ 2) ∧
+          ∀ M ≤ N ^ 4,
+            ∀ (r : CountOracle.Rule N) (O : CountOracle.Oracle N),
+              CountOracle.implements r (N ^ 2) O → CountOracle.implements r M (QuadraticBridge.reduce M O)
+QuadraticBridge.cubic {N : ℕ} (hn : 2 ^ 64 ≤ N) (d : Bool) (O : CountOracle.Oracle N)
+  (ho : CountOracle.implements (CountOracle.policy d) (N ^ 2) O) :
+  CountOracle.implements (CountOracle.policy d) (N ^ 3) (QuadraticBridge.reduce (N ^ 3) O)
+QuadraticBridge.quartic {N : ℕ} (hn : 2 ^ 64 ≤ N) (d : Bool) (O : CountOracle.Oracle N)
+  (ho : CountOracle.implements (CountOracle.policy d) (N ^ 2) O) :
+  CountOracle.implements (CountOracle.policy d) (N ^ 4) (QuadraticBridge.reduce (N ^ 4) O)
+'PrimeCertify.refine_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeCertify.iff_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveRows.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveRows.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveRows.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTrial.outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTrial.active_qty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTrial.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTrial.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBudget.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBudget.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBudget.gone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBudget.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retry.scalar' depends on axioms: [propext, Quot.sound]
+'Retry.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retry.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retry.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.magnitude' depends on axioms: [propext, Quot.sound]
+'Quadratic.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quadratic.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticCalls.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticCalls.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.greedy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.local_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.decide_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.once_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.sweep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetryWire.algorithm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticBridge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResidueBarrier.barrier {N m M : ℕ} {i : Fin N} (hm : 1 ≤ m) (hM : 4 * GridInput.base m ≤ M) (hi : 2 * m ≤ ↑i)
+  (d : Bool) :
+  (∀ (j : Fin N), GridInput.data m M j < M) ∧
+    CountOracle.spec (CountOracle.policy d) M (GridInput.data m M) i = 0 ∧
+      ∀ (b p : ℕ),
+        1 ≤ b → 1 ≤ p → m ^ 2 / (b * p) ≤ CountOracle.both (CountOracle.policy d) (GridInput.data m M) M b p i
+ResidueBarrier.stuck {N m M b L : ℕ} {i : Fin N} {Q : Finset ℕ} {C : ℕ} {O : CountOracle.Oracle N} (hm : 1 ≤ m)
+  (hM : 4 * GridInput.base m ≤ M) (hi : 2 * m ≤ ↑i) (d : Bool) (ho : CountOracle.implements (CountOracle.policy d) C O)
+  (hb : 1 ≤ b) (hr : 90 * b ≤ C) (hq : ∀ p ∈ Q, Nat.Prime p) (hQ : L < Q.card) (hL : 3 * M < 2 ^ L)
+  (hs : ∀ p ∈ Q, b * p ≤ m ^ 2) : PrimeTrial.report Q O C b M (GridInput.data m M) i = none
+'ResidueGrid.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueGrid.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InjectionCount.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InjectionCount.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridInput.cases'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridInput.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridInput.anchor' depends on axioms: [propext, Quot.sound]
+'GridInput.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridInput.sides' depends on axioms: [propext, Quot.sound]
+'GridInput.policy_ok' depends on axioms: [propext, Quot.sound]
+'GridInput.pair_inj' depends on axioms: [propext, Quot.sound]
+'ResidueBarrier.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueBarrier.contaminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueBarrier.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResidueBarrier.stuck' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlphabetTransfer.equivalence (A : AlphabetTransfer.Allowed) (task : LengthBridge.Task) :
+  ((AlphabetTransfer.easy A task fun n => n + 1) ↔ AlphabetTransfer.easy A task fun n => n ^ 3) ∧
+    ((AlphabetTransfer.easy A task fun n => n ^ 3) ↔ AlphabetTransfer.easy A task fun n => n ^ 4)
+AlphabetTransfer.upward {task : LengthBridge.Task} {A : AlphabetTransfer.Allowed} {U : ℕ → ℕ}
+  (hu : ∀ᶠ (n : ℕ) in Filter.atTop, n ≤ U n) (he : AlphabetTransfer.easy A task U) : AlphabetTransfer.allPoly A task
+LengthBridge.linear {F H : Type} [Fintype F] [Fintype H] {n M : ℕ} {P P' : PosFree.Primitive} {S : Finset ℝ}
+  {task : LengthBridge.Task} {T : PosFree.Model F H} (hn : 1 ≤ n) (hm : M ≤ n ^ 4)
+  (hp : ReplicateLayers.Mirrors P P' n (LengthBridge.copies n)) (hz : 0 ∈ S)
+  (hf : TraceWords.Fits S P T (LengthBridge.size n) (LengthBridge.size n + 1))
+  (h : LengthBridge.solve P T task (LengthBridge.size n) (LengthBridge.size n + 1)) (p : ℕ) :
+  have T' := LengthBridge.compile T task (LengthBridge.copies n) (LengthBridge.size n + 1) M;
+  LengthBridge.solve P' T' task n M ∧
+    TraceWords.Fits S P' T' n M ∧ T'.blocks.length = T.blocks.length ∧ PosFree.cost T' p = 9 * PosFree.cost T p
+'TargetShift.iff_target' depends on axioms: [propext, Quot.sound]
+'TargetShift.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateCounts.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateCounts.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateCounts.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateDiagonal.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateDiagonal.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridReplication.replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridReplication.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PosFree.grid_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PosFree.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileBlocks.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.coord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.step_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplicateLayers.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWords.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWords.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWords.uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWords.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileWords.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileWords.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileWords.uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TileWords.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.bit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountRemainder.any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.positive' depends on axioms: [propext, Quot.sound]
+'LengthBridge.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.stored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LengthBridge.dimensions' depends on axioms: [propext, Quot.sound]
+'LengthBridge.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResizeCost.resize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResizeCost.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.resize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.shape' depends on axioms: [propext, Quot.sound]
+'AlphabetTransfer.upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphabetTransfer.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountGap.separation :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero N] (M : ℕ) [NeZero M],
+      N < M →
+        M ≤ N ^ 4 →
+          CountSafe.certified N M 8 ∧
+            ∀ (d : Bool) (H m p : ℕ) (A : Anchored.Family N M H m),
+              Anchored.bits A p → FiveGap.solves d A → CountDimensions.cost N M 8 < H * m * p
+CountSafe.certified (N M H : ℕ) : Prop
+CountSafe.cubic (N : ℕ) [NeZero N] : CountSafe.certified N (N ^ 3) 6
+CountSafe.quartic (N : ℕ) [NeZero N] : CountSafe.certified N (N ^ 4) 8
+CountStage.polynomial {N M : ℕ} [NeZero N] {e : ℕ} (mode : FourierLayer.Mode) (he : 0 < e) (hm : M ≤ N ^ e) (d : Bool) :
+  CountOracle.implements (CountOracle.policy d) M
+    (CountStage.run mode d M (CountStage.bitsFor N M) (SparseAlgorithm.radix N) (2 * e))
+CountGap.instantiate {N M : ℕ} [NeZero N] (hn : 2 ^ 64 ≤ N) (hm : M ≤ N ^ 4) (mode : FourierLayer.Mode) (d : Bool) :
+  CountOracle.implements (CountOracle.policy d) M
+    (QuadraticBridge.reduce M
+      (CountStage.run mode d (N ^ 2) (CountStage.bitsFor N (N ^ 2)) (SparseAlgorithm.radix N) 4))
+'CoverBarrier.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoverBarrier.lift' depends on axioms: [propext]
+'ValuePairs.zero' depends on axioms: [propext]
+'ValuePairs.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReturn.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Owner.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Owner.identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellSum.per_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellSum.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountJob.pay_zero' depends on axioms: [propext]
+'CountJob.owned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountJob.shaped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobTotal.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobTotal.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobTotal.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobTotal.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobTotal.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobTotal.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobCells.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobCells.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobCells.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobCells.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JobCells.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountAux.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountLast.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountLast.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourth.main_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourth.extra_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourth.main_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourth.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountStage.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountStage.payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountStage.deliver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountStage.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountStage.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountStage.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountStage.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountStage.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDimensions.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountDimensions.resource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountLimits.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountLimits.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGrowth.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountSafe.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountSafe.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountSafe.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountSafe.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountSafe.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGap.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountGap.instantiate' depends on axioms: [propext, Classical.choice, Quot.sound]
+AnchoredGap.separation :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero N] (M d : ℕ) [inst_1 : NeZero M],
+      2 ≤ N →
+        N < M →
+          M ≤ 2 * N →
+            2 ≤ d →
+              d + 1 ≤ FixedMatch.bits N →
+                FiniteGroups.Good (CyclicChart.chart M (OrderBudget.base N M) ⋯) 2 d (Equiv.refl (ZMod M)) ∧
+                  SharedCertificate.cost (Fin (OrderBudget.base N M)) 2 (OrderBudget.bits N M d) ≤
+                      DepthGap.envelope N d ∧
+                    ∀ (H m p : ℕ) (A : Anchored.Family N M H m),
+                      Anchored.bits A p →
+                        IntervalLower.ordered A d ∨ IntervalLower.distinct A d →
+                          N ≤ 4096 * d * (H * m * p) ∧ DepthGap.envelope N d < H * m * p
+RandomQuadratic.transfer {N : ℕ} (hn : 19 ≤ N) :
+  ∃ b,
+    ∀ (M r : ℕ) [inst : NeZero r] (x : Fin N → ℕ),
+      (∀ (j : Fin N), x j < M) →
+        ↑(RandomQuadratic.exceptions M r x).card / ↑(DyadicTrials.total N M) ^ r ≤ 3 * ↑N / 2 ^ r ∧
+          ∀ (f : CountOracle.Rule N) (O D : CountOracle.Oracle N),
+            CountOracle.implements f (N ^ 2) O →
+              SupportOracle.Agrees (N ^ 2) D O →
+                ∀ (U : Fin r → ZMod (DyadicTrials.total N M)),
+                  (∀ (i : Fin N), CountOracle.spec f M x i ≤ RandomQuadratic.algorithm b M O U x i) ∧
+                    (∀ (i : Fin N), 0 < CountOracle.spec f M x i → 0 < RandomQuadratic.algorithm b M D U x i) ∧
+                      (U ∉ RandomQuadratic.exceptions M r x →
+                        RandomQuadratic.algorithm b M O U x = CountOracle.spec f M x ∧
+                          ∀ (i : Fin N), 0 < RandomQuadratic.algorithm b M D U x i ↔ 0 < CountOracle.spec f M x i)
+RandomBatch.realize {N M r : ℕ} [NeZero r] (b : ℕ) (O : CountOracle.Oracle N)
+  (U : Fin r → ZMod (DyadicTrials.total N M)) (x : Fin N → ℕ) (i : Fin N) :
+  (RandomBatch.read N M U (x i) fun q => O (RandomBatch.query N M b U q ∘ x) i) = RandomQuadratic.algorithm b M O U x i
+RandomBatch.card (r p : ℕ) : Fintype.card (RandomBatch.Jobs r p) = 810 * p ^ 2 * r
+RandomBudget.schedule {N k : ℕ} (hn : 16 ≤ N) (hk : 4 ≤ k) (hu : N ≤ 2 ^ k) :
+  90 * RandomBudget.top N ≤ N ^ 2 ∧
+    0 < (PrimePool.pool (RandomBudget.top N)).card ∧
+      4 * k + 2 < (PrimePool.pool (RandomBudget.small k)).card ∧
+        2 * N ^ 2 * (4 * k + 2) ^ 2 ≤
+          (PrimePool.pool (RandomBudget.top N)).card * (PrimePool.pool (RandomBudget.small k)).card
+'AnchoredGap.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchoredGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashedCounts.cast_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashedCounts.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashedCounts.query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashedCounts.real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashedCounts.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashedCounts.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashedCounts.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinTrials.le_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinTrials.best_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinTrials.best_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinTrials.boolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinTrials.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinTrials.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicTrials.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicTrials.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicTrials.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicTrials.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicTrials.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantBridge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantBridge.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportOracle.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportOracle.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomQuadratic.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomQuadratic.boolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomQuadratic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantBatch.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstantBatch.valid' does not depend on any axioms
+'ConstantBatch.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomBatch.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomBatch.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomBatch.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomBudget.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+CertifiedQuadratic.certified {N M k : ℕ} {f : CountOracle.Rule N} {O : CountOracle.Oracle N} (hn : 16 ≤ N) (hk : 4 ≤ k)
+  (hu : N ≤ 2 ^ k) (hm : M ≤ N ^ 4) (ho : CountOracle.implements f (N ^ 2) O) (x : Fin N → ℕ)
+  (hx : ∀ (i : Fin N), x i < M) (r : ℕ) :
+  have F := CertifiedQuadratic.attempt N k M O x;
+  have E := CertifiedQuadratic.failed N k M O x r;
+  0 < (PrimePool.pool (RandomBudget.top N)).card ∧
+    ↑E.card / ↑(PrimePool.pool (RandomBudget.top N)).card ^ r ≤ 3 * ↑N / 2 ^ r ∧
+      ∀ (U : Fin r → { x // x ∈ PrimePool.pool (RandomBudget.top N) }),
+        (∀ (i : Fin N),
+            CertifiedTrials.run F U i = some (CountOracle.spec f M x i) ∨ CertifiedTrials.run F U i = none) ∧
+          (U ∉ E ↔ ∀ (i : Fin N), CertifiedTrials.run F U i = some (CountOracle.spec f M x i))
+CertifiedBatch.realize {N k r : ℕ} (hk : 4 ≤ k) (M : ℕ) (O : CountOracle.Oracle N)
+  (U : Fin r → { x // x ∈ PrimePool.pool (RandomBudget.top N) }) (x : Fin N → ℕ) (i : Fin N) :
+  (CertifiedBatch.read k M (x i) fun q => O (CertifiedBatch.query N k M U q ∘ x) i) =
+    CertifiedTrials.run (CertifiedQuadratic.attempt N k M O x) U i
+CertifiedBatch.card (r k : ℕ) : Fintype.card (CertifiedBatch.Jobs r k) = r * 90 * (RandomBudget.small k ^ 2 + 1) ^ 3
+'CertifiedQuadratic.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedQuadratic.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandomResidual.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedTrials.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedBatch.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedBatch.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertifiedBatch.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DigitTheorem.two_layers {N Q K : ℕ} [NeZero N] [NeZero K] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (d : Bool)
+  (hq : 0 < Q) (D : Fin K → ℕ) (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < N * Q)
+  (hi : Function.Injective fun i => x i % N) (hd : Palette.covers D (DigitCounts.high N ∘ x) Q) :
+  DigitTheorem.two mode (Balanced.halves hn) d Q D x = CountOracle.spec (CountOracle.policy d) (N * Q) x
+DigitTheorem.no_positions {N Q K : ℕ} [NeZero N] [NeZero K] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (d : Bool)
+  (hq : 0 < Q) (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < N * Q) (hs : DigitTheorem.small K x)
+  (hi : Function.Injective x) :
+  DigitTheorem.full mode (Balanced.halves hn) d Q K x = CountOracle.spec (CountOracle.policy d) (N * Q) x
+DigitTheorem.with_positions {N Q K : ℕ} [NeZero N] [NeZero K] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (d : Bool)
+  (hq : 0 < Q) (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < N * Q) (hs : DigitTheorem.small K x) :
+  DigitTheorem.positioned mode (Balanced.halves hn) d Q K x = CountOracle.spec (CountOracle.policy d) (N * Q) x
+DigitTheorem.cube {N Q K : ℕ} [NeZero N] [NeZero K] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (d : Bool) (hq : 0 < Q)
+  (hk : K ^ 3 ≤ N) (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < N * Q) (hs : DigitTheorem.small K x) :
+  DigitBudget.cost K (DigitTheorem.bits N Q K) ^ 3 ≤ 21600000000000 ^ 3 * N * DigitTheorem.base N Q K ^ 9 ∧
+    DigitTheorem.positioned mode (Balanced.halves hn) d Q K x = CountOracle.spec (CountOracle.policy d) (N * Q) x ∧
+      (Function.Injective x →
+        DigitTheorem.full mode (Balanced.halves hn) d Q K x = CountOracle.spec (CountOracle.policy d) (N * Q) x)
+'DigitBudget.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitBudget.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitCarry.exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitCarry.unique' does not depend on any axioms
+'DigitCarry.phase_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitCounts.wraps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitCounts.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitJob.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitJob.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitNetwork.known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitNetwork.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitNetwork.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitNetwork.discovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitNetwork.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitStack.pass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitStack.eq_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTheorem.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTheorem.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTheorem.no_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTheorem.with_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTheorem.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitTheorem.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelBatch.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelFilter.point_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelFilter.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelFilter.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelFilter.correct_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelFilter.wave_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelFilter.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelIdentity.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelIdentity.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelLayer.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelMargins.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelMargins.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelMatrix.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelNetwork.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelNetwork.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelNetwork.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelRead.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelRead.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChannelRead.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixPerm.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixPerm.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.table_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.covers_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Palette.discover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaletteLayer.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaletteMoments.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalettePrime.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalettePrime.bounds' depends on axioms: [propext, Quot.sound]
+'UniqueRank.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniqueRank.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+MomentTheorem.cube {N M S : ℕ} [NeZero N] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (d : Bool) (hd : N ∣ M)
+  (hS : S ^ 3 ≤ N) (x : Fin N → ℕ) (hx : ∀ (j : Fin N), x j < M) (hs : MomentDecode.small S x) :
+  MomentBudget.cost S (MomentTheorem.bits N M S) ^ 3 ≤ 64800000000000 ^ 3 * N * MomentTheorem.base N M S ^ 9 ∧
+    MomentTheorem.positioned mode (Balanced.halves hn) d M S x = CountOracle.spec (CountOracle.policy d) M x ∧
+      (Function.Injective x →
+        MomentTheorem.full mode (Balanced.halves hn) d M S x = CountOracle.spec (CountOracle.policy d) M x)
+MomentTheorem.two_layers {N M S : ℕ} [NeZero N] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (d : Bool) (hd : N ∣ M)
+  (x : Fin N → ℕ) (hx : ∀ (j : Fin N), x j < M) (hs : MomentDecode.small S x)
+  (hi : Function.Injective fun i => x i % N) :
+  MomentTheorem.two mode (Balanced.halves hn) d M S x = CountOracle.spec (CountOracle.policy d) M x
+MomentExamples.dense {N : ℕ} [NeZero N] (mode : FourierLayer.Mode) (hn : 3 ≤ N) (h3 : 3 ∣ N) (d : Bool) :
+  (Function.Injective fun i => AffineExample.x i / N) ∧
+    MomentDecode.small 2 AffineExample.x ∧
+      MomentTheorem.two mode (Balanced.halves ⋯) d (N ^ 3) 2 AffineExample.x =
+        CountOracle.spec (CountOracle.policy d) (N ^ 3) AffineExample.x
+MomentExamples.many {N : ℕ} (hn : 6 ≤ N) (h3 : 3 ∣ N) : (N / 6) ^ 2 ≤ (MomentExamples.hits N).card
+MomentExamples.obstruction {N : ℕ} [NeZero N] (hn : 2 ≤ N) :
+  (∀ (i : Fin N), BentExample.x i < N ^ 3) ∧
+    (Function.Injective fun i => BentExample.x i % N) ∧ ∀ (S : ℕ), MomentDecode.small S BentExample.x → N / 2 ≤ S
+'WeightedMargins.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedEngine.payload_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedEngine.signal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedEngine.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedEngine.correct_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedEngine.signal_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedEngine.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialLift.mod_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialLift.word_lt' depends on axioms: [propext, Quot.sound]
+'BinomialLift.coefficient_lt' depends on axioms: [propext, Quot.sound]
+'MomentIdentity.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentIdentity.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentNetwork.weights_le' depends on axioms: [propext, Quot.sound]
+'MomentNetwork.signal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentNetwork.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentNetwork.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentDecode.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentDecode.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentDecode.unfilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentDecode.support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentDecode.pairs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentDecode.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentDecode.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentMatch.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentMatch.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentMatch.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseMoments.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineExample.bounds' depends on axioms: [propext, Quot.sound]
+'AffineExample.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineExample.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineExample.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BentExample.bounds' depends on axioms: [propext, Quot.sound]
+'BentExample.sparse_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentBudget.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentBudget.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentSize.valid' depends on axioms: [propext, Quot.sound]
+'MomentStack.pass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentStack.eq_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTheorem.prime_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTheorem.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTheorem.with_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTheorem.two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTheorem.no_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTheorem.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTheorem.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentExamples.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentExamples.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentExamples.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SumsetTheorem.certified {N M d A B L n : ℕ} [NeZero N] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (e : Bool) (hl : 2 ≤ L)
+  (hN : N + 1 ≤ 2 ^ L) (hm : 3 * M < 2 ^ L) (hB : B ≤ 2 ^ L) (hd : 0 < d) (hb : 0 < B) (ha : 0 < A) (hA : A ≤ 2 ^ L)
+  (hc : d * A ≤ N * B) (npos : 0 < n) (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < M) :
+  have F := SumsetTrial.failed (CountOracle.policy e) M d A L x n;
+  have Y := SumsetWires.network mode (Balanced.halves hn) e B M d;
+  (max (51 * L + 51)
+          (SumsetBudget.count n L *
+            DigitBudget.width (SumsetPool.colors B L)
+              (DigitTheorem.bits N (SumsetPool.colors B L) (SumsetPool.colors B L))) ≤
+        SumsetBudget.width B L n ∧
+      max (L + 1)
+          (SumsetBudget.count n L *
+            DigitBudget.heads (DigitTheorem.bits N (SumsetPool.colors B L) (SumsetPool.colors B L))) ≤
+        SumsetBudget.heads L n) ∧
+    SumsetBudget.cost B L n ≤ SumsetBudget.C * B * n ^ 2 * L ^ 11 ∧
+      2 ≤ DigitTheorem.bits N (SumsetPool.colors B L) (SumsetPool.colors B L) ∧
+        DigitTheorem.bits N (SumsetPool.colors B L) (SumsetPool.colors B L) ≤ 84 * L ∧
+          0 < (SumsetTrial.primary A L).card ∧
+            (SelectedSums.sparse x d M A → ↑F.card / ↑(SumsetTrial.primary A L).card ^ n ≤ 3 * ↑N / 2 ^ n) ∧
+              ∀ (U : Fin n → SumsetTrial.Seed A L),
+                (∀ (i : Fin N), Y U id x i = some (CountOracle.spec (CountOracle.policy e) M x i) ∨ Y U id x i = none) ∧
+                  (Function.Injective x → SumsetWires.ranked mode (Balanced.halves hn) e B M d U x = Y U id x) ∧
+                    (U ∉ F ↔ ∀ (i : Fin N), Y U id x i = some (CountOracle.spec (CountOracle.policy e) M x i))
+SumsetTheorem.cube {N M B L : ℕ} [NeZero N] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (e : Bool) (hl : 2 ≤ L)
+  (hN : N + 1 ≤ 2 ^ L) (hm : 3 * M < 2 ^ L) (hb : 0 < B) (hc : B ^ 3 ≤ N) (hA : N * B ≤ 2 ^ L) (c : ℕ) (hcpos : 0 < c)
+  (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < M) (hs : (SelectedSums.sums x).card ≤ N * B) :
+  have F := SumsetTrial.failed (CountOracle.policy e) M 1 (N * B) L x (c * L);
+  0 < c * L ∧
+    SumsetBudget.cost B L (c * L) ^ 3 ≤ (SumsetBudget.C * c ^ 2) ^ 3 * N * L ^ 39 ∧
+      0 < (SumsetTrial.primary (N * B) L).card ∧
+        ↑F.card / ↑(SumsetTrial.primary (N * B) L).card ^ (c * L) ≤ 3 * ↑N / 2 ^ (c * L) ∧
+          ∀ (U : Fin (c * L) → SumsetTrial.Seed (N * B) L),
+            have y := SumsetWires.network mode (Balanced.halves hn) e B M 1 U id x;
+            (∀ (i : Fin N), y i = some (CountOracle.spec (CountOracle.policy e) M x i) ∨ y i = none) ∧
+              (Function.Injective x → SumsetWires.ranked mode (Balanced.halves hn) e B M 1 U x = y) ∧
+                (U ∉ F ↔ ∀ (i : Fin N), y i = some (CountOracle.spec (CountOracle.policy e) M x i))
+'SumsetPool.room' depends on axioms: [propext]
+'SumsetPool.pool_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetPool.check_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetPool.colors_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedSums.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedSums.report_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedSums.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedSums.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetTrial.limits' depends on axioms: [propext, Quot.sound]
+'SumsetTrial.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetTrial.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetTrial.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetTrial.small_sumset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBatch.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBatch.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBatch.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBatch.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBatch.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitParallel.pass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitParallel.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitParallel.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetWires.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetWires.ranked_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetWires.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBudget.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBudget.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBudget.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBudget.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetBudget.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetTheorem.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumsetTheorem.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrefixTheorem.cube {N M S : ℕ} [NeZero N] (mode : FourierLayer.Mode) (hn : 2 ≤ N) (d : Bool) (hd : N ∣ M)
+  (hS : S ^ 3 ≤ N) (x : Fin N → ℕ) (hx : ∀ (j : Fin N), x j < M) :
+  PrefixBudget.cost S (PrefixTheorem.levels N M S) (PrefixTheorem.bits N M S) ^ 3 ≤
+      777600000000000 ^ 3 * N * PrefixTheorem.levels N M S ^ 12 ∧
+    PrefixTheorem.net mode (Balanced.halves hn) d M S id x = PrefixTheorem.answer d M S x ∧
+      (Function.Injective x → PrefixTheorem.ranked mode (Balanced.halves hn) d M S x = PrefixTheorem.answer d M S x) ∧
+        ((Function.Injective fun j => x j % N) →
+          PrefixTheorem.net mode (Balanced.halves hn) d M S (DigitNetwork.residue x) x = PrefixTheorem.answer d M S x)
+PrefixStack.correct {N M p S H L : ℕ} [NeZero N] [Fact (Nat.Prime p)] (mode : FourierLayer.Mode) (g : Balanced.Groups N)
+  (d : Bool) (cfg : MomentMatch.Config N M p (PrefixCheck.cap S) L) (hM : M ≤ 2 ^ H) (pos : Fin N → Fin N)
+  (hp : Function.Bijective pos) (x : Fin N → ℕ) (hx : ∀ (j : Fin N), x j < M) (i : Fin N) :
+  PrefixStack.run mode g d M L p S H pos x i =
+    if (MomentDecode.support x i).card ≤ S then some (CountOracle.spec (CountOracle.policy d) M x i) else none
+'PowerBatch.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerBatch.slice_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerBatch.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixSums.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixSums.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixSums.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixCheck.width_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixCheck.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowMatch.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowMatch.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowMatch.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowMatch.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixNetwork.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixNetwork.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixNetwork.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixNetwork.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixStack.pass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixStack.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixStack.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixBudget.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixBudget.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixTheorem.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixTheorem.no_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixTheorem.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixTheorem.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeModel.unconditional {N M : ℕ} [NeZero N] [NeZero M] (d : Bool) :
+  let L := CountStage.bitsFor N M;
+  have B := CubeModel.root M;
+  have T := CubeModel.network d N M B;
+  B ^ 3 ≤ 8 * M ∧
+    ∀ (mode : FourierLayer.Mode),
+      CubeModel.Certificate N M B L mode d T ∧
+        ∀ (x : Fin N → ℕ),
+          (∀ (i : Fin N), x i < M) →
+            PosFree.output (PortMatrix.prim L mode) T x = CountOracle.spec (CountOracle.policy d) M x
+CubeModel.certified {N M B : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (d : Bool) (hb : B ≤ M) :
+  CubeModel.Certificate N M B (CountStage.bitsFor N M) mode d (CubeModel.network d N M B)
+CubeModel.small_support {N M B : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (d : Bool) (hb : B ≤ M)
+  (x : Fin N → ℕ) (hx : ∀ (i : Fin N), x i < M) (hs : (Multiplicity.support x).card ≤ B ^ 2) :
+  PosFree.output (PortMatrix.prim (CountStage.bitsFor N M) mode) (CubeModel.network d N M B) x =
+    CountOracle.spec (CountOracle.policy d) M x
+CubeGap.exponent (δ : ℝ) (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (M : ℕ),
+      1 ≤ M → M ≤ N ^ 4 → ↑(8192 * CubeModel.bound (CountStage.bitsFor N M) (CubeModel.root M)) < ↑M ^ (1 / 3) * ↑N ^ δ
+CubeGap.separation :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero N] (M : ℕ) [inst_1 : NeZero M],
+      N < M →
+        M ≤ N ^ 2 →
+          ∀ (mode : FourierLayer.Mode) (d : Bool),
+            (∀ (x : Fin N → ℕ),
+                (∀ (j : Fin N), x j < M) →
+                  ∀ (i : Fin N),
+                    0 <
+                        PosFree.output (PortMatrix.prim (CountStage.bitsFor N M) mode)
+                          (CubeModel.network d N M (CubeModel.root M)) x i ↔
+                      SparseCheck.matchAt d M x i) ∧
+              ∀ (H m p : ℕ) (A : Anchored.Family N M H m),
+                Anchored.bits A p →
+                  FiveGap.solves d A →
+                    PosFree.cost (CubeModel.network d N M (CubeModel.root M))
+                        (CubeModel.precision (CountStage.bitsFor N M)) <
+                      H * m * p
+PortCompiler.output {N L B : ℕ} (mode : FourierLayer.Mode) (s : PortNet.Chain L B ℕ ℕ) (x : Fin N → ℕ) :
+  PosFree.output (PortMatrix.prim L mode) (PortCompiler.compile s) x = PortNet.execute mode s x
+PortTrace.fits {N L B : ℕ} [NeZero N] (mode : FourierLayer.Mode) (hl : 2 ≤ L) (hn : N ≤ 2 ^ L)
+  (s : PortNet.Chain L B ℕ ℕ) (hs : PortNet.safe s) (M : ℕ) :
+  TraceWords.Fits (PortAlphabet.words L) (PortMatrix.prim L mode) (PortCompiler.compile s) N M
+'AnchorBank.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorBank.roundoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorBank.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorHead.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorHead.coord_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorHead.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorMatrix.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorMatrix.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorMatrix.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorMatrix.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorRaw.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorRaw.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorRaw.signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorRaw.exists_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AnchorRaw.flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeChain.safe_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeChain.depth_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeChain.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeChain.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeChain.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeGap.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeGap.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeGap.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeModel.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeModel.root_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeModel.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeModel.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeModel.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeModel.small_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.of_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.of_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.of_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.partial_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAlphabet.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAnchor.quant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAnchor.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAnchor.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAnchor.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortAnchor.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortCompiler.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortCompiler.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortCompiler.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortCompiler.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortCompiler.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortCompiler.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortDense.eval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortDense.wrap_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortDense.first_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortDense.second_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortDense.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortGather.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortGather.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortGather.wire_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortGather.init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortGather.center_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortMatrix.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortMatrix.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortMatrix.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortMatrix.raw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortMatrix.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortNet.execute_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortNet.depth_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortNet.safe_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortNet.start_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortPad.on_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortPad.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortPad.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortPad.at_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortPad.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortPad.dot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortPad.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortSparse.fit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortSparse.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.single_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.branch_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.map_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.apply_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.read_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.data_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortStage.rect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTrace.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTrace.input_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTrace.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTrace.payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTrace.block_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTrace.uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortTrace.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.q_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.int_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.from_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.small_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.small_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.blank_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.clean_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.unclean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.gatherQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PortWord.gatherK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCenter.inverse' depends on axioms: [propext]
+'RankCenter.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCenter.copies_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCenter.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCenter.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCenter.base_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCenter.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankCenter.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.forward_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.poly_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.approx_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.allocated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFourier.payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankInit.first_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankInit.second_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankInit.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankInit.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankInit.at_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankInit.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankInit.size_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankJobs.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankJobs.joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankJobs.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankJobs.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankJobs.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankJobs.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMargins.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMargins.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMargins.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMargins.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMargins.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMargins.modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankMargins.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPacking.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPacking.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPacking.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPacking.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPacking.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankPacking.write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankReadout.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankReadout.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankReadout.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankReadout.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankStack.lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankStack.metadata' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankStack.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankStack.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankStack.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBank.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBank.top_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBank.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBank.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBank.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallCount.after_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallCount.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallCount.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrimWire.coord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrimWire.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrimWire.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diversity.maximum {M N : ℕ} (hn : 0 < N) (hm : 0 < M) :
+  1 ≤ Diversity.middle N M ∧
+    Diversity.middle N M ≤ min N M ∧ Diversity.localSlots M (Diversity.middle N M) = Diversity.uniform N M
+Diversity.minimax {M N B : ℕ} (hn : 0 < N) (hm : 0 < M) :
+  (∀ (D : ℕ), 1 ≤ D → D ≤ min N M → D ≤ B ^ 2 ∨ M ≤ B * D) ↔ Diversity.uniform N M ≤ B
+DiversityScale.regime (M D : ℕ) (hd : 0 < D) : √↑D ≤ ↑M / ↑D ↔ D ^ 3 ≤ M ^ 2
+DiversityScale.exponents (n : ℝ) (hn : 1 ≤ n) (α β : ℝ) :
+  DiversityScale.scale (n ^ α) (n ^ β) = n ^ min (β / 2) (α - β) ∧
+    DiversityScale.envelope n (n ^ α) = n ^ min (1 / 2) (α / 3)
+DiversityBand.iff_inputs {N M A Z B : ℕ} (ha : 0 < A) (haz : A ≤ Z) (hn : Z ≤ N) (hm : Z ≤ M) :
+  (∀ (x : Fin N → ℕ),
+      (∀ (i : Fin N), x i < M) →
+        A ≤ (Multiplicity.support x).card → (Multiplicity.support x).card ≤ Z → CubeChain.Fits M B x) ↔
+    DiversityBand.slots M A Z ≤ B
+DiversityBand.near {A Z D : ℕ} (M : ℕ) (ha : 0 < A) (hd : A ≤ D) (hz : D ≤ Z) (hspan : Z ≤ 2 * A) :
+  Diversity.localSlots M D ≤ DiversityBand.slots M A Z ∧ DiversityBand.slots M A Z ≤ 2 * Diversity.localSlots M D
+DiversityModel.pointwise {N M D : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (d : Bool) (hd : 0 < D) :
+  have B := ⌈DiversityScale.scale ↑M ↑D⌉₊;
+  DiversityModel.ModelOK N M B d mode ∧
+    ∀ (x : Fin N → ℕ),
+      (∀ (i : Fin N), x i < M) → (Multiplicity.support x).card = D → DiversityModel.Counts N M B d mode x
+DiversityModel.band {N M A Z : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (d : Bool) (ha : 0 < A)
+  (haz : A ≤ Z) :
+  have B := DiversityBand.slots M A Z;
+  DiversityModel.ModelOK N M B d mode ∧
+    ∀ (x : Fin N → ℕ),
+      (∀ (i : Fin N), x i < M) →
+        A ≤ (Multiplicity.support x).card → (Multiplicity.support x).card ≤ Z → DiversityModel.Counts N M B d mode x
+DiversityModel.worst {N M : ℕ} [NeZero N] [NeZero M] (mode : FourierLayer.Mode) (d : Bool) :
+  have B := Diversity.uniform N M;
+  DiversityModel.ModelOK N M B d mode ∧
+    ∀ (x : Fin N → ℕ), (∀ (i : Fin N), x i < M) → DiversityModel.Counts N M B d mode x
+DiversityModel.necessary (N M B : ℕ) [NeZero N] [NeZero M] :
+  (∀ (x : Fin N → ℕ), (∀ (i : Fin N), x i < M) → CubeChain.Fits M B x) ↔ Diversity.uniform N M ≤ B
+DiversityGrowth.estimate {M N B : ℕ} (e : ℕ) (hn : 2 ≤ N) (hm : M ≤ N ^ e) :
+  8192 * DiversityModel.price N M B ≤ (B + 1) * (8192 * 10000000000 * (6 * (e + 1)) ^ 4 * FixedMatch.bits N ^ 4)
+DiversityGap.local_rates (e : ℕ) (δ : ℝ) (hd : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ M ≤ N ^ e,
+      ∀ (D : ℕ),
+        1 ≤ D →
+          D ≤ M → ↑(8192 * DiversityModel.price N M (Diversity.localSlots M D)) < DiversityScale.scale ↑M ↑D * ↑N ^ δ
+DiversityGap.uniform_rates (e : ℕ) (δ : ℝ) (hd : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (M : ℕ),
+      1 ≤ M →
+        M ≤ N ^ e → ↑(8192 * DiversityModel.price N M (Diversity.uniform N M)) < DiversityScale.envelope ↑N ↑M * ↑N ^ δ
+DiversityGap.separation (e : ℕ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero N] (M : ℕ) [inst_1 : NeZero M],
+      N < M →
+        M ≤ N ^ e →
+          ∀ (mode : FourierLayer.Mode) (d : Bool),
+            (∀ (x : Fin N → ℕ), (∀ (j : Fin N), x j < M) → DiversityModel.Counts N M (Diversity.uniform N M) d mode x) ∧
+              ∀ (H m p : ℕ) (A : Anchored.Family N M H m),
+                Anchored.bits A p →
+                  FiveGap.solves d A →
+                    PosFree.cost (CubeModel.network d N M (Diversity.uniform N M))
+                        (CubeModel.precision (CountStage.bitsFor N M)) <
+                      H * m * p
+HistogramGap.unique {M N D p : ℕ} [Fact (Nat.Prime p)] (hn : N < p) (hm : M ≤ p) (x y : Fin N → ℕ)
+  (hx : ∀ (i : Fin N), x i < M) (hy : ∀ (i : Fin N), y i < M) (hd : (Multiplicity.support x).card = D)
+  (hd' : (Multiplicity.support y).card = D)
+  (he : PaletteMoments.samples p (HistogramGap.size N M D) x = PaletteMoments.samples p (HistogramGap.size N M D) y) :
+  Multiplicity.mult x = Multiplicity.mult y
+HistogramMatrix.sandwich {N M D : ℕ} [NeZero N] [NeZero M] (hd : 1 ≤ D) (hn : D ≤ N) (hm : D ≤ M) (d : Bool) :
+  have L := CountStage.bitsFor N M;
+  have K := HistogramGap.size N M D;
+  (∃ T,
+      T.blocks.length = 1 ∧
+        PosFree.cost T (768 * L) = (4 * K + 14) * (768 * L) * 2 ∧
+          (PortAlphabet.words L).card ≤ 2 ^ (768 * L) ∧
+            TraceWords.Fits (PortAlphabet.words L) (PosFree.outputGrid (PortWord.base L)) T N M ∧
+              HistogramMatrix.solves N M D L d T) ∧
+    ∀ {J G : Type} [inst : Fintype J] [inst_1 : Fintype G] (l p : ℕ) (T : PosFree.Model J G),
+      T.blocks.length = 1 →
+        ∀ (S : Finset ℝ),
+          S.card ≤ 2 ^ p →
+            TraceWords.Fits S (PosFree.outputGrid (PortWord.base l)) T N M →
+              HistogramMatrix.solves N M D l d T → K ≤ 1536 * PosFree.cost T p + 6
+HistogramLower.lower {N M D H m p : ℕ} [NeZero N] [NeZero M] (hd : 1 ≤ D) (hn : D ≤ N) (hm : D ≤ M) (d : Bool)
+  (T : HistogramLower.Layer N M H m) (hb : HistogramLower.budget D p T) (hc : HistogramLower.correct D d T) :
+  HistogramGap.size N M D ≤ 1536 * (H * m * p) + 6
+HistogramGrid.lower {N M D H m p : ℕ} [NeZero N] [NeZero M] (hd : 1 ≤ D) (hn : D ≤ N) (hm : D ≤ M) (d : Bool)
+  (A : GridVisible.Layer N H m (ZMod M))
+  (hb : ∀ (x : Fin N → ZMod M), HistogramLower.promised D x → GridVisible.fits p A x)
+  (hc :
+    ∀ (x : Fin N → ZMod M),
+      HistogramLower.promised D x →
+        A.out (GridVisible.result A x) = CountOracle.spec (CountOracle.policy d) M (ZMod.val ∘ x) 0) :
+  HistogramGap.size N M D ≤ 12 * H * (m + 1) * (p + Nat.clog 2 N + 2) + 6
+WindowModel.upper (N M A Z : ℕ) [NeZero N] (d : Bool) :
+  have L := CountStage.bitsFor N M;
+  have K := HistogramWindow.budget N M A Z;
+  ∃ p,
+    Nat.Prime p ∧
+      p ≤ 2 ^ L ∧
+        have T := WindowModel.net d N M A Z L p;
+        T.blocks.length = 1 ∧
+          PosFree.cost T (768 * L) = (4 * K + 14) * (768 * L) * 2 ∧
+            (PortAlphabet.words L).card ≤ 2 ^ (768 * L) ∧
+              ∀ (mode : FourierLayer.Mode),
+                TraceWords.Fits (PortAlphabet.words L) (PortMatrix.prim L mode) T N M ∧
+                  ∀ (x : Fin N → ℕ),
+                    HistogramWindow.allowed M A Z x →
+                      PosFree.output (PortMatrix.prim L mode) T x = CountOracle.spec (CountOracle.policy d) M x
+WindowModel.lower {N M A Z L p : ℕ} [NeZero N] [NeZero M] {J G : Type} [Fintype J] [Fintype G] (ha : 1 ≤ A)
+  (haz : A ≤ Z) (hn : Z ≤ N) (hm : Z ≤ M) (d : Bool) (T : PosFree.Model J G) (h1 : T.blocks.length = 1) (S : Finset ℝ)
+  (hp : S.card ≤ 2 ^ p) (ht : TraceWords.Fits S (PosFree.outputGrid (PortWord.base L)) T N M)
+  (hc :
+    ∀ (x : Fin N → ℕ),
+      HistogramWindow.allowed M A Z x →
+        PosFree.output (PosFree.outputGrid (PortWord.base L)) T x = CountOracle.spec (CountOracle.policy d) M x) :
+  HistogramWindow.peak N M A Z ≤ 1536 * PosFree.cost T p + 6
+WindowModel.fixed {N M A Z p : ℕ} [NeZero N] [NeZero M] {J G : Type} [Fintype J] [Fintype G] (ha : 1 ≤ A) (haz : A ≤ Z)
+  (hn : Z ≤ N) (hm : Z ≤ M) (d : Bool) (R : ℝ) (e : ℕ → PosFree.Row J) (a : PosFree.Block J G)
+  (read : PosFree.Row J → ℕ) (hb : ∀ (D : ℕ), A ≤ D → D ≤ Z → GridMatrix.safe N M D p R e a read)
+  (hs :
+    ∀ (x : Fin N → ℕ),
+      HistogramWindow.allowed M A Z x →
+        PosFree.output (PosFree.fixed R) { embed := e, blocks := [a], read := read } x =
+          CountOracle.spec (CountOracle.policy d) M x) :
+  HistogramWindow.peak N M A Z ≤ 12 * Fintype.card G * (Fintype.card J + 1) * (p + Nat.clog 2 N + 2) + 6
+WindowGap.separation (e : ℕ) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [NeZero N] (M : ℕ) [inst : NeZero M] (A Z : ℕ),
+      M ≤ N ^ e →
+        1 ≤ A →
+          A ≤ Z →
+            Z ≤ N →
+              Z ≤ M →
+                ↑N ^ ε ≤ ↑(HistogramWindow.peak N M A Z) →
+                  ∀ (d : Bool),
+                    (∀ (mode : FourierLayer.Mode),
+                        DiversityModel.ModelOK N M (DiversityBand.slots M A Z) d mode ∧
+                          ∀ (x : Fin N → ℕ),
+                            HistogramWindow.allowed M A Z x →
+                              DiversityModel.Counts N M (DiversityBand.slots M A Z) d mode x) ∧
+                      ∀ {J G : Type} [inst_1 : Fintype J] [inst_2 : Fintype G] (L p : ℕ) (T : PosFree.Model J G),
+                        T.blocks.length = 1 →
+                          ∀ (S : Finset ℝ),
+                            S.card ≤ 2 ^ p →
+                              TraceWords.Fits S (PosFree.outputGrid (PortWord.base L)) T N M →
+                                (∀ (x : Fin N → ℕ),
+                                    HistogramWindow.allowed M A Z x →
+                                      PosFree.output (PosFree.outputGrid (PortWord.base L)) T x =
+                                        CountOracle.spec (CountOracle.policy d) M x) →
+                                  PosFree.cost (CubeModel.network d N M (DiversityBand.slots M A Z))
+                                      (CubeModel.precision (CountStage.bitsFor N M)) <
+                                    PosFree.cost T p
+DecisionLower.lower {M N D H m p : ℕ} [NeZero N] (hd : 1 ≤ D) (hn : D ≤ N) (d : Bool) (A : Anchored.Family N M H m)
+  (hp : DecisionLower.bounded D p A) (ha : DecisionLower.solves D d A) :
+  DecisionLower.pressure M D ≤ 512 * (H * m * p) + 6
+GridMatrix.decision {N M D p : ℕ} [NeZero N] [NeZero M] {F H : Type} [Fintype F] [Fintype H] (hn : D ≤ N) (d : Bool)
+  (hm : 2 * D ≤ M + GridMatrix.allowance d) (R : ℝ) (e : ℕ → PosFree.Row F) (a : PosFree.Block F H)
+  (read : PosFree.Row F → ℕ) (hb : GridMatrix.safe N M D p R e a read)
+  (hs : GridMatrix.correct N M D R d { embed := e, blocks := [a], read := read }) :
+  D ≤ 4 * Fintype.card H * (Fintype.card F + 1) * (p + Nat.clog 2 N + 2) + 7
+GridMatrix.forced {N M : ℕ} [NeZero M] (d : Bool) (x : Fin N → ZMod M) (i : Fin N)
+  (hd : M + GridMatrix.allowance d < 2 * (Finset.image x Finset.univ).card) : DecisionDense.hit d x i
+GridAttain.upper (N M D : ℕ) [NeZero N] [NeZero M] (d : Bool) :
+  have L := CountStage.bitsFor N M;
+  have K := HistogramGap.size N M D;
+  ∃ e a read,
+    have T := { embed := e, blocks := [a], read := read };
+    GridMatrix.safe N M D (384 * L) (PortWord.base L) e a read ∧
+      PosFree.cost T (768 * L) = (4 * K + 14) * (768 * L) * 2 ∧
+        TraceWords.Fits (PortAlphabet.words L) (PosFree.fixed (PortWord.base L)) T N M ∧
+          GridMatrix.correct N M D (PortWord.base L) d T ∧
+            ∀ (x : Fin N → ℕ),
+              (∀ (i : Fin N), x i < M) →
+                (Multiplicity.support x).card = D →
+                  PosFree.output (PosFree.fixed (PortWord.base L)) T x = CountOracle.spec (CountOracle.policy d) M x
+GlobalMatch.cube (N M b : ℕ) (hb : b ^ 3 ≤ N) :
+  ∃ p,
+    ∃ (x : Fact (Nat.Prime p)),
+      p ≤ 2 ^ (6 * GlobalMatch.bits N M) ∧
+        ∀ (x_1 : Fin N → ℕ),
+          (∀ (i : Fin N), x_1 i < M) →
+            ∀ (d : Bool) (i : Fin N),
+              GlobalMatch.algorithm d M p (6 * GlobalMatch.bits N M) b 2 (6 * GlobalMatch.bits N M)
+                  (Multiplicity.support x_1) (Multiplicity.mult x_1) (x_1 i) =
+                if GlobalMatch.fits b x_1 then some (CountOracle.spec (CountOracle.policy d) M x_1 i) else none
+'DecisionDense.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionDense.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionDense.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionDense.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLine.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLine.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLine.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLine.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLine.diversity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLine.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLower.room' depends on axioms: [propext, Quot.sound]
+'DecisionLower.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionLower.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionTags.large' depends on axioms: [propext, Quot.sound]
+'DecisionTags.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionTags.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionTags.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionTags.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionTags.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionTags.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisionTags.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.exists_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.square_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.local_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.exists_crossover' depends on axioms: [propext, Quot.sound]
+'Diversity.crossover_le' depends on axioms: [propext, Quot.sound]
+'Diversity.uniform_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.local_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diversity.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityBand.slots_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityBand.iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityBand.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityBand.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityBand.dyadic_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityBand.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityBand.iff_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityGap.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityGap.local_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityGap.uniform_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityGap.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityGrowth.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityGrowth.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityGrowth.overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityModel.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityModel.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityModel.worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityModel.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityModel.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityModel.price_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityScale.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityScale.regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityScale.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityScale.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityScale.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityScale.crossover_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityScale.power_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiversityScale.exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleMoments.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleMoments.factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleMoments.double_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleMoments.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalAccess.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalAccess.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalAccess.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalMatch.digit_zero' depends on axioms: [propext, Quot.sound]
+'GlobalMatch.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalMatch.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalMatch.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalReadout.point_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalReadout.query_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalReadout.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRecover.transient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRecover.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalRecover.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStep.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStep.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStep.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStep.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalStep.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridAttain.score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridAttain.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridAttain.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridAttain.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMatrix.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMatrix.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMatrix.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMatrix.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMatrix.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMatrix.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMatrix.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridVisible.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridVisible.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridVisible.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.promise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfLine.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTags.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTags.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTags.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTags.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTags.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTags.yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGap.mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGap.in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGap.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGap.defects_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGap.disagreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGap.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGap.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGrid.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramGrid.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramLower.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramLower.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramMatrix.coord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramMatrix.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramMatrix.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramMatrix.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramModel.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramModel.label_le' depends on axioms: [propext]
+'HistogramModel.allTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramModel.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramModel.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramModel.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramRead.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramRead.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramWindow.maximum' depends on axioms: [propext, Quot.sound]
+'HistogramWindow.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramWindow.singleton' depends on axioms: [propext, Quot.sound]
+'HistogramWindow.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramWindow.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentSplit.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentSplit.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentSplit.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentSplit.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentSplit.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentSplit.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTree.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTree.solve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MomentTree.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitCount.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitCount.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitCount.unswitched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitCount.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitCount.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitFrame.empty_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitFrame.full_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitFrame.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitFrame.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitInput.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitInput.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitInput.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitInput.diversity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitInput.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitInput.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.apart' depends on axioms: [propext, Quot.sound]
+'OrbitTags.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.same' depends on axioms: [propext, Quot.sound]
+'OrbitTags.disjoint' depends on axioms: [propext, Quot.sound]
+'OrbitTags.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.no_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitTags.intersects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalMoments.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalMoments.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalMoments.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalMoments.coeff_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalMoments.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectTrace.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectTrace.input_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectTrace.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectTrace.payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectTrace.block_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeriesInverse.coeff_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeriesInverse.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeriesInverse.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeriesInverse.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeriesInverse.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.pad' depends on axioms: [propext, Quot.sound]
+'StrictLine.neq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.unique' depends on axioms: [propext, Quot.sound]
+'StrictLine.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.promise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictLine.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictTags.admitTags' depends on axioms: [propext, Quot.sound]
+'StrictTags.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictTags.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictTags.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictTags.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictTags.yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowGap.slots_le_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowGap.price_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowGap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowModel.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowModel.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowModel.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowModel.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowModel.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+Small branch {'small': 358, 'inputs': 358, 'rows': 1741, 'strict_positives': 571, 'policy_differences': 935}
+Dense [0, 1] mod 2 width parameter 1 passed
+Dense [2, 2, 0, 1] mod 3 width parameter 1 passed
+Dense [0, 1, 2, 3, 4] mod 5 width parameter 2 passed
+Dense [1, 2, 3, 4, 5] mod 6 width parameter 2 passed
+Dense [1, 1, 2, 3, 4, 5] mod 6 width parameter 2 passed
+Dense [1, 1, 1, 2, 3, 4, 5] mod 6 width parameter 2 passed
+Dense [0, 1, 2, 3, 4, 5, 5] mod 6 width parameter 2 passed
+Dense [2, 2, 3, 4, 5, 6] mod 7 width parameter 2 passed
+Dense [7, 6, 4, 1, 1, 2] mod 8 width parameter 2 passed
+Dense [0, 1, 2, 3, 4, 5, 6, 7] mod 8 width parameter 2 passed
+Negative control copy triggered
+Negative control phase triggered
+PASS {'small': 358, 'inputs': 368, 'rows': 1797, 'strict_positives': 621, 'policy_differences': 988, 'exponential_floors': 32408, 'head_rows': 248246, 'slack_bits': 1162, 'dense': 10, 'padding': 10, 'repeated_anchor': 6}

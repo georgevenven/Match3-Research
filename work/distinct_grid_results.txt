@@ -1,0 +1,31 @@
+Fixed-grid Newton distinct k-matching check (check_distinct_grid.py)
+====================================================================
+Status: PASS
+Cases: 11 (k>N: 3) | Entries: 37 (pos=25, neg=12)
+Checks: exact combinations-excluding-i counts, threshold (re > 1/2 <=> count > 0), 2*(|re - c*S| + |im|) < S
+
+Case results:
+- k1_N2_M5_C3_prime: N=2, M=5, k=1 (d=0), C=3, L=3, K=144, S=2^576 | k=1, prime M, nonmult C=3, pos+neg
+    xs=[0, 3] -> counts=[1, 0], dec=[True, False], max_L1=9.761452e-91 (bits=277/576), w_prec=1456b, exp=513 (max=896b)
+- k1_N3_M4_C2_comp_alleq: N=3, M=4, k=1 (d=0), C=2, L=3, K=144, S=2^576 | k=1, comp M, all-equal, neg input, pos
+    xs=[0, 0, -4] -> counts=[1, 1, 1], dec=[True, True, True], max_L1=5.700876e-172 (bits=8/576), w_prec=1456b, exp=0 (max=0b)
+- k2_N2_M7_C4_prime: N=2, M=7, k=2 (d=1), C=4, L=6, K=288, S=2^1152 | k=2, prime M, nonmult C=4, pos
+    xs=[3, 4] -> counts=[1, 1], dec=[True, True], max_L1=6.453545e-177 (bits=567/1152), w_prec=2656b, exp=2086 (max=1664b)
+- k2_N4_M6_C2_comp_dup: N=4, M=6, k=2 (d=1), C=2, L=6, K=288, S=2^1152 | k=2, comp M, nonmult, dup, self-reuse=0, pos+neg
+    xs=[3, 2, 4, 4] -> counts=[0, 2, 1, 1], dec=[False, True, True, True], max_L1=9.992055e-177 (bits=568/1152), w_prec=2656b, exp=1368 (max=1664b)
+- k3_N2_M5_C3_kgtN_alleq: N=2, M=5, k=3 (d=2), C=3, L=9, K=432, S=2^1728 | k=3>N, prime M, nonmult C=3, all-equal, neg
+    xs=[0, 0] -> counts=[0, 0], dec=[False, False], max_L1=2.934610e-518 (bits=9/1728), w_prec=3856b, exp=0 (max=0b)
+- k3_N3_M6_C2_comp_alleq: N=3, M=6, k=3 (d=2), C=2, L=9, K=432, S=2^1728 | k=3=N, comp M, all-equal, pos
+    xs=[2, 2, 2] -> counts=[1, 1, 1], dec=[True, True, True], max_L1=1.303399e-263 (bits=855/1728), w_prec=3856b, exp=1102 (max=2432b)
+- k3_N5_M7_C2_prime_dup: N=5, M=7, k=3 (d=2), C=2, L=9, K=432, S=2^1728 | k=3, N=5, prime M, nonmult, dup, neg input, pos+neg
+    xs=[1, 1, 2, 4, -4] -> counts=[1, 1, 2, 2, 0], dec=[True, True, True, True, False], max_L1=3.741298e-263 (bits=857/1728), w_prec=3856b, exp=3157 (max=2432b)
+- k4_N3_M7_C3_prime_kgtN: N=3, M=7, k=4 (d=3), C=3, L=12, K=576, S=2^2304 | k=4>N, prime M, nonmult C=3, neg
+    xs=[1, 2, 4] -> counts=[0, 0, 0], dec=[False, False, False], max_L1=2.501233e-350 (bits=1143/2304), w_prec=5056b, exp=4160 (max=3200b)
+- k4_N5_M6_C2_comp_dup: N=5, M=6, k=4 (d=3), C=2, L=12, K=576, S=2^2304 | k=4, N=5, comp M, nonmult, dup, pos+neg
+    xs=[1, 1, 2, 2, 3] -> counts=[1, 1, 1, 1, 0], dec=[True, True, True, True, False], max_L1=1.682153e-349 (bits=1146/2304), w_prec=5056b, exp=3203 (max=3200b)
+- k5_N3_M8_C3_comp_kgtN: N=3, M=8, k=5 (d=4), C=3, L=15, K=720, S=2^2880 | k=5>N, comp M, nonmult C=3, dup, neg
+    xs=[2, 2, 4] -> counts=[0, 0, 0], dec=[False, False, False], max_L1=9.113993e-438 (bits=1429/2880), w_prec=6256b, exp=2484 (max=3968b)
+- k5_N5_M7_C2_prime_dup: N=5, M=7, k=5 (d=4), C=2, L=15, K=720, S=2^2880 | k=5=N, prime M, nonmult, dup, pos
+    xs=[1, 1, 2, 2, 1] -> counts=[1, 1, 1, 1, 1], dec=[True, True, True, True, True], max_L1=1.672303e-436 (bits=1433/2880), w_prec=6256b, exp=5258 (max=3968b)
+
+Largest raw residual L1: 9.761452e-91 (bits=277/576, L=3, 2*num<S=True, case=k1_N2_M5_C3_prime, xs=[0, 3], N=2, M=5, k=1, idx=1)

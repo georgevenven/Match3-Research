@@ -1,0 +1,27 @@
+Lean floor-rounding certified end-to-end check (check_floor.py)
+===============================================================
+Status: PASS
+Total cases: 563
+Total output entries checked: 2005
+Convention: Lean Grid.q floor rounding, reuse=True (match3_oracle distinct=False)
+Checks: exact count match, Network.match3 threshold (re > 1/2 <=> count > 0), 2*(|re - c*S| + |im|) < S
+
+Certified constants & exponentials:
+- N=2, M=4, L=2, K=96, S=2^384: q(0)=0 & q(1)=1 exact; 97 weights certified unique (prec=2656b); 249 distinct nonzero exp scores certified unique (max_prec=928b)
+- N=3, M=6, L=3, K=144, S=2^576: q(0)=0 & q(1)=1 exact; 145 weights certified unique (prec=3856b); 998 distinct nonzero exp scores certified unique (max_prec=1328b)
+- N=4, M=8, L=3, K=144, S=2^576: q(0)=0 & q(1)=1 exact; 145 weights certified unique (prec=3856b); 1369 distinct nonzero exp scores certified unique (max_prec=1328b)
+- N=5, M=10, L=4, K=192, S=2^768: q(0)=0 & q(1)=1 exact; 193 weights certified unique (prec=5056b); 2536 distinct nonzero exp scores certified unique (max_prec=1728b)
+
+Suites:
+- exhaustive_N2_M4: 16 cases, 32 entries, max_L1=3.219233e-54 (bits=207/384), 0.13s
+- exhaustive_N3_M6: 216 cases, 648 entries, max_L1=7.649837e-89 (bits=284/576), 7.19s
+- multisets_N4_M8: 330 cases, 1320 entries, max_L1=1.158803e-72 (bits=338/576), 17.41s
+- target_N5_M10: 1 case, 5 entries, max_L1=1.746431e-113 (bits=394/768), 0.24s
+    xs=[2, 3, 5, 1, 9] -> counts=[3, 2, 2, 0, 2] (decisions=[True, True, True, False, True])
+
+Largest raw residual L1:
+  approx: 3.219233e-54
+  numerator_bits: 207 / 384 (L=2)
+  integer_bound_check: 2*num < S -> True
+  location: suite=exhaustive_N2_M4, xs=[3, 3], M=4, index=0
+Elapsed: 24.97s

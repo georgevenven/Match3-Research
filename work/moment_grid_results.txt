@@ -1,0 +1,17 @@
+  N=2 M=4 S=1 p=11 L=10 mode=public reuse=[4, 4] strict=[0, 0]
+  N=2 M=4 S=2 p=11 L=11 mode=low reuse=[1, 2] strict=[0, 0]
+  N=3 M=3 S=1 p=11 L=11 mode=public reuse=[9, 9, 9] strict=[2, 2, 2]
+  N=3 M=6 S=3 p=13 L=12 mode=public reuse=[4, 4, 5] strict=[2, 2, 2]
+  N=3 M=6 S=2 p=13 L=12 mode=low reuse=[3, 2, 2] strict=[2, 2, 2]
+  N=3 M=9 S=5 p=19 L=14 mode=rank reuse=[3, 3, 3] strict=[0, 0, 0]
+  N=3 M=12 S=3 p=29 L=15 mode=rank reuse=[0, 1, 0] strict=[0, 0, 0]
+  N=3 M=27 S=2 p=59 L=16 mode=low reuse=[2, 3, 2] strict=[2, 2, 2]
+  N=3 M=27 S=1 p=59 L=15 mode=public reuse=[9, 9, 9] strict=[2, 2, 2]
+  N=3 M=27 S=3 p=59 L=17 mode=low reuse=[1, 0, 0] strict=[0, 0, 0]
+  N=3 M=81 S=1 p=163 L=18 mode=public reuse=[9, 9, 9] strict=[2, 2, 2]
+  N=3 M=81 S=2 p=163 L=19 mode=low reuse=[2, 3, 2] strict=[2, 2, 2]
+  N=4 M=8 S=3 p=17 L=14 mode=rank reuse=[1, 2, 2, 2] strict=[0, 2, 2, 2]
+  N=4 M=8 S=3 p=17 L=14 mode=public reuse=[0, 1, 2, 0] strict=[0, 0, 0, 0]
+  N=4 M=16 S=4 p=37 L=16 mode=rank reuse=[0, 0, 0, 0] strict=[0, 0, 0, 0]
+Peak L1 residual = 2.090154e-320
+PASS {'before_field': 690, 'reduced': 234, 'cases': 15, 'rows': 46, 'strict_hits': 24}

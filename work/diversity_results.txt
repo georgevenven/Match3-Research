@@ -1,0 +1,3 @@
+Capacity tests {'uniform': 24960, 'saved_integer_slot': 1575, 'pointwise': 1063120, 'intervals': 231990, 'large_arithmetic': 24}
+Histogram checks complete 24301 multisets
+PASS {'copy_labels': 91520, 'decision_disjoint': 120, 'empty_frame': 4000, 'forced': 72907, 'full_frame': 624, 'grid_moments': 346464, 'half_pairs': 43648, 'histogram_decodes': 336266, 'histogram_negative_controls': 2, 'intervals': 231990, 'large_arithmetic': 24, 'last_strict_no': 60, 'multisets': 24301, 'pointwise': 1063120, 'row_checks': 340342, 'saved_integer_slot': 1575, 'strict_pairs': 4080, 'uniform': 24960}

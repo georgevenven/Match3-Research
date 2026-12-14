@@ -1,0 +1,53 @@
+Five-layer position-free block 3-SUM fixed-point check (check_blocks.py)
+========================================================================
+Status: PASS
+Elapsed: 3.69s (equiv+perm=0.06s, exhaustive=2.85s, representative=0.72s)
+ExactGather telemetry (indexed): heads=188326, queries=239375, max_L=28 (S<=2^5376), min_c=1, min_w_positive=True, tick_mismatches=0, div_rem=0, avg_rem=0
+Matrix-vs-indexed equivalence: 11 cases exact match (matrix heads=554, queries=2992, min_c=1, tick_mismatches=0)
+Permutation equivariance (position-free audit): 35 shuffled trials exact match
+
+Exhaustive tiny sweeps (reuse & strict vs Counter + O(N^3) brute-force):
+- Ordered M^N grids (N=1,2 M<=5; N=3 M<=6; N=4 M<=5; N=5 M<=4): 2790 cases, 11864 entries
+- Shuffled multiset grids ((N,M) in ((6, 6), (7, 5), (8, 4))): 957 cases, 6402 entries
+- Exhaustive totals: 3747 cases, 18266 entries (reuse_pos=16439, strict_pos=12576, reuse_only_sep=3863)
+
+Representative suite (39 cases, 27 also brute-force checked, 1344 entries, reuse_pos=265, strict_pos=220, reuse_only_sep=45):
+- alleq_N1_M1: N=1, M=1, L=2, A=2, H=1, D=1, G=1, w=1 | reuse=1/1, strict=0/1, sep=1 [counter+bf] | N=1, M=1, D=1, reuse=T strict=F
+- alleq_N1_M7_zero: N=1, M=7, L=3, A=2, H=3, D=1, G=1, w=1 | reuse=1/1, strict=0/1, sep=1 [counter+bf] | N=1, D=1, 3*0=0, reuse=T strict=F
+- alleq_N2_M6_wrap: N=2, M=6, L=3, A=2, H=3, D=1, G=1, w=1 | reuse=2/2, strict=0/2, sep=2 [counter+bf] | N=2, D=1, 3*2=M, reuse=T strict=F
+- alleq_N3_M6_wrap: N=3, M=6, L=3, A=2, H=3, D=1, G=1, w=1 | reuse=3/3, strict=3/3, sep=0 [counter+bf] | N=3, D=1, 3*2=M, reuse=T strict=T
+- alleq_N3_M7_miss: N=3, M=7, L=3, A=2, H=3, D=1, G=1, w=1 | reuse=0/3, strict=0/3, sep=0 [counter+bf] | N=3, D=1, 3*2=6!=0, both=F
+- alleq_N17_M51: N=17, M=51, L=6, A=5, H=3, D=1, G=1, w=1 | reuse=17/17, strict=17/17, sep=0 [counter+bf] | N=17, D=1, all-equal 3*17=51
+- reuse_only_2a_b: N=2, M=11, L=4, A=2, H=4, D=2, G=1, w=2 | reuse=2/2, strict=0/2, sep=2 [counter+bf] | 2*4+3=11 with mult(4)=1, mult(3)=1: reuse=T, strict=F
+- strict_2a_b_dup: N=3, M=11, L=4, A=2, H=4, D=2, G=1, w=2 | reuse=3/3, strict=3/3, sep=0 [counter+bf] | 2*4+3=11 with mult(4)=2, mult(3)=1: reuse=T, strict=T
+- reuse_vs_strict_mixed: N=11, M=30, L=5, A=4, H=3, D=7, G=2, w=4 | reuse=11/11, strict=8/11, sep=3 [counter+bf] | 0(m=2:rT/sF), 10(m=3:bothT), 1+1+28(m=1:rT/sF), 7+7+16(m=2,1:bothT), 13(miss)
+- reuse_only_double_wrap: N=6, M=100, L=7, A=3, H=5, D=6, G=2, w=3 | reuse=6/6, strict=0/6, sep=6 [counter+bf] | 99+99+2=200(rT/sF), 67+67+66=200(rT/sF), 51+51+98=200(rT/sF); check strict
+- near_wraps_M1000: N=16, M=1000, L=10, A=5, H=5, D=13, G=3, w=5 | reuse=16/16, strict=16/16, sep=0 [counter+bf] | near wraps around 0, M, 2M, 3M-3 with exact hits and +-1 misses
+- near_wrap_misses_M1000: N=7, M=1000, L=10, A=3, H=7, D=7, G=2, w=4 | reuse=0/7, strict=0/7, sep=0 [counter+bf] | near wraps around M+-1, 2M+-1, 3M-3 with zero exact hits
+- partial_block_D5: N=7, M=29, L=5, A=3, H=4, D=5, G=2, w=3 | reuse=7/7, strict=7/7, sep=0 [counter+bf] | D=5, G=2, w=3, partial last block
+- partial_block_D7: N=9, M=41, L=6, A=4, H=3, D=7, G=2, w=4 | reuse=7/9, strict=7/9, sep=0 [counter+bf] | D=7, G=2, w=4, partial last block + dups
+- partial_block_D8_rgeG2: N=8, M=53, L=6, A=3, H=4, D=8, G=2, w=4 | reuse=4/8, strict=3/8, sep=1 [counter+bf] | D=8, G=2, w=4, processors r=4..7 fall back to default (0,0,0)
+- unif_N16_M_N3: N=16, M=4096, L=12, A=5, H=6, D=16, G=4, w=4 | reuse=0/16, strict=0/16, sep=0 [counter+bf] | uniform N=16, M=N^3
+- planted_N16_M_N3: N=16, M=4096, L=12, A=5, H=6, D=16, G=4, w=4 | reuse=6/16, strict=6/16, sep=0 [counter+bf] | planted distinct s=M & s=2M, N=16, M=N^3
+- reuse_only_N16_M_N3: N=16, M=4096, L=12, A=5, H=6, D=16, G=4, w=4 | reuse=5/16, strict=0/16, sep=5 [counter+bf] | planted reuse-only (2a+b=M, 2d+e=2M), N=16, M=N^3
+- unif_N16_M_N4: N=16, M=65536, L=16, A=5, H=7, D=16, G=4, w=4 | reuse=0/16, strict=0/16, sep=0 [counter+bf] | uniform N=16, M=N^4
+- planted_N16_M_N4: N=16, M=65536, L=16, A=5, H=7, D=16, G=4, w=4 | reuse=6/16, strict=6/16, sep=0 [counter+bf] | planted distinct s=M & s=2M, N=16, M=N^4
+- reuse_only_N16_M_N4: N=16, M=65536, L=16, A=5, H=7, D=16, G=4, w=4 | reuse=4/16, strict=0/16, sep=4 [counter+bf] | planted reuse-only (2a+b=M, 2d+e=2M), N=16, M=N^4
+- unif_N32_M_N3: N=32, M=32768, L=15, A=6, H=6, D=32, G=5, w=7 | reuse=0/32, strict=0/32, sep=0 [counter+bf] | uniform N=32, M=N^3
+- planted_N32_M_N3: N=32, M=32768, L=15, A=6, H=6, D=32, G=5, w=7 | reuse=8/32, strict=8/32, sep=0 [counter+bf] | planted distinct s=M & s=2M, N=32, M=N^3
+- reuse_only_N32_M_N3: N=32, M=32768, L=15, A=6, H=6, D=32, G=5, w=7 | reuse=4/32, strict=0/32, sep=4 [counter+bf] | planted reuse-only (2a+b=M, 2d+e=2M), N=32, M=N^3
+- unif_N32_M_N4: N=32, M=1048576, L=20, A=6, H=8, D=32, G=5, w=7 | reuse=0/32, strict=0/32, sep=0 [counter+bf] | uniform N=32, M=N^4
+- planted_N32_M_N4: N=32, M=1048576, L=20, A=6, H=8, D=32, G=5, w=7 | reuse=6/32, strict=6/32, sep=0 [counter+bf] | planted distinct s=M & s=2M, N=32, M=N^4
+- reuse_only_N32_M_N4: N=32, M=1048576, L=20, A=6, H=8, D=32, G=5, w=7 | reuse=4/32, strict=0/32, sep=4 [counter+bf] | planted reuse-only (2a+b=M, 2d+e=2M), N=32, M=N^4
+- alleq_N64_M_N3: N=64, M=262144, L=18, A=9, H=6, D=1, G=1, w=1 | reuse=64/64, strict=64/64, sep=0 [counter] | all-equal D=1, N=64, M=64^3
+- unif_N64_M_N3: N=64, M=262144, L=18, A=9, H=6, D=64, G=8, w=8 | reuse=0/64, strict=0/64, sep=0 [counter] | uniform N=64, M=64^3
+- planted_nearwrap_N64_M_N3: N=64, M=262144, L=18, A=9, H=6, D=60, G=7, w=9 | reuse=15/64, strict=15/64, sep=0 [counter] | planted s=0,M,2M + near-wrap misses, N=64, M=64^3
+- dups_reuse_D35_N64_M_N3: N=64, M=262144, L=18, A=9, H=6, D=35, G=5, w=7 | reuse=8/64, strict=6/64, sep=2 [counter] | D=35 dups + reuse-only + strict-dup, N=64, M=64^3
+- alleq_N64_M_N4: N=64, M=16777216, L=24, A=9, H=8, D=1, G=1, w=1 | reuse=0/64, strict=0/64, sep=0 [counter] | all-equal D=1, N=64, M=64^4
+- unif_N64_M_N4: N=64, M=16777216, L=24, A=9, H=8, D=64, G=8, w=8 | reuse=0/64, strict=0/64, sep=0 [counter] | uniform N=64, M=64^4
+- planted_nearwrap_N64_M_N4: N=64, M=16777216, L=24, A=9, H=8, D=60, G=7, w=9 | reuse=15/64, strict=15/64, sep=0 [counter] | planted s=0,M,2M + near-wrap misses, N=64, M=64^4
+- dups_reuse_D35_N64_M_N4: N=64, M=16777216, L=24, A=9, H=8, D=35, G=5, w=7 | reuse=8/64, strict=6/64, sep=2 [counter] | D=35 dups + reuse-only + strict-dup, N=64, M=64^4
+- planted_dups_N96_M_N3: N=96, M=884736, L=20, A=10, H=6, D=86, G=9, w=10 | reuse=8/96, strict=6/96, sep=2 [counter] | planted s=M,2M + reuse-only + dups, N=96, M=96^3
+- planted_dups_N96_M_N4: N=96, M=84934656, L=27, A=10, H=8, D=86, G=9, w=10 | reuse=8/96, strict=6/96, sep=2 [counter] | planted s=M,2M + reuse-only + dups, N=96, M=96^4
+- planted_dups_N128_M_N3: N=128, M=2097152, L=21, A=12, H=6, D=118, G=10, w=12 | reuse=8/128, strict=6/128, sep=2 [counter] | planted s=M,2M + reuse-only + dups, N=128, M=128^3
+- planted_dups_N128_M_N4: N=128, M=268435456, L=28, A=12, H=8, D=118, G=10, w=12 | reuse=8/128, strict=6/128, sep=2 [counter] | planted s=M,2M + reuse-only + dups, N=128, M=128^4

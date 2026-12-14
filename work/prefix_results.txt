@@ -1,0 +1,3 @@
+Exhaustive multiset grids, both policies {'abstained': 1886, 'cases': 792, 'certified': 1130, 'early_rejections': 1498, 'levels': 12044, 'mixed': 234, 'reliable_ranks': 7876, 'strict_positive': 158, 'support_exceeds_capacity': 644}
+PASS alias without certificate, exact mixed decision with certificate [0, 1, 2] [False, True, False]
+PASS {'abstained': 2526, 'cases': 869, 'certified': 1413, 'early_rejections': 2109, 'levels': 25572, 'mixed': 243, 'reliable_ranks': 14996, 'strict_positive': 436, 'support_exceeds_capacity': 929}

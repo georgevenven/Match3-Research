@@ -1,0 +1,46 @@
+=== Exact Finite-Field Moment Algorithm Verification (3SUM mod M, N | M) ===
+Deterministic seed: 20261213 | Elapsed: 5.95s | Status: ALL VALID SUITES PASS, ALL CONTROLS DETECTED
+
+Stage Checked:
+  - CHECKED: Exact algebraic finite-field moment algorithm over Z/NZ and GF(p)
+    (prime p > max(N^2, 3M); low-address-weighted cyclic convolution via binomial
+    lift C(t,a)*conv(F_a,F_{t-a}) mod p; single histograms for 2x_i+x_j and x_i+2x_j;
+    independent Berlekamp-Massey + rational-interpolation candidate decoder AND
+    independent Hankel + Cantor-Zassenhaus + Vandermonde full support/counts decoder;
+    diagonal inclusion-exclusion correction; BentExample S >= N//2 barrier).
+  - NOT CHECKED HERE: Finite-grid fixed-point attention / transformer simulation
+    (WeightedMargins, WeightedEngine, MomentNetwork, certified exponentials/floors).
+
+Valid Algorithm Test Suites:
+  1. Exhaustive tiny (14 (N,M) grids incl. N=1..5, N=2 M=8,16, N=3 M=27): 5564 instances (S=0 cases=126) -> PASS
+  2. Repetitions & high multiplicity (all-zero, M/3, low collisions): 26 instances (max c_ord=3600) -> PASS
+  3. Distinct lows (N=6..32, cubic & quartic): 36 instances -> PASS
+  4. Shifted affine x_i=(M-(N+1)N)/3+(N+1)i (3|N, N distinct highs, S<=2): 17 instances (cubic N=3..60, quartic N=3..36) -> PASS
+  5. Sparse perturbations (1..3 entries on cubic & quartic affine): 20 instances (max S=6) -> PASS
+  6. Global high digits (all N distinct) with S<=ceil(N^(1/3)) up to N=125: 14 instances (N=30:S=4<=4, N=48:S=4<=4, N=64:S=4<=4, N=96:S=4<=5, N=125:S=4<=5) -> PASS
+  7. Permutation invariance (5 families x 5 random perms): 25 permuted runs (+5 bases) -> PASS
+  8. Cubic (M=N^3) & quartic (M=N^4) wrap-0/1/2 + diagonal stress: 34 instances -> PASS
+  9. Adversarial x_i=N*i^2+i (BentExample): 11 sizes verified S>=N//2 (N=8:S=5, N=16:S=9, N=32:S=17, N=64:S=33); 14 full-S decodes (N<=20, cubic & quartic) -> PASS
+
+Aggregate Correctness (Valid Suites Only):
+  Total instances:              5755
+  Total rows checked:           20983 (strict_pos=4640, strict_zero=16343, ordered_pos=9729)
+  O(N^3) oracle cross-checks:   5736 instances
+  Full Hankel+CZ+Vand checks:   2461 instances (10637 rows, 0 decoder disagreements, 0 full-support mismatches)
+  Ordered/reuse mismatches:     0
+  Strict mismatches:            0
+  Boolean strict FP / FN:       0 / 0
+  Max tested M / p / S:         M=244140625 / p=732421891 / S=11
+  Strict wrap sectors hit (N<=32): c=0:28014, c=1:91584, c=2:3342
+
+Negative Controls (excluded from valid stats; all must fail):
+  - Undersupplied moments on Bent N=12 (S=7, T=2..5): FAILED as expected (4/4 detected; e.g. T=2<S=7: ord_mism=1, str_mism=1, bm_ok=True, full_ok=False, row0_ord=0 vs 1)
+  - Undersupplied moments on planted strict-3SUM (N=12, S=7, T=3): FAILED as expected (ord_mism=3, str_mism=3, FN=2; row0 strict=-1 vs 2)
+  - Small p<=N^2 exact count cancellation (N=10, M=10, p=31>3M): FAILED as expected (row0 ordered=1 vs 32, strict=-5 vs 26 -> FALSE NEGATIVE)
+  - Small p<=N^2 count wraparound (N=12, M=12, p=41>3M): FAILED as expected (row0 ordered=21 vs 144, strict=-13 vs 110)
+  - Small p<3M value aliasing (N=6, M=216, p=41>N^2): FAILED as expected (row0 ordered=2 vs 0, strict=2 vs 0 -> FALSE POSITIVE)
+  - Small p dividing N (N=6, M=216, p=3): FAILED as expected (total row mismatches=8, bm_ok=True)
+  - Skip diagonal correction (all      , N=6, M=216): FAILED as expected (strict_mism=6; got=[1, 9, 9, 9, 2, 1] vs exp=[0, 2, 2, 2, 0, 0])
+  - Skip diagonal correction (diag_ji  , N=6, M=216): FAILED as expected (strict_mism=5; got=[2, 8, 8, 8, 2, 0] vs exp=[0, 2, 2, 2, 0, 0])
+  - Skip diagonal correction (diag_jk  , N=6, M=216): FAILED as expected (strict_mism=5; got=[1, 5, 5, 5, 0, 1] vs exp=[0, 2, 2, 2, 0, 0])
+  - Skip diagonal correction (diag_self, N=6, M=216): FAILED as expected (strict_mism=4; got=[-2, 0, 0, 0, 0, 0] vs exp=[0, 2, 2, 2, 0, 0])

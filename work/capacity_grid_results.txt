@@ -1,0 +1,9 @@
+N 4 M 2 D 1 2 slots 1 all-D slots 1 witnesses for failure of B-1 [1, 2]
+N 5 M 10 D 1 5 slots 2 all-D slots 2 witnesses for failure of B-1 [2, 3, 4, 5]
+N 6 M 11 D 6 6 slots 2 all-D slots 3 witnesses for failure of B-1 [6]
+N 7 M 12 D 6 7 slots 2 all-D slots 3 witnesses for failure of B-1 [6, 7]
+N 5 M 4 D 4 4 slots 1 all-D slots 2 witnesses for failure of B-1 [4]
+N 6 M 5 D 5 5 slots 1 all-D slots 2 witnesses for failure of B-1 [5]
+N 24 M 13824 D 2 4 slots 2 all-D slots 5 witnesses for failure of B-1 [2, 3, 4]
+N 32 M 1048576 D 2 4 slots 2 all-D slots 6 witnesses for failure of B-1 [2, 3, 4]
+PASS {'dense': 7, 'exponential_floors': 50002, 'head_rows': 182187, 'inputs': 18, 'padding': 2, 'policy_differences': 140, 'repeated_anchor': 4, 'rows': 232, 'slack_bits': 1734, 'small': 11, 'strict_positives': 157}

@@ -1,0 +1,4 @@
+Integer tagged probes, both index policies and all three wrap targets
+PASS {'abstained': 1656, 'carry_0_nonzero': 54935, 'carry_1_nonzero': 7214, 'carry_2_nonzero': 1723, 'carry_jobs': 925200, 'certified': 2904, 'instances': 538, 'lists': 290320, 'over': 10, 'resolved': 380, 'rows': 380, 'within': 528, 'wrap_rows': 10590}
+PASS mixed wrap certificates [0, 2, 2, 10] [[0], [1]]
+PASS insufficient secondary pool caused a false certificate, full pool abstained

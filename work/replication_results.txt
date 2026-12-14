@@ -1,0 +1,83 @@
+Deterministic Row-Replication & Same-Length Compression Test Report (check_replication.py)
+==========================================================================================
+Status: PASS (all assertions passed, 0 unexpected mismatches, all adverse controls triggered as expected)
+Summary Part (i): scale_checks=390, single_head_checks=2, multi_layer_networks=5 (outputGrid_perm_checks=25, fixed_vs_compact_perm_checks=25), uncorrected_1/S_failures_confirmed=7.
+Summary Part (ii): genuine_brute_cases=10 (replica_shift_checks=90), large_multiplicity_cases=50 (n up to 150, T up to 4556250000), total_targets_verified=1794, naive_dist_bool_FP_cases=7, adverse_controls_passed=6.
+Notes: Pure Python standard library with exact Fraction/integer arithmetic (zero floating point). Part (i) verifies PosFree.outputGrid replication invariance and GridReplication.lean compact grid r/S equivalence (showing uncorrected 1/S failures). Part (ii) verifies same-length compression at T=n*r, B=T+1, r=9*n^3, M in {n^3, n^4} for reuse & pairwise-distinct ordered counts mod (r-1), reuse Boolean OR, naive distinct Boolean false positives, and adverse controls.
+
+1A. GridReplication.each / scale identities and single-head exact checks
+  - each(r, S, x) == floor(x*(S/r))/(S/r) verified on 390 exact Fraction cases (both r|S and r!|S, pos/neg/zero/boundaries): 0 mismatches.
+  - Minimal 1-head example (n=3, r=3, S=20, permuted pi): exact_ratio=-5902737/13638398 (replicated==compact), fixed_replicated=-9/20 == compact_corrected=-9/20, compact_uncorrected=-1/2 (FAILS, diff=1/20).
+  - Zero-exp-entry 1-head example (n=3, r=5, S=64, r!|S): fixed_replicated=-15/64 == compact_corrected=-15/64, compact_uncorrected=-9/64 (FAILS, diff=-3/32).
+
+1B. Multi-layer position-free toy networks: exact normalized ratios (PosFree.outputGrid) & fixed floor (GridReplication.lean)
+  - net1_divS_3L (n=4, r=3, S=60 [r|S], F=3, H=2, L=3, syms=[0, 1, 0, 2]): outputGrid_exact=PASS(5 perms+base_perm), fixed_vs_compact_r/S=PASS(5 perms+base_perm), uncorrected_1/S=FAIL(layer_coord_mm=[12, 12, 12], max_err=13/60, readout_mm=4/4).
+  - net2_ndivS_3L (n=5, r=4, S=75 [r!|S], F=3, H=2, L=3, syms=[2, 0, 1, 2, 0]): outputGrid_exact=PASS(5 perms+base_perm), fixed_vs_compact_r/S=PASS(5 perms+base_perm), uncorrected_1/S=FAIL(layer_coord_mm=[15, 15, 15], max_err=2/3, readout_mm=5/5).
+  - net3_primeR_4L (n=4, r=5, S=64 [r!|S], F=3, H=2, L=4, syms=[1, 1, 2, 0]): outputGrid_exact=PASS(5 perms+base_perm), fixed_vs_compact_r/S=PASS(5 perms+base_perm), uncorrected_1/S=FAIL(layer_coord_mm=[12, 12, 12, 8], max_err=15/16, readout_mm=4/4).
+  - net4_largeF_3L (n=6, r=3, S=90 [r|S], F=4, H=3, L=3, syms=[0, 3, 1, 3, 2, 0]): outputGrid_exact=PASS(5 perms+base_perm), fixed_vs_compact_r/S=PASS(5 perms+base_perm), uncorrected_1/S=FAIL(layer_coord_mm=[23, 24, 24], max_err=11/30, readout_mm=6/6).
+  - net5_r7_ndivS_3L (n=4, r=7, S=100 [r!|S], F=3, H=2, L=3, syms=[0, 2, 2, 1]): outputGrid_exact=PASS(5 perms+base_perm), fixed_vs_compact_r/S=PASS(5 perms+base_perm), uncorrected_1/S=FAIL(layer_coord_mm=[12, 12, 12], max_err=39/100, readout_mm=4/4).
+  - neg_part1_nonuniform (n=4, row0 copied 4x vs others 3x, S=60): breaks BOTH outputGrid (final_coord_mm=3/39) and GridReplication.compact (final_coord_mm=29/39).
+
+2A. Independent genuine brute enumeration on genuinely replicated arrays (small cases)
+  - exact_r9n3_n1_M1 (n=1, r=9, T=9, B=10, M=1, x=[0]): brute==mult=PASS, reuse_mod(r-1)=[1]==gt, dist_mod(r-1)=[0]==gt, reuse_OR=EXACT, naive_dist_OR_FP=1/1.
+  - exact_r9n3_n2_M8_zero (n=2, r=72, T=144, B=145, M=8, x=[0, 0]): brute==mult=PASS, reuse_mod(r-1)=[4, 4]==gt, dist_mod(r-1)=[0, 0]==gt, reuse_OR=EXACT, naive_dist_OR_FP=2/2.
+  - exact_r9n3_n2_M8_wraps (n=2, r=72, T=144, B=145, M=8, x=[0, 4]): brute==mult=PASS, reuse_mod(r-1)=[2, 2]==gt, dist_mod(r-1)=[0, 0]==gt, reuse_OR=EXACT, naive_dist_OR_FP=2/2.
+  - exact_r9n3_n2_M16_mix (n=2, r=72, T=144, B=145, M=16, x=[5, 6]): brute==mult=PASS, reuse_mod(r-1)=[2, 1]==gt, dist_mod(r-1)=[0, 0]==gt, reuse_OR=EXACT, naive_dist_OR_FP=2/2.
+  - exact_r9n3_n2_M16_w2 (n=2, r=72, T=144, B=145, M=16, x=[11, 10]): brute==mult=PASS, reuse_mod(r-1)=[2, 1]==gt, dist_mod(r-1)=[0, 0]==gt, reuse_OR=EXACT, naive_dist_OR_FP=2/2.
+  - exact_r9n3_n3_M27_n3 (n=3, r=243, T=729, B=730, M=27, x=[9, 10, 8]): brute==mult=PASS, reuse_mod(r-1)=[3, 2, 2]==gt, dist_mod(r-1)=[2, 2, 2]==gt, reuse_OR=EXACT, naive_dist_OR_FP=0/3.
+  - exact_r9n3_n3_M81_n4 (n=3, r=243, T=729, B=730, M=81, x=[0, 54, 27]): brute==mult=PASS, reuse_mod(r-1)=[3, 3, 3]==gt, dist_mod(r-1)=[2, 2, 2]==gt, reuse_OR=EXACT, naive_dist_OR_FP=0/3.
+  - small_brute_n4_r30_M13 (n=4, r=30, T=120, B=121, M=13, x=[0, 4, 9, 12]): brute==mult=PASS, reuse_mod(r-1)=[3, 2, 2, 0]==gt, dist_mod(r-1)=[2, 2, 2, 0]==gt, reuse_OR=EXACT, naive_dist_OR_FP=0/4.
+  - small_brute_n5_r36_M20 (n=5, r=36, T=180, B=181, M=20, x=[0, 7, 13, 19, 14]): brute==mult=PASS, reuse_mod(r-1)=[3, 4, 4, 2, 3]==gt, dist_mod(r-1)=[2, 4, 2, 2, 2]==gt, reuse_OR=EXACT, naive_dist_OR_FP=0/5.
+  - small_brute_n6_r40_M26 (n=6, r=40, T=240, B=241, M=26, x=[0, 13, 13, 9, 17, 25]): brute==mult=PASS, reuse_mod(r-1)=[7, 4, 4, 2, 2, 0]==gt, dist_mod(r-1)=[4, 2, 2, 2, 2, 0]==gt, reuse_OR=EXACT, naive_dist_OR_FP=0/6.
+
+2B. Large-scale multiplicity suite (r=9*n^3, T=n*r=9*n^4, B=T+1, M in {n^3, n^4})
+  - n=  4 M=n^3(64        ) r=576       T=2304        B=2305        [planted_all_wraps]: reuse_sum=7       dist_sum=6       exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=  4 M=n^3(64        ) r=576       T=2304        B=2305        [all_zero         ]: reuse_sum=64      dist_sum=24      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n=  4 M=n^3(64        ) r=576       T=2304        B=2305        [boundary_mix     ]: reuse_sum=10      dist_sum=6       exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=  4 M=n^4(256       ) r=576       T=2304        B=2305        [planted_all_wraps]: reuse_sum=7       dist_sum=6       exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=  4 M=n^4(256       ) r=576       T=2304        B=2305        [all_zero         ]: reuse_sum=64      dist_sum=24      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n=  4 M=n^4(256       ) r=576       T=2304        B=2305        [boundary_mix     ]: reuse_sum=10      dist_sum=6       exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=  6 M=n^3(216       ) r=1944      T=11664       B=11665       [planted_all_wraps]: reuse_sum=8       dist_sum=6       exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=  6 M=n^4(1296      ) r=1944      T=11664       B=11665       [planted_all_wraps]: reuse_sum=8       dist_sum=6       exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=  8 M=n^3(512       ) r=4608      T=36864       B=36865       [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=  8 M=n^4(4096      ) r=4608      T=36864       B=36865       [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 10 M=n^3(1000      ) r=9000      T=90000       B=90001       [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 10 M=n^3(1000      ) r=9000      T=90000       B=90001       [heavy_repeats    ]: reuse_sum=63      dist_sum=42      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n= 10 M=n^3(1000      ) r=9000      T=90000       B=90001       [all_zero         ]: reuse_sum=1000    dist_sum=720     exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n= 10 M=n^4(10000     ) r=9000      T=90000       B=90001       [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 10 M=n^4(10000     ) r=9000      T=90000       B=90001       [heavy_repeats    ]: reuse_sum=55      dist_sum=42      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n= 10 M=n^4(10000     ) r=9000      T=90000       B=90001       [all_zero         ]: reuse_sum=1000    dist_sum=720     exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n= 16 M=n^3(4096      ) r=36864     T=589824      B=589825      [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 16 M=n^4(65536     ) r=36864     T=589824      B=589825      [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 25 M=n^3(15625     ) r=140625    T=3515625     B=3515626     [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 25 M=n^4(390625    ) r=140625    T=3515625     B=3515626     [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 40 M=n^3(64000     ) r=576000    T=23040000    B=23040001    [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 40 M=n^4(2560000   ) r=576000    T=23040000    B=23040001    [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 60 M=n^3(216000    ) r=1944000   T=116640000   B=116640001   [planted_all_wraps]: reuse_sum=14      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n= 60 M=n^4(12960000  ) r=1944000   T=116640000   B=116640001   [planted_all_wraps]: reuse_sum=14      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=100 M=n^3(1000000   ) r=9000000   T=900000000   B=900000001   [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=100 M=n^3(1000000   ) r=9000000   T=900000000   B=900000001   [all_zero         ]: reuse_sum=1000000 dist_sum=970200  exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n=100 M=n^4(100000000 ) r=9000000   T=900000000   B=900000001   [planted_all_wraps]: reuse_sum=13      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=100 M=n^4(100000000 ) r=9000000   T=900000000   B=900000001   [all_zero         ]: reuse_sum=1000000 dist_sum=970200  exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n=150 M=n^3(3375000   ) r=30375000  T=4556250000  B=4556250001  [planted_all_wraps]: reuse_sum=20      dist_sum=18      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=150 M=n^3(3375000   ) r=30375000  T=4556250000  B=4556250001  [heavy_repeats    ]: reuse_sum=171702  dist_sum=167214  exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - n=150 M=n^4(506250000 ) r=30375000  T=4556250000  B=4556250001  [planted_all_wraps]: reuse_sum=14      dist_sum=12      exact=PASS reuse_OR=EXACT naive_dist_OR_FP=1
+  - n=150 M=n^4(506250000 ) r=30375000  T=4556250000  B=4556250001  [heavy_repeats    ]: reuse_sum=178209  dist_sum=172668  exact=PASS reuse_OR=EXACT naive_dist_OR_FP=0
+  - Total large-scale runs verified: 50 instances (all n in [4..150], M in {n^3, n^4}, 0 count mismatches, 0 reuse-OR mismatches).
+
+2C. Reuse Boolean OR exactness & naive distinct Boolean OR failure modes (self & partial-reuse triples)
+  - self_triple_w0_brute (n=3, r=243, M=27, B=730, focus i=0) [genuine_brute_verified]: true_dist=0, raw_rep_dist=58322, naive_dist_OR=True (FALSE POSITIVE: 3*x_0=0 => (r-1)(r-2) distinct replica triples), count_mod(r-1)=0 (EXACT), reuse_OR=True (EXACT).
+  - self_triple_w1_brute (n=3, r=243, M=27, B=730, focus i=0) [genuine_brute_verified]: true_dist=0, raw_rep_dist=58322, naive_dist_OR=True (FALSE POSITIVE: 3*x_0=M => (r-1)(r-2) distinct replica triples), count_mod(r-1)=0 (EXACT), reuse_OR=True (EXACT).
+  - self_triple_w2_brute (n=3, r=243, M=27, B=730, focus i=0) [genuine_brute_verified]: true_dist=0, raw_rep_dist=58322, naive_dist_OR=True (FALSE POSITIVE: 3*x_0=2M => (r-1)(r-2) distinct replica triples), count_mod(r-1)=0 (EXACT), reuse_OR=True (EXACT).
+  - self_triple_w1_n6_M_n4 (n=6, r=1944, M=1296, B=11665, focus i=0): true_dist=0, raw_rep_dist=3773306, naive_dist_OR=True (FALSE POSITIVE: 3*x_0=M (M=n^4=1296) => (r-1)(r-2) distinct replica triples), count_mod(r-1)=0 (EXACT), reuse_OR=True (EXACT).
+  - self_triple_w2_n6_M_n4 (n=6, r=1944, M=1296, B=11665, focus i=0): true_dist=0, raw_rep_dist=3773306, naive_dist_OR=True (FALSE POSITIVE: 3*x_0=2M (M=n^4=1296) => (r-1)(r-2) distinct replica triples), count_mod(r-1)=0 (EXACT), reuse_OR=True (EXACT).
+  - target_repeat_2xi_xk (n=5, r=1125, M=125, B=5626, focus i=0): true_dist=0, raw_rep_dist=2529000, naive_dist_OR=True (FALSE POSITIVE: 2*x_0+x_1=M (k!=i) => 2*r*(r-1) distinct replica triples), count_mod(r-1)=0 (EXACT), reuse_OR=True (EXACT).
+  - witness_repeat_xi_2xj (n=5, r=1125, M=125, B=5626, focus i=0): true_dist=0, raw_rep_dist=1264500, naive_dist_OR=True (FALSE POSITIVE: x_0+2*x_1=M (j!=i) => r*(r-1) distinct replica triples), count_mod(r-1)=0 (EXACT), reuse_OR=True (EXACT).
+
+2D. Adverse controls for Part (ii)
+  - neg1_B_lt_9M (n=4, M=256, 9M=2304, x=[142, 142, 143, 1]): r=320 -> B=1281<9M causes spurious wrap 3*427=B => reuse=[4, 4, 4, 0] vs gt=[0, 0, 0, 0], dist=[2, 2, 2, 0] vs gt=[0, 0, 0, 0], reuse_OR[0]=True; recovery at r=576 (B=2305>9M) -> exact=PASS.
+  - neg2_boundary_9M_minus_9 (n=4, M=256, x=[255, 255, 255, 1]): B=9M-9=2295 triggers spurious wrap at w=0 => reuse=[9, 9, 9, 0] vs gt=[0, 0, 0, 0], dist=[2, 2, 2, 0] vs gt=[0, 0, 0, 0]; B=9M=2304 -> exact=PASS.
+  - neg3_r_minus_1_too_small (n=6, M=3, x=all_0, genuine_brute T=60): r=10 (B=61>=9M but r-1=9<=gt) wraps reuse 36->0, dist 20->2; recovery at r=40 (r-1=39>36) -> exact=PASS.
+  - neg4_drop_wrap_w2 (n=4, r=576, M=64, x=[40, 44, 44, 1]): w in (0,1) undercounts reuse=[0, 0, 0, 0] vs gt=[4, 4, 4, 0], dist=[0, 0, 0, 0] vs gt=[2, 2, 2, 0]; w in (0,1,2) -> exact=PASS.
+  - neg5_wrong_extraction (n=4, r=576, M=64, x=[0, 0, 0, 0]): true=(reuse=16, dist=6), floor(sum_dist/r^2)=15 (OVERCOUNTS), sum%r=(reuse=0, dist=2) (FAILS), sum%(r-1)=(reuse=16, dist=6) (EXACT).
+  - neg6_nonuniform_replication (n=4, row0=26x vs others=25x, M=10, B=102, genuine_brute): corrupts mod(r-1) recovery -> reuse=[7, 4, 4, 4] vs gt=[4, 2, 2, 2], dist=[2, 4, 4, 0] vs gt=[2, 2, 2, 0].

@@ -1,0 +1,44 @@
+# Local proof and build products
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.aux
+build/
+dist/
+*.o
+*.so
+*.a
+# Interpreters and editor state
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+.idea/
+.vscode/
+# Credentials and machine-local configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+credentials*
+known_hosts
+# Checkpoints, scratch outputs, and external downloads
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.zip
+*.tar*
+tmp/
+runs/
+cache/

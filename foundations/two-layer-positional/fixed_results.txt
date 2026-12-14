@@ -1,0 +1,20 @@
+match3_fixed verification summary
+================================
+Status: PASS
+Total inputs: 107
+Total convention runs (distinct=False,True): 214
+Total output entries checked: 816
+Checks per run: exact count equality; integer numerator test 2 * (|re - c*S| + |im|) < S
+Suites:
+- oracle_cases: 18 inputs, 36 runs, 224 entries, max_L1=2.990825e-60 (bits=187/384, L=2), 39.65s
+- exhaustive_n2_m3: 9 inputs, 18 runs, 36 entries, max_L1=7.470121e-60 (bits=188/384, L=2), 0.25s
+- exhaustive_n3_m4: 64 inputs, 128 runs, 384 entries, max_L1=7.243285e-54 (bits=208/384, L=2), 2.87s
+- random_n_le_8_seed_20261213: 16 inputs, 32 runs, 172 entries, max_L1=4.927849e-60 (bits=187/384, L=2), 14.36s
+Largest raw residual L1:
+  approx: 7.243285e-54
+  exact_num: 285399970428959368999936814068119942300340451916973799752807227
+  exact_scale: 2^384 (L=2)
+  numerator_bits: 208 / 384
+  integer_bound_check: 2*num < scale -> True
+  location: suite=exhaustive_n3_m4, xs=(3, 3, 3), M=4, distinct=False, index=0
+Elapsed: 57.13s
