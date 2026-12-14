@@ -11,6 +11,8 @@ EXACT = [
     ("experiments/summary.py", "summary.txt"),
     ("sprint/Triadic/check.py", "check.txt"),
     ("sprint/Arithmetic/check.py", "check.txt"),
+    ("sprint/AB/CubeRoot/verify_cuberoot.py", "tests.txt"),
+    ("sprint/AB/CubeRoot/cover.py", "cover.txt"),
     *[(f"sprint/Columns/{name}.py", name+".txt") for name in
       ("check", "logarithmic", "approximate", "smoothing", "products", "winner", "adaptive")],
     ("sprint/AB/RankCompilerAudit/audit_checks.py", "tests.txt"),

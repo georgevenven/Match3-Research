@@ -1,0 +1,23 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking sprint/Triadic/Embedding.lean
+'Triadic.Embedding.window_pair_at_most_one_party' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Embedding.card_windowPairs_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Embedding.strict_iff_intersects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Embedding.reuse_iff_intersects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Embedding.between_iff_intersects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Triadic/Protocol.lean
+'Triadic.Protocol.lower_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Protocol.lower_halfGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Protocol.lower_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Protocol.lower_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Protocol.lower_linear_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Protocol.lower_linear_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Protocol.lower_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.Protocol.lower_reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Triadic/RealPairs.lean
+'Triadic.RealPairs.gap_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.RealPairs.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triadic.RealPairs.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Triadic/RealWindow.lean
+'Triadic.RealPairs.real_window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS triadic • 4 modules • 17 explicit axiom reports

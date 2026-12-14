@@ -7,7 +7,7 @@ python3 -B tools/check_repository.py
 python3 -B tools/smoke.py
 ```
 
-[The integrity checker](../tools/check_repository.py) validates the core module graph, all 419 digests in the integrated release manifest, the two archived sets of 972 axiom reports, the nine standalone source digests, Python syntax, local Markdown file links and Lean replay plans. It does not test remote URLs, line anchors or mathematical correctness. [The smoke suite](../tools/smoke.py) uses disposable directories. It runs the original positional examples, the training summary, the window and diagonal tests, seven column tests and both versions of the matrix compiler checks. Reproducing a historical test can expose its limited coverage. In particular, [RankVerify](../sprint/AB/RankVerify/REPORT.md) must be read with [the later counterexamples](../sprint/AB/RankCompilerAudit/REPORT.md).
+[The integrity checker](../tools/check_repository.py) validates the core module graph, all 419 digests in the integrated release manifest, the two archived sets of 972 axiom reports, the nine standalone source digests, Python syntax, local Markdown file links and Lean replay plans. It does not test remote URLs, line anchors or mathematical correctness. [The smoke suite](../tools/smoke.py) uses disposable directories. It runs the original positional examples, the training summary, the window and diagonal tests, the two cube-root checks, seven column tests and both versions of the matrix compiler checks. Reproducing a historical test can expose its limited coverage. In particular, [RankVerify](../sprint/AB/RankVerify/REPORT.md) must be read with [the later counterexamples](../sprint/AB/RankCompilerAudit/REPORT.md).
 
 The [catalog](catalog.md) is generated from notebook headings and filenames. After adding a notebook, run `python3 -B tools/catalog.py --write` and rerun the integrity check.
 
@@ -102,10 +102,13 @@ Lean's standard axioms in this collection are `propext`, `Classical.choice` and 
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Seven column tests, the two matrix compiler tests, both new encoding tests, the positional examples and the experiment summary | All 13 suites passed, including 12 output comparisons | [Smoke transcript](../verification/smoke.txt) |
+| Seven column tests, two matrix compiler tests, two cube-root tests, window and diagonal tests, positional examples and the experiment summary | All 15 suites passed, including 14 output comparisons | [Smoke transcript](../verification/smoke.txt) |
 | Independent interval and numerical checks of Volumes I–V | 24 of 24 passed | [Core transcript](../verification/series-numeric.txt) |
 | Positional implementation | Oracle, fixed implementation, sweep, floors, interval checks and constants passed | [Positional transcript](../verification/pos-numeric.txt) |
 | CPU training | A fresh fit of row zero reproduced both held-out input and logit digests | [Replay](../verification/row0.txt) |
+| Modular core | Lean 4.24.0 ran `Verify.lean` against the existing compiled modules. The 972 reports matched the archived modular log byte for byte. | [Modular log](../foundations/additive-matching-i-v/verification/modular.log) |
+| Arithmetic reductions | All 19 Lean 4.24.0 modules compiled with 234 axiom reports. The spectral inequality and `SquareFloor` remain explicit hypotheses where used. | [Arithmetic record](../verification/arithmetic.txt) |
+| Sliding-window triadic attention | All four Lean 4.24.0 modules compiled and produced 17 axiom reports. | [Pair-window record](../verification/triadic.txt) |
 | Matrix rank with an explicit exponent premise | 8 Lean 4.34.1 modules compiled, with 82 axiom reports. This version retains the exponent hypothesis. | [Rank premise](../verification/rank-premise.txt) |
 
 Absolute paths in verification output have been shortened to repository paths or executable names. Deprecation warnings from using common Lean sources across the two toolchains are preserved.

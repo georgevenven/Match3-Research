@@ -16,6 +16,7 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 | --- | --- | --- |
 | When do two layers suffice? | With public row positions and $N<M\le CN$, a two-layer construction costs $O(C^2\log^3 N)$ in the stated model. | [Linear-modulus theorem](sprint/LinearModuli.lean) |
 | What works without positions at $M=N^4$? | Five-layer constructions solve Boolean matching and exact counts with $O(\sqrt N\log N)$ cost. | [Decision](work/FiveSafe.lean) · [Counts](work/CountSafe.lean) |
+| When does cube-root width suffice? | Every positive row must have a witness using two locally selected sets, each with at most $\lceil N^{1/3}\rceil^2$ symbols. The sets may overlap. | [24-layer construction and tests](sprint/AB/CubeRoot/README.md) |
 | Does changing the alphabet change eventual subpower feasibility? | The $N+1$, $N^3$ and $N^4$ versions are equivalent for the specified exact-mean output-quantizer families. | [Transfer](work/AlphabetTransfer.lean) |
 | What can an OR of separate summaries recover? | For simultaneous Boolean matrix product with at most $3t^2$ workers and equal side budgets, $t\le 48p^2+96$. | [Summary model](sprint/MultiTarget/README.md) |
 | Can limited triadic attention see every match? | With one sender-distance window, exact normalized reads obey $N\le w+2+512Hmp$. | [Window theorem](sprint/Triadic/README.md) |

@@ -2,6 +2,8 @@ PASS foundations/two-layer-positional/verify.py quick
 PASS experiments/summary.py
 PASS sprint/Triadic/check.py
 PASS sprint/Arithmetic/check.py
+PASS sprint/AB/CubeRoot/verify_cuberoot.py
+PASS sprint/AB/CubeRoot/cover.py
 PASS sprint/Columns/check.py
 PASS sprint/Columns/logarithmic.py
 PASS sprint/Columns/approximate.py
@@ -11,4 +13,4 @@ PASS sprint/Columns/winner.py
 PASS sprint/Columns/adaptive.py
 PASS sprint/AB/RankCompilerAudit/audit_checks.py
 PASS sprint/AB/RankVerify/verify_rank_track_a.py
-PASS 13 selected suites, including 12 transcript comparisons
+PASS 15 selected suites, including 14 transcript comparisons

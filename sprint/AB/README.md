@@ -14,6 +14,7 @@ Each directory contains an individual research attempt or a review. A report's v
 | Can transforms or sparse labels beat blocking? | [B1](B1/REPORT.md), [B3](B3/REPORT.md), [B4](B4/REPORT.md) | [B9](B9/report.md), [B6](B6/REPORT.md), [B7](B7/REPORT.md), [B8](B8/report.md) |
 | What can internal floors compute? | [B5](B5/REPORT.md) and [B10](B10/REPORT.md) | [StrictWindow](StrictWindow/REPORT.md), [HashAudit](HashAudit/REPORT.md), [PolyAudit](PolyAudit/REPORT.md) |
 | What survives genuine short words? | [B2](B2/REPORT.md), [Traffic](Traffic/REPORT.md) | [Track B guide](../../docs/track-b.md) |
+| Can two small sets cover the witnesses? | [Revised 24-layer construction](CubeRoot/README.md) | [Search draft](CubeRoot/REPORT.md), [independent checks](CubeRoot/cover.py) |
 
 For the complete directory list, including check-only folders, see the [catalog](../../docs/catalog.md). The [Track A guide](../../docs/track-a.md) identifies the extra assumptions behind each lower bound.
 

@@ -1,0 +1,4 @@
+PASS 382 anchored tick enclosures plus self-copy and uniform sums
+PASS 10278 covered solves versus the complement oracle
+Coverage {'cap': 266, 'duplicates': 9236, 'empty': 400, 'multiple A/B blocks': 12, 'multiple active groups': 12, 'multiple groups': 12, 'overlap': 9068, 'singleton': 168, 'tasks': 9466}
+PASS 1431 routing and shifted-tag checks

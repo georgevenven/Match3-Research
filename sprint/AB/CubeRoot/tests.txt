@@ -1,0 +1,32 @@
+=== SUITE 1: Theorem 1 (R=2 Push-Sensitivity Wall & Self-Attacks) ===
+[PASS T1A] Zero-leak wrap-free DISJ_n embedding verified at N in {18, 30, 60} (75/75 exact)
+[PASS T1B] Shift-averaging + Push-Sensitivity verified (non-vacuous): |I0|=59/64, avg|T|=0.038, emp_diff=0.006 <= bound=0.013 < 1
+[PASS T1C-1] Self-Attack 1 (R=3 1-target phase transition): N=1024, 20/20 exact, max bucket load=6 << sqrt(N)=32
+[PASS T1C-2] Self-Attack 2 (Unbounded-arity loop-free counterexample): exact on all 4^5=1024 inputs
+
+=== SUITE 2: Theorem 2 (Rectangular-MM Rigidity Lock on Block-DFT) ===
+[PASS T2A] Closed-form identity verified (max_err=2.22e-16): min U = 1.500000 at a=0.667 (exact 3/2 at a=2/3, where w_in=w_out=1/3)
+[PASS T2B] Collision-vs-moment monotonicity verified over 9,900 (a, gamma) pairs: min = 1.500038 at (0.67, 0.0)
+[PASS T2C] Finite block-pair collision audit (L=8, |A+B|=64): max bin load at D1=67 is 4 vs D1=11 is 8
+
+=== SUITE 3: Theorem 3 (Deterministic O(N^{1/3}) Asymmetric 3D-Antichain in PosFree) ===
+[PASS T3A-1] Literal FullHead==RealHead (N=16, M=65536, planted+dups): 7/16 YES exact, b=7 (B0=3), tasks=1/14, |S_sample|=337
+[PASS T3A-2] Literal FullHead==RealHead (N=16, pure NO + heavy dups): 0/16 YES exact
+[PASS T3A-3] Literal FullHead==RealHead edge cases (d=1, d_A=0): 100% exact
+[PASS T3A-4] Multi-superblock Literal FullHead==RealHead (N=27, M=531441): 10/27 YES exact, q_C=4 > B0=3, tasks=4/24
+[PASS T3B] Stress N=  64 (dA=16, dB=16, dC=32): b=11 <= 3*N^(1/3)+3=15, tasks=9/64, C-hits=10
+[PASS T3B] Stress N= 216 (dA=36, dB=36, dC=144): b=17 <= 3*N^(1/3)+3=21, tasks=33/216, C-hits=20
+[PASS T3B] Stress N= 512 (dA=64, dB=64, dC=384): b=23 <= 3*N^(1/3)+3=27, tasks=56/512, C-hits=20
+[PASS T3B] Stress N=1000 (dA=100, dB=100, dC=800): b=29 <= 3*N^(1/3)+3=33, tasks=119/1000, C-hits=20
+[PASS T3B-skew] Skewed edge case (N=216, dA=36, dB=1, dC=1): b=6==B0=6, tasks=0/38
+[PASS T3C] Secondary Sumset-Cube (N=64, d=24, |U+U|=69): multi-prime 3-moment 0-FP exact (12/24 YES)
+
+=== SUITE 4: Theorem 4 (Small-Spread Softmax 2-Way Decoupling & RT2 Table) ===
+[PASS T4A] Taylor-power 2-way linearity exact (15/15) & softmax decoupling confirmed (decoupled=0 vs true 3-way conv=2)
+[PASS T4B] Reduced Target RT2 (q = N^{2/3} x N^{2/3} BMM at width N^{1/3}):
+    N=2^ 6: q=D1=N^(2/3)=   16, I/O width=N^(1/3)=  4, bilinear rank/row=q^(9/4)/N=   8.0 == sqrt(N)
+    N=2^ 9: q=D1=N^(2/3)=   64, I/O width=N^(1/3)=  8, bilinear rank/row=q^(9/4)/N=  22.6 == sqrt(N)
+    N=2^12: q=D1=N^(2/3)=  256, I/O width=N^(1/3)= 16, bilinear rank/row=q^(9/4)/N=  64.0 == sqrt(N)
+    N=2^15: q=D1=N^(2/3)= 1024, I/O width=N^(1/3)= 32, bilinear rank/row=q^(9/4)/N= 181.0 == sqrt(N)
+
+ALL SUITES PASSED 100%.
