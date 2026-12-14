@@ -49,6 +49,9 @@ These arguments allow arbitrary first-layer embeddings, scores, and local maps (
 
 ### First-Layer Geometry, Structured Embeddings, and Sketches
 
+For a fixed common sender embedding, start with [the simultaneous partition argument](../sprint/Columns/shared.md) and [the version allowing arbitrarily close values](../sprint/Columns/shared-values.md). The head count may grow polynomially and the last layer may use any decision with the stated communication cost. Only one target is simulated. The proof charges computations at public reference labels to their respective owners. It uses the common embedding to communicate occupied moments once per side. [JointCells](../sprint/Columns/JointCells.lean), [Hinge](../sprint/Columns/Hinge.lean) and [HingeCover](../sprint/Columns/HingeCover.lean) verify the finite selection and grouping steps.
+
+
 These arguments leave Layer 2 unrestricted (charged by one-target communication cost $C$) and constrain Layer 1.
 
 - [logarithmic.md](../sprint/Columns/logarithmic.md) applies Yao–Yao equipartitions twice per head in both directions to extract two public references per head, Taylor-expands near weights, and controls exact floor boundaries via the five-direction count-cube divisor bound of [curvature.md](../sprint/curvature.md). A §7 variant drops the minimum value-spacing assumption. [AboveLog/REPORT.md](../sprint/AB/AboveLog/REPORT.md) sharpens the single-head threshold by $2.62\times$ to $0.1268\log_2 N$ and reaches $d = \omega(\log N)$ and $d = \exp(\Theta(\sqrt{\log N}))$ for dictionary-$s$-sparse keys (unbounded spread) and for spiked arbitrary-spread cores plus bounded-oscillation residuals.

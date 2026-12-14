@@ -1,0 +1,5 @@
+PASS strict finite patterns, ties and sampled references 125
+PASS joint selection with zero and nonzero costs 168
+PASS one maximum-volume basis for signed shifted corrections 192
+PASS homogeneous Taylor split with cancelling arguments 525
+PASS triangular rank witness and common logarithm groups 4096

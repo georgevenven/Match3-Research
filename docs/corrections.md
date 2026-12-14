@@ -4,6 +4,9 @@ The numbered drafts are retained so that a reader can reproduce the failed step.
 
 ## Lower bounds
 
+* [The shared embedding argument](../sprint/Columns/shared.md) handles ties as Boolean tests on a finite set. Only the geometric construction perturbs the sampled hyperplanes. Both private candidates and public reference receivers enter the cost bound. A [separate proof](../sprint/Columns/shared-values.md) removes the lower value spacing at a change in the dimension exponent. A small stored alphabet alone does not imply a polynomial range in grid ticks.
+
+
 * [Decoder placement](../sprint/Arithmetic/Decoder/README.md). The polynomial bound applies to an affine function of the disagreement count. The original post-sum floor permits an affine parity decoder on an infinite family. A redesigned last head even permits an exact affine readout on the cyclic promise for both grids.
 * [Tomar v4](../sprint/AB/Tomar/README.md) uses Hypothesis F for the relevant Boolean intersection result. The discussion of support and final gates is in Sections 6.6 and 9. The [spread theorem](../sprint/AB/Spread/README.md) needs a gap. Bounded logit spread alone gives no such conclusion.
 

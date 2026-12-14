@@ -6,7 +6,7 @@ out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 if [ "$#" -gt 0 ]; then mathlib="$(cd "$1" && pwd)"; fi
 cd "$here"
-for suite in check logarithmic approximate smoothing products winner adaptive; do
+for suite in check logarithmic approximate smoothing products winner adaptive shared; do
     python3 -B -I "$suite.py" >"$out/$suite.txt"
     diff -u "$suite.txt" "$out/$suite.txt"
     echo "Verified $suite.py"
@@ -21,7 +21,7 @@ run_module() {
   echo "Checking $2"
   "$compiler" -j 1 --root="$1" -o "$out/$2.olean" "$1/$2.lean"
 }
-for name in RepeatRank SparsePivot TwoReferences; do run_module "$here" "$name"; done
+for name in RepeatRank SparsePivot TwoReferences Hinge HingeCover JointCells; do run_module "$here" "$name"; done
 checks=(RepeatRank.rank_bound RepeatRank.rank_le_twice SparsePivot.few_overflows
         TwoReferences.one_head TwoReferences.reciprocal TwoReferences.log_cost TwoReferences.all_heads)
 printf 'import SparsePivot\nimport TwoReferences\n' >"$out/Check.lean"

@@ -54,7 +54,7 @@ python3 -B tools/lean_replay.py arithmetic --list
 | `robust` | 20 | Dyadic slice-rank bound, wire accounting, rank-one blocks, progression-free packing and the actual two-layer network. The sharper entropy bound is a separate paper proof. |
 | `decoder` | 15 | Polynomial degree, two target formulas, the parity family and an affine decoder with its word budget. |
 | `triadic` | 4 | Pair masks, public gap, exact normalized reads and the bounded integer protocol. |
-| `columns` | 5 | Repetition, clone rows, sparse pivots and reference selection. The analytic arguments in the accompanying notes go further than the Lean declarations. |
+| `columns` | 8 | Repetition, clone rows, sparse pivots, reference selection, joint sampling and the logarithm grouping lemma. See the [19 printed axiom reports](../verification/columns.txt). The analytic arguments in the accompanying notes go further than the Lean declarations. |
 | `quartic` | 52 | Root-level notebook modules, including the linear-modulus corollary, adaptive reductions, reporting and the verification entry point. |
 | `valiant` | 5 | Separate probe, fingerprint, shift and regularity lemmas. |
 
@@ -106,7 +106,7 @@ Lean's standard axioms in this collection are `propext`, `Classical.choice` and 
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Selected Python checks, including all three preprint notes, the diagonal and the decoder | All 24 suites passed, including 23 output comparisons | [Smoke transcript](../verification/smoke.txt) |
+| Selected Python checks, including all three preprint notes, the diagonal and the decoder | All 25 suites passed, including 24 output comparisons | [Smoke transcript](../verification/smoke.txt) |
 | Independent interval and numerical checks of Volumes I–V | 24 of 24 passed | [Core transcript](../verification/series-numeric.txt) |
 | Positional implementation | Oracle, fixed implementation, sweep, floors, interval checks and constants passed | [Positional transcript](../verification/pos-numeric.txt) |
 | CPU training | A fresh fit of row zero reproduced both held-out input and logit digests | [Replay](../verification/row0.txt) |

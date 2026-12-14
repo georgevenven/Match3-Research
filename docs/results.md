@@ -18,6 +18,12 @@ For transformer statements, $m$ is the feature dimension, $H$ the number of head
 
 Read [the rounding definitions](../work/PosFree.lean) before comparing these costs. `outputGrid` rounds after the real normalized mean. `fixed` floors internal quantities including the per-sender contributions. [TraceWords](../work/TraceWords.lean) bounds the number of possible stored scalars. The index of a scalar in a small alphabet can be short while its numerical representation needs many bits. This distinction drives the [internal-precision examples](../sprint/DeepUpper/precision.md).
 
+## What does sharing the embedding buy?
+
+The [shared embedding proof](../sprint/Columns/shared.md) permits arbitrary first-layer score spread and arbitrary final Boolean decisions. It assumes repeated inputs are allowed and first-layer sender scores and values are affine functions of a common fixed table. With logarithmic precision and a polynomial grid range and spacing, widths one through three require at least $N^{1/2-o(1)}$ heads, and width six requires $N^{4/13-o(1)}$. These are restrictions on the full problem, so a one-head model can still solve the special cyclic promise below.
+
+[Dropping the spacing condition](../sprint/Columns/shared-values.md) retains a positive exponent at every fixed width. The [Lean checks](../verification/columns.txt) cover selection and a finite-dimensional grouping lemma. The asymptotic communication argument is on paper. The first layer rounds the exact attention output. Internal sender-level floors and a growing joint dimension require separate arguments.
+
 ## Does the arithmetic route give an unrestricted lower bound?
 
 **The tensor restriction exists.** Three public tags and a progression-free set isolate a diagonal on the acceptance predicate, including filler positions. [AP.lean](../sprint/Arithmetic/AP/AP.lean) proves the pullback as a sum of site-local selectors. Even with many input rows per site, a direct restriction of one acceptance bit has side at most $M$ and hence logarithmic gain $O(\log N)$ at the quartic modulus. With the target symbol fixed, the side is at most one. [Cap.lean](../sprint/Arithmetic/Cap.lean) records this ceiling.

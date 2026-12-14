@@ -1,5 +1,7 @@
 # Two layers with logarithmically many learned features and arbitrary score spread
 
+[Many heads on a shared table](shared.md) gives another regime, including a polynomial lower bound on head count at fixed embedding dimension. The present argument also permits a separate key table for each head.
+
 ## 1. Result and scope
 
 Consider Boolean Match3. There are exactly \(N\) rows, no positions, arbitrary repetitions, and modulus \(M=N^4\). Either convention about index reuse works. A designated input symbol must be answered at its row with probability at least \(2/3\) on every input. We choose the designated symbol as part of the input. All-output correctness is sufficient.

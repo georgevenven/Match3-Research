@@ -22,7 +22,7 @@ EXACT = [
     ("sprint/AB/CubeRoot/verify_cuberoot.py", "tests.txt"),
     ("sprint/AB/CubeRoot/cover.py", "cover.txt"),
     *[(f"sprint/Columns/{name}.py", name+".txt") for name in
-      ("check", "logarithmic", "approximate", "smoothing", "products", "winner", "adaptive")],
+      ("check", "logarithmic", "approximate", "smoothing", "products", "winner", "adaptive", "shared")],
     ("sprint/AB/RankCompilerAudit/audit_checks.py", "tests.txt"),
     ("sprint/AB/RankVerify/verify_rank_track_a.py", "tests.txt"),
 ]
