@@ -1,5 +1,7 @@
 # Sprint AB/B9 Independent Review of `sprint/AB/B1/REPORT.md` & Unconditional Deterministic $O(\sqrt{N}\log N)$ Improvement
 
+**Correction to the asymmetric corollary in Section 4.** Broadcasting all block endpoints takes $\Theta(d/K)$ width when $K$ is small. The $O(K)$ deterministic width claim there does not follow. See the [replacement construction](../LiuProjection/small.md) for a constant-depth alternative using $O(N^{1/3})$ width on up to $\lceil N^{1/3}\rceil$ marked values. This issue leaves the balanced square-root schedule unchanged.
+
 ## 1. Executive Verdict
 
 We independently audited [`sprint/AB/B1/REPORT.md`](../B1/REPORT.md) and [`sprint/AB/B1/verify_b1.py`](../B1/verify_b1.py) against [`work/PosFree.lean`](../../../work/PosFree.lean) and [`work/TraceWords.lean`](../../../work/TraceWords.lean). Every finding below is backed by executable counterexamples and literal `FullHead == RealHead` simulations in [`sprint/AB/B9/test_b9.py`](test_b9.py) (transcript [`sprint/AB/B9/tests.txt`](tests.txt)).

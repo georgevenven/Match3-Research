@@ -8,7 +8,7 @@ The scope is the following:
 - `work/TraceWords.lean` word sets with p bits;
 - M = N⁴ and the reuse policy, where row i answers 1 iff x_i + x_j + x_k ≡ 0 for some j, k.
 
-Tomar's Theorem C (arXiv 2612.00720, Thm 4.12, conditional on Hypothesis F) is taken as supplied. W = |F|·p·|H|·D.
+Tomar's Theorem C ([Hexagon v4, Theorem 4.12](https://hexagonmath.org/pdf/2612.00225v4#page=40), conditional on Hypothesis F) is taken as supplied. W = |F|·p·|H|·D.
 
 ## 0. Outcome
 

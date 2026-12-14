@@ -1,0 +1,8 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking sprint/Geometry/Sharpened.lean
+'MatchPrice.Face.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchPrice.all_fields_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchPrice.binary_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchPrice.odd_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchPrice.Attention.quartic_all_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchPrice.Attention.quartic_odd' depends on axioms: [propext, Classical.choice, Quot.sound]

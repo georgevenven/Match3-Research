@@ -1,0 +1,55 @@
+
+=== 1. Tomar Prop. 4.1 (Weighted Swap Degeneration) ===
+[PASS] Prop. 4.1 exact identity over Q for phi in {-1, 2, 3/5} and t in {1, 2, 1/3}
+[PASS] Prop. 4.1 exact identity over F_4 (char 2, phi=w): limit swap weights = (w^2, w^2, 1, 1)
+
+=== 2. Tomar Lemma 4.11 (Disjointness Factorization) ===
+[PASS] Lemma 4.11 exact identity M_phi^{otimes k} = D1 P R_k D2 R_k over Q and F_4 for k=1..4
+
+=== 3. Quantitative Improvements (Char-2 Upgrade & Thm 6.12 Sharpening) ===
+  Old char-2 exponent on log2(ab):    0.093540
+  New all-field exponent on log2(ab): 0.118034 (+26.19%)
+  Tomar Thm 4.12 gamma:               0.040569
+  Price.sandwich exponent on tau:     0.059017 (+45.47%)
+[PASS] Char-2 exponent improves by > 26%
+[PASS] Price.sandwich improves Tomar gamma by > 45%
+[PASS] Exact integer cert for 2^(n/288) <= 2rab (c1=96, Q<=2^8.020D, 10*log2(Q)+10=90.202 <= 96)
+[PASS] Exact integer proof of 9*(sqrt(5)-2) > 2 (405 > 400)
+[PASS] Exact integer cert for 2^(n/246) <= 2rab (m=82D, n=246D)
+  Check c1=80 (n/240): 9*(log2(Q_1)+1) = 78.801 vs 80 -> True
+  Check c1=90 (n/270): 10*(log2(Q_1)+1) = 89.266 vs 90 -> True
+[PASS] Exact integer cert for 2^(n/270) <= 2rab (m=90D, n=270D, 5*(sqrt(5)-2)>=1)
+[PASS] Verified exact binomial tail sums Q for D=1..12 at n/270 and n/246
+  Tomar Thm 6.12 thresholds (s+1 > 1): ETHR k>=1853, THR/MOD2 k>=2158, MOD3 k>=2470
+  Price.sandwich thresholds (s+1 > 1): ETHR k>=9 (s>=2: k>=26), THR/MOD2 k>=128 (s>=2: k>=148), MOD3 k>=286 (s>=2: k>=326)
+[PASS] Matches Tomar Section 6.6 (p. 72) reported thresholds (1853, 2158, 2470) exactly
+[PASS] Verified Price.sandwich thresholds: ETHR s>=1 at k>=9 (s>=2 at k>=26), THR/MOD2 at k>=128 (s>=2 at k>=148), MOD3 at k>=286 (s>=2 at k>=326)
+
+=== 4. Tomar Lemma 6.5(b) (MOD_{p^r} Degree-(p^r-1) Polynomial over F_p) ===
+[PASS] Verified Lemma 6.5(b) exact MOD_{p^r} polynomial over F_p for p^r in {2,4,3,9,5} and arbitrary A
+
+=== 5. Unrounded 1-Layer Softmax SUM o ReLU Clearing Identity ===
+[PASS] Cleared product denominator rank = 8 <= 2^3 = 8
+[PASS] Verified exact denominator-clearing identity for 3 distinct-denominator softmax ReLU heads on n=3
+
+=== 6. Obstruction 2 (IP_q Embedding Ceiling into Match3) ===
+[PASS] Verified explicit fooling set of size 2^q - 2 for IP_q (q=2..6)
+[PASS] Verified exact UDISJ_m restriction inside both IP_q and ¬IP_q for q=2..5, m=4
+[PASS] Verified operator norm 2*cos(pi/(2q)) and rectangle bounds for IP_q and ¬IP_q
+
+=== 7. Obstruction 3 (THR, Growing MOD_p, and Composite MOD_6 BBR) ===
+[PASS] Verified BIP_4 in THR o THR[4] and MOD_5 o THR[4]
+  BBR MOD_6 o AND for R_5: 2^2*3^1=12 > 5, degree=4 (<< 5)
+  BBR MOD_6 o AND for R_11: 2^2*3^1=12 > 11, degree=4 (<< 11)
+  BBR MOD_6 o AND for R_23: 2^3*3^1=24 > 23, degree=7 (<< 23)
+  BBR MOD_6 o AND for R_71: 2^3*3^2=72 > 71, degree=16 (<< 71)
+  BBR MOD_6 o AND for R_287: 2^5*3^2=288 > 287, degree=31 (<< 287)
+[PASS] Verified exact BBR MOD_6 o AND construction for R_k and BIP_k (degree O(sqrt(k)))
+
+=== 8. Obstruction 4 (Randomized Collapse & Unique-Intersection Collapse) ===
+[PASS] Verified exact 1-sided error 1/p for size-4 randomized MOD_p o AND_2 (p=3,5)
+[PASS] Verified exact 1-sided error 1/4 for size-10 randomized MOD_2 o AND_4
+[PASS] F_3-rank of M_r for k=5 is 16 <= C(5,2)+5+1 = 16 (<< 2^5=32)
+[PASS] Verified exact equality R_k(x,y) = 1 - <x,y> (rank k+1, size-k SUM o AND_2) on |x cap y| <= 1 for k=1..6
+
+ALL CHECKS PASSED.

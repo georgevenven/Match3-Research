@@ -18,7 +18,7 @@ compile_local() {
   "$compiler" --root="$src" -j 1 -DautoImplicit=false -o "$out/$1.olean" "$src/$1.lean"
 }
 for m in Incidence Fiber Star Sandwich Gadget Ternary Spectrum Comparison Records \
-         Tags Attention FaceSum FaceMix Face Normalized Certificate Planar Bound Tails Explicit; do
+         Tags Attention FaceSum FaceMix Face Normalized Certificate Planar Bound Tails Explicit Sharpened; do
   compile_local "$m"
 done
 if [ "$mode" = full ]; then

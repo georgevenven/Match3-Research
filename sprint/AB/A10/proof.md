@@ -129,7 +129,7 @@ Let $K = 2^{|z|} \ge 2$ and let $M = J_K + I_K \in \mathbb{Q}^{K \times K}$ (all
 
 ## 6. Refutation of Direct Spectral Charge & Many Simultaneous Faces (Routes 3 & 4)
 
-We now analyze bypassing fiber compression altogether and directly applying Tomar's planar spectral charge (`Price.sandwich` in [`sprint/Geometry/Sandwich.lean`](../../Geometry/Sandwich.lean), `Spectrum.lean`, `Gadget.lean`) to the uncompressed mixed matrix $M_A = C_A F = (C_A U) V^\top$, both on a single face and across $K$ simultaneous faces.
+We now analyze bypassing fiber compression altogether and directly applying the local sandwich inequality for the OpenAI planar spectral prices (`Price.sandwich` in [`sprint/Geometry/Sandwich.lean`](../../Geometry/Sandwich.lean), `Spectrum.lean`, `Gadget.lean`) to the uncompressed mixed matrix $M_A = C_A F = (C_A U) V^\top$, both on a single face and across $K$ simultaneous faces.
 
 ### 6.1 Exact `Price.sandwich` Bound for Uncompressed $M_A$ and $K$ Simultaneous Faces
 
@@ -156,7 +156,7 @@ Given $F = U V^\top$ with $\mathrm{Factors}(F, a, b)$ ($U : \binom{[n]}{m} \time
 
 ### 6.3 Complexity-Theoretic Root Cause
 
-As proved in [`sprint/SpectralSupport/REPORT.md`](../../SpectralSupport/REPORT.md) Theorem 5.2, any proof of $\log(ab) \ge n^c$ for all real support-only $F$ immediately implies $2^{\Omega(n^c)}$ **weak equality rank** and **$\mathsf{ETHR}\circ\mathsf{ETHR}$ circuit lower bounds** for $\mathrm{NDISJ}_n$ (an open frontier flagged beyond the rank barrier in Tomar `arXiv:2612.00720` §7.16). Theorems A–C explain precisely how that barrier manifests inside the `Face` framework: rank-free cancellation succeeds at $d = O(m/\log n)$, but compressing the resulting fibers or charging them through `Price.sandwich` hits an inescapable $3^m$ vs. $2^{\frac{\sqrt{5}}{2}m}$ wall.
+As proved in [`sprint/SpectralSupport/REPORT.md`](../../SpectralSupport/REPORT.md) Theorem 5.2, any proof of $\log(ab) \ge n^c$ for all real support-only $F$ immediately implies $2^{\Omega(n^c)}$ **weak equality rank** and **$\mathsf{ETHR}\circ\mathsf{ETHR}$ circuit lower bounds** for $\mathrm{NDISJ}_n$ (an open frontier flagged beyond the rank barrier in Tomar [v4, Section 6.6](https://hexagonmath.org/pdf/2612.00225v4#page=72) and [Section 9](https://hexagonmath.org/pdf/2612.00225v4#page=136)). Theorems A–C explain precisely how that barrier manifests inside the `Face` framework: rank-free cancellation succeeds at $d = O(m/\log n)$, but compressing the resulting fibers or charging them through `Price.sandwich` hits an inescapable $3^m$ vs. $2^{\frac{\sqrt{5}}{2}m}$ wall.
 
 ---
 

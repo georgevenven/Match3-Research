@@ -1,0 +1,6 @@
+PASS 9980 all-output instances and a strict three-candidate false certificate
+PASS 14190 tag triples including repeated rows
+PASS 4912 surjective digit maps and convolution atom bounds
+PASS 2187 conditional singleton-hit identities
+PASS 600 local batches, disjoint completions and free target access
+PASS exact rate arithmetic for the equal-list row and the constant-rank family

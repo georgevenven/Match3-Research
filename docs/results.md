@@ -24,6 +24,8 @@ Read [the rounding definitions](../work/PosFree.lean) before comparing these cos
 
 **Grouping rows changes the scale.** On $N=3n+1+\ell$ distinct tokens with $\ell\in\{0,1,2\}$ and $N\ge10$, the [cyclic construction](../sprint/Arithmetic/Cycle/Cycle.lean) makes rejection at a public target equivalent to equality of three $n$-bit strings. The resulting diagonal has side $2^n$. A [two-layer model](../sprint/Arithmetic/Model/EndToEnd.lean) with one head, six coordinates and logarithmic precision still solves that promise. This rules out a universal cheap conversion based only on behavior on this family.
 
+**The location of the zero test matters.** With logarithmic fractional precision, a polynomial on the count of disagreements requires degree at least $n-O(1)$ under relative Frobenius error below one, even modulo $2^q$ for $q\ge1$. A [second network](../sprint/Arithmetic/Decoder/README.md) uses the same number of heads and coordinates and realizes the answer by an affine function of the final head. Normalization and rounding have already computed the bit.
+
 **The two-error theorem is conditional on the representation.** For the unit equilateral layout, let $s$ count restrictions, $W_{\rm wire}$ bound their maximum wire cost, $\rho$ denote relative Frobenius error, and let $b,q$ be the dyadic denominator and divisibility exponents. Set $u=\log_2(1+3\rho)+b/(b+q)<1$. The [manuscript inequality](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L302) implies
 
 $$
@@ -37,6 +39,10 @@ This gives $3/2-o(1)$ wire cost per copy when $\rho,b/q\to0$ and $\log s=o(n)$. 
 At $N=3t^2$ the [unpadded embedding](../sprint/Arithmetic/BMM/BMM.lean) gives $t^2$ simultaneous Boolean matrix-product answers on distinct symbols. For an exact zero test of $R$ shared products of a left and a right function with output-dependent linear coefficients, singleton inputs force the **weighted** matrix-multiplication support. The [finite rank argument](../sprint/Arithmetic/matrix.md) gives $t^9\le R^4$ over a field. If $R\le NP$, then $P\ge N^{1/8}/3^{9/8}$. Here $P$ counts products per worker. [The Lean proof](../sprint/Arithmetic/Rank/Checked.lean) imports the matrix-exponent theorem directly. See [the build record](../verification/rank.txt).
 
 Allowing negative NO scores breaks that zero pattern. A separate [signed theorem](../sprint/Arithmetic/Rank/Signed.lean) charges an explicit correction for three anchor coefficients at every target. Arbitrary normalization, thresholding and local decoding can leave both model classes. The [compiler audit](../sprint/AB/RankCompilerAudit/REPORT.md) gives the repaired upper construction for the promise for each fixed exponent slack. See [the check record](reproduce.md) for the exact statements imported from upstream Lean.
+
+## Three related results
+
+The [December preprint guide](december-work.md) separates the short-integer RAM algorithm from the simultaneous projection filter, identifies the spectral assumptions behind the circuit results, and explains when a two-round comparison theorem transfers to softmax.
 
 ## Where to continue
 

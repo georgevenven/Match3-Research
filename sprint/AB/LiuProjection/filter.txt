@@ -1,0 +1,9 @@
+PASS butterfly groups 45237
+PASS exact FFTs 801
+PASS exact root sets 243
+PASS greedy steps 1047
+PASS instances 140
+PASS intentional skips 184
+PASS intervals 683342
+PASS positive minima 2
+PASS recovered nonempty sets with collisions 99

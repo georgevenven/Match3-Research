@@ -7,7 +7,7 @@ python3 -B tools/check_repository.py
 python3 -B tools/smoke.py
 ```
 
-[The integrity checker](../tools/check_repository.py) validates the core module graph, all 419 digests in the integrated release manifest, the two archived sets of 972 axiom reports, the nine standalone source digests, Python syntax, local Markdown file links and Lean replay plans. It does not test remote URLs, line anchors or mathematical correctness. [The smoke suite](../tools/smoke.py) uses disposable directories. It runs the original positional examples, the training summary, the window and diagonal tests, the two cube-root checks, seven column tests and both versions of the matrix compiler checks. Reproducing a historical test can expose its limited coverage. In particular, [RankVerify](../sprint/AB/RankVerify/REPORT.md) must be read with [the later counterexamples](../sprint/AB/RankCompilerAudit/REPORT.md).
+[The integrity checker](../tools/check_repository.py) validates the core module graph, all 419 digests in the integrated release manifest, the two archived sets of 972 axiom reports, the nine standalone source digests, Python syntax, local Markdown file links and Lean replay plans. It does not test remote URLs, line anchors or mathematical correctness. [The smoke suite](../tools/smoke.py) uses disposable directories. It runs the original positional examples, the training summary, the window, diagonal and decoder tests, all three preprint notes, the two cube-root checks, seven column tests and both versions of the matrix compiler checks. Reproducing a historical test can expose its limited coverage. In particular, [RankVerify](../sprint/AB/RankVerify/REPORT.md) must be read with [the later counterexamples](../sprint/AB/RankCompilerAudit/REPORT.md).
 
 The [catalog](catalog.md) is generated from notebook headings and filenames. After adding a notebook, run `python3 -B tools/catalog.py --write` and rerun the integrity check.
 
@@ -41,6 +41,7 @@ After the modular build, run one notebook group at a time. [The replay helper](.
 python3 -B tools/lean_replay.py arithmetic --list
 (cd work && lake env python3 -B ../tools/lean_replay.py arithmetic)
 (cd work && lake env python3 -B ../tools/lean_replay.py robust)
+(cd work && lake env python3 -B ../tools/lean_replay.py decoder)
 (cd work && lake env python3 -B ../tools/lean_replay.py triadic)
 (cd work && lake env python3 -B ../tools/lean_replay.py columns)
 (cd work && lake env python3 -B ../tools/lean_replay.py quartic)
@@ -51,6 +52,7 @@ python3 -B tools/lean_replay.py arithmetic --list
 | --- | ---: | --- |
 | `arithmetic` | 19 | Encodings, word accounting, cyclic counterexample, exact floor obstruction, signed reduction and wire arithmetic. `SquareFloor` and the spectral inequality remain premises where used. |
 | `robust` | 20 | Dyadic slice-rank bound, wire accounting, rank-one blocks, progression-free packing and the actual two-layer network. The sharper entropy bound is a separate paper proof. |
+| `decoder` | 15 | Polynomial degree, two target formulas, the parity family and an affine decoder with its word budget. |
 | `triadic` | 4 | Pair masks, public gap, exact normalized reads and the bounded integer protocol. |
 | `columns` | 5 | Repetition, clone rows, sparse pivots and reference selection. The analytic arguments in the accompanying notes go further than the Lean declarations. |
 | `quartic` | 52 | Root-level notebook modules, including the linear-modulus corollary, adaptive reductions, reporting and the verification entry point. |
@@ -104,13 +106,15 @@ Lean's standard axioms in this collection are `propext`, `Classical.choice` and 
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Seven column tests, two matrix compiler tests, two cube-root tests, window and diagonal tests, positional examples and the experiment summary | All 15 suites passed, including 14 output comparisons | [Smoke transcript](../verification/smoke.txt) |
+| Selected Python checks, including all three preprint notes, the diagonal and the decoder | All 24 suites passed, including 23 output comparisons | [Smoke transcript](../verification/smoke.txt) |
 | Independent interval and numerical checks of Volumes I–V | 24 of 24 passed | [Core transcript](../verification/series-numeric.txt) |
 | Positional implementation | Oracle, fixed implementation, sweep, floors, interval checks and constants passed | [Positional transcript](../verification/pos-numeric.txt) |
 | CPU training | A fresh fit of row zero reproduced both held-out input and logit digests | [Replay](../verification/row0.txt) |
 | Modular core | Lean 4.24.0 ran `Verify.lean` against the existing compiled modules. The 972 reports matched the archived modular log byte for byte. | [Modular log](../foundations/additive-matching-i-v/verification/modular.log) |
 | Arithmetic reductions | All 19 Lean 4.24.0 modules compiled with 234 axiom reports. The spectral inequality and `SquareFloor` remain explicit hypotheses where used. | [Arithmetic record](../verification/arithmetic.txt) |
 | Two-error diagonal, finite bound | All 20 Lean 4.24.0 modules compiled with 155 explicit axiom reports. | [Robust diagonal record](../verification/robust.txt) |
+| Disagreement count and affine readout | All 15 Lean 4.24.0 modules compiled with 100 explicit axiom reports. | [Decoder record](../verification/decoder.txt) |
+| Strengthened planar charge | Lean 4.34.1 compiled the local strengthening with six explicit axiom reports. The plane premise remains explicit. | [Charge record](../verification/sharpened.txt) |
 | Sliding-window triadic attention | All four Lean 4.24.0 modules compiled and produced 17 axiom reports. | [Pair-window record](../verification/triadic.txt) |
 | Matrix rank with an explicit exponent premise | 8 Lean 4.34.1 modules compiled, with 82 axiom reports. This version retains the exponent hypothesis. | [Rank premise](../verification/rank-premise.txt) |
 | Matrix rank with the exponent proved | All 9 local Lean 4.34.1 modules compiled against the upstream `FieldFormula` and `Rectangle.Dual`. All 89 axiom reports passed, including `omega_eq` and the five application theorems. | [Closed rank proof](../verification/rank.txt) |

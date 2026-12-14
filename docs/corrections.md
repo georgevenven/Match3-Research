@@ -4,6 +4,9 @@ The numbered drafts are retained so that a reader can reproduce the failed step.
 
 ## Lower bounds
 
+* [Decoder placement](../sprint/Arithmetic/Decoder/README.md). The polynomial bound applies to an affine function of the disagreement count. The original post-sum floor permits an affine parity decoder on an infinite family. A redesigned last head even permits an exact affine readout on the cyclic promise for both grids.
+* [Tomar v4](../sprint/AB/Tomar/README.md) uses Hypothesis F for the relevant Boolean intersection result. The discussion of support and final gates is in Sections 6.6 and 9. The [spread theorem](../sprint/AB/Spread/README.md) needs a gap. Bounded logit spread alone gives no such conclusion.
+
 | Earlier argument | What to use now |
 | --- | --- |
 | [A2, sharp and smooth heads](../sprint/AB/A2/REPORT.md) | [A9](../sprint/AB/A9/report.md) gives counterexamples to the tail estimates at logarithmic dimension and to the aligned-restriction encoding. Its repairs require the stated dimension, temperature and precision conditions. |
@@ -24,6 +27,8 @@ The numbered drafts are retained so that a reader can reproduce the failed step.
 - An exponent of zero in the excess rank budget at $t=N^{4/9}$ with padding allows a subpower overhead. It does not guarantee a polylogarithmic one. Duplicate padding also cannot supply arbitrarily many distinct workers in a position-free model.
 
 ## Algorithms and precision
+
+* [Modular projections](../sprint/AB/LiuProjection/README.md). The equal-list, short-integer application uses $q=0.33985514$. Its conditional RAM work exponent does not give an attention schedule. [The filter](../sprint/AB/LiuProjection/filter.md) leaves all rows unresolved on some inputs. [The small-target pass](../sprint/AB/LiuProjection/small.md) avoids broadcasting every block endpoint.
 
 | Draft | Correction |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 This note attacks the exact-cancellation gap for two-layer attention with rounded exact first-layer means when $P = Z \cdot \mathrm{DISJ}_n$ holds **exactly** on $\{0,1\}^n \times \{0,1\}^n$, while $Z$ has **unbounded rank** (up to full rank $2^n$), **arbitrarily large dynamic range**, and **non-algebraic** real weights.
 
-We establish four genuinely new theorems—three unconditional and one conditional on `PlaneData` (Tomar's planar spectral prices, formalized in `sprint/Geometry/Certificate.lean`)—along with formal barriers proving why naive dual weighting, unstructured LP rescaling, and unconditional 2-scale proofs fail, plus exact counterexamples showing every remaining hypothesis is sharp. All identities, bounds, reductions, barriers, and counterexamples are audited with exact rational arithmetic in `sprint/AB/A6/verify.py` (results in `sprint/AB/A6/tests.txt`).
+We establish four genuinely new theorems—three unconditional and one conditional on `PlaneData` (the OpenAI planar spectral prices, used in the local [degree argument](../../Geometry/Certificate.lean))—along with formal barriers proving why naive dual weighting, unstructured LP rescaling, and unconditional 2-scale proofs fail, plus exact counterexamples showing every remaining hypothesis is sharp. All identities, bounds, reductions, barriers, and counterexamples are audited with exact rational arithmetic in `sprint/AB/A6/verify.py` (results in `sprint/AB/A6/tests.txt`).
 
 ---
 

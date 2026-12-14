@@ -1,0 +1,22 @@
+=== Test 1: Audit of hexagon:2612.01007v1 ===
+[PASS] 1a: Table 2 exact fractions (r=0..4), moment annihilation, w0 >= 7/17 (r=0..6).
+[PASS] 1b: 6x4 simultaneous diagonalization, 12^m fibers, and ||Psi||_op bound (m=1,2).
+[PASS] 1c: (2^D-1)x(2^D-1) intersection submatrix has |det|=1 for D=1..4 (d >= 2^D-1 at R=1,p=0).
+
+=== Test 2: Near-unit spread ===
+[PASS] 2a: c0=1 witness (r=0..25): |a1|/a0 < 4, tail <= 12/5, min w0 = 0.09959 >= 5/73 = 0.06849.
+[PASS] 2b: Exact-interval Chebyshev amplifier checked on the sampled (R, p) grid.
+[PASS] 2c: Maximum sampled ratio 12.99 < 42.
+
+=== Test 3: Alternative gates and a two-round score example ===
+[PASS] 3a: Bounded Chebyshev-Erf sign gate verified across R in {1.1,2,4,10}, eps in {1e-2,1e-4,1e-6}.
+[PASS] 3b: Binomial factorization error bound verified (analytic + exact 2^8 enumeration).
+[PASS] 3c: Two-round score calculation on 6x4 block: <S,Psi>=0.4934 > 1/5, rank(S)=4, 3 <= 160.
+
+=== Test 4: Boundary cases C1-C4 ===
+[PASS] 4a (C1): Co-DISJ_(4m) solved with d=1, R=1, p=ceil(log2(4m)); at m=10^12, LHS=6250.00 >> RHS=30.30.
+[PASS] 4b (C2): Unrealized-state Layer-2 model solves DISJ with p=1,d2=1,R2=1 while violating Def 1.1(b).
+[PASS] 4c (C3): Single-copy p=0, d=4m, W<=1 embedding verified (gap Delta=1/(4m), R=4m).
+[PASS] 4d (C4): Triple (m=L^2, d=L^2, p=L/sqrt(ln L), R=1+1/L) passes the Thm 1.2 inequality but violates Eq. (2) on the tested grid.
+
+ALL CHECKS PASSED.

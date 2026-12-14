@@ -1,0 +1,3 @@
+PASS exact integrated gates 165 points plus endpoints
+PASS batch tails 300 including 252 signed approximations
+PASS two rounds with arbitrary out-of-path scores 400

@@ -1,0 +1,121 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking sprint/Arithmetic/Decoder/Windows.lean
+'Arithmetic.Decoder.low_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Decoder/Shells.lean
+'Arithmetic.Decoder.on_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.on_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.degree_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Cycle/Cycle.lean
+'ArithmeticCycle.slotLabel_injective' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.hasMixedBucket_iff' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.noMixedBucket_iff_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.existsUnique_mixed_at_nonunanimous' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.card_mixedPartiesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.card_activePartiesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.card_mixedBuckets_eq_card_nonunanimousBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.card_activeSlots_eq_two_mul_mixedBuckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.card_activeSlots_eq_two_mul_nonunanimousBits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithmeticCycle.card_bucketRows_eq_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.sum_card_bucketRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.noHitSlots_iff_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.tag_injective' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.numericSlotLabel_injective' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.numericRowLabel_injective' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.tag_hit_sum' depends on axioms: [propext, Quot.sound]
+'ArithmeticCycle.tag_sum_eq_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.tag_sum_dvd_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.exists_numericSlot_sum_eq_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.exists_numericSlot_dvd_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.exists_numericRow_sum_eq_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithmeticCycle.exists_numericRow_dvd_M_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Decoder/Count.lean
+'Arithmetic.Decoder.degree_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.mass_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.degree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Model/BucketNet.lean
+'BucketNet.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Bucket/Bucket.lean
+'Arithmetic.Bucket.RowBucket.fullHead_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_err_lt_len_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_err_le_two_len_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_err_le_one_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_or_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_or_uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_decodeThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_nearest_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_copy_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.fullHead_copy_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_err_lt_len_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_err_le_two_len_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_err_le_one_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_or_bucket_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_or_uniform_iff_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_or_uniform_iff_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_decodeThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_nearest_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_copy_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.RowBucket.realHead_copy_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.quadKey_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.flag_AC0_B0_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC0_B1_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC1_B0_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC1_B1_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC1_of_b_iff' does not depend on any axioms
+'Arithmetic.Bucket.flag_AC0_of_b_iff' does not depend on any axioms
+'Arithmetic.Bucket.promise_AC_eq_count' does not depend on any axioms
+'Arithmetic.Bucket.uniformOR_fullHead_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.uniformOR_realHead_threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.twoLayer_fullHead_or_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Bucket.twoLayer_realHead_or_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Model/Physical.lean
+'BucketNet.detects_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.detects_outputGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.physical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Reject/Reject.lean
+Checking sprint/Arithmetic/Model/Promise.lean
+'CycleNet.key_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.all_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNet.rejection_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Decoder/Scalar.lean
+'Arithmetic.Decoder.at_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.sum_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.at_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.at_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.fixed_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Decoder/Parity.lean
+'Arithmetic.Decoder.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.floor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.linear_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.power_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Decoder.legal_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Decoder/TickGate.lean
+'Arithmetic.TickGate.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.TickGate.probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Decoder/TickNet.lean
+'Arithmetic.TickGate.signed_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.TickGate.affine_on_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.TickGate.affine_all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.TickGate.bit_all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Model/Words.lean
+'BucketNet.words_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.words_card_500' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.zero_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.first_score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.last_score_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fixed_eval_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.outputGrid_eval_mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_outputGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BucketNet.fits_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/Arithmetic/Decoder/TickWords.lean
+'Arithmetic.TickGate.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.TickGate.one_head_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS decoder • 15 modules • 100 explicit axiom reports

@@ -1,0 +1,6 @@
+PASS feasible tasks 67602
+PASS hits 25473
+PASS schedules 22904
+PASS searches 285510
+PASS short tails 6624
+PASS small broadcasts 5622

@@ -20,6 +20,7 @@ ARITH = SPRINT / "Arithmetic"
 GROUPS = {
     "arithmetic": ("4.24.0", [ARITH], ["AP", "Cap", "EndToEnd", "BMM", "Signed", "Wire"]),
     "robust": ("4.24.0", [ARITH], ["RobustNet", "TriangleAP", "RankOne"]),
+    "decoder": ("4.24.0", [ARITH], ["Parity", "TickWords"]),
     "triadic": ("4.24.0", [SPRINT / "Triadic"], None),
     "columns": ("4.24.0", [SPRINT / "Columns", SPRINT / "AB/B8"], None),
     "valiant": ("4.24.0", [SPRINT / "Valiant"], None),

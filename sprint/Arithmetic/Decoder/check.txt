@@ -1,0 +1,4 @@
+PASS shell counts, binomial bound and degree n-1 example
+PASS exact post-sum residue on five legal scales
+PASS both roundings at the two extremes of the calibrated interval
+PASS every row of 13824 cyclic inputs with all pad counts

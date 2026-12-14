@@ -193,7 +193,7 @@ In all-target reuse Match3 on $A'\cup B'\cup C'$, row $a'$ (resp. $b'$, $c'$) is
 
 **Theorem C.** Suppose a keyed protocol (FullHead, or two-tier RealHead on a real RAM) solves all-target reuse Match3 on all size-$N$ inputs, with $W=mpHD$, and its local maps run in time $O((mH)^\gamma p^{O(1)})$ for some $\gamma\ge1$. Then 3SUM on $n$ integers in $[-n^3,n^3]$ runs in time $O(n\,W^\gamma p^{O(1)})$.
 
-In particular, $W\le N^{1/2-\epsilon}$ and $\gamma=2$ give $\widetilde O(n^{2-2\epsilon})$. The fastest 3SUM algorithm I know of is Alman–Vassilevska Williams (arXiv:2610.06783, local copy `tmp/geometry/avw.txt`): deterministic $O(n^{1.9992})$ for polynomial-size integers. So **such a solver with $\epsilon>0.0004$ would improve that exponent**. With linear local maps ($\gamma=1$), even $\epsilon=0$ would give $n^{1.5}$.
+In particular, $W\le N^{1/2-\epsilon}$ and $\gamma=2$ give $\widetilde O(n^{2-2\epsilon})$. The historical comparison here was against the deterministic $O(n^{1.9992})$ exponent, giving the threshold $\epsilon>0.0004$. For the [more recent short-integer listing comparison](../LiuProjection/README.md), accepting Liu's two lemmas at the stated rates changes the threshold to $\epsilon>(2-1.83399743)/2=0.083001285$. With linear local maps ($\gamma=1$), even $\epsilon=0$ would give $\widetilde O(n^{1.5})$.
 
 *Proof.* Lemma C2, then layer-by-layer simulation with Lemma C1, costs $D(N\,T_{\rm loc}+HNm)\le N\,W^\gamma$, since $D(mH)^\gamma\le(DmH)^\gamma\le W^\gamma$. ∎
 

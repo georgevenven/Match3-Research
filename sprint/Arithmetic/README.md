@@ -6,6 +6,8 @@ The two-error bound gives a quantitative lower bound **after** an arithmetic rep
 
 The companion [matrix argument](matrix.md) gives a positive result for a different representation. It uses *weighted* matrix multiplication rank and handles a Boolean zero test, plus some signed thresholds. The two methods charge different resources.
 
+**The zero test can move inside attention.** [The decoder analysis](Decoder/README.md) proves a near-linear degree requirement on the disagreement count with noisy modular corrections. [A second network](Decoder/TickWords.lean) realizes the diagonal with the same six coordinates, one head per layer and logarithmic precision. A marked sender makes the last normalized and rounded output exactly a bit times one tick. An affine readout then gives every answer. [Verification](../../verification/decoder.txt) includes both rounding conventions and all-input word bounds.
+
 ## Finite bounds for a diagonal
 
 Take a three-party equality table on $d$ labels. Allow both arbitrary entrywise multiples of $2^q$ and a Frobenius error at most $\rho\sqrt d$. The remaining tensor must be on the $2^{-b}$ grid. The scales $q\ge1$ and $b\ge0$ are integers.
