@@ -14,6 +14,7 @@ EXACT = [
     ("sprint/Arithmetic/robust_check.py", "robust_check.txt"),
     ("sprint/Arithmetic/syndrome_check.py", "syndrome_check.txt"),
     ("sprint/Arithmetic/Decoder/check.py", "check.txt"),
+    ("sprint/AB/Simultaneous/check.py", "check.txt"),
     *[(f"sprint/AB/LiuProjection/{name}.py", name+".txt") for name in
       ("check", "filter", "small")],
     ("sprint/AB/Spread/verify_spread.py", "tests.txt"),

@@ -23,6 +23,9 @@ The numbered drafts are retained so that a reader can reproduce the failed step.
 
 ## Boolean matrix multiplication
 
+* [Output span](../sprint/AB/Simultaneous/README.md) and [shared product count](../sprint/Arithmetic/matrix.md) measure different resources. The first can reach $t^2$ for arbitrary real affine-bilinear thresholds even when the latter has no known superquadratic lower bound in that regime. Applying the [multiple-quotient argument](../sprint/AB/Simultaneous/decoders.md) to a bit obtained by a lossy grid floor would require a separate bound on the number of exact NO values before rounding.
+
+
 [The original barrier argument](../sprint/AB/BMMBreak/REPORT.md) and [the halfspace discussion](../sprint/AB/HalfspaceDense/REPORT.md) invoked the possibility of matrix exponent two. The [upstream exponent result](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/107.md) gives $9/4$. The implication to an exponent above two therefore supplies no reason to discard the balanced family.
 
 - The [finite reduction](../sprint/Arithmetic/matrix.md) uses weighted rank on the exact support. It applies to shared separated products with zero NO scores. Its extension to signed thresholds charges extra coefficients. No universal transformer lower bound follows.

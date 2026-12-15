@@ -1,0 +1,5 @@
+PASS signed anchor inequalities with a negative matching entry 25871
+PASS dimension-free fourth-power estimate 32
+PASS six sign matrix orders, exact rank defects and binary score bounds
+PASS signed increments and both sharp cases of the joint quotient count
+PASS one zero diagonal under a band and a large two-band outlier 4096

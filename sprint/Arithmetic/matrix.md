@@ -4,6 +4,8 @@ The balanced simultaneous Boolean matrix product is still a candidate for Track 
 
 **Machine check.** [Checked.lean](Rank/Checked.lean) imports `FieldFormula` and discharges `SquareFloor` for every field. [The Lean 4.34.1 record](../../verification/rank.txt) includes `omega_eq`, `checked_zero`, `checked_zero_workers`, `checked_partial`, `checked_signed` and `checked_signed_workers`. The two signed statements require characteristic zero and the indicated anchor and separation hypotheses. The derivation assumes the specified decoder form throughout.
 
+**Real thresholds.** A separate [output-span theorem](../AB/Simultaneous/README.md) gives full rank $t^2$ for the output flattening at $t\ge114$ with unrestricted real affine-bilinear threshold scores. It uses no exponent hypothesis or lattice. The [interval and quotient results](../AB/Simultaneous/decoders.md) use weighted rank to count separated products under different assumptions.
+
 ## 1. Finite rank, including weights
 
 Fix a field \(F\). Let \(x=(a,i),\, y=(j,b),\,z=(r,s)\) index three copies of \([t]^2\). Put

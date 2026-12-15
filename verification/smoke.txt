@@ -5,6 +5,7 @@ PASS sprint/Arithmetic/check.py
 PASS sprint/Arithmetic/robust_check.py
 PASS sprint/Arithmetic/syndrome_check.py
 PASS sprint/Arithmetic/Decoder/check.py
+PASS sprint/AB/Simultaneous/check.py
 PASS sprint/AB/LiuProjection/check.py
 PASS sprint/AB/LiuProjection/filter.py
 PASS sprint/AB/LiuProjection/small.py
@@ -23,4 +24,4 @@ PASS sprint/Columns/adaptive.py
 PASS sprint/Columns/shared.py
 PASS sprint/AB/RankCompilerAudit/audit_checks.py
 PASS sprint/AB/RankVerify/verify_rank_track_a.py
-PASS 25 selected suites, including 24 transcript comparisons
+PASS 26 selected suites, including 25 transcript comparisons

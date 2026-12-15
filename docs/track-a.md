@@ -91,6 +91,9 @@ The repository separates three distinct forms of evidence.
 
 ### Signed thresholds without integrality
 
+[Simultaneous real thresholds](../sprint/AB/Simultaneous/README.md) give an output-span theorem for arbitrary query batches with no coefficient lattice. At inner dimension $n$ the maximum loss of dimension is $O(q/n^4)$ for $q$ outputs, attained in order on large rectangular batches. [SquareMatch](../sprint/AB/Simultaneous/SquareMatch.lean) and [Workers](../sprint/AB/Simultaneous/Workers.lean) combine it with the quartic reduction and a rank argument for shared features. The [decoder notes](../sprint/AB/Simultaneous/decoders.md) give separate product lower bounds under additional conditions on NO values.
+
+
 [RealAnchors](../sprint/AB/RealAnchors/REPORT.md) studies all-subset thresholds with arbitrary real affine terms. The proposed unconditional bound $R\ge 4t^2/3-O(t)$ improves the coefficient for balanced matrices. Its exponent remains two, so dividing by $N=3t^2$ gives no positive power. The rectangular restriction in section 5 uses a quantitative gap on the nonzero off-matching entries. The [test log](../sprint/AB/RealAnchors/tests.txt) covers finite examples and algebraic checks. These asymptotic arguments are research drafts.
 
 ## 4. Audited Changes and Independent Corrections

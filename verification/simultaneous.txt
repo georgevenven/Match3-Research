@@ -1,0 +1,73 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking sprint/Arithmetic/BMM/BMM.lean
+'Arithmetic.BMM.card_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.right_sub_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.target_sub_safe' depends on axioms: [propext, Quot.sound]
+'Arithmetic.BMM.label_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.labelFin_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.label_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.labelFin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.label_injective_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.zero_triple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.zero_triple_sum_eq_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.zero_triple_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_strict_iff_reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_left_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_right_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_all_rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_labelFin_target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_labelFin_target_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_left_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_right_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.label_range_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.label_injective_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_iff_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.BMM.accept_target_singleton_iff_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/Signs.lean
+'Simultaneous.pair_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.sign_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.sign_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.sign_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/MixedNorm.lean
+'Simultaneous.fourth_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.mixed_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.SignedBound.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.SignedBound.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/KerSize.lean
+'Simultaneous.fourth_to_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.subspace_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.kernel_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/Compression.lean
+'Simultaneous.query_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.contract_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.mixed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/RealAnchors.lean
+'Simultaneous.score_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.score_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.anchor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/Rectangles.lean
+'Simultaneous.anchor_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.signed_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.inner_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/Subsets.lean
+'Simultaneous.sum_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.average_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/ThresholdRank.lean
+'Simultaneous.Threshold.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.Threshold.trace_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.Threshold.sign_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.real_threshold_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.real_threshold_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/SquareMatch.lean
+'Simultaneous.score_to_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.square_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.square_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.quartic_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/Workers.lean
+'Simultaneous.diff_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.quartic_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.quartic_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS simultaneous • 11 modules • 60 explicit axiom reports

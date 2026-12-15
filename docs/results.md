@@ -40,6 +40,12 @@ $$
 
 This gives $3/2-o(1)$ wire cost per copy when $\rho,b/q\to0$ and $\log s=o(n)$. The [calculation in Lean](../sprint/Arithmetic/Wire/Wire.lean) takes the spectral inequality as a hypothesis. No bound on the cost of converting a general transformer follows. The [full argument](../sprint/Arithmetic/README.md) identifies the extra requirements on local kernels, exponentials, denominators, error and decoding. Even a single [grid floor](../sprint/Arithmetic/Floors/Floors.lean) can turn a rank-two matrix into a full-rank triangle.
 
+## How much can simultaneous thresholds share?
+
+For the [unpadded square Boolean product](../sprint/Arithmetic/BMM/BMM.lean), the [real threshold theorem](../sprint/AB/Simultaneous/README.md) already forces $t^2$ independent mixed coefficient matrices at $t\ge114$. It uses all input subsets and no bound on real scales. The same lower bound holds for a linear combination of arbitrary shared functions if it gives the indicated scores exactly before thresholding. One shared function per hit count attains the bound. Thus this counts independent features and alone cannot force a positive power of width with $N=3t^2$ workers.
+
+The [decoder notes](../sprint/AB/Simultaneous/decoders.md) instead count separated products for bounded NO intervals and arbitrary Boolean decoding of exact quotients with few NO values. The [Lean record](../verification/simultaneous.txt) covers the real threshold theorem and its exact-score and positive-denominator applications.
+
 ## What changes with the matrix exponent?
 
 At $N=3t^2$ the [unpadded embedding](../sprint/Arithmetic/BMM/BMM.lean) gives $t^2$ simultaneous Boolean matrix-product answers on distinct symbols. For an exact zero test of $R$ shared products of a left and a right function with output-dependent linear coefficients, singleton inputs force the **weighted** matrix-multiplication support. The [finite rank argument](../sprint/Arithmetic/matrix.md) gives $t^9\le R^4$ over a field. If $R\le NP$, then $P\ge N^{1/8}/3^{9/8}$. Here $P$ counts products per worker. [The Lean proof](../sprint/Arithmetic/Rank/Checked.lean) imports the matrix-exponent theorem directly. See [the build record](../verification/rank.txt).

@@ -44,6 +44,7 @@ python3 -B tools/lean_replay.py arithmetic --list
 (cd work && lake env python3 -B ../tools/lean_replay.py decoder)
 (cd work && lake env python3 -B ../tools/lean_replay.py triadic)
 (cd work && lake env python3 -B ../tools/lean_replay.py columns)
+(cd work && lake env python3 -B ../tools/lean_replay.py simultaneous)
 (cd work && lake env python3 -B ../tools/lean_replay.py quartic)
 (cd work && lake env python3 -B ../tools/lean_replay.py valiant)
 ```
@@ -55,6 +56,7 @@ python3 -B tools/lean_replay.py arithmetic --list
 | `decoder` | 15 | Polynomial degree, two target formulas, the parity family and an affine decoder with its word budget. |
 | `triadic` | 4 | Pair masks, public gap, exact normalized reads and the bounded integer protocol. |
 | `columns` | 8 | Repetition, clone rows, sparse pivots, reference selection, joint sampling and the logarithm grouping lemma. See the [19 printed axiom reports](../verification/columns.txt). The analytic arguments in the accompanying notes go further than the Lean declarations. |
+| `simultaneous` | 11 | Real signed thresholds, output rank, the distinct-token quartic embedding, shared nonlinear features with exact scores and positive-denominator quotients. |
 | `quartic` | 52 | Root-level notebook modules, including the linear-modulus corollary, adaptive reductions, reporting and the verification entry point. |
 | `valiant` | 5 | Separate probe, fingerprint, shift and regularity lemmas. |
 
@@ -106,7 +108,7 @@ Lean's standard axioms in this collection are `propext`, `Classical.choice` and 
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Selected Python checks, including all three preprint notes, the diagonal and the decoder | All 25 suites passed, including 24 output comparisons | [Smoke transcript](../verification/smoke.txt) |
+| Selected Python checks, including all three preprint notes, the diagonal and the decoder | All 26 suites passed, including 25 output comparisons | [Smoke transcript](../verification/smoke.txt) |
 | Independent interval and numerical checks of Volumes I–V | 24 of 24 passed | [Core transcript](../verification/series-numeric.txt) |
 | Positional implementation | Oracle, fixed implementation, sweep, floors, interval checks and constants passed | [Positional transcript](../verification/pos-numeric.txt) |
 | CPU training | A fresh fit of row zero reproduced both held-out input and logit digests | [Replay](../verification/row0.txt) |
@@ -114,6 +116,7 @@ Lean's standard axioms in this collection are `propext`, `Classical.choice` and 
 | Arithmetic reductions | All 19 Lean 4.24.0 modules compiled with 234 axiom reports. The spectral inequality and `SquareFloor` remain explicit hypotheses where used. | [Arithmetic record](../verification/arithmetic.txt) |
 | Two-error diagonal, finite bound | All 20 Lean 4.24.0 modules compiled with 155 explicit axiom reports. | [Robust diagonal record](../verification/robust.txt) |
 | Disagreement count and affine readout | All 15 Lean 4.24.0 modules compiled with 100 explicit axiom reports. | [Decoder record](../verification/decoder.txt) |
+| Simultaneous real thresholds | All 11 Lean 4.24.0 modules compiled with 60 explicit axiom reports. | [Threshold record](../verification/simultaneous.txt) |
 | Strengthened planar charge | Lean 4.34.1 compiled the local strengthening with six explicit axiom reports. The plane premise remains explicit. | [Charge record](../verification/sharpened.txt) |
 | Sliding-window triadic attention | All four Lean 4.24.0 modules compiled and produced 17 axiom reports. | [Pair-window record](../verification/triadic.txt) |
 | Matrix rank with an explicit exponent premise | 8 Lean 4.34.1 modules compiled, with 82 axiom reports. This version retains the exponent hypothesis. | [Rank premise](../verification/rank-premise.txt) |

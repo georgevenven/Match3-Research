@@ -23,6 +23,7 @@ GROUPS = {
     "decoder": ("4.24.0", [ARITH], ["Parity", "TickWords"]),
     "triadic": ("4.24.0", [SPRINT / "Triadic"], None),
     "columns": ("4.24.0", [SPRINT / "Columns", SPRINT / "AB/B8"], None),
+    "simultaneous": ("4.24.0", [SPRINT / "AB/Simultaneous", ARITH / "BMM"], None),
     "valiant": ("4.24.0", [SPRINT / "Valiant"], None),
     "quartic": ("4.24.0", [SPRINT], None),
     "rank": ("4.34.1", [ARITH], ["Checked"]),
