@@ -36,6 +36,8 @@ GROUPS = {
     "prefix-count": ("4.24.0", [ROOT / "beyond/Count3"], ["CountFourier", "CountReadout"]),
     "inverse-grid": ("4.24.0", [ROOT / "beyond/Inference", SPRINT], ["InverseGrid"]),
     "nested-hash": ("4.24.0", [ROOT / "beyond/Inference"], ["NestedHash"]),
+    "unpaired": ("4.24.0", [ROOT / "beyond/BMM", SPRINT / "AB/Simultaneous",
+                             ARITH / "BMM"], ["Unpaired"]),
     "geometry-probes": ("4.34.1", [SPRINT / "Geometry", SPRINT / "Geometry/probes"], ["DegreeTest"]),
 }
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}

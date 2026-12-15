@@ -1,0 +1,5 @@
+s=2. Verified 2 projective roots and 16 inverse entries exactly.
+s=3. Verified 6 projective roots and 324 inverse entries exactly.
+s=2. Verified 924 symbolic minors including the empty minor.
+Cancelled monomials discarded before projection = 78.
+Unpaired reduction checked on 16384 Boolean score evaluations.
