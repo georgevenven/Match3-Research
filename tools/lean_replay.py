@@ -30,6 +30,8 @@ GROUPS = {
     "rank-premise": ("4.34.1", [ARITH], ["Upstream"]),
     "multi": ("4.34.1", [SPRINT / "MultiTarget"], ["StarMatch", "StarSingle", "StarRead"]),
     "multi-all": ("4.34.1", [SPRINT / "MultiTarget"], None),
+    "signed-errors": ("4.24.0", [ROOT / "beyond/BMM", SPRINT / "AB/Simultaneous",
+                                 ARITH / "BMM"], ["Sharp"]),
     "geometry-probes": ("4.34.1", [SPRINT / "Geometry", SPRINT / "Geometry/probes"], ["DegreeTest"]),
 }
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}

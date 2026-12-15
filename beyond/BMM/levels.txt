@@ -1,0 +1,9 @@
+Rational comparisons for the bound r <= 14(K-1) passed
+Pivot tests  240 matrices, 137 columns recovered, 223 set aside
+Hadamard pairs attain r = 2(K-1) at K = 2, 3, 4
+Permanent ranks [1, 2, 0] quotient dimensions [1, 2, 0]
+Permanent ranks [1, 3, 3, 1] quotient dimensions [1, 3, 0, 0]
+Permanent ranks [1, 4, 3, 4, 1] quotient dimensions [1, 4, 3, 0, 0]
+Permanent ranks [1, 4, 4, 0, 0] quotient dimensions [1, 4, 4, 0, 0]
+Permanent ranks [1, 5, 10, 10, 5, 1] quotient dimensions [1, 5, 5, 0, 0, 0]
+All inclusion-exclusion and dimension checks passed

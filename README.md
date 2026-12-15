@@ -32,6 +32,8 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 
 **Fast attention.** [Li's Open Problem 3](https://hexagonmath.org/pdf/2611.00132v1#page=22) has a negative answer for the stated vector-by-vector embeddings. A product of signed witnesses rules out even polynomially many copies at bounded spread and polylogarithmic feature dimension. [Paper](beyond/Li/paper/main.pdf) · [Proof and scope](beyond/Li/README.md) · [Lean theorem](beyond/Li/SpreadProduct.lean) · [Replay](beyond/Li/REPLAY.md)
 
+**Signed Boolean matrix products.** For each switched output, the sharp bounds on the normalized sums of row and column maxima are both 3, and the sharp squared error bound is 4. A restriction on the number of distinct NO scores gives superquadratic product lower bounds. The unrestricted exponent remains open. [Proof and examples](beyond/BMM/README.md) · [Lean](beyond/BMM/Sharp.lean) · [Few distinct scores](beyond/BMM/levels.md)
+
 ## Read by topic
 
 - **[Foundations](foundations/README.md)** contains the original positional proof and five volumes, with PDF and Typst sources.
