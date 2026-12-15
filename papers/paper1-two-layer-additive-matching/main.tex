@@ -1,0 +1,1126 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{142D43}
+\definecolor{sea}{HTML}{006B64}
+\definecolor{sand}{HTML}{FFF5EC}
+\definecolor{lightsea}{HTML}{EEF6F5}
+\definecolor{bordersea}{HTML}{9BBDBB}
+\definecolor{rust}{HTML}{9E3B19}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=sea,
+  citecolor=sea,
+  urlcolor=ink,
+  pdftitle={Higher-Order Additive Matching in Two Attention Layers},
+  pdfauthor={George Vengrovski}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\qop}{\operatorname{q}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\Lean}[1]{\textup{\texttt{\small #1}}}
+\newcommand{\Match}{\mathrm{Match}}
+
+\numberwithin{equation}{section}
+
+\title[Higher-Order Additive Matching in Two Attention Layers]{%
+  Higher-Order Additive Matching in Two Attention Layers:\\
+  A Formal Counterexample to the Public-Position Reading of Conjecture~19\\
+  and a Sharp Depth Separation}
+
+\author{George Vengrovski}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Given a sequence $x_0,\dots,x_{N-1}$ in a finite abelian group $G$ of order $M$ and an order $k = d + 1 \ge 1$, the additive matching problem asks each position $i$ whether---and how many---witness tuples $(j_1,\dots,j_d)$ satisfy $x_i + x_{j_1} + \dots + x_{j_d} = 0$ in $G$.
+For $k=3$ and $G=\Z/M\Z$, this is the $\mathrm{Match3}$ task of Sanford, Hsu, and Telgarsky (NeurIPS 2023), who proved a linear single-layer lower bound (Theorem~7) and proposed Conjecture~19 asserting a universal polynomial lower bound $mpHD = \Omega(N^c)$ for multilayer transformers across all $M \ge N+1$.
+
+We construct an explicit two-layer bidirectional softmax attention network with public row positions and no added tokens that recovers every exact count---and hence every Boolean decision---simultaneously across all rows, for every finite abelian group $G$, every order $k \ge 1$, and under both witness conventions: ordered $d$-tuples with index reuse and unordered $d$-subsets of indices excluding the target $i$ (retaining duplicate symbols at other positions).
+Setting $C = \lceil M/N \rceil$ and $L = k \max(2,\lceil \log_2 \max(M,N+3)\rceil)$, the network achieves width $m \le 300CL$, head count $H = 2C(48L+1)+1$, word budget $p = 768L$, depth $D = 2$, and resource product
+\[
+  W = mpHD \;\le\; 5 \times 10^7\, C^2 L^3 \;=\; O\!\left(C^2 k^3 \log^3(M+N)\right),
+\]
+valid simultaneously under both boundary output rounding and internal fixed-grid rounding.
+In particular, for every fixed $C \ge 2$ and $\delta > 0$, all sufficiently large $N$ satisfy $W = O(C^2\log^3 N) < N^\delta$ uniformly over all linear moduli $N < M \le CN$.
+This refutes the public-position reading of Conjecture~19 in the linear-modulus regime, while leaving open both the strictly position-free scalar reading and the quartic regime $M = N^4$.
+
+We pair this upper bound with self-contained single-layer lower bounds over cyclic groups $M > N$: for exact real softmax with monotone coordinatewise output quantization to at most $2^p$ values (allowing target-dependent layers and arbitrary positional scores), any single-layer solver satisfies $N \le 4096(k-1)Hmp$ for all $k \ge 3$ and $N \ge 8(k-1)k$ under either witness convention, and $N \le 1024Hmp$ for reuse $\mathrm{Match3}$ ($N \ge 8$).
+Across $N < M \le 2N$ and $3 \le k \le \lceil\log_2(2N)\rceil$, this yields a uniform exponential depth separation between two layers ($O(\log^6 N)$, or $O(\log^3 N)$ at fixed $k$) and one layer ($\Omega(N/\log N)$, or $\Omega(N)$ at fixed $k$).
+A companion fixed-grid lower bound yields an explicit separation at $M=2N$ for all $N \ge 2^{48}$.
+Finally, we isolate the reusable dense Fourier attention layer, prove a two-pass spectral transfer theorem, and record a sharp rank-$M$ barrier for vocabulary-wide separable approximations.
+Every theorem in this paper is machine-checked in Lean~4.24.0 with Mathlib~v4.24.0 using only the standard foundations (\Lean{propext}, \Lean{Classical.choice}, \Lean{Quot.sound}), with zero \Lean{sorry} or custom axioms.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+\label{sec:intro}
+%======================================================================
+
+Understanding the expressive separation between single-layer and multilayer self-attention is a foundational problem in the theory of transformer architectures.
+In a landmark study, Sanford, Hsu, and Telgarsky~\cite{SHT2023} introduced the $\mathrm{Match3}$ task: given $N$ residues $x_0,\dots,x_{N-1} \in \Z/M\Z$, output at each row $i$ the indicator
+\begin{equation}
+\label{eq:match3-def}
+  y_i \;=\; \ind\!\left\{\exists\, j,k \in \{0,\dots,N-1\} \text{ such that } x_i + x_j + x_k = 0 \pmod M\right\}.
+\end{equation}
+Measuring a transformer by the resource product $W = mpHD$---where $m$ bounds embedding and projection width, $p$ is the bit precision per scalar word, $H$ is the number of heads per layer, and $D$ is the depth---they proved that a single attention layer requires $mpH = \Omega(N)$ (\cite[Theorem~7]{SHT2023}).
+For multilayer networks, they gave a brute-force construction with $mD = O(N^2)$ (\cite[Theorem~20]{SHT2023}) and conjectured that a polynomial barrier persists at every depth:
+\begin{quote}
+\emph{Conjecture~19 of~\cite[Appendix~C.5, p.~23]{SHT2023}}: For every $M \ge N+1$, any transformer solving $\mathrm{Match3}$ requires $mpHD = \Omega(N^c)$ for an absolute constant $c > 0$.
+\end{quote}
+
+\subsection{Central idea: rows as temporary frequency slots}
+The obstruction behind $\mathrm{Match3}$ appears cubic when one thinks of enumerating witness pairs $(j,k)$ directly.
+Over a finite abelian group $G$ of order $M$, however, character orthogonality turns additive matching of any order $k = d + 1$ into a two-pass spectral computation:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textbf{Pass~1 (Analysis):} Each row $\ell \in \{0,\dots,N-1\}$ uses its public index $\ell$ to claim $C = \lceil M/N \rceil$ frequency slots $r = \ell + cN$ ($0 \le c < C$), and uses attention to measure the character power sums $P_t(r) = \sum_{j=0}^{N-1} \chi_r(x_j)^t$ for $1 \le t \le d$.
+  \item \textbf{Local arithmetic:} Without communicating between rows, each frequency row combines its power sums locally—either forming $P_1(r)^d$ (for ordered reuse tuples) or running Newton's identities to obtain the elementary symmetric polynomials $e_0(r),\dots,e_d(r)$ (for unordered distinct-index subsets).
+  \item \textbf{Pass~2 (Synthesis):} Each target row $i$ queries its own input $x_i$ against all frequency slots, recovering the exact count $c_i$ to within error strictly less than $1/2$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, rounded corners=3pt, draw=sea, thick, fill=lightsea,
+    minimum width=3.5cm, minimum height=1.25cm, align=center, font=\small},
+  arrow/.style={-{Stealth[length=2.4mm]}, thick, ink},
+  note/.style={font=\footnotesize, text=ink!80}
+]
+  \node[box] (l1) {\textbf{Layer 1 (Attention)}\\Measure shared real\\exp.\ moments $U_h(r)$};
+  \node[box, right=1.15cm of l1] (mid) {\textbf{Row-Local Map}\\Decode $\hat{P}_t(r)$; form\\$\hat{P}_1^d$ or Newton $\hat{e}_{d-t}$};
+  \node[box, right=1.15cm of mid] (l2) {\textbf{Layer 2 (Attention)}\\Blend $V_h(r)$; synthesize\\counts $Y_i$ ($|Y_i - c_i| < \tfrac12$)};
+
+  \draw[arrow] (l1) -- (mid);
+  \draw[arrow] (mid) -- (l2);
+
+  \node[note, below=0.3cm of l1] {Row $\ell$ owns $r = \ell + cN$};
+  \node[note, below=0.3cm of mid] {No inter-row communication};
+  \node[note, below=0.3cm of l2] {Copy head retains $(i, x_i)$};
+\end{tikzpicture}
+\caption{Two-layer spectral architecture for higher-order additive matching. The number of attention layers remains $D=2$ for every order $k \ge 1$ because all order-dependent combinatorics occur locally between passes.}
+\label{fig:pipeline}
+\end{figure}
+
+Implementing this algebra inside genuine real-valued dot-product softmax attention requires solving four concrete technical problems:
+\begin{itemize}[leftmargin=1.8em]
+  \item representing every character $\chi_r(x)$ of an arbitrary finite abelian group $G$ through a short bounded integer dot product (Section~\ref{sec:charts});
+  \item approximating all $k$ complex phases $\chi_r(x)^t$ ($1 \le t \le k$) simultaneously from a \emph{single} shared bank of $48L+1$ real exponential kernels $\exp(-h s)$ so head count does not multiply by $k$ twice (Section~\ref{sec:exp-basis});
+  \item inverting softmax normalization without adding padding tokens or residual connections, via a balanced half-split reference set and a quadratic position-copy head (Section~\ref{sec:softmax}); and
+  \item tracking all rounding errors end to end under both boundary output rounding and internal fixed-grid rounding (Section~\ref{sec:two-layer}).
+\end{itemize}
+
+\subsection{Exact statement of the counting problem}
+Let $G$ be a finite abelian group of order $M = |G| \ge 1$, written additively, let $N \ge 2$ be the sequence length, and let $k \ge 1$ be the matching order. Put $d = k - 1 \ge 0$. Given $x = (x_0,\dots,x_{N-1}) \in G^N$ and a target index $i \in \{0,\dots,N-1\}$, we consider two counting conventions for witnesses to $x_i + x_{j_1} + \dots + x_{j_d} = 0$:
+
+\begin{definition}[Reuse and distinct witness counts]
+\label{def:counts}
+For $x \in G^N$, $d \ge 0$, and $i \in \{0,\dots,N-1\}$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item The \emph{reuse count} (\Lean{SharedRepeat.tuples}) is the number of ordered $d$-tuples
+  \[
+    A_i(x,d) \;\coloneqq\; \bigl|\bigl\{(j_1,\dots,j_d) \in \{0,\dots,N-1\}^d : x_i + x_{j_1} + \dots + x_{j_d} = 0\bigr\}\bigr| \;\in\; [0, N^d].
+  \]
+  Indices may repeat and may coincide with $i$.
+  \item The \emph{distinct count} (\Lean{DistinctIdentity.count}) is the number of unordered $d$-element index subsets excluding $i$:
+  \[
+    D_i(x,d) \;\coloneqq\; \bigl|\bigl\{S \subseteq \{0,\dots,N-1\} \setminus \{i\} : |S| = d \text{ and } x_i + \sum_{j \in S} x_j = 0\bigr\}\bigr| \;\in\; \left[0, \binom{N-1}{d}\right].
+  \]
+  Distinct positions carrying the same group element remain separately eligible. When $d \ge N$ (equivalently $k > N$), $D_i(x,d) = 0$. When $d = 0$ ($k=1$), $A_i = D_i = \ind[x_i = 0]$.
+\end{enumerate}
+The corresponding Boolean decision at row $i$ is $\ind[A_i > 0]$ or $\ind[D_i > 0]$.
+\end{definition}
+
+\begin{example}[Why index deletion differs from value deletion]
+\label{ex:z5-dup}
+In $G = \Z/5\Z$ with $k = 3$ ($d = 2$), take $x = (1,1,2,2,3)$ (zero-based indices $0,\dots,4$) and target $i = 0$ ($x_0 = 1$, requiring pair sum $4 \bmod 5$).
+\begin{itemize}[leftmargin=1.8em]
+  \item Under \textbf{reuse}, the ordered witness pairs are $(0,4),(1,4),(4,0),(4,1)$ together with all four pairs in $\{2,3\}^2$, giving $A_0 = 8$.
+  \item Under \textbf{distinct indices}, the eligible unordered pairs excluding index $0$ are $\{1,4\}$ and $\{2,3\}$, giving $D_0 = 2$.
+  \item Naively deleting \emph{all} occurrences of the symbol $x_0 = 1$ leaves only $\{2,3\}$ (count~$1$), which is incorrect because the duplicate $1$ at position $1$ is a valid partner.
+\end{itemize}
+Across all five rows of $x=(1,1,2,2,3)$, the distinct counts are $(2,2,2,2,1)$.
+\end{example}
+
+\subsection{Summary of main results}
+Table~\ref{tab:summary} indexes the main theorems proved in this paper together with their machine-checked Lean~4.24.0 declarations.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Statement and scope} & \textbf{Lean declaration} \\
+\midrule
+Theorem~\ref{thm:main-upper} (General abelian upper bound) &
+  Any finite abelian group $G$ ($|G|=M \le CN$, $C \le M$), all $k \ge 1$, public positions, both reuse \& distinct counts, both rounding modes: $D=2$, $m \le 300CL$, $H=2C(48L+1)+1$, $p=768L$, $W \le 5\times 10^7 C^2 L^3$. &
+  \Lean{FiniteGroups.abelian}, \Lean{FiniteGroups.two\_layers}, \Lean{FiniteGroups.Good} \\
+Corollary~\ref{cor:conj19} (Linear-modulus $\mathrm{Match3}$) &
+  For $N < M \le CN$ ($3 \le N$, $C \le N$), $W \le 1.08\times 10^{10} C^2 \ell_N^3$; for fixed $C \ge 2, \delta > 0$, eventually $W < N^\delta$ uniformly over all $M \in (N,CN]$. &
+  \Lean{LinearModuli.linear\_range}, \Lean{LinearModuli.subpower}, \Lean{Certificate.subpower} \\
+Theorem~\ref{thm:one-layer-exact} (Exact-softmax 1-layer LB) &
+  Cyclic $M > N$, exact softmax + monotone coordinatewise $\le 2^p$ quantization, target-dependent layers: $N \le 4096(k-1)Hmp$ ($k\ge 3, N\ge 8(k-1)k$, both policies); $N \le 1024Hmp$ ($k=3$ reuse, $N\ge 8$). &
+  \Lean{IntervalLower.linear}, \Lean{ExactMatch3.linear}, \Lean{GT.lower} \\
+Theorem~\ref{thm:one-layer-grid} (Fixed-grid 1-layer LB) &
+  $M=2N$, $N\ge 3$, internal fixed-grid heads with mass and term ticks $\le 2^p$: $\lfloor(N-1)/2\rfloor \le 2H(m+1)(p+\lceil\log_2 N\rceil+2)$. &
+  \Lean{OneLayer.lower} \\
+Corollaries~\ref{cor:gap-exact} \&~\ref{cor:gap-grid} (Depth separations) &
+  Uniform 2-vs-1 gap over $N<M\le 2N$, $3\le k\le \lceil\log_2(2N)\rceil$ ($O(\log^6 N)$ vs.\ $\Omega(N/\log N)$); explicit fixed-grid gap at $M=2N$ for all $N\ge 2^{48}$. &
+  \Lean{AnchoredGap.separation}, \Lean{BothGap.separation}, \Lean{Separation.one\_layer\_fails} \\
+Theorem~\ref{thm:spectral-transfer} \& Prop.~\ref{prop:kernel-rank} &
+  Reusable Fourier layer error $\le 2R^{-24}+NVR^{-10}$; two-pass spectral transfer error $\le R^{-5}+\delta$; separable $<1/M$ approximation of $\ind[x+a+b=0]$ needs rank $\ge M$. &
+  \Lean{FourierLayer.matrix}, \Lean{Spectral.transfer}, \Lean{KernelRank.lower} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of verified theorems and corresponding Lean~4.24.0 declarations in \texttt{georgevenven/Match3-Research}.}
+\label{tab:summary}
+\end{table}
+
+\subsection{Exact relationship to Sanford--Hsu--Telgarsky Conjecture~19}
+\label{sec:conj19-scope}
+Careful scoping is essential when comparing a formal construction against an open conjecture in the literature:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Public-position convention:} In~\cite[Section~2.1, p.~6]{SHT2023}, the authors explicitly note that positional information may be supplied as part of each token's input representation, and their multilayer upper bound (\cite[Theorem~20, p.~24]{SHT2023}) uses index-dependent routing. Meanwhile, the $\mathrm{Match3}$ notation in~\cite[Appendix~C.5, p.~23]{SHT2023} writes scalar inputs $x_i \in [M]$. Under the public-position reading (where row $i$ begins with $(i, x_i)$), Corollary~\ref{cor:conj19} contradicts Conjecture~19's universal $M \ge N+1$ polynomial lower bound across every linear modulus family $N < M \le CN$.
+  \item \textbf{What remains open here:} A shared row-local function of the symbol $x_i$ alone cannot assign distinct frequency slots to two rows carrying identical symbols. Therefore, our two-layer positional construction does \emph{not} resolve either:
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+    \item the strictly \emph{position-free} scalar-input reading of Conjecture~19 (even at $M = N+1$, where uniform-replication alphabet transfer connects subpolynomial feasibility at $M=N+1$ to $M=N^4$ under exact-mean output quantization; see the companion repository~\cite{Match3Repo}); or
+    \item the \emph{quartic-modulus} regime $M = N^4$ emphasized in the motivating distribution of~\cite{SHT2023}, where our frequency-slot factor $C = \lceil M/N\rceil = N^3$ becomes cubic rather than $O(1)$.
+  \end{enumerate}
+  \item \textbf{Expressivity versus trainability:} The construction is hand-specified and uses conservative constants ($5\times 10^7 C^2 L^3$). It establishes representational capacity in the formal attention model and makes no prediction about gradient-based training.
+\end{itemize}
+
+%======================================================================
+\section{Computational Model and Rounding Semantics}
+\label{sec:model}
+%======================================================================
+
+A sequence of length $N \ge 2$ consists of $N$ rows indexed by $i \in \{0,\dots,N-1\}$.
+Row $i$ starts with its public index $i$ and an encoding of its group element $x_i \in G$ (via a fixed bijection $\mathrm{code}: G \xrightarrow{\sim} \Z/M\Z$).
+Between attention layers, every row applies the \emph{same} shared row-local map to its own state vector; as in~\cite[Section~2.1]{SHT2023}, local maps are arbitrary functions of the row's finite-precision state and may depend on $(N, G, k)$ and the witness convention, but are fixed before seeing the input $x$.
+No auxiliary rows or padding tokens are appended, and no skip connections bypass attention; all inter-row communication passes strictly through bidirectional dot-product softmax attention.
+
+\subsection{Two rounding conventions for attention heads}
+Fix an integer precision parameter $L \ge 2$, and set
+\begin{equation}
+\label{eq:grid-scale}
+  R \;\coloneqq\; 2^L, \qquad S \;\coloneqq\; R^{192} = 2^{192L}, \qquad
+  \qop(u) \;\coloneqq\; \frac{\lfloor S u \rfloor}{S} \quad (u \in \R).
+\end{equation}
+For complex numbers $z = a + \ii b \in \C$, we apply $\qop$ coordinatewise: $\qop(z) \coloneqq \qop(a) + \ii \qop(b)$.
+
+In an attention layer with $H$ heads, each head $h$ has query, key, and value matrices $Q_h, K_h, V_h$.
+Given input row states $X_0,\dots,X_{N-1}$, the real logit from query row $i$ to source row $j$ is $s_{ij} = \langle Q_h X_i, K_h X_j \rangle$, and each scalar value channel has source entries $v_j = (V_h X_j)_o \in \R$.
+Heads write to disjoint output channels so the subsequent row-local map can read every head output individually (\Lean{SharedMatrix.layer}).
+Every complex channel is realized as two real channels; all logits and attention weights are real and nonnegative.
+
+\begin{definition}[Boundary rounding and internal fixed-grid rounding]
+\label{def:rounding-modes}
+For logits $s_0,\dots,s_{N-1} \in \R$ and scalar values $v_0,\dots,v_{N-1} \in \R$, the two evaluation modes (\Lean{FourierLayer.Mode}) are defined as follows:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Boundary rounding} (\Lean{RealHead.head}, \Lean{Mode.boundary}): evaluate exact real exponentials and the exact normalized mean, then round each scalar output once:
+  \[
+    \mathrm{Head}_{\mathrm{boundary}}(s, v) \;\coloneqq\;
+    \qop\!\left(\frac{\sum_{j=0}^{N-1} \ee^{s_j} v_j}{\sum_{j=0}^{N-1} \ee^{s_j}}\right).
+  \]
+  \item \textbf{Internal fixed-grid rounding} (\Lean{FullHead.head}, \Lean{Mode.fixed}): round every unshifted exponential, every normalized probability, and every weighted summand on the grid $S^{-1}\Z$:
+  \[
+    e_j \;\coloneqq\; \qop(\ee^{s_j}), \qquad Z \;\coloneqq\; \sum_{j=0}^{N-1} e_j, \qquad
+    \mathrm{Head}_{\mathrm{fixed}}(s, v) \;\coloneqq\; \sum_{j=0}^{N-1} \qop\!\left(\qop\!\left(\frac{e_j}{Z}\right) v_j\right),
+  \]
+  with total division ($0/0 = 0$); in all constructed heads we prove $Z \ge 1 > 0$.
+\end{enumerate}
+\end{definition}
+
+Note that the two semantics are genuinely distinct in general (for instance, with three equal scores and values $v_j = 1$, boundary rounding returns $1$ whereas internal fixed-grid rounding returns $3\lfloor S/3\rfloor/S < 1$ for every power-of-two scale $S$). Proving correctness uniformly across both modes ensures our upper bound does not exploit quirks of either convention.
+
+\subsection{Resource accounting}
+Following~\cite[Section~2.1]{SHT2023}, we track the resource product $W = mpHD$, where:
+\begin{itemize}[leftmargin=1.8em]
+  \item $m$ is the maximum over the input feature width, inner query/key width, head count, and total output width across layers (\Lean{SharedWidth.width});
+  \item $H$ is the number of heads per layer (\Lean{WireCount.Head});
+  \item $p = 768L$ is the conservative signed word-bit budget; and
+  \item $D = 2$ is the number of attention layers.
+\end{itemize}
+In boundary mode, Lean certifies a single finite real output alphabet $\mathcal{A}$ with $|\mathcal{A}| \le 2^{384L+2}$ containing every head output across all inputs and both layers (\Lean{SharedCertificate.alphabet}).
+In fixed-grid mode, Lean certifies that every individual exponential mass $S e_j$, every weighted summand tick $S\qop(\qop(e_j/Z)v_j)$, and every head output numerator $S \cdot \mathrm{Head}_{\mathrm{fixed}}$ is an integer bounded in magnitude by $2^{384L}$ (\Lean{SharedCertificate.Within}).
+As in~\cite{SHT2023}, $W$ does not charge local circuit size, runtime, table construction, or transcendental arithmetic hardware; Section~\ref{sec:registers} gives an explicit paper-level bit-width audit of all intermediate local registers.
+
+%======================================================================
+\section{Character Orthogonality, Newton Identities, and Target Exclusion}
+\label{sec:algebra}
+%======================================================================
+
+Let $\widehat{G} = \operatorname{Hom}(G, \C^\times)$ be the character group of the finite abelian group $G$ of order $M$.
+Every character $\chi \in \widehat{G}$ satisfies $|\chi(x)| = 1$, $\chi(0)=1$, and $\chi(x+y)=\chi(x)\chi(y)$; moreover $|\widehat{G}| = M$.
+Enumerate $\widehat{G} = \{\chi_0,\dots,\chi_{M-1}\}$.
+For any $y \in G$, standard character orthogonality states
+\begin{equation}
+\label{eq:orthogonality}
+  \frac{1}{M} \sum_{r=0}^{M-1} \chi_r(y) \;=\; \ind[y = 0].
+\end{equation}
+Indeed, if $y=0$ every summand equals $1$; if $y\neq 0$, there exists $\psi \in \widehat{G}$ with $\psi(y) \neq 1$, and reindexing $r \mapsto \psi \cdot \chi_r$ multiplies the sum by $\psi(y)$, forcing it to vanish.
+
+\subsection{Ordered tuples with reuse}
+For each character index $r \in \{0,\dots,M-1\}$, define the first power sum
+\[
+  F_r \;\coloneqq\; P_1(r) \;=\; \sum_{j=0}^{N-1} \chi_r(x_j).
+\]
+Expanding $F_r^d$ over all ordered $d$-tuples $(j_1,\dots,j_d) \in \{0,\dots,N-1\}^d$ and multiplying by $\chi_r(x_i)$ yields, by~\eqref{eq:orthogonality} (\Lean{SharedRepeat.tuple\_identity}):
+\begin{equation}
+\label{eq:reuse-identity}
+  \frac{1}{M} \sum_{r=0}^{M-1} \chi_r(x_i) F_r^d
+  \;=\; \sum_{j_1,\dots,j_d = 0}^{N-1} \frac{1}{M}\sum_{r=0}^{M-1} \chi_r\!\left(x_i + \sum_{a=1}^d x_{j_a}\right)
+  \;=\; A_i(x,d).
+\end{equation}
+
+\subsection{Unordered distinct subsets excluding the target}
+To forbid index reuse and exclude the target position $i$ without discarding equal symbols at other positions, fix a character index $r$ and set $z_j \coloneqq \chi_r(x_j)$ for $j \in \{0,\dots,N-1\}$.
+Introduce a formal indeterminate $u$ and define the elementary symmetric polynomials $e_a = e_a(r)$ ($a \ge 0$) by
+\begin{equation}
+\label{eq:elem-gen}
+  \prod_{j=0}^{N-1} (1 + u z_j) \;=\; \sum_{a=0}^{N} e_a u^a,
+  \qquad e_a \coloneqq 0 \quad (a > N).
+\end{equation}
+Each factor $(1 + u z_j)$ contributes at most once, so $e_a = \sum_{|S|=a} \prod_{j\in S} z_j$, where duplicate symbols at distinct indices retain distinct factors.
+Similarly, for any $i \in \{0,\dots,N-1\}$, let $e_b^{(-i)}$ denote the degree-$b$ coefficient of $\prod_{j \neq i}(1 + u z_j)$.
+
+\begin{lemma}[Newton identities and single-index exclusion; \Lean{Newton}, \Lean{DistinctIdentity.exclusion}]
+\label{lem:newton-exclusion}
+For $t \ge 1$, let $P_t(r) \coloneqq \sum_{j=0}^{N-1} z_j^t = \sum_{j=0}^{N-1} \chi_r(x_j)^t$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Newton's recurrence)} $e_0 = 1$, and for every $a \ge 1$,
+  \begin{equation}
+  \label{eq:newton}
+    e_a \;=\; \frac{1}{a} \sum_{t=1}^{a} (-1)^{t-1} e_{a-t} P_t(r).
+  \end{equation}
+  \item \textup{(Exact single-index deletion)} For every $i \in \{0,\dots,N-1\}$ and every $d \ge 0$,
+  \begin{equation}
+  \label{eq:deletion}
+    z_i\, e_d^{(-i)} \;=\; \sum_{t=0}^{d} (-1)^t z_i^{t+1} e_{d-t}.
+  \end{equation}
+  \item \textup{(Spectral distinct-count identity)} For every $i \in \{0,\dots,N-1\}$ and $d \ge 0$,
+  \begin{equation}
+  \label{eq:distinct-identity}
+    D_i(x,d) \;=\; \frac{1}{M} \sum_{r=0}^{M-1} \sum_{t=0}^{d} (-1)^t \chi_r(x_i)^{t+1} e_{d-t}(r).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Comparing coefficients of $u^b$ in $(1 + u z_j)\prod_{\ell \neq j}(1 + u z_\ell) = \prod_{\ell}(1+u z_\ell)$ gives the deletion identity
+\begin{equation}
+\label{eq:del-step}
+  e_b^{(-j)} \;=\; e_b - z_j e_{b-1}^{(-j)} \qquad (b \ge 1), \qquad e_0^{(-j)} = 1.
+\end{equation}
+For~\textup{(a)}, double-counting pairs $(S, j)$ with $|S|=a$ and $j \in S$ gives $a e_a = \sum_{j=0}^{N-1} z_j e_{a-1}^{(-j)}$ (\Lean{Elementary.double}).
+Iterating~\eqref{eq:del-step} on $e_{a-1}^{(-j)}$ yields $e_{a-1}^{(-j)} = \sum_{t=1}^{a} (-1)^{t-1} z_j^{t-1} e_{a-t}$; multiplying by $z_j$ and summing over $j$ proves~\eqref{eq:newton} (see also~\cite{Cameron}).
+For~\textup{(b)}, iterating~\eqref{eq:del-step} at $j=i$ from $b=d$ down to $0$ gives $e_d^{(-i)} = \sum_{t=0}^d (-1)^t z_i^t e_{d-t}$, and multiplying by $z_i$ yields~\eqref{eq:deletion}.
+For~\textup{(c)}, averaging~\eqref{eq:deletion} over $r \in \{0,\dots,M-1\}$ and applying~\eqref{eq:orthogonality} to each subset $S \subseteq \{0,\dots,N-1\}\setminus\{i\}$ of size $d$ gives
+\[
+  \frac{1}{M}\sum_{r=0}^{M-1} z_i e_d^{(-i)}(r)
+  \;=\; \sum_{\substack{S \subseteq \{0,\dots,N-1\}\setminus\{i\}\\ |S|=d}} \frac{1}{M}\sum_{r=0}^{M-1} \chi_r\!\left(x_i + \sum_{j\in S} x_j\right)
+  \;=\; D_i(x,d),
+\]
+valid for all $d \ge 0$, including $d=0$ and $d \ge N$ (where $e_d^{(-i)} \equiv 0$).
+\end{proof}
+
+Observe that at $k=3$ ($d=2$), $e_2 = \frac12(P_1^2 - P_2)$ and~\eqref{eq:deletion} becomes $z_i e_2 - z_i^2 e_1 + z_i^3$, removing diagonal pairs $(j,j)$ and pairs containing $i$ while preserving distinct copies of $x_i$ at indices $j \neq i$.
+
+\subsection{Packing frequencies across the \texorpdfstring{$N$}{N} rows}
+\label{sec:packing}
+Given $C \ge 1$ with $M \le CN$ (in particular $C = \lceil M/N\rceil$), row $\ell \in \{0,\dots,N-1\}$ owns the $C$ frequency slots
+\[
+  r(\ell, c) \;\coloneqq\; \ell + cN \qquad (0 \le c < C).
+\]
+Every frequency $r \in \{0,\dots,M-1\}$ appears at a unique pair $(\ell, c)$ (\Lean{Packing.sum\_zmod\_packed}); unused padding slots with $\ell + cN \ge M$ output zero in Pass~2, and the final readout always divides by $M$.
+Table~\ref{tab:packing} illustrates this assignment for $M=8$, $N=5$, $C=2$.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Slot} & \textbf{Row 0} & \textbf{Row 1} & \textbf{Row 2} & \textbf{Row 3} & \textbf{Row 4} \\
+\midrule
+$c = 0$ & $r = 0$ & $r = 1$ & $r = 2$ & $r = 3$ & $r = 4$ \\
+$c = 1$ & $r = 5$ & $r = 6$ & $r = 7$ & $0$ (pad) & $0$ (pad) \\
+\bottomrule
+\end{tabular}
+\caption{Frequency-slot packing for $M=8$, $N=5$, $C=2$. Even when two rows hold identical input symbols $x_{\ell_1} = x_{\ell_2}$, their public indices $\ell_1 \neq \ell_2$ assign them disjoint frequencies.}
+\label{tab:packing}
+\end{table}
+
+%======================================================================
+\section{Short Integer Character Charts for Finite Abelian Groups}
+\label{sec:charts}
+%======================================================================
+
+Attention logits are real inner products, whereas Section~\ref{sec:algebra} uses complex phases $\chi_r(x)$.
+We bridge the two by representing every character exponent as a short nonnegative integer dot product.
+Fix the precision schedule (\Lean{OrderBudget.base}, \Lean{OrderBudget.bits}):
+\begin{equation}
+\label{eq:schedule}
+  B \;\coloneqq\; \max\!\bigl(2,\,\lceil \log_2 \max(M, N+3)\rceil\bigr),
+  \qquad L \;\coloneqq\; (d+1)B = kB,
+  \qquad R \;\coloneqq\; 2^L.
+\end{equation}
+Directly from~\eqref{eq:schedule}, $L \ge 2$, $N \le R$, $M \le R$, and $(N+3)^d \le (2^B)^d \le R$ (\Lean{OrderBudget.bounds}).
+
+\begin{definition}[Short character chart; \Lean{CharacterChart.Chart}]
+\label{def:chart}
+A \emph{short character chart} for $G$ (with $|G|=M$) of base $B$ and denominator $P \ge 1$ consists of a finite feature index set $J$ with $|J| \le 2B$, an enumeration $\chi_0,\dots,\chi_{M-1}$ of $\widehat{G}$, binary element features $a: G \times J \to \{0,1\}$, and integer character features $b: \{0,\dots,M-1\} \times J \to \{0,\dots,P-1\}$ such that for every $r \in \{0,\dots,M-1\}$ and $x \in G$,
+\begin{equation}
+\label{eq:chart-prop}
+  T(r,x) \;\coloneqq\; \sum_{\ell \in J} a_\ell(x)\, b_\ell(r) \;\le\; B P,
+  \qquad \chi_r(x) \;=\; \exp\!\left(\frac{2\pi\ii\, T(r,x)}{P}\right).
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Existence of short character charts]
+\label{prop:charts}
+Let $G$ be a finite abelian group of order $M \ge 1$, and let $B \ge \max(2,\lceil \log_2 M\rceil)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Cyclic groups} ($G = \Z/M\Z$, \Lean{CyclicChart.chart}): Take $J = \{0,\dots,B-1\}$, $P = M$, $a_\ell(x) = \mathrm{bit}_\ell(x) \in \{0,1\}$, and $b_\ell(r) = (2^\ell r) \bmod M \in [0,M)$. Then $T(r,x) \equiv rx \pmod M$ and $T(r,x) \le B(M-1) \le BM$.
+  \item \textbf{Bitwise XOR groups} ($G = (\Z/2\Z)^b$, $M=2^b$, \Lean{Walsh.system}): Take $J = \{0,\dots,b-1\}$, $P = 2$, $a_\ell(x) = x_\ell \in \{0,1\}$, and $b_\ell(r) = r_\ell \in \{0,1\}$. Then $\chi_r(x) = (-1)^{T(r,x)}$ and $T(r,x) \le b \le 2B$.
+  \item \textbf{Every finite abelian group} (\Lean{ShortBasis.exists\_basis}, \Lean{CharacterChart.abelian}): There exists a subset $E \subseteq G$ with $|E| \le B$ such that every $x \in G$ admits a representation $x = \sum_{e \in E} \sigma_e(x)\, e$ with $\sigma_e(x) \in \{-1,0,1\}$. Setting $J = E \times \{+,-\}$ (so $|J| = 2|E| \le 2B$) and $P = M$ yields a short character chart satisfying~\eqref{eq:chart-prop}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts~\textup{(a)} and~\textup{(b)} are immediate.
+For~\textup{(c)}, let $E \subseteq G$ be a subset of maximal cardinality whose $2^{|E|}$ subset sums $\sum_{e \in S} e$ ($S \subseteq E$) are pairwise distinct.
+Because all subset sums lie in $G$, we have $2^{|E|} \le M \le 2^B$, hence $|E| \le B$.
+For any $x \in G$, if $x \in E$ then $x = 1\cdot x$. Otherwise $E \cup \{x\}$ has a subset-sum collision: there exist distinct $S_1, S_2 \subseteq E \cup \{x\}$ with equal sums.
+Since subset sums inside $E$ are distinct, $x$ belongs to exactly one of $S_1, S_2$, say $x \in S_1 \setminus S_2$; cancelling $S_1 \cap S_2$ expresses $x = \sum_{e \in S_2\setminus S_1} e - \sum_{e \in (S_1\setminus\{x\})\setminus S_2} e$ with coefficients in $\{-1,0,1\}$.
+Give each $e \in E$ two binary indicators $a_{e,+}(x) = \ind[\sigma_e(x)=1]$ and $a_{e,-}(x) = \ind[\sigma_e(x)=-1]$. At most one sign is active per $e \in E$, so $\sum_{\ell \in J} a_\ell(x) \le |E| \le B$.
+Because $M\cdot e = 0$ in $G$, every $\chi_r(\pm e)$ is an $M$-th root of unity, so there exists a unique integer $b_{e,\pm}(r) \in \{0,\dots,M-1\}$ with $\chi_r(\pm e) = \exp(2\pi\ii\, b_{e,\pm}(r)/M)$ (\Lean{CharacterRoot.represent}).
+Summing gives $\chi_r(x) = \exp(2\pi\ii\, T(r,x)/M)$ and $T(r,x) \le |E|(M-1) \le BM$.
+\end{proof}
+
+Note that in~\textup{(a)}, reducing each key residue $b_\ell(r) = (2^\ell r) \bmod M$ individually keeps $T(r,x) \le BM$ even when the raw product $rx$ is near $M^2$ (for example, at $M=13$, $x=11=1+2+8$, $r=8$, the keys are $8, 3, 12$ and $T=23 \equiv 88 \equiv 10 \pmod{13}$).
+In~\textup{(c)}, the maximal set $E$ and encoding table depend only on $G$ and are fixed before seeing the input; no runtime group-decomposition algorithm is required.
+
+%======================================================================
+\section{Shared Real Exponential Basis and Softmax Normalization}
+\label{sec:exp-basis}
+%======================================================================
+
+\subsection{Approximating all \texorpdfstring{$k$}{k} powers from one real kernel bank}
+Given a chart value $0 \le T \le BP$, rescale to
+\begin{equation}
+\label{eq:scaled-s}
+  s \;\coloneqq\; \frac{T}{4 B P} \;\in\; \left[0, \frac{1}{4}\right].
+\end{equation}
+For any power $t \in \{1,\dots,k\}$, define the purely imaginary frequency $w_t \coloneqq 8\pi\ii\, t B$, so that $\chi_r(x)^t = \exp(2\pi\ii\, t T / P) = \exp(w_t s)$.
+Set $K \coloneqq 48L$. We approximate $\exp(w_t s)$ uniformly on $[0, 1/4]$ by a linear combination of the $K+1$ real exponentials $\exp(-h s)$ ($0 \le h \le K$), where \emph{only the linear coefficients depend on $t$}.
+
+\begin{lemma}[Shared exponential phase approximation; \Lean{SharedPhase.grid\_error}]
+\label{lem:phase-approx}
+Fix $L = kB \ge 2$, $R = 2^L$, $K = 48L$, and $t \in \{1,\dots,k\}$ (see also \Lean{PhaseApprox.approximation} and \Lean{SharedPhase.weights}).
+Define $c_0 = 1$ and $c_{a+1} = c_a \frac{w_t + a}{a+1}$ for $a \ge 0$, and put
+\begin{equation}
+\label{eq:alpha-def}
+  \alpha_{t,h} \;\coloneqq\; (-1)^h \sum_{a=h}^{K} \binom{a}{h} c_a \qquad (0 \le h \le K).
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item For every $s \in [0, 1/4]$,
+  \begin{equation}
+  \label{eq:phase-err}
+    \left|\sum_{h=0}^{K} \alpha_{t,h} \ee^{-h s} - \ee^{w_t s}\right|
+    \;\le\; 20L \cdot 2^{-16L} \;\le\; R^{-10}.
+  \end{equation}
+  \item The $\ell_1$ norm of the coefficients satisfies
+  \begin{equation}
+  \label{eq:alpha-l1}
+    \sum_{h=0}^{K} |\alpha_{t,h}| \;\le\; 2 R^{128},
+    \qquad \text{and hence} \qquad
+    \sum_{h=0}^{K} |\qop(\alpha_{t,h})| \;\le\; R^{130}.
+  \end{equation}
+  \item Replacing $\alpha_{t,h}$ by its grid-rounded value $\qop(\alpha_{t,h})$ satisfies, for all $s \in [0,1/4]$,
+  \begin{equation}
+  \label{eq:phase-grid-err}
+    \left|\sum_{h=0}^{K} \qop(\alpha_{t,h}) \ee^{-h s} - \ee^{w_t s}\right|
+    \;\le\; 2 R^{-10}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Define $F(s) \coloneqq \sum_{a=0}^K c_a (1 - \ee^{-s})^a$. Expanding $(1 - \ee^{-s})^a = \sum_{h=0}^a \binom{a}{h}(-1)^h \ee^{-h s}$ and exchanging sums gives $F(s) = \sum_{h=0}^K \alpha_{t,h}\ee^{-h s}$ (\Lean{PhaseBounds.poly\_expansion}).
+Differentiating $F$ and using $(a+1)c_{a+1} = (w_t + a)c_a$ telescopes every degree below $K$:
+\begin{align*}
+  F'(s) &= \sum_{a=1}^K a c_a (1 - \ee^{-s})^{a-1} \ee^{-s}
+         = \sum_{a=0}^{K-1} (a+1) c_{a+1} (1 - \ee^{-s})^a (1 - (1 - \ee^{-s})) \\
+        &= \sum_{a=0}^{K-1} (w_t + a) c_a (1 - \ee^{-s})^a - \sum_{a=0}^{K-1} (w_t + a) c_a (1 - \ee^{-s})^{a+1} \\
+        &= w_t F(s) - (K + w_t) c_K (1 - \ee^{-s})^K.
+\end{align*}
+Consequently,
+\[
+  \frac{\mathrm{d}}{\mathrm{d}s}\bigl(\ee^{-w_t s} F(s)\bigr)
+  \;=\; -\ee^{-w_t s}(K + w_t) c_K (1 - \ee^{-s})^K.
+\]
+Put $A \coloneqq 32L$. Since $t \le k$ and $8\pi < 32$, we have $|w_t| = 8\pi t B \le 32 k B = A$.
+By induction on $a$, $|c_a| \le \binom{A+a}{a} \le 2^{A+a}$.
+Since $w_t \in \ii\R$, $|\ee^{-w_t s}| = 1$, and $0 \le 1 - \ee^{-s} \le s \le 1/4$ on $[0, 1/4]$.
+Integrating from $0$ (where $\ee^{-w_t\cdot 0}F(0) = 1$) to $s \in [0, 1/4]$ yields
+\begin{align*}
+  |F(s) - \ee^{w_t s}|
+  &= |\ee^{-w_t s}F(s) - 1|
+  \;\le\; (K + A)\, 2^{A + K} \int_0^{1/4} u^K \,\mathrm{d}u \\
+  &\le\; \frac{K+A}{K+1}\, 2^{A+K}\, 4^{-(K+1)}
+  \;\le\; 20L \cdot 2^{-16L} \;\le\; R^{-10},
+\end{align*}
+using $A=32L$, $K=48L$, $A+K-2K = -16L$, and $20L \le 2^{6L}$ for $L \ge 2$.
+For~\textup{(b)}, summing~\eqref{eq:alpha-def} gives
+\[
+  \sum_{h=0}^{K} |\alpha_{t,h}|
+  \;\le\; \sum_{a=0}^{K} |c_a| \sum_{h=0}^{a} \binom{a}{h}
+  \;\le\; \sum_{a=0}^{K} 2^{A+2a}
+  \;\le\; 2^{A+2K+1} \;=\; 2 \cdot 2^{128L} \;=\; 2 R^{128}.
+\]
+Each complex grid floor shifts a coefficient by at most $\sqrt{2} S^{-1}$, adding at most $(K+1)\sqrt{2}R^{-192} \le R^{-10}$ to~\eqref{eq:phase-err}, giving~\eqref{eq:phase-grid-err} and the slack upper bound in~\eqref{eq:alpha-l1}.
+\end{proof}
+
+\subsection{Recovering unnormalized sums from normalized softmax}
+\label{sec:softmax}
+Softmax normalizes each row's weights to sum to $1$, whereas the Fourier moments require unnormalized sums $\sum_{j=0}^{N-1} \ee^{-h s_j} v_j$.
+We recover the missing denominator using a balanced partition of the existing $N$ rows (\Lean{Balanced.halves}, \Lean{SoftmaxSums.split\_softmax\_recovery}).
+
+Partition $\{0,\dots,N-1\}$ by public position into two disjoint halves $P_0, P_1$ of sizes $\lfloor N/2 \rfloor$ and $\lceil N/2 \rceil$ (since $N \ge 2$, both halves are nonempty and each has size $b \ge N/3$, while the active half has size at most $2b$).
+For each slot $c \in \{0,\dots,C-1\}$ and kernel index $h \in \{0,\dots,K\}$, we deploy \emph{two} heads: one with active set $P_0$ and reference set $P_1$, and one with their roles reversed.
+In a single head with active set $A$ and reference set $B_{\mathrm{ref}}$ of size $b = |B_{\mathrm{ref}}|$:
+\begin{itemize}[leftmargin=1.8em]
+  \item Every active source $j \in A$ carries key features yielding logit $s^{\mathrm{impl}}_j = \qop(-h/(4BP))\, T_j \le 0$ and three value channels $(\RePart v_j, \ImPart v_j, 0)$.
+  \item Every reference source $j \in B_{\mathrm{ref}}$ has zeroed key features (hence logit $0$ and exponential weight $1$) and value channels $(0, 0, 1)$.
+\end{itemize}
+In exact arithmetic, writing $Z = b + \sum_{j \in A} \ee^{-h s_j}$, the head outputs the complex vector $u = Z^{-1}\sum_{j \in A} \ee^{-h s_j} v_j$ and the scalar reference flag $a = b/Z$.
+Because $0 < \ee^{-h s_j} \le 1$ and $|A| \le 2b$, we always have
+\[
+  \frac{1}{3} \;\le\; \frac{b}{b + |A|} \;\le\; a \;\le\; 1,
+  \qquad \text{and} \qquad
+  \frac{b\, u}{a} \;=\; \sum_{j \in A} \ee^{-h s_j} v_j.
+\]
+Adding the two recovered half-sums gives the full unnormalized moment $U_h \approx \sum_{j=0}^{N-1} \ee^{-h s_j} v_j$, with denominators uniformly bounded away from zero even when all active exponentials are tiny.
+
+\subsection{Copying position and token without residual connections}
+To preserve each row's public index $i$ and input code $\mathrm{code}(x_i) \in [0, M-1]$ across Layer~1 without a residual connection, we include one dedicated copy head (\Lean{SharedRows.copy\_eq}).
+Using three inner coordinates $(1, i, i^2)$ for queries and $(1, j, j^2)$ for keys, the dot product implements the exact negative quadratic logit
+\[
+  s^{\mathrm{copy}}_{ij} \;=\; -192L (i - j)^2 \;\le\; 0,
+\]
+with value channels $(j, \mathrm{code}(x_j), 0)$ (in boundary mode, an offset of $1/2$ is added before the final floor so flooring recovers the nearest integer).
+At $j = i$, $s^{\mathrm{copy}}_{ii} = 0$ gives weight $1$; for $j \neq i$, $(i-j)^2 \ge 1$ gives $\ee^{s^{\mathrm{copy}}_{ij}} \le \ee^{-192L} < 2^{-192L} = S^{-1}$.
+In fixed-grid mode, every off-diagonal exponential floors identically to $0$, so the copy is exact.
+In boundary mode, total off-diagonal mass is at most $N\ee^{-192L}$; multiplying by the maximum payload $R$ and adding one grid tick $S^{-1}$ leaves total error strictly below $1/2$, so rounding to the nearest integer recovers $(i, \mathrm{code}(x_i))$ identically.
+
+%======================================================================
+\section{Error Propagation, Two-Layer Construction, and Main Upper Bounds}
+\label{sec:two-layer}
+%======================================================================
+
+\subsection{Single-moment and transform precision}
+Put $\eta \coloneqq S^{-1} = R^{-192}$.
+Fix a query row, valid integer dot products $0 \le T_j \le BP$, $s_j = T_j/(4BP)$, and complex payloads $v_j$ with $|v_j| \le 4R^2$.
+Because the implemented score uses $\qop(-h/(4BP))$ (one grid floor) multiplied by the exact integer $T_j \le BP \le R^2$, each logit deviates from $-h s_j$ by at most $R^2 \eta$.
+Since $\frac{\mathrm{d}}{\mathrm{d}u}\ee^u \le 1$ on $(-\infty, 0]$, the exponential error (including the grid floor in fixed mode) is at most $R^3 \eta$.
+Because $Z \ge b \ge 1$, elementary arithmetic bounds propagate through both head modes (\Lean{Coord.bound}, \Lean{RealCoord.coord\_err}, \Lean{SharedBank.sample\_error}):
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.9cm}c>{\raggedright\arraybackslash}p{7.5cm}@{}}
+\toprule
+\textbf{Quantity (per real coordinate)} & \textbf{Error} & \textbf{Justification} \\
+\midrule
+Partition sum $Z$ & $R^4\eta$ & At most $N \le R$ active terms, each $\le R^3\eta$ \\
+Normalized probability $p_j$ & $R^5\eta$ & Quotient difference with $Z \ge 1$ \\
+Reference flag $a = b/Z$ & $R^6\eta$ & Sum over $b \le R$ reference rows \\
+Weighted output coordinate $u$ & $R^{10}\eta$ & Payload $|v_j| \le 4R^2$ plus product floors \\
+Recovered active sum $b\hat{u}/\hat{a}$ & $R^{13}\eta$ & $a \ge 1/3$, $\hat{a} \ge 1/6$; error $\le 6(b|\hat{u}-u|+|Y||\hat{a}-a|)$ \\
+Combined complex moment $U_h$ & $R^{-170}$ & Two halves and two real coordinates ($R^{13}\eta \ll R^{-170}$) \\
+\bottomrule
+\end{tabular}
+\caption{Conservative error propagation through a single shared-bank moment $U_h$ under both boundary and internal fixed-grid rounding ($\eta = R^{-192}$).}
+\label{tab:moment-errors}
+\end{table}
+
+\begin{lemma}[Shared-bank transform lemma; \Lean{SharedBank.analyze}]
+\label{lem:transform}
+Assume $|v_j| \le 1$ for all $j \in \{0,\dots,N-1\}$ and let $U_h$ ($0 \le h \le K$) be the recovered complex moments from Table~\ref{tab:moment-errors} under either rounding mode. Then for every $t \in \{1,\dots,k\}$,
+\begin{equation}
+\label{eq:transform-lemma}
+  \left|\qop\!\left(\sum_{h=0}^{K} \qop(\alpha_{t,h})\, U_h\right) - \sum_{j=0}^{N-1} \exp\!\left(\frac{2\pi\ii\, t T_j}{P}\right) v_j\right|
+  \;\le\; R^{-8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Splitting into the final complex floor ($\le \sqrt{2}R^{-192} \le R^{-190}$), the moment errors summed against~\eqref{eq:alpha-l1} ($\le (K+1) R^{130} R^{-170} \le R^5 R^{-40} = R^{-35}$ since $K+1 = 48L+1 \le R^5$), and the rounded kernel approximation~\eqref{eq:phase-grid-err} summed over $N \le R$ unit payloads ($\le 2N R^{-10}$), we obtain total error at most $R^{-190} + R^{-35} + 2R^{-9} \le R^{-8}$ (since $R = 2^L \ge 4$).
+\end{proof}
+
+\subsection{Local power-sum and Newton recurrence stability}
+In Layer~1, every source supplies unit payload $v_j = 1$.
+For each frequency slot $r = \ell + cN < M$ owned by row $\ell$, the row-local map decodes approximations $\hat{P}_t(r) \coloneqq \qop(\sum_{h=0}^K \qop(\alpha_{t,h}) U_h(r))$ for $1 \le t \le d$, satisfying $|\hat{P}_t(r) - P_t(r)| \le R^{-8}$ by Lemma~\ref{lem:transform} and $|P_t(r)| \le N$.
+It then constructs $k = d+1$ local coefficients $\hat{u}_0(r),\dots,\hat{u}_d(r)$ approximating the ideal values
+\[
+  u_t(r) \;=\;
+  \begin{cases}
+    P_1(r)^d & \text{if reuse and } t = 0,\\
+    0        & \text{if reuse and } 1 \le t \le d,\\
+    (-1)^t e_{d-t}(r) & \text{if distinct and } 0 \le t \le d.
+  \end{cases}
+\]
+For reuse, $\hat{P}_1(r)^a$ is computed by repeated multiplication with one complex floor $\qop$ per step (\Lean{SharedRepeat.power\_size}).
+For distinct indices, we set $\hat{e}_0(r) = 1$ and, for $1 \le a \le d$,
+\[
+  \hat{e}_a(r) \;=\; \qop\!\left(\frac{1}{a}\sum_{t=1}^{a} (-1)^{t-1} \hat{e}_{a-t}(r)\hat{P}_t(r)\right)
+\]
+(\Lean{NewtonError.propagate}).
+
+\begin{lemma}[Stability of local recurrences; \Lean{NewtonError.propagate}]
+\label{lem:local-stability}
+Under either witness rule (see also \Lean{SharedRepeat.power\_size}), for every degree $0 \le a \le d$ the computed values satisfy
+\begin{align*}
+  |\hat{e}_a(r)|,\; |\hat{P}_1(r)^a_{\mathrm{comp}}| &\;\le\; (N+3)^a,\\
+  |\hat{e}_a(r) - e_a(r)|,\; |\hat{P}_1(r)^a_{\mathrm{comp}} - P_1(r)^a| &\;\le\; (N+3)^a R^{-8}.
+\end{align*}
+In particular, since $(N+3)^d \le R$, every final coefficient satisfies $|\hat{u}_t(r)| \le R$ and $|\hat{u}_t(r) - u_t(r)| \le R^{-7}$.
+\end{lemma}
+
+\begin{proof}
+Proceed by induction on $a$, the base $a=0$ being exact ($1 \le 1$, error $0$).
+At step $a \ge 1$, put $F \coloneqq (N+3)^{a-1}$. For each term $\hat{f} \hat{P}_t$ where $|\hat{f}| \le F$, $|\hat{f}-f| \le F R^{-8}$, $|P_t| \le N$, and $|\hat{P}_t - P_t| \le R^{-8}$, we have $|\hat{P}_t| \le N + R^{-8} \le N+1$, so $|\hat{f}\hat{P}_t| \le F(N+1)$ and
+\[
+  |\hat{f}\hat{P}_t - f P_t|
+  \;\le\; |\hat{f}-f|\cdot|P_t| + |\hat{f}|\cdot|\hat{P}_t - P_t|
+  \;\le\; F(N+1) R^{-8}.
+\]
+For Newton's recurrence, averaging $a$ such terms divides by $a$, leaving magnitude at most $F(N+1)$ and pre-floor error at most $F(N+1)R^{-8}$.
+Adding the complex floor $\le \sqrt{2}R^{-192} \le F R^{-8}$ yields magnitude at most $F(N+2) \le (N+3)^a$ and error at most $F(N+2)R^{-8} \le (N+3)^a R^{-8}$. The identical estimate holds for repeated multiplication by $\hat{P}_1$.
+\end{proof}
+
+\subsection{Second-layer value blending and main upper bound}
+In Layer~2, target row $i$ wants to approximate
+\[
+  \frac{1}{M} \sum_{r=0}^{M-1} \sum_{t=0}^{d} \chi_r(x_i)^{t+1} u_t(r).
+\]
+Crucially, the real exponential kernels $\exp(-h s(r, x_i))$ do not depend on $t$.
+Swapping the sums over $t$ and $h$ lets each frequency row fold all $k$ powers into a \emph{single} value channel per kernel index $h \in \{0,\dots,K\}$ (\Lean{Blend.value}): setting $D_0 \coloneqq R^{132}$, frequency slot $r < M$ prepares
+\begin{equation}
+\label{eq:blend-value}
+  V_h(r) \;\coloneqq\; \qop\!\left(\frac{1}{D_0} \sum_{t=0}^{d} \qop(\alpha_{t+1,h})\, \hat{u}_t(r)\right)
+  \qquad (0 \le h \le K),
+\end{equation}
+and padding slots ($r \ge M$) set $V_h = 0$.
+By Lemma~\ref{lem:phase-approx}\textup{(b)} and Lemma~\ref{lem:local-stability}, $|\qop(\alpha_{t+1,h})| \le R^{130}$ and $|\hat{u}_t(r)| \le R$, while $k = d+1 \le L \le R$, so before flooring the magnitude is at most $R \cdot R^{130} \cdot R / D_0 = 1$ (\Lean{Blend.value\_bound}).
+Layer~2 reuses the identical projection matrices with query and source feature roles swapped: row $i$ recovers the $C(K+1)$ moments $U^{(2)}_{c,h}(i)$ for its target $x_i$, forms
+\begin{equation}
+\label{eq:final-readout}
+  Y_i \;\coloneqq\; \qop\!\left(\frac{D_0}{M} \sum_{c=0}^{C-1} \sum_{h=0}^{K} U^{(2)}_{c,h}(i)\right),
+\end{equation}
+and outputs $\lfloor \RePart Y_i + 1/2 \rfloor$ (exact count) and $\ind[\RePart Y_i > 1/2]$ (Boolean match).
+
+\begin{theorem}[General abelian two-layer upper bound; \Lean{FiniteGroups.abelian}]
+\label{thm:main-upper}
+Let $G$ be a finite abelian group of order $M \ge 1$, let $N \ge 2$, and let $C \ge 1$ satisfy $M \le CN$ and $C \le M$ (see also \Lean{FiniteGroups.two\_layers}).
+There exist a single short character chart for $G$ (independent of the order and input) and, for every $k = d+1 \ge 1$, a two-layer bidirectional softmax attention network with public positions and no extra rows achieving:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textbf{Exact counts and decisions in both modes and both conventions:} Under both \Lean{Mode.boundary} and \Lean{Mode.fixed}, for every input $x \in G^N$ and every row $i \in \{0,\dots,N-1\}$,
+  \[
+    |Y_i - c_i| \;<\; \frac{1}{2}, \qquad
+    \lfloor \RePart Y_i + 1/2 \rfloor = c_i, \qquad
+    \bigl(\RePart Y_i > 1/2 \iff c_i > 0\bigr),
+  \]
+  where $c_i$ is either $A_i(x,d)$ (reuse) or $D_i(x,d)$ (distinct), selectable by the shared middle local map without changing the attention matrices.
+  \item \textbf{Exact dimensions and resource bound:} With $L = k\max(2,\lceil\log_2\max(M,N+3)\rceil)$,
+  \[
+    D = 2,\qquad H = 2C(48L+1)+1,\qquad m \le 300CL,\qquad p = 768L,
+  \]
+  and resource product
+  \[
+    W = mpHD \;\le\; 50{,}000{,}000\, C^2 L^3 \;=\; O\!\left(C^2 k^3 \log^3(M+N)\right).
+  \]
+  \item \textbf{Safe finite-precision interfaces:} In boundary mode, every head output across all inputs and both layers belongs to a single finite alphabet $\mathcal{A}$ with $|\mathcal{A}| \le 2^{384L+2}$. In fixed-grid mode, every exponential mass, weighted summand, and head output numerator is an integer of magnitude at most $2^{384L}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We assemble the error budget for~\eqref{eq:final-readout} (\Lean{Blend.row\_error}; \Lean{SharedCorrect.recover}).
+For each active frequency $r$, summing $D_0 V_h(r)\ee^{-h s(r,x_i)}$ over $h \in \{0,\dots,K\}$ approximates the target sum $\sum_{t=0}^d \chi_r(x_i)^{t+1}\hat{u}_t(r)$ to within
+\[
+  D_0(K+1)\sqrt{2}R^{-192} \;+\; \sum_{t=0}^d |\hat{u}_t(r)|\cdot 2R^{-10}
+  \;\le\; R^{132} R^5 R^{-190} + R \cdot (2R^{-10} R) \;\le\; R^{-7},
+\]
+using~\eqref{eq:phase-grid-err}, $k \le R$, and $|\hat{u}_t(r)| \le R$.
+For one slot $c$, the moment errors from Table~\ref{tab:moment-errors} add at most $D_0(K+1)R^{-170} \le R^{-33}$, and summing the per-source approximation error over $N \le R$ sources gives at most $R^{-33} + R\cdot R^{-7} \le R^{-5}$.
+Summing over $C \le M$ slots and dividing by $M$ preserves the $R^{-5}$ bound.
+Replacing $\hat{u}_t(r)$ by the exact $u_t(r)$ adds at most $k R^{-7} \le R\cdot R^{-7} = R^{-6}$ by Lemma~\ref{lem:local-stability} and $|\chi_r(x_i)| = 1$.
+Finally, the outer complex floor adds at most $\sqrt{2}R^{-192} \le R^{-190}$.
+Since $R = 2^L \ge 4$,
+\[
+  |Y_i - c_i| \;\le\; R^{-190} + R^{-5} + R^{-6} \;<\; \frac{1}{2}.
+\]
+Because $c_i \in \N$, this implies both $\lfloor \RePart Y_i + 1/2\rfloor = c_i$ and $\RePart Y_i > 1/2 \iff c_i > 0$.
+
+For dimensions (\Lean{SharedWidth.bound}, \Lean{WireCount.param\_count\_le}): the head index set is $\{*\}\sqcup (\{0,\dots,C-1\}\times\{0,1\}\times\{0,\dots,48L\})$, so $H = 2C(48L+1)+1 = 96CL + 2C + 1$ and $2H \le 195CL$.
+The feature index type has cardinality $3C|J| + 288CL + 6C + 4 \le 300CL$ (since $|J| \le 2B \le 2L$, $C \ge 1$, $L \ge 2$), the inner width is $|J| + 3 \le 300CL$, and the output width is $3H = 288CL + 6C + 3 \le 300CL$.
+Hence $m \le 300CL$ and
+\[
+  mpHD \;\le\; (300CL)(768L)(195CL) \;=\; 44{,}928{,}000\, C^2 L^3 \;\le\; 50{,}000{,}000\, C^2 L^3.
+\]
+Part~\textup{(3)} is certified by \Lean{SharedCertificate.alphabet} using $|v_j| \le 4R^2$ and nonpositive logits.
+\end{proof}
+
+\begin{corollary}[Counterexample to the public-position reading of Conjecture~19 at linear moduli; \Lean{LinearModuli.linear\_range}, \Lean{LinearModuli.subpower}]
+\label{cor:conj19}
+Let $\ell_N \coloneqq \max(2,\lceil\log_2(2N)\rceil)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item For all integers $N \ge 3$, $1 \le C \le N$, and $N < M \le CN$, the cyclic $k=3$ specialization of Theorem~\ref{thm:main-upper} satisfies $L = 3\max(2,\lceil\log_2\max(M,N+3)\rceil) \le 6\ell_N$, resolves Boolean and exact-count $\mathrm{Match3}$ simultaneously at every row under both rounding modes, and obeys
+  \[
+    W(N,M,C) \;\le\; 10{,}800{,}000{,}000\, C^2 \ell_N^3 \;=\; O\!\left(C^2 \log^3 N\right).
+  \]
+  \item For every fixed integer $C \ge 2$ and every real $\delta > 0$, there exists $N_0(C,\delta)$ such that for every $N \ge N_0(C,\delta)$ and \emph{every} modulus $M$ with $N < M \le CN$, the two-layer network simultaneously satisfies \Lean{FiniteGroups.Good} and
+  \[
+    W(N,M,C) \;<\; N^\delta.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $3 \le N$, $C \le N$, and $M \le CN$, we have $\max(M,N+3) \le N^2 + 3 \le (2N)^2 \le 2^{2\ell_N}$, so $B \le 2\ell_N$ and $L = 3B \le 6\ell_N$ (\Lean{LinearModuli.precision}).
+Substituting $L \le 6\ell_N$ into $5\times 10^7 C^2 L^3$ gives $5\times 10^7 \cdot 216\, C^2 \ell_N^3 = 1.08\times 10^{10} C^2 \ell_N^3$.
+For~\textup{(b)}, since $\ell_N = O(\log N)$ while $C$ is fixed, $1.08\times 10^{10} C^2 \ell_N^3 = o(N^\delta)$ (\Lean{LinearModuli.subpower}, via \Lean{OrderBudget.subpower}).
+\end{proof}
+
+\subsection{Conservative accounting of local temporary registers (paper-level audit)}
+\label{sec:registers}
+In the formal Lean model, row-local maps are arbitrary mathematical functions on finite words, and Lean checks the head output alphabets, integer mass/term/output ticks ($\le 2^{384L}$), matrix dimensions, and $p = 768L$ in $W = mpHD$.
+To verify that $p = 768L$ also comfortably accommodates all intermediate fixed-point arithmetic inside the local maps, represent every grid scalar by its signed integer numerator over $S = R^{192} = 2^{192L}$, and represent products of two grid scalars over $S^2 = 2^{384L}$, using signed integer floor division only at the specified $\qop(\cdot)$ operations.
+Table~\ref{tab:registers} verifies that every intermediate numerator stays well below $2^{768L - 1}$.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+\textbf{Local stage} & \textbf{Conservative signed integer numerator bound (all $\ll 2^{768L}$)} \\
+\midrule
+Dot products & Integer $T \le R^2$ times grid slope in $[-S,0]$; copy head uses $O(L)$-bit integer squares. \\
+Normalization & Probability division numerator $\le S^2 = 2^{384L}$; active-sum recovery $b\hat{u}/\hat{a}$ uses numerator $\le R\cdot 2^{384L}\cdot S = 2^{577L}$. \\
+Pass-1 combination & $|\qop(\alpha_{t,h})| \le R^{130}$, at most $R^5$ terms, moments $\le R^6$: partial sum over $S^2$ has numerator $< R^{143} S^2 = 2^{527L}$. \\
+Newton \& powers & Factors bounded by $R$ and $N+1$, at most $R$ terms; divide integer sum over $S^2$ by $aS$ to land directly on grid $S^{-1}\Z$. \\
+Pass-2 blend $V_h$ & Pre-scaling sum over $S^2$ has magnitude $\le R^{132}$; divide integer numerator by $S R^{132}$ to obtain ticks. \\
+Final readout $Y_i$ & At most $R$ slots and $R^5$ moments per slot ($\le R^6$); multiplying by $D_0 = R^{132}$ before dividing by $M$ uses numerator $\le R^{144} S = 2^{336L}$. \\
+\bottomrule
+\end{tabular}
+\caption{Paper-level accounting of temporary fixed-point registers inside the row-local maps. Every intermediate value fits inside $768L$ signed bits (precomputed public constants and the rounded exponential primitive $\qop(\ee^s)$ are treated as model primitives).}
+\label{tab:registers}
+\end{table}
+
+%======================================================================
+\section{One-Layer Lower Bounds and Uniform Depth Separations}
+\label{sec:lower}
+%======================================================================
+
+We now prove matching linear single-layer lower bounds under two complementary single-layer models: (i)~exact real softmax with monotone coordinatewise output quantization (matching \Lean{Mode.boundary}), and (ii)~internal fixed-grid heads with bounded mass and weighted-term ticks (matching \Lean{Mode.fixed}).
+
+\subsection{Reducing one exact-softmax layer to a comparison tree}
+Consider a family of target-dependent single layers (\Lean{Anchored.Family}): for each possible target symbol $z \in \Z/M\Z$ placed at position $0$, the family supplies a single-layer attention network $A(z)$ with $H$ heads, $m$ visible coordinates per head, arbitrary real position- and symbol-dependent scores $s_{h,j}(x_j)$ and values $v_{h,o,j}(x_j)$ (which may depend arbitrarily on $z$), monotone nondecreasing coordinatewise quantizers $q_{h,o}: \R \to \R$ attaining at most $2^p$ distinct values on inputs with $x_0 = z$, and an arbitrary Boolean readout $\mathrm{out}_z: \R^{H\times m} \to \{0,1\}$.
+
+Partition the non-target positions $\{1,\dots,N-1\}$ between Alice ($S \setminus \{0\}$) and Bob ($\{1,\dots,N-1\} \setminus S$), with the target $x_0 = z$ fixed and public.
+For any head $h$ and output coordinate $o$, the exact real softmax mean splits additively across the two parties as
+\begin{equation}
+\label{eq:ratio-split}
+  y \;=\; \frac{A + B}{C + D}, \qquad C + D > 0,
+\end{equation}
+where Alice knows $(A, C)$ and Bob knows $(B, D)$ (including the fixed target contribution on Alice's side).
+For any real threshold $\tau \in \R$, clearing the positive denominator $C + D$ turns a threshold test on $y$ into a \emph{single} comparison of private real numbers:
+\begin{equation}
+\label{eq:clear-denom}
+  y \;\ge\; \tau \quad \Longleftrightarrow \quad A - \tau C \;\ge\; \tau D - B.
+\end{equation}
+
+\begin{lemma}[Comparison-tree simulation; \Lean{RatioProtocol.simulate}, \Lean{Anchored.reduction}]
+\label{lem:ratio-sim}
+Suppose a target-dependent single-layer family $A$ with $H$ heads, $m$ visible coordinates per head, and monotone coordinatewise quantizers taking at most $2^p$ values solves a split decision problem at fixed public target $x_0 = z$.
+Then there exists a deterministic real-comparison tree of depth at most $Hmp$ deciding the same two-party problem.
+\end{lemma}
+
+\begin{proof}
+Fix a coordinate $(h,o)$ and order the finitely many attained quantized outputs $y_1 < y_2 < \dots < y_r$ ($r \le 2^p$).
+By monotonicity of $q_{h,o}$, for each rank threshold $u \in \{1,\dots,r\}$ the preimage $\{y : q_{h,o}(y) \ge y_u\}$ is an upper ray on the finite set of attainable means.
+Taking $\tau_u$ to be the minimum attainable exact mean in this preimage (or an upper bound above all means if empty), we have $q_{h,o}(y) \ge y_u \iff y \ge \tau_u$ on all inputs, handling ties without continuity assumptions (\Lean{RankCode.code}).
+Binary search determines the exact quantized output of coordinate $(h,o)$ in at most $p$ comparisons of the form~\eqref{eq:clear-denom}.
+Repeating across all $Hm$ coordinates recovers the full input to $\mathrm{out}_z$ in depth at most $Hmp$.
+\end{proof}
+
+\begin{remark}[Boundary of Lemma~\ref{lem:ratio-sim}]
+The readout $\mathrm{out}_z$ may combine all $Hm$ quantized coordinates arbitrarily.
+However, if several exact unrounded softmax ratios are summed \emph{before} the first quantization, a threshold on their sum need not reduce to a single comparison of private reals.
+Our boundary-rounded two-layer construction satisfies the coordinatewise condition because distinct heads write to disjoint channels.
+\end{remark}
+
+\subsection{A self-contained comparison-rectangle lower bound for set disjointness}
+Let $\mathrm{Bits}_n = \{0,1\}^n$. Two strings $a, b \in \mathrm{Bits}_n$ \emph{meet} if there exists $j$ with $a_j = b_j = 1$; otherwise they are \emph{disjoint}.
+A deterministic real-comparison tree of depth $h$ queries tests of the form $f(a) \ge g(b)$ at internal nodes for arbitrary real functions $f, g: \mathrm{Bits}_n \to \R$, and outputs a Boolean at each leaf.
+Following the rectangle potential method of Chattopadhyay, Lovett, and Vinyals~\cite[Sections~3--4]{CLV2019}, we give a completely self-contained proof with explicit integer constants that handles ties directly.
+
+\begin{theorem}[Comparison-tree lower bound for set disjointness; \Lean{GT.cap}, \Lean{GT.lower}]
+\label{thm:gt-lower}
+Let $\mathcal{T}$ be a deterministic real-comparison tree of depth $h$ that decides whether $a, b \in \mathrm{Bits}_n$ meet on a combinatorial rectangle $\mathcal{A} \times \mathcal{B} \subseteq \mathrm{Bits}_n \times \mathrm{Bits}_n$.
+Writing $\alpha = |\mathcal{A}|$, $\beta = |\mathcal{B}|$, and $z = |\{(a,b) \in \mathcal{A}\times\mathcal{B} : a,b \text{ disjoint}\}|$, we have
+\begin{equation}
+\label{eq:rect-potential}
+  z^9 \;\le\; 16^n\, (100^9)^h\, (\alpha \beta)^5.
+\end{equation}
+In particular, any depth-$h$ real-comparison tree deciding set intersection on all of $\mathrm{Bits}_n \times \mathrm{Bits}_n$ satisfies
+\begin{equation}
+\label{eq:gt-linear}
+  n \;\le\; 256\, h.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We prove~\eqref{eq:rect-potential} by outer induction on $h$ and inner strong induction on $\alpha = |\mathcal{A}|$.
+
+\emph{Base cases.} If $\alpha\beta \le 2^n$, then $z \le \alpha\beta$ gives $z^9 \le (\alpha\beta)^4 (\alpha\beta)^5 \le 16^n (\alpha\beta)^5 \le 16^n (100^9)^h (\alpha\beta)^5$.
+At a leaf ($h=0$), either the leaf outputs \textsc{True} (forcing $z = 0$) or it outputs \textsc{False}, meaning every pair $(a,b) \in \mathcal{A}\times\mathcal{B}$ is disjoint.
+In the latter case no coordinate can be $1$ in both some $a\in\mathcal{A}$ and some $b\in\mathcal{B}$, so $(a,b) \mapsto a \vee b$ is injective on $\mathcal{A}\times\mathcal{B}$ and hence $\alpha\beta \le 2^n$ (\Lean{DisjointCounts.rectangle}), returning to the small-rectangle case.
+
+\emph{Inductive step.} Suppose $h \ge 1$ and $\alpha\beta > 2^n$ (which forces $\alpha \ge 2$ since $\beta \le 2^n$).
+Let $f(a) \ge g(b)$ be the root comparison of $\mathcal{T}$.
+Pick a median $w$ of $\{f(a) : a \in \mathcal{A}\}$ and partition $\mathcal{A} = \mathcal{A}_0 \sqcup \mathcal{A}_1$ with $f(a) \le w$ on $\mathcal{A}_0$, $f(a) \ge w$ on $\mathcal{A}_1$, and $|\mathcal{A}_0|, |\mathcal{A}_1| \in \{\lfloor \alpha/2\rfloor, \lceil\alpha/2\rceil\}$ (breaking ties arbitrarily; \Lean{MedianSplit.split}).
+Since $\alpha \ge 2$, both fractions $u_r \coloneqq |\mathcal{A}_r|/\alpha$ satisfy $0 < u_r \le 2/3$ and $u_0 + u_1 = 1$.
+Partition $\mathcal{B} = \mathcal{B}_0 \sqcup \mathcal{B}_1$ by $\mathcal{B}_0 = \{b \in \mathcal{B} : g(b) \le w\}$ and $\mathcal{B}_1 = \{b \in \mathcal{B} : g(b) > w\}$, with fractions $v_0 + v_1 = 1$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  cell/.style={rectangle, draw=ink!60, minimum width=4.8cm, minimum height=1.35cm, align=center, font=\small}
+]
+  \node[cell, fill=lightsea] (c00) at (0, 1.35) {\textbf{$\mathcal{A}_0 \times \mathcal{B}_0$}\\Same tree $\mathcal{T}$, $|\mathcal{A}_0| < \alpha$\\Mass $\le 0.49\, z(u_0 + v_0)$};
+  \node[cell, fill=sand] (c01) at (4.8, 1.35) {\textbf{$\mathcal{A}_0 \times \mathcal{B}_1$}\\$f \le w < g$ (\textsc{False})\\Depth $h-1$, mass $< z/100$};
+  \node[cell, fill=sand] (c10) at (0, 0) {\textbf{$\mathcal{A}_1 \times \mathcal{B}_0$}\\$f \ge w \ge g$ (\textsc{True})\\Depth $h-1$, mass $< z/100$};
+  \node[cell, fill=lightsea] (c11) at (4.8, 0) {\textbf{$\mathcal{A}_1 \times \mathcal{B}_1$}\\Same tree $\mathcal{T}$, $|\mathcal{A}_1| < \alpha$\\Mass $\le 0.49\, z(u_1 + v_1)$};
+
+  \node[font=\small\bfseries, above=0.12cm of c00] {Bob low ($g \le w$, frac.\ $v_0$)};
+  \node[font=\small\bfseries, above=0.12cm of c01] {Bob high ($g > w$, frac.\ $v_1$)};
+  \node[font=\small\bfseries, left=0.18cm of c00, align=right] {Alice low\\($f \le w$, frac.\ $u_0$)};
+  \node[font=\small\bfseries, left=0.18cm of c10, align=right] {Alice high\\($f \ge w$, frac.\ $u_1$)};
+\end{tikzpicture}
+\caption{The $2\times 2$ median split in Theorem~\ref{thm:gt-lower}. Off-diagonal quadrants resolve the root comparison and drop the depth; diagonal quadrants shrink $|\mathcal{A}|$ and obey $(u_r v_r)^{5/9} \le 0.49(u_r+v_r)$.}
+\label{fig:median-split}
+\end{figure}
+
+Assume for contradiction that $z^9 > 16^n (100^9)^h (\alpha\beta)^5$.
+Write $z_{rs}$ for the number of disjoint pairs in $\mathcal{A}_r \times \mathcal{B}_s$, so $z = z_{00} + z_{01} + z_{10} + z_{11}$ (Figure~\ref{fig:median-split}):
+\begin{itemize}[leftmargin=1.8em]
+  \item On $\mathcal{A}_0 \times \mathcal{B}_1$, every pair has $f(a) \le w < g(b)$, so the \textsc{False} subtree of depth $h-1$ decides it. By induction on $h$,
+  \[
+    z_{01}^9 \;\le\; 16^n (100^9)^{h-1} (\alpha\beta)^5 \;<\; \left(\frac{z}{100}\right)^9 \implies z_{01} < \frac{z}{100}.
+  \]
+  Similarly, on $\mathcal{A}_1 \times \mathcal{B}_0$ we have $f(a) \ge w \ge g(b)$, so the \textsc{True} subtree gives $z_{10} < z/100$.
+  \item On $\mathcal{A}_r \times \mathcal{B}_r$ ($r \in \{0,1\}$), $|\mathcal{A}_r| < \alpha$, so applying the inner induction hypothesis to the same tree $\mathcal{T}$ gives
+  \[
+    z_{rr}^9 \;\le\; 16^n (100^9)^h (u_r v_r \alpha\beta)^5 \;<\; (u_r v_r)^5 z^9
+    \implies z_{rr} \;\le\; z (u_r v_r)^{5/9}.
+  \]
+  Because $u_r \le 2/3$ and $v_r \le 1$, we have $u_r v_r \le 2/3$, and $(2/3)^{1/18} < 0.98$ (indeed $(98/100)^{18} > 2/3$).
+  Combined with AM--GM ($\sqrt{u_r v_r} \le (u_r + v_r)/2$), this yields
+  \[
+    z_{rr} \;\le\; z \sqrt{u_r v_r}\, (u_r v_r)^{1/18} \;\le\; 0.49\, z (u_r + v_r)
+  \]
+  (\Lean{Potential.combine}).
+\end{itemize}
+Summing all four quadrants and using $u_0 + u_1 + v_0 + v_1 = 2$ gives
+\[
+  z \;=\; z_{00} + z_{11} + z_{01} + z_{10} \;<\; 0.49\, z \cdot 2 + \frac{2z}{100} \;=\; z,
+\]
+a contradiction. This proves~\eqref{eq:rect-potential}.
+
+Finally, at the root $\mathcal{A} = \mathcal{B} = \mathrm{Bits}_n$, we have $\alpha = \beta = 2^n$, and counting disjoint coordinate pairs gives $z = 3^n$ (\Lean{DisjointCounts.all\_count}).
+Inequality~\eqref{eq:rect-potential} becomes $3^{9n} \le 16^n (100^9)^h 2^{10n}$, i.e.,
+\[
+  \left(\frac{19683}{16384}\right)^n \;\le\; 100^{9h}.
+\]
+Since $(19683/16384)^{256} > 100^9$ (verified in exact integer arithmetic in \Lean{Potential.root}), taking logarithms yields $n \le 256h$.
+\end{proof}
+
+\subsection{Encoding set disjointness into cyclic additive matching}
+We now embed $\mathrm{Bits}_n \times \mathrm{Bits}_n$ into $(\Z/M\Z)^N$ for every $M > N$.
+
+\begin{theorem}[Single-layer exact-softmax lower bounds; \Lean{IntervalLower.linear}]
+\label{thm:one-layer-exact}
+Let $M > N \ge 2$ and let $A$ be a target-dependent single-layer family over $\Z/M\Z$ with $H$ heads, $m$ visible coordinates per head, and monotone coordinatewise quantizers attaining at most $2^p$ values (see also \Lean{ExactMatch3.linear}).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(General order $k = d+1 \ge 3$, both reuse and distinct policies)} If $N \ge 8d(d+1)$ and $A$ solves either the reuse or distinct Boolean order-$k$ additive matching problem at position $0$, then
+  \begin{equation}
+  \label{eq:interval-lb}
+    N \;\le\; 4096\, (k-1)\, Hmp.
+  \end{equation}
+  \item \textup{(Reuse $\mathrm{Match3}$ for all $N \ge 8$)} If $N \ge 8$ and a single visible layer $L$ (with target fixed at $x_0 = 1$) solves reuse Boolean $\mathrm{Match3}$ at position $0$, then
+  \begin{equation}
+  \label{eq:exact-match3-lb}
+    N \;\le\; 1024\, Hmp.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~\textup{(a)}, choose $t \coloneqq \lfloor N/(4d(d+1))\rfloor \ge 2$, $w \coloneqq (d+1)t$, and $n \coloneqq w - 1 \ge 1$ as in \Lean{IntervalBudget.choose}.
+Then $4dw = 4d(d+1)t \le N < M$, $2n + d - 1 = 2(d+1)t + d - 3 \le 4d(d+1)t \le N$, and $N \le 16dn$ (since $t \ge 2$ gives $n = (d+1)t - 1 \ge \frac{d+1}{2}t$ and $4d(d+1)(t+1) \le 8d(d+1)t \le 16dn$).
+
+Give every row $j \in \{0,\dots,N-1\}$ the base residue $-6t \pmod M$.
+Position $0$ is the target (increment $0$).
+For each bit $r \in \{1,\dots,n\}$, reserve Alice's row $r$ (increment $2w + r$ if $a_r = 1$, else $0$) and Bob's row $n+r$ (increment $4w - r$ if $b_r = 1$, else $0$).
+All remaining $N - 1 - 2n \ge d - 2$ spare rows receive increment $0$.
+
+Consider any $d$ witness indices $j_1,\dots,j_d$ (with or without reuse).
+The $d+1$ base terms (target plus $d$ witnesses) sum to $-(d+1)\cdot 6t = -6w \pmod M$.
+Each witness increment lies in $\{0\} \cup (2w, 3w) \cup (3w, 4w)$, so the integer sum $\Sigma$ of the $d$ increments satisfies $0 \le \Sigma < 4dw < M$.
+Therefore $x_0 + \sum_{u=1}^d x_{j_u} \equiv 0 \pmod M$ if and only if $\Sigma = 6w$ in $\Z$:
+\begin{itemize}[leftmargin=1.8em]
+  \item A single nonzero increment is strictly below $4w < 6w$.
+  \item Three or more nonzero increments sum to strictly more than $3 \cdot 2w = 6w$.
+  \item Two nonzero increments sum to $6w$ if and only if one comes from Alice's interval $(2w,3w)$ and one from Bob's interval $(3w,4w)$ with the \emph{same} bit index $r$: $(2w+r) + (4w-r) = 6w$ (\Lean{IntervalTags.sound}).
+\end{itemize}
+Conversely, if $a_r = b_r = 1$, pairing Alice's row $r$, Bob's row $n+r$, and $d-2$ distinct spare rows forms a valid distinct-index witness (\Lean{IntervalTags.complete}).
+Thus the reuse and distinct Boolean answers both coincide with $\mathrm{meets}(a,b)$.
+By Lemma~\ref{lem:ratio-sim} and Theorem~\ref{thm:gt-lower}, $n \le 256 Hmp$, and $N \le 16dn$ yields~\eqref{eq:interval-lb}.
+
+For~\textup{(b)}, set $n \coloneqq \lfloor (N-3)/2 \rfloor \ge 2$ (\Lean{ExactMatch3.lower}).
+Fix $x_0 = 1$, assign Alice's row $r \in \{1,\dots,n\}$ value $r+1$ if $a_r = 1$ (else $0$), assign Bob's row $n+r$ value $M - 2 - r$ if $b_r = 1$ (else $0$), and pad any remaining rows with $0$.
+Since $2 \le r+1 \le n+1 < M/2$ and $M - 2 - n > M/2$, a pair $(x_j, x_\ell)$ sums to $-1 \equiv M-1 \pmod M$ if and only if one is $r+1$ and the other is $M-2-r$ for the same $r$ (\Lean{AllEncoding.correct}).
+Applying Lemma~\ref{lem:ratio-sim} and Theorem~\ref{thm:gt-lower} gives $\lfloor(N-3)/2\rfloor \le 256 Hmp$, hence $N \le 1024 Hmp$ for $N \ge 8$.
+\end{proof}
+
+\subsection{Single-layer lower bound for internal fixed-grid heads}
+For the internal fixed-grid primitive (\Lean{FullHead.head}), where the output is not a monotone function of the exact ratio, we use a direct two-round integer-sum communication bound (\Lean{OneLayer.lower}).
+
+\begin{theorem}[Fixed-grid single-layer lower bound; \Lean{OneLayer.lower}]
+\label{thm:one-layer-grid}
+Let $N \ge 3$ and $M = 2N$. Suppose a single internal fixed-grid attention layer with $H$ heads, $m$ visible coordinates per head, arbitrary position- and symbol-dependent scores and values at fixed target $x_0 = 1$, and an arbitrary Boolean decoder solves reuse $\mathrm{Match3}$ at row $0$ on all inputs with $x_0 = 1$.
+If every individual integer exponential mass $S e_j$ and every individual weighted summand tick $S\qop(\qop(e_j/Z)v_j)$ has absolute value at most $2^p$ on all such inputs, then
+\begin{equation}
+\label{eq:fixed-grid-lb}
+  \left\lfloor\frac{N-1}{2}\right\rfloor \;\le\; 2 H (m+1)\bigl(p + \lceil \log_2 N \rceil + 2\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $n = \lfloor (N-1)/2 \rfloor \ge 1$.
+Using the identical target-$1$ split encoding on $2n$ non-target positions (Alice holds rows $1,\dots,n$ with labels $r+1$ or $0$; Bob holds rows $n+1,\dots,2n$ with labels $2N-2-r$ or $0$; \Lean{Encoding.correct}), each party first transmits its partial sum of integer exponential masses for all $H$ heads.
+Each partial sum lies in $[-N 2^p, N 2^p]$ and hence fits in $p + \lceil \log_2 N \rceil + 2$ bits.
+Once both parties add their partial masses to obtain the exact global denominator $Z_h$ for every head $h$, each party locally computes its own weighted summand ticks and transmits its partial sums across all $Hm$ output coordinates, costing another $Hm(p + \lceil\log_2 N\rceil + 2)$ bits per party.
+The entire two-round transcript has at most $2H(m+1)(p + \lceil\log_2 N\rceil + 2)$ bits and determines all $Hm$ head outputs—hence the set-intersection answer—exactly.
+If two distinct strings $a \neq a' \in \mathrm{Bits}_n$ produced the same transcript on $(a,\bar{a})$ and $(a',\bar{a}')$ (where $\bar{a}$ is the bitwise complement of $a$), the rectangle property of two-round deterministic protocols would assign the same transcript to the crossed inputs $(a,\bar{a}')$ and $(a',\bar{a})$, at least one of which intersects (\Lean{Transcript.bound}).
+Thus the $2^n$ complementary pairs require $2^n$ distinct transcripts, giving~\eqref{eq:fixed-grid-lb}.
+\end{proof}
+
+\subsection{Uniform depth separations}
+Combining Theorems~\ref{thm:main-upper}, \ref{thm:one-layer-exact}, and~\ref{thm:one-layer-grid} gives two machine-checked 2-vs-1 depth separations.
+
+\begin{corollary}[Uniform exact-softmax depth separation; \Lean{AnchoredGap.separation}]
+\label{cor:gap-exact}
+Let $\ell_N = \max(2,\lceil\log_2(2N)\rceil)$ and define the two-layer resource envelope (see also \Lean{BothGap.separation})
+\[
+  E(N,d) \;\coloneqq\; 2 \times 10^8\,\bigl((d+1)\max(2,\lceil\log_2\max(2N,N+3)\rceil)\bigr)^3.
+\]
+For all sufficiently large $N$, simultaneously for every modulus $M$ with $N < M \le 2N$ and every order $k = d+1$ with $3 \le k \le \ell_N$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item The two-layer cyclic network of Theorem~\ref{thm:main-upper} ($C=2$) solves both reuse and distinct order-$k$ exact counting and decision under both rounding modes with resource product $W_2 \le E(N,d) = O(k^3 \log^3 N) = O(\log^6 N)$.
+  \item Every target-dependent exact-softmax single-layer family with monotone coordinatewise $\le 2^p$-value quantization solving either reuse or distinct order-$k$ matching obeys $N \le 4096(k-1)Hmp$ and strictly exceeds the two-layer budget: $Hmp > E(N,d)$.
+\end{enumerate}
+In particular, across $N < M \le 2N$, two layers cost $O(\log^3 N)$ vs.\ $\Omega(N)$ at fixed $k$, and $O(\log^6 N)$ vs.\ $\Omega(N/\log N)$ up to $k = \lceil\log_2(2N)\rceil$.
+\end{corollary}
+
+\begin{corollary}[Explicit fixed-grid separation at $M=2N$; \Lean{Separation.one\_layer\_fails}]
+\label{cor:gap-grid}
+For every $N \ge 2^{48}$ at $M = 2N$ (reuse $\mathrm{Match3}$; upper bound in \Lean{Separation.upper}):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item The two-layer fixed-grid construction uses $m \le 600\ell_N$, $H = 192\ell_N + 5$, $p = 768\ell_N$, $D = 2$, with $W_2 \le 2\times 10^8 \ell_N^3$.
+  \item Every internal fixed-grid single-layer solver with $m \le 600\ell_N$, $H \le 192\ell_N + 5$, and tick bound $p \le 768\ell_N$ fails on some input with $x_0 = 1$.
+\end{enumerate}
+\end{corollary}
+
+%======================================================================
+\section{Reusable Fourier Layer, Spectral Transfer, and Rank Barrier}
+\label{sec:spectral}
+%======================================================================
+
+The attention mechanism of Section~\ref{sec:two-layer} decouples cleanly from additive matching and implements a general dense discrete Fourier transform over $\Z/M\Z$ in one layer, plus arbitrary pointwise spectral filters in two layers.
+
+\begin{theorem}[One-layer Fourier transform and two-pass spectral transfer; \Lean{FourierLayer.matrix}, \Lean{Spectral.transfer}]
+\label{thm:spectral-transfer}
+Let $N \ge 2$, $M \ge 1$, $L \ge 2$ with $N, M \le R = 2^L$, and let $C \ge 1$ satisfy $M \le CN$ and $C \le M$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textbf{One-layer dense Fourier sum:} Given arbitrary cyclic keys $b_0,\dots,b_{N-1} \in \Z/M\Z$ (repetitions allowed), complex payloads $v_0,\dots,v_{N-1} \in \C$ with $|v_j| \le V \le 4R^2$, and per-slot query addresses $a_i \in \Z/M\Z$, a single attention layer (under either rounding mode) approximates $\sum_{j=0}^{N-1} \exp(2\pi\ii\, a_i b_j / M) v_j$ to within
+  \[
+    2 R^{-24} + N V R^{-10}.
+  \]
+  \item \textbf{Two-pass spectral transfer:} Let $\phi: \Z/M\Z \times \C \to \C$ be any row-local spectral map applied to the Pass-1 outputs $\hat{F}_r$ at each frequency $r \in \Z/M\Z$, and let $B: \Z/M\Z \to \C$ be ideal target spectral values. If $|\phi(r,\hat{F}_r)| \le 4R^2$ and $|\phi(r,\hat{F}_r) - B_r| \le \delta$ for all $r$, then Pass~2 approximates the inverse Fourier readout $\frac{1}{M}\sum_{r=0}^{M-1} \exp(2\pi\ii\, r a_i / M) B_r$ at every target $a_i$ to within
+  \[
+    R^{-5} + \delta.
+  \]
+\end{enumerate}
+\end{theorem}
+
+For example, feeding two arrays through Pass~1, multiplying their transforms pointwise in the middle local map, and negating the Pass-2 query computes circular convolution (and linear convolution with zero padding); each application supplies only its own stability estimate $\delta$ for $\phi$.
+
+Why did our construction pack all $M$ frequencies rather than compressing the frequency list below $M$? The following elementary barrier shows that any fixed vocabulary-wide separable approximation of the zero-sum kernel requires full rank $M$.
+
+\begin{proposition}[Vocabulary-wide kernel rank barrier; \Lean{KernelRank.lower}, \Lean{KernelRank.exact}]
+\label{prop:kernel-rank}
+Fix $M \ge 1$ and $x \in \Z/M\Z$. If functions $f_1,\dots,f_s, g_1,\dots,g_s: \Z/M\Z \to \C$ satisfy
+\[
+  \left|\sum_{t=1}^{s} f_t(a)\, g_t(b) - \ind[x + a + b = 0]\right| \;<\; \frac{1}{M}
+  \qquad \text{for all } a, b \in \Z/M\Z,
+\]
+then $s \ge M$.
+\end{proposition}
+
+\begin{proof}
+Define matrices $F \in \C^{M \times s}$ by $F_{a,t} = f_t(a)$ and $G \in \C^{s \times M}$ by $G_{t,j} = g_t(-x-j)$.
+Since $x + a + (-x - j) = 0 \iff a = j$, the product $A \coloneqq FG \in \C^{M\times M}$ satisfies $|A_{a,j} - \delta_{a,j}| < 1/M$ for all $a,j$.
+Suppose $A v = 0$ for some nonzero $v \in \C^M$, and choose $i$ maximizing $|v_i| > 0$.
+Then $v_i = ((I - A)v)_i = \sum_j (\delta_{i,j} - A_{i,j})v_j$, giving the contradiction
+\[
+  |v_i| \;\le\; \sum_{j} |\delta_{i,j} - A_{i,j}|\,|v_j| \;<\; \sum_{j} \frac{1}{M}|v_i| \;=\; |v_i|.
+\]
+Hence $A = FG$ is injective, which implies $G: \C^M \to \C^s$ is injective and therefore $s \ge M$.
+\end{proof}
+
+\begin{remark}[Scope of Proposition~\ref{prop:kernel-rank}]
+Proposition~\ref{prop:kernel-rank} obstructs shrinking the fixed Fourier expansion across the entire vocabulary $\Z/M\Z \times \Z/M\Z$ independently of the input.
+It does \emph{not} imply a lower bound on adaptive multilayer attention networks acting only on the $N$ observed input rows (indeed, at $M = N^4$, five position-free attention layers achieve $W = O(\sqrt{N}\log N) \ll M$~\cite{Match3Repo}).
+\end{remark}
+
+%======================================================================
+\section{Formal Verification, Numerical Checks, and Provenance}
+\label{sec:verification}
+%======================================================================
+
+\subsection{Machine-checked Lean~4.24.0 verification}
+All theorems in Sections~\ref{sec:algebra}--\ref{sec:spectral} are formalized in Lean~4.24.0 with Mathlib~v4.24.0 in the public companion repository~\cite{Match3Repo}.
+The formalization is distributed in two equivalent forms:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item a modular build (\texttt{work/}, 349 modules) covering this paper together with four companion volumes, plus \texttt{sprint/LinearModuli.lean}; and
+  \item self-contained standalone files (\texttt{work/standalone/AdditiveMatching.lean}, 32,432 lines; \texttt{work/standalone/LinearModuli.lean}, SHA-256 \texttt{7e007047ba73eee9...}) importing only Mathlib.
+\end{enumerate}
+Table~\ref{tab:lean-audit} maps each result in this manuscript to its verified Lean declarations.
+Across both the modular log (\nolinkurl{foundations/additive-matching-i-v/verification/modular.log}) and the single-file log (\nolinkurl{single.log}), all $972$ checked declarations pass with zero \Lean{sorry}, zero \Lean{admit}, zero \Lean{native\_decide}, and zero custom axioms ($969$ depend solely on \Lean{propext}, \Lean{Classical.choice}, and \Lean{Quot.sound}, while $3$ are axiom-free).
+In \nolinkurl{work/standalone/LinearModuli.txt}, all $3$ declarations (\Lean{FiniteGroups.cyclic}, \Lean{LinearModuli.linear\_range}, and \Lean{LinearModuli.subpower}) depend strictly on \Lean{propext}, \Lean{Classical.choice}, and \Lean{Quot.sound}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{9.9cm}@{}}
+\toprule
+\textbf{Paper section / result} & \textbf{Verified Lean~4.24.0 declarations} \\
+\midrule
+Problem definitions (\S\ref{sec:intro}) & \Lean{SharedRepeat.tuples}, \Lean{DistinctIdentity.count}, \Lean{TripleEquiv.\{ordered,distinct\}} \\
+Attention semantics (\S\ref{sec:model}) & \Lean{GenericHead.head}, \Lean{RealHead.head}, \Lean{FullHead.head}, \Lean{SharedMatrix.layer} \\
+Algebra \& Newton (\S\ref{sec:algebra}) & \Lean{SharedRepeat.tuple\_identity}, \Lean{Elementary.\{remove,double\}}, \Lean{Newton}, \Lean{DistinctIdentity.exclusion}, \Lean{Packing.sum\_zmod\_packed} \\
+Character charts (\S\ref{sec:charts}) & \Lean{CyclicChart.chart}, \Lean{Walsh.system}, \Lean{ShortBasis.exists\_basis}, \Lean{CharacterRoot.represent}, \Lean{CharacterChart.abelian} \\
+Exp.\ bank \& softmax (\S\ref{sec:exp-basis}) & \Lean{PhaseBounds.poly\_expansion}, \Lean{PhaseApprox.approximation}, \Lean{SharedPhase.\{weights,error,grid\_error\}}, \Lean{SoftmaxSums.split\_softmax\_recovery}, \Lean{SharedRows.copy\_eq}, \Lean{Balanced.halves} \\
+Error \& Theorem~\ref{thm:main-upper} (\S\ref{sec:two-layer}) & \Lean{Coord.bound}, \Lean{RealCoord.coord\_err}, \Lean{SharedBank.\{sample\_error,analyze\}}, \Lean{NewtonError.propagate}, \Lean{Blend.\{value,row\_error\}}, \Lean{SharedCorrect.recover}, \Lean{SharedWidth.bound}, \Lean{SharedCertificate.\{budget,alphabet\}}, \Lean{FiniteGroups.\{two\_layers,cyclic,xor,abelian\}} \\
+Corollary~\ref{cor:conj19} (\S\ref{sec:two-layer}) & \Lean{LinearModuli.\{precision,linear\_range,subpower\}}, \Lean{Certificate.\{two\_layers,subpower\}} \\
+Lower bounds (\S\ref{sec:lower}) & \Lean{Anchored.\{Family,bits,reduction\}}, \Lean{RankCode.code}, \Lean{RatioProtocol.simulate}, \Lean{DisjointCounts.\{all\_count,rectangle\}}, \Lean{MedianSplit.split}, \Lean{Potential.\{combine,root\}}, \Lean{GT.\{cap,lower\}}, \Lean{IntervalTags.\{sound,complete\}}, \Lean{IntervalLower.linear}, \Lean{ExactMatch3.linear}, \Lean{OneLayer.lower} \\
+Separations (\S\ref{sec:lower}) & \Lean{AnchoredGap.separation}, \Lean{BothGap.separation}, \Lean{Separation.\{upper,one\_layer\_fails\}} \\
+Spectral \& rank (\S\ref{sec:spectral}) & \Lean{FourierLayer.matrix}, \Lean{Spectral.\{synthesis,transfer\}}, \Lean{KernelRank.\{lower,exact\}} \\
+\bottomrule
+\end{tabular}
+\caption{Exact correspondence between sections of this paper and machine-checked Lean~4.24.0 declarations.}
+\label{tab:lean-audit}
+\end{table}
+
+\subsection{Independent numerical cross-checks}
+To test concrete instances alongside the formal proofs, the repository includes independent Python scripts (\texttt{work/check\_shared.py} and \texttt{work/check\_distinct.py}):
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Certified fixed-grid simulation (\texttt{check\_shared.py}, Arb ball arithmetic):} Executes the full two-layer shared-moment fixed-grid algorithm with certified floors on $6$ targeted cases ($21$ row outputs across $\Z/5\Z$, $\Z/6\Z$, $\Z/2\Z\times\Z/3\Z$, $(\Z/2\Z)^3$, and $(\Z/2\Z)^2$, including duplicates and $k > N$). All $21$ counts and Boolean outputs match exactly, with worst-case raw residual $5.96 \times 10^{-106}$ (at $L=6$, $S=2^{1152}$).
+  \item \textbf{Algebraic Newton/exclusion sweep (\texttt{check\_distinct.py}, IEEE-754 float64):} Checks $7{,}523$ multisets ($6{,}120$ with duplicates, $589{,}423$ total identity evaluations across cyclic, XOR, and product groups); maximum absolute residual across all checks is $2.31 \times 10^{-14}$, and explicit value-deletion failure tests confirm Example~\ref{ex:z5-dup}.
+\end{itemize}
+Finite numerical checks validate concrete implementations and edge cases; universal correctness rests strictly on the Lean proofs.
+
+\subsection{Limitations and open questions}
+This paper leaves two central questions open:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textbf{Position-free subpolynomial feasibility:} Does there exist a strictly position-free constant-depth attention family solving $\mathrm{Match3}$ at $M = N+1$ (or equivalently, under exact-mean output quantization, at $M = N^4$) with resource product $W = N^{o(1)}$?
+  \item \textbf{Unrestricted two-layer lower bounds at quartic modulus:} Can one prove $W \ge N^c$ for some constant $c > 0$ for every deterministic two-layer position-free transformer solving $\mathrm{Match3}$ at $M = N^4$?
+\end{enumerate}
+
+\subsection{AI assistance and provenance disclosure}
+Large language models were used extensively during proof exploration, Lean~4 formalization, numerical test generation, and manuscript preparation for this work.
+Every mathematical theorem in this paper is independently verified by the Lean~4.24.0 kernel against the explicit definitions in~\cite{Match3Repo} with no \Lean{sorry} or nonstandard axioms, and the paper-level local register bounds (Section~\ref{sec:registers}) and scope boundaries (Section~\ref{sec:conj19-scope}) have been explicitly separated from the machine-checked claims.
+An axiom report verifies proof validity relative to the formalized definitions; assessing how those definitions match informal conventions in prior literature (such as the positional vs.\ scalar-only readings of Conjecture~19) remains a mathematical judgment for the reader.
+
+%======================================================================
+\begin{thebibliography}{9}
+
+\bibitem{SHT2023}
+C.~Sanford, D.~Hsu, and M.~Telgarsky,
+\emph{Representational strengths and limitations of transformers},
+Advances in Neural Information Processing Systems (NeurIPS 2023), vol.~36;
+preprint \href{https://arxiv.org/abs/2306.02896}{arXiv:2306.02896}.
+
+\bibitem{CLV2019}
+A.~Chattopadhyay, S.~Lovett, and M.~Vinyals,
+\emph{Equality alone does not simulate randomness},
+34th Computational Complexity Conference (CCC 2019), LIPIcs, vol.~137, pp.~14:1--14:11,
+\href{https://doi.org/10.4230/LIPIcs.CCC.2019.14}{doi:10.4230/LIPIcs.CCC.2019.14}.
+
+\bibitem{Cameron}
+P.~J. Cameron,
+\emph{Notes on Counting: An Introduction to Enumerative Combinatorics},
+Cambridge University Press, 2017 (lecture notes:
+\url{https://webspace.maths.qmul.ac.uk/p.j.cameron/notes/counting.pdf}).
+
+\bibitem{Match3Repo}
+G.~Vengrovski,
+\emph{Match3-Research: Formal Lean~4 proofs, papers, and finite checks for additive matching in transformers},
+GitHub repository, 2026,
+\url{https://github.com/georgevenven/Match3-Research}.
+
+\end{thebibliography}
+
+\end{document}
