@@ -40,6 +40,8 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 
 **Generated tokens.** With a fixed deterministic first layer, no first-layer positional features and logarithmic-bit scalar reads, the two-layer lower bound is $\Omega(N/\log N)$ at the stated first-layer dimension budgets. At $N^2$ and $N^4$ a one-sided randomized Match3 algorithm attains it with logarithmic-dimensional second-layer keys. The linear-modulus Count3 algorithm is deterministic and fixed-width. [Model and proof](beyond/Inference/README.md) · [Optimal algorithm](beyond/Inference/tight.md) · [Fixed dimensions](beyond/Inference/upper.md) · [Lean arithmetic](beyond/Inference/InverseGrid.lean)
 
+**A frozen index.** One small, rounded bidirectional pass on fixed addresses leaves $\Omega(N)$ bits or real comparisons per late pair-sum query. Even with an unrestricted extra $s$-bit global summary, $(s+1)(C+1)=\Omega(N)$ at quadratic and quartic modulus. The result allows adaptive probes and quantized dense reads. [Theorem and model](beyond/Indexing/README.md) · [Sender biases and causal ALiBi](beyond/Indexing/positions.md) · [Integer lines in Lean](beyond/Indexing/SwapLine.lean)
+
 ## Read by topic
 
 - **[Foundations](foundations/README.md)** contains the original positional proof and five volumes, with PDF and Typst sources.

@@ -1,0 +1,48 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking sprint/MobiusDivisors.lean
+Checking sprint/NearMobius.lean
+Checking beyond/Inference/InverseGrid.lean
+'InverseGrid.abs_dirSlope_chooseDir_ge_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.unique_j_of_abs_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.unique_k_of_evalF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.abs_quad_lead_le_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.abs_quad_lead_le_three_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.quantitative_noncollinearity_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.noncollinear_of_small_evalF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.noncollinear_of_small_invJ_unitInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.hitMatrix_det_eq_zero_of_small_invJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.card_le_two_mul_divisors_of_inverse_grid_nearMobius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseGrid.card_le_two_mul_divisors_of_inverse_grid_exact48' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InverseGrid.invert_possible_cut_hit_pairs_nearMobius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseGrid.invert_possible_cut_twoRef_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking beyond/Indexing/SwapLine.lean
+'SwapLine.unique_exceptional_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.eq_round_of_abs_sub_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.half_le_abs_sub_of_ne_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.card_exceptional_cuts_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.unique_l_of_affine_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.unique_l_of_evalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.unique_k_of_evalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.abs_line_slope_le_two_mul_of_evalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.noncollinear_of_small_evalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.realEvalQMatrix_det_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.hitMatrix_det_eq_zero_of_small_evalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.card_le_two_mul_divisors_of_evalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.integer_line_hit_bound_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.integer_line_hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.integer_line_split_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.swapEval_div_eq_evalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.swap_abs_k_slope_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.count_swap_line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.count_swap_line_split_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.near_swap_line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.near_exceptional_cut_unique_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.far_swap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.far_exceptional_cut_unique_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.far_swap_line_all_cuts_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapLine.card_square_hits_le_of_line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS swap-line • 4 modules • 38 explicit axiom reports

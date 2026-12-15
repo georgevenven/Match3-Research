@@ -1,0 +1,7 @@
+Packing: 8 disjoint targets, 1536 paired queries
+Causal tags: 1024 inputs including target and diagonal pairs
+Weighted interpolation: 24 relative checks, weight gap 10^-210
+Logarithm: 15 numerator identities and cancellation checks
+Lifted near: 7 boundary cases including the cancellation regression
+Integer lines: 40 near hits, discriminant 249480, exceptional cut recovered
+Positions: 1024 spaced sums, 9 clusters, 70 incomparable orientations
