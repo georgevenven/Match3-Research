@@ -1,0 +1,5 @@
+Fresh labels and three target sums, 2304 exact tests at two moduli
+Orbits, 45056 distinct prompts, 2061 unit coefficients, 1152 padded layouts
+Shared-count resampling, 168 hits, 424 equal and 1306 unequal cut pairs
+Four positional bundles, three disjoint label bases, all half-samples through size 9
+Vertical decomposition, 292 region memberships including 171 boundary cases

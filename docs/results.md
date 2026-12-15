@@ -52,6 +52,12 @@ At $N=3t^2$ the [unpadded embedding](../sprint/Arithmetic/BMM/BMM.lean) gives $t
 
 Allowing negative NO scores breaks that zero pattern. A separate [signed theorem](../sprint/Arithmetic/Rank/Signed.lean) charges an explicit correction for three anchor coefficients at every target. Arbitrary normalization, thresholding and local decoding can leave both model classes. The [compiler audit](../sprint/AB/RankCompilerAudit/REPORT.md) gives the repaired upper construction for the promise for each fixed exponent slack. See [the check record](reproduce.md) for the exact statements imported from upstream Lean.
 
+## Does distinctness change the cost of a late query?
+
+[One small rounded attention pass](../beyond/Indexing/sets.md) followed by a query costing $C$ bits or exact comparisons requires $(s+1)(C+1)=\Omega(N)$ at quadratic and quartic modulus. The $s$ advice bits can be any global function of the database. The construction uses no repeated label and also works on two sets of fixed sizes. This model restricts how preprocessing builds the other records.
+
+The causal version distinguishes fixed first-layer dimensions at $M\ge(2+\delta)N$, for fixed $\delta>0$, from the dense regime $M=2N+o(N)$. The latter admits [a sublinear fingerprint protocol](../beyond/Indexing/alphabet.md#a-short-protocol-at-the-threshold) on distinct labels. Its local search is unrestricted. When repetitions are permitted, the [linear lower bound](../beyond/Inference/README.md) holds already at $M=N$. See [the research guide](../beyond/README.md) for the decoder, streaming and rank variants.
+
 ## Three related results
 
 The [December preprint guide](december-work.md) separates the short-integer RAM algorithm from the simultaneous projection filter, identifies the spectral assumptions behind the circuit results, and explains when a two-round comparison theorem transfers to softmax.

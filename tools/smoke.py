@@ -1,4 +1,5 @@
 """Replay a deterministic, standard-library subset in disposable directories."""
+import argparse
 from difflib import unified_diff
 from pathlib import Path
 import shutil
@@ -29,6 +30,23 @@ EXACT = [
 ]
 
 
+BEYOND = [
+    ("beyond/Li/check.py", "check.txt"),
+    ("beyond/BMM/check.py", "check.txt"),
+    ("beyond/BMM/check_levels.py", "levels.txt"),
+    ("beyond/BMM/check_wedge.py", "wedge.txt"),
+    ("beyond/Count3/reference.py", "reference.txt"),
+    ("beyond/Count3/packed.py", "packed.txt"),
+    ("beyond/Count3/check_allprefix.py", "allprefix.txt", "--bands"),
+    ("beyond/Inference/check.py", "check.txt"),
+    ("beyond/Inference/check_histograms.py", "histograms.txt"),
+    ("beyond/Inference/check_hash.py", "hash.txt"),
+    ("beyond/Inference/check_nested.py", "nested.txt"),
+    ("beyond/Indexing/check.py", "check.txt"),
+    ("beyond/Indexing/check_sets.py", "sets.txt"),
+]
+
+
 def run(source, reference=None, *args):
     directory = ROOT / source
     with tempfile.TemporaryDirectory(prefix="match3-smoke-") as stage:
@@ -36,8 +54,8 @@ def run(source, reference=None, *args):
         for f in directory.parent.iterdir():
             if f.is_file() and not f.is_symlink() and f.suffix in {".py", ".csv"}:
                 shutil.copyfile(f, temp/f.name)
-        # Isolated mode disables user site packages. The positional scripts import siblings.
-        flags = ["-B", "-E", "-S"] if source.startswith("foundations/") else ["-B", "-I", "-S"]
+        # Isolated mode disables user site packages. Some scripts import siblings from the temporary copy.
+        flags = ["-B", "-E", "-S"] if source.startswith(("foundations/", "beyond/")) else ["-B", "-I", "-S"]
         proc = subprocess.run([sys.executable, *flags, directory.name, *args],
                               cwd=temp, capture_output=True, text=True)
         if proc.returncode:
@@ -54,6 +72,13 @@ def run(source, reference=None, *args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--beyond", action="store_true", help="run only the Beyond Match3 proof checks")
+    if parser.parse_args().beyond:
+        for case in BEYOND:
+            run(*case)
+        print(f"PASS {len(BEYOND)} Beyond Match3 transcript comparisons")
+        return
     run("foundations/two-layer-positional/verify.py", None, "quick")
     for script, result in EXACT:
         run(script, result)

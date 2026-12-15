@@ -6,6 +6,8 @@ $$
 $$
 when they generate at most $T$ extra tokens and read $w$ quantized bits per generated position, counting both layers. In particular, a fixed number of logarithmic-bit scalar reads requires $\Omega(N/\log N)$ generated tokens. The same bound holds at modulus $N$ for fixed first-layer dimensions and head count, including for Count3. A [deterministic one-layer construction](upper.md) attains this bound at the linear modulus. At $N^2$ and $N^4$ a [randomized construction](tight.md) attains it for strict Match3 with logarithmic-dimensional second-layer keys. Thus these models have sharp worst-case generated length $\Theta(N/\log N)$ when the total number of returned bits at each step is $O(\log N)$.
 
+If every prompt label must be distinct, [a separate proof](../Indexing/sets.md) gives the same lower bound at quadratic and quartic modulus with a smaller constant in the dimension budget. For fixed first-layer dimensions [the threshold result](../Indexing/alphabet.md) gives a linear bit bound above $(2+\delta)N$ for fixed $\delta>0$ and a sublinear protocol for $M=2N+o(N)$. The protocol allows unbounded local computation.
+
 The reason a single contextualization pass still leaves work is that its records can be reconstructed cheaply on a particular family of prompts. The difficult records are close to rounding boundaries. Two public multiplicities per head let us count such records even when one party's share of the softmax denominator is arbitrarily large. No promise of a margin from the grid is needed.
 
 [Inverse-grid proof in Lean](InverseGrid.lean) · [Verification](../../verification/inverse-grid.txt) · [Fixed-dimensional upper bounds](upper.md) · [Nested hash](tight.md) · [Hash arithmetic in Lean](NestedHash.lean) · [Finite checks](check.py)

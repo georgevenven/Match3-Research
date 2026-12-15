@@ -60,6 +60,32 @@ python3 -B tools/lean_replay.py arithmetic --list
 | `quartic` | 52 | Root-level notebook modules, including the linear-modulus corollary, adaptive reductions, reporting and the verification entry point. |
 | `valiant` | 5 | Separate probe, fingerprint, shift and regularity lemmas. |
 
+## Beyond Match3
+
+Run `python3 -B tools/smoke.py --beyond` to compare 13 [proof checks](../verification/beyond.txt) in clean temporary directories. The prefix test includes the full-band schedule. These scripts use only the standard library. [The guide](../beyond/README.md) distinguishes what the checks exercise from the claims proved on paper.
+
+Use the same Lean 4.24 environment as above. To replay the new two-sample calculation, run
+
+```sh
+(cd work && lake env python3 -B ../tools/lean_replay.py switching)
+```
+
+Replace `switching` with any of the group names below. The counts include dependencies, so the rows overlap. Each link records the actual local modules and the explicit axiom reports.
+
+| Lean group | Modules | Axiom reports | Coverage |
+| --- | ---: | ---: | --- |
+| [`signed-errors`](../verification/signed-errors.txt) | 14 | 77 | Sharp bounds for switched score errors |
+| [`unpaired`](../verification/unpaired.txt) | 13 | 70 | Reduction of each unpaired threshold slice |
+| [`count3`](../verification/count3.txt) | 4 | 56 | Basic blocking algorithm, loop and table bounds |
+| [`prefix-count`](../verification/prefix-count.txt) | 2 | 30 | Fourier reconstruction and continuous integer readout |
+| [`inverse-grid`](../verification/inverse-grid.txt) | 3 | 13 | Causal two-reference rounding argument |
+| [`nested-hash`](../verification/nested-hash.txt) | 1 | 41 | Carries, survival and expected collision mass |
+| [`swap-line`](../verification/swap-line.txt) | 4 | 38 | Count-preserving integer lines and exceptional cuts |
+| [`switching`](../verification/switching.txt) | 5 | 43 | Two samples sharing a count and the signed integer-line bound |
+| [`orbit`](../verification/orbit.txt) | 1 | 14 | Orbit count, forced witnesses and one-sided fingerprint error |
+
+The [spread-embedding replay](../beyond/Li/REPLAY.md) uses Lean 4.35 and the pinned Hermes sources. The full decoder construction, all-distinct indexing reduction and robust tensor rank argument have mathematical proofs. Only their listed components have Lean certificates.
+
 ## Lean 4.34.1 and external statements
 
 The remaining groups use a separate environment. Keep its compiled files off the 4.24 search path. Use the [pinned upstream checkout](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean) and its mathlib revision. No upstream source tree or prebuilt binary is redistributed. Prepare the imports you need in a separate checkout. Building the full upstream dependency graph can be expensive.

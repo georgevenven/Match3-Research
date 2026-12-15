@@ -39,6 +39,8 @@ GROUPS = {
     "unpaired": ("4.24.0", [ROOT / "beyond/BMM", SPRINT / "AB/Simultaneous",
                              ARITH / "BMM"], ["Unpaired"]),
     "swap-line": ("4.24.0", [ROOT / "beyond/Indexing", ROOT / "beyond/Inference", SPRINT], ["SwapLine"]),
+    "switching": ("4.24.0", [ROOT / "beyond/Indexing", ROOT / "beyond/Inference", SPRINT], ["Switching"]),
+    "orbit": ("4.24.0", [ROOT / "beyond/Indexing"], ["Orbit"]),
     "geometry-probes": ("4.34.1", [SPRINT / "Geometry", SPRINT / "Geometry/probes"], ["DegreeTest"]),
 }
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}

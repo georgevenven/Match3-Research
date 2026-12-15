@@ -1,0 +1,17 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking beyond/Indexing/Orbit.lean
+'Orbit.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.idOf_injective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.orbit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.no_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.match_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.orbit_eq_iff' depends on axioms: [propext, Quot.sound]
+'Orbit.distinct_iff_no_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.unique_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.candidate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbit.false_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS orbit • 1 modules • 14 explicit axiom reports

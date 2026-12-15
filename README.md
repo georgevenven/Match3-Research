@@ -30,6 +30,8 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 
 ## Beyond Match3
 
+[Guide to the models and proofs](beyond/README.md) · [Reproduce the checks](docs/reproduce.md#beyond-match3)
+
 **Fast attention.** [Li's Open Problem 3](https://hexagonmath.org/pdf/2611.00132v1#page=22) has a negative answer for the stated vector-by-vector embeddings. A product of signed witnesses rules out even polynomially many copies at bounded spread and polylogarithmic feature dimension. [Paper](beyond/Li/paper/main.pdf) · [Proof and scope](beyond/Li/README.md) · [Lean theorem](beyond/Li/SpreadProduct.lean) · [Replay](beyond/Li/REPLAY.md)
 
 **Signed Boolean matrix products.** For each switched output, the sharp bounds on the normalized sums of row and column maxima are both 3, and the sharp squared error bound is 4. The full signed model needs $(2-O(1/\ln t))t^2$ shared products. A restriction on the number of distinct NO scores gives superquadratic bounds. The unrestricted exponent remains open. [Proof and examples](beyond/BMM/README.md) · [Lean](beyond/BMM/Sharp.lean) · [Few distinct scores](beyond/BMM/levels.md) · [Robust rank](beyond/BMM/wedge.md) · [Gaussian proof](beyond/BMM/gaussian.md)
@@ -41,6 +43,8 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 **Generated tokens.** With a fixed deterministic first layer, no first-layer positional features and logarithmic-bit scalar reads, the two-layer lower bound is $\Omega(N/\log N)$ at the stated first-layer dimension budgets. At $N^2$ and $N^4$ a one-sided randomized Match3 algorithm attains it with logarithmic-dimensional second-layer keys. The linear-modulus Count3 algorithm is deterministic and fixed-width. [Model and proof](beyond/Inference/README.md) · [Optimal algorithm](beyond/Inference/tight.md) · [Fixed dimensions](beyond/Inference/upper.md) · [Lean arithmetic](beyond/Inference/InverseGrid.lean)
 
 **A frozen index.** One small, rounded bidirectional pass on fixed addresses leaves $\Omega(N)$ bits or real comparisons per late pair-sum query. Even with an unrestricted extra $s$-bit global summary, $(s+1)(C+1)=\Omega(N)$ at quadratic and quartic modulus. The result allows adaptive probes and quantized dense reads. [Theorem and model](beyond/Indexing/README.md) · [Sender biases and causal ALiBi](beyond/Indexing/positions.md) · [Integer lines in Lean](beyond/Indexing/SwapLine.lean)
+
+**Distinct inputs.** The lower bound survives the promise that no input label repeats, including across two sets of prescribed sizes. For strict causal Match3 with fixed first-layer dimensions, the alphabet threshold for linear communication is sharp in the leading constant. [Proof](beyond/Indexing/sets.md) · [Low-rank positional multipliers](beyond/Indexing/rank-bias.md) · [Threshold near $2N$](beyond/Indexing/alphabet.md) · [Two-sample inequality in Lean](beyond/Indexing/Switching.lean)
 
 ## Read by topic
 

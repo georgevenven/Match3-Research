@@ -2,7 +2,7 @@
 
 **Question.** If an encoder mixes the entire database once before seeing the query, how much must a later query read? We give a comparison lower bound for a position-free, rounded encoder. At modulus $N^2$ or $N^4$ it gives $Tw=\Omega(N)$ for $T$ adaptive probes returning $w$ bits each. It also covers dense adaptive reads with quantized outputs. At either modulus, giving the query an arbitrary additional $s$-bit summary of the entire input for free still forces $(s+1)(Tw+1)=\Omega(N)$.
 
-The input is a length-$N$ array with repetitions. The result concerns a restricted preprocessing model for [3SUM-Indexing](https://arxiv.org/abs/2203.09334). The usual problem allows arbitrary global preprocessing. The number of returned bits, local running time and total memory traffic are different resources.
+This first construction uses repetitions. The [distinct-input theorem](sets.md) gives the same communication bounds when every label is different, including across two sets of prescribed sizes. It uses a smaller constant in the logarithmic feature budget. See also [the alphabet threshold and its converse](alphabet.md) and [the extension to low-rank position factors](rank-bias.md). The result concerns a restricted preprocessing model for [3SUM-Indexing](https://arxiv.org/abs/2203.09334). The usual problem allows arbitrary global preprocessing. The number of returned bits, local running time and total memory traffic are different resources.
 
 [Positional extension](positions.md) · [Logarithm lemma](log-family.md) · [Lean proof for integer lines](SwapLine.lean) · [Replay](../../verification/swap-line.txt) · [Finite checks](check.py)
 
@@ -263,4 +263,4 @@ The stored [finite check transcript](check.txt) includes the case split in Secti
 
 ## Scope
 
-The extra public copies are an input construction in the lower bound. They explain why the proof uses repetitions. The communication protocol allows unbounded local computation, including nonuniform finite tables for auxiliary functions. The protocol does not ask an implemented model to compute logarithmic approximants. The proof leaves open arbitrary learned positions, internal floors on attention probabilities in the first pass, the all-distinct input promise, unrestricted preprocessing and a second full mixing pass. Neither result is a general cell-probe lower bound for 3SUM-Indexing.
+The extra public copies are an input construction in the lower bound. They explain why the proof uses repetitions. The communication protocol allows unbounded local computation, including nonuniform finite tables for auxiliary functions. The protocol does not ask an implemented model to compute logarithmic approximants. The proof leaves open arbitrary learned positions, internal floors on attention probabilities in the first pass, unrestricted preprocessing and a second full mixing pass. Neither result is a general cell-probe lower bound for 3SUM-Indexing.
