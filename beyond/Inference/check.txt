@@ -1,0 +1,4 @@
+Tag reductions with ordered counts, including and excluding the target 6176
+Three inverse curves with 18 hits each, all collinearity and divisor checks passed
+Grid tests 54150 including zero-radius ties 361 and repairs 96
+Binomial and matching-size comparisons passed

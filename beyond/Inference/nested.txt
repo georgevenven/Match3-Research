@@ -1,0 +1,4 @@
+Nested refinement matched all 3561 decisions (3143 positive).
+Histogram queries checked = 1931580
+Saved packets and delimiters checked = 180102
+Polynomial selection and histogram decoding passed on 160 lists, 393 heads.

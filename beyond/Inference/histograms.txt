@@ -1,0 +1,14 @@
+Dyadic geometry and translation invariance
+Geometry, weights (in >= N^-3, out <= N^-200), and mod-B invariance hold for all tested N >= 4.
+
+Block overlap, masses and list sizes
+All block/subblock overlaps <= 3, sum h_I <= 4N (deduplicated), list sizes <= N^4.
+Repeating a padded slot can exceed 4N. The decoder counts each opposite block once.
+
+Block histogram simulation for both causal masks
+All 9 adversarial prompts passed numerical 1-layer simulation under both inclusive and exclusive masks.
+
+Interval enumeration with polynomial moduli
+All 7 prompts (quadratic and quartic moduli) passed numerical 1-layer simulation with exact 3k+3 tokens.
+
+Histogram and enumeration checks passed.

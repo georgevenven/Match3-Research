@@ -38,6 +38,8 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 
 **Count3 at every prefix.** A causal decoder with absolute positions, polynomial logits, ReLU arithmetic and logarithmic precision computes all prefixes at depth $O_\varepsilon(N^{1/2+\varepsilon})$ for each fixed $\varepsilon>0$. The width depends only on $\varepsilon$. [Construction and hypotheses](beyond/Count3/allprefix.md) · [Fourier identity](beyond/Count3/CountFourier.lean) · [Continuous integer readout](beyond/Count3/CountReadout.lean)
 
+**Generated tokens.** With a fixed deterministic first layer, no first-layer positional features and logarithmic-bit scalar reads, the two-layer lower bound is $\Omega(N/\log N)$ at the stated first-layer dimension budgets. At $N^2$ and $N^4$ a one-sided randomized Match3 algorithm attains it with logarithmic-dimensional second-layer keys. The linear-modulus Count3 algorithm is deterministic and fixed-width. [Model and proof](beyond/Inference/README.md) · [Optimal algorithm](beyond/Inference/tight.md) · [Fixed dimensions](beyond/Inference/upper.md) · [Lean arithmetic](beyond/Inference/InverseGrid.lean)
+
 ## Read by topic
 
 - **[Foundations](foundations/README.md)** contains the original positional proof and five volumes, with PDF and Typst sources.

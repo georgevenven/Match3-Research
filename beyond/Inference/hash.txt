@@ -1,0 +1,6 @@
+Adaptive rounds checked = 4825
+Candidate tests checked = 59854
+Carry and collision sweeps checked = 1584
+Decisions checked = 1440
+Heavy buckets checked = 31
+Fixed-width and public-controller hash checks passed.
