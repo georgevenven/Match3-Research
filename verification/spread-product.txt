@@ -1,36 +1,35 @@
 Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 Verified SHA-256 for 24 upstream files, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
-Incremental build, resumed at SpreadProduct. Upstream advisory warnings omitted.
-Checked Lemmas.BlockDomain
-Checked Lemmas.RowClamp
-Checked Lemmas.ChebRadical
-Checked Lemmas.Amplifier
-Checked Lemmas.SeparatedRank
-Checked Lemmas.AmplifiedMatrix
-Checked Lemmas.Fibers
-Checked Lemmas.WitnessNodes
-Checked Lemmas.WitnessMoments
-Checked Lemmas.WitnessMass
-Checked Lemmas.CubeSlices
-Checked Lemmas.Walsh
-Checked Lemmas.BlockModes
-Checked Lemmas.MaskedProduct
-Checked Lemmas.TensorGram
-Checked Lemmas.OrthogonalEnergy
-Checked Lemmas.ProductModes
-Checked Lemmas.Correlation
-Checked Lemmas.RankTrace
-Checked Lemmas.RankGap
-Checked Lemmas.BinomialBound
-Checked Lemmas.FinalConstants
-Checked Lemmas.Assembly
-Checked Main
-Checked TensorWitness
+Checking Lemmas.BlockDomain
+Checking Lemmas.RowClamp
+Checking Lemmas.ChebRadical
+Checking Lemmas.Amplifier
+Checking Lemmas.SeparatedRank
+Checking Lemmas.AmplifiedMatrix
+Checking Lemmas.Fibers
+Checking Lemmas.WitnessNodes
+Checking Lemmas.WitnessMoments
+Checking Lemmas.WitnessMass
+Checking Lemmas.CubeSlices
+Checking Lemmas.Walsh
+Checking Lemmas.BlockModes
+Checking Lemmas.MaskedProduct
+Checking Lemmas.TensorGram
+Checking Lemmas.OrthogonalEnergy
+Checking Lemmas.ProductModes
+Checking Lemmas.Correlation
+Checking Lemmas.RankTrace
+Checking Lemmas.RankGap
+Checking Lemmas.BinomialBound
+Checking Lemmas.FinalConstants
+Checking Lemmas.Assembly
+Checking Main
+Checking TensorWitness
 'tensor_cube_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked Amplified
-Checked Pairing
-Checked Prices
-Checked SpreadProduct
+Checking Amplified
+Checking Pairing
+Checking Prices
+Checking SpreadProduct
 'SpreadProduct.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpreadProduct.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpreadProduct.polynomialCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
