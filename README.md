@@ -34,6 +34,8 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 
 **Signed Boolean matrix products.** For each switched output, the sharp bounds on the normalized sums of row and column maxima are both 3, and the sharp squared error bound is 4. A restriction on the number of distinct NO scores gives superquadratic product lower bounds. The unrestricted exponent remains open. [Proof and examples](beyond/BMM/README.md) · [Lean](beyond/BMM/Sharp.lean) · [Few distinct scores](beyond/BMM/levels.md)
 
+**Count3 with rereads.** Blocking residues refutes the proposed time–space dichotomy on a read-only input. A packed algorithm takes $O(n^2/S)$ time with $O(S)$ auxiliary bits for $\log_2(2n)\le S\le n$, optimal up to constants for complete sequential scans. [Argument](beyond/Count3/README.md) · [Executable Lean proof of the basic algorithm](beyond/Count3/Count3Algo.lean) · [Packed code](beyond/Count3/packed.py)
+
 ## Read by topic
 
 - **[Foundations](foundations/README.md)** contains the original positional proof and five volumes, with PDF and Typst sources.

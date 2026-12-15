@@ -32,6 +32,7 @@ GROUPS = {
     "multi-all": ("4.34.1", [SPRINT / "MultiTarget"], None),
     "signed-errors": ("4.24.0", [ROOT / "beyond/BMM", SPRINT / "AB/Simultaneous",
                                  ARITH / "BMM"], ["Sharp"]),
+    "count3": ("4.24.0", [ROOT / "beyond/Count3"], ["CountAxioms"]),
     "geometry-probes": ("4.34.1", [SPRINT / "Geometry", SPRINT / "Geometry/probes"], ["DegreeTest"]),
 }
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}

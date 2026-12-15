@@ -1,0 +1,3 @@
+PASS 50069 exhaustive arrays, 100106 budget instances
+PASS 408 multiple-bin, overflow and final-group tests
+PASS 2728 inner-product reductions including even moduli
