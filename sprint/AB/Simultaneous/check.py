@@ -59,6 +59,59 @@ def bounds():
     print("PASS signed anchor inequalities with a negative matching entry", count)
 
 
+def paired_witnesses():
+    # Two disjoint pairs of slots plus one unused coordinate. Both
+    # other rows can produce multiple witnesses in the same comparison.
+    rng = Random(191)
+    outer, n, m = 2, 5, 2
+    loc = [(i, k) for i in range(outer) for k in range(m)]
+    z = (0, 1)
+    anchor = 0
+    row = z[0]*m+anchor
+    col = z[1]*m+anchor
+    ix = [i*n+2*k for i, k in loc]
+    a = [[rng.randrange(-3, 4) for _ in range(outer*n)] for _ in range(outer*n)]
+    for k in range(n):
+        a[z[0]*n+k][z[1]*n+k] += 4096
+    c = [[a[i][j]+a[i+1][j+1]-a[i+1][j]-a[i][j+1] for j in ix] for i in ix]
+
+    def select(x, s):
+        return [ix[i]+int(v == s) for i, v in enumerate(x) if v]
+
+    def score(x, y):
+        # Pure terms depend nonlinearly on each support.
+        return -1024+len(x)**3-3*len(y)**2 + sum(a[i][j] for i in x for j in y)
+
+    def hits(x, y, r, s):
+        return sum(r*n+k in x and s*n+k in y for k in range(n))
+
+    def bilinear(x, y):
+        return sum(c[i][j]*v*w for i, v in enumerate(x) for j, w in enumerate(y))
+
+    count = multiple = 0
+    for x, y in product(product((-1, 0, 1), repeat=len(loc)), repeat=2):
+        if x[row] != 1 or y[col] != 1 or x[row+1]*y[col+1]:
+            continue
+        alt = 0
+        for s, t in product((-1, 1), repeat=2):
+            left, right = select(x, s), select(y, t)
+            assert hits(left, right, *z) == (s == t)
+            multiple += hits(left, right, 1, 0) >= 2
+            val = score(left, right)
+            assert (val > 0) == (s == t)
+            alt += s*t*val
+        assert alt == bilinear(x, y) > 0
+        background_x, background_y = list(x), list(y)
+        background_x[row] = background_y[col] = 0
+        assert abs(bilinear(background_x, background_y)) < c[row][col]
+        count += 1
+    assert count == 405 and multiple > 0
+    assert 64*70 < (70-3)**2 and 64*69 >= (69-3)**2
+    # Even t can pass the exact floor test a little earlier.
+    assert 4**2*68 < (68//2-1)**2 and 4**2*69 >= (69//2-1)**2
+    print("PASS paired witness tests", count, "other targets with multiple hits", multiple)
+
+
 def signed_tests():
     rng = Random(17)
     rows, cols = 4, 5
@@ -148,6 +201,7 @@ def bands():
 
 if __name__ == "__main__":
     bounds()
+    paired_witnesses()
     signed_tests()
     tiles()
     quotients()

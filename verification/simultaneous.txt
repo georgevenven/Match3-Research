@@ -61,13 +61,35 @@ Checking sprint/AB/Simultaneous/ThresholdRank.lean
 'Simultaneous.Threshold.sign_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Simultaneous.real_threshold_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Simultaneous.real_threshold_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/Isolated.lean
+'Simultaneous.Isolated.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.Isolated.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.Isolated.trace_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.isolated_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/PairLift.lean
+'Simultaneous.binary_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.mixed_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.pair_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking sprint/AB/Simultaneous/SquareMatch.lean
 'Simultaneous.score_to_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Simultaneous.square_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Simultaneous.square_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Simultaneous.quartic_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking sprint/AB/Simultaneous/Unique.lean
+'Simultaneous.choose_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.free_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.UniqueThreshold.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.unique_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.unique_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking sprint/AB/Simultaneous/Workers.lean
 'Simultaneous.diff_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Simultaneous.quartic_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Simultaneous.quartic_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS simultaneous • 11 modules • 60 explicit axiom reports
+Checking sprint/AB/Simultaneous/UniqueMatch.lean
+'Simultaneous.innerPair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.square_pair_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.solo_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.quartic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.solo_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Simultaneous.quartic_unique_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS simultaneous • 15 modules • 78 explicit axiom reports

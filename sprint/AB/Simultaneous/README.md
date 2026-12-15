@@ -1,5 +1,9 @@
 # How many shared features do simultaneous signed thresholds need?
 
+**Strongest version.** [Switching two witnesses](checkerboards.md) proves full independence for $t\ge70$ with arbitrary one-party functions. Both the structural identity and correctness are required only when the queried target has zero or one witness. [Lean theorem](UniqueMatch.lean) · [Replay](../../../verification/simultaneous.txt).
+
+The following proof treats the affine case directly and supplies the common fourth-power estimate.
+
 On the unpadded Boolean matrix product family of Match3, **all $t^2$ mixed coefficient matrices must be linearly independent for $t\ge114$**. Each output may use its own real weights, constant, linear terms and final threshold. There is no restriction on the scores of NO inputs beyond the sign condition. This is a statement about the actual scores on the full Boolean cube. It requires no matrix multiplication exponent theorem.
 
 [Lean theorem on quartic Match3](SquareMatch.lean) · [Shared features and quotients](Workers.lean) · [General query batches](ThresholdRank.lean) · [Replay record](../../../verification/simultaneous.txt) · [Finite tests](check.py)
@@ -39,7 +43,7 @@ $$
 
 The shared functions $\phi_w$ may be arbitrary nonlinear joint computations, and the one-party terms are free. Evaluate on $(\{x\},\{y\}),(\varnothing,\varnothing),(\{x\},\varnothing),(\varnothing,\{y\})$ with signs $+,+,-,-$. The left side becomes $A_z(x,y)$, so $R_{\rm out}\le p$. This gives $p\ge t^2$ for the square problem, attained by the $t^2$ ordinary hit counts. A positive-denominator comparison $P_z/D_z>\theta_z$ works as well when the numerator and denominator are affine-bilinear and use the same feature pool. Apply the result to $P_z-\theta_zD_z$.
 
-The independence conclusion is stronger than simply asking for $t^2$ different output patterns. The two one-party functions are free and may differ across targets. In contrast, one shared feature here may itself evaluate an entire inner product. The [weighted rank argument](../../Arithmetic/matrix.md) charges **separate products**, a different resource. A width bound for a general transformer would require a proof that its scores admit the stated representation with a controlled number of shared features. In particular, a nonlinear score that has the correct sign everywhere does not automatically satisfy the affine-bilinear identity.
+The independence conclusion is stronger than simply asking for $t^2$ different output patterns. The two one-party functions are free and may differ across targets. One shared feature here may itself evaluate an entire inner product. The [weighted rank argument](../../Arithmetic/matrix.md) charges **separate products**, a different resource. A width bound for a general transformer would require a proof that its scores admit the stated representation with a controlled number of shared features. In particular, a nonlinear score that has the correct sign everywhere does not automatically satisfy the affine-bilinear identity.
 
 ## 2. From signs to a uniform bound on unwanted entries
 
