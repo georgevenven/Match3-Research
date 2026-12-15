@@ -28,6 +28,10 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 | Can sparse modular listing beat square-root width? | A deterministic cube-root-cost filter gives certified partial answers. There are inputs on which every target remains unresolved. | [Projection filter](sprint/AB/LiuProjection/filter.md) · [Three preprints](docs/december-work.md) |
 | How much do simultaneous Euclidean and modular errors buy? | For one three-party diagonal with fixed relative error $0<\rho<1$, minimum slice rank scales as $1+d/(1+b/q)$. This is a bound on the decoded table. | [Short proof](sprint/Arithmetic/syndrome.md) · [Rank and wire exponents](sprint/Arithmetic/digit-tradeoff.md) · [Finite Lean bound](sprint/Arithmetic/Robust/RobustNet.lean) |
 
+## Beyond Match3
+
+**Fast attention.** [Li's Open Problem 3](https://hexagonmath.org/pdf/2611.00132v1#page=22) has a negative answer for the stated vector-by-vector embeddings. A product of signed witnesses rules out even polynomially many copies at bounded spread and polylogarithmic feature dimension. [Paper](beyond/Li/paper/main.pdf) · [Proof and scope](beyond/Li/README.md) · [Lean theorem](beyond/Li/SpreadProduct.lean) · [Replay](beyond/Li/REPLAY.md)
+
 ## Read by topic
 
 - **[Foundations](foundations/README.md)** contains the original positional proof and five volumes, with PDF and Typst sources.

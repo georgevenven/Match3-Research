@@ -1,0 +1,4 @@
+PASS shifted-square weights, origin mass, vanishing moments
+PASS block Gram matrix and all fibers through 3 blocks
+PASS exact padded Walsh products through 10 bits
+PASS degree comparison, rescaling, finite middle-layer bounds

@@ -1,0 +1,404 @@
+\pdfoutput=1
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=27mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D43}
+\definecolor{teal}{HTML}{006B64}
+\definecolor{quiet}{HTML}{425A68}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={A product bound for disjointness gap embeddings},
+  pdfsubject={A negative answer to Open Problem 3 in Fast Attention after SETH}}
+\makeatletter
+\def\ps@note{\def\@oddhead{\vbox{\hbox to \textwidth{\small\color{quiet}Match3 Research\quad/\quad Theory note\hfill Disjointness gap embeddings}\vskip4pt\color{quiet}\hrule height.35pt}}%
+\def\@oddfoot{\small\color{quiet}15 December 2026\quad\textperiodcentered\quad Working paper\hfill\thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\disj}{\mathrm{DISJ}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\secname}[1]{\section{\textcolor{ink}{#1}}}
+\newcommand{\repo}{https://github.com/georgevenven/Match3-Research/tree/main/beyond/Li}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{13pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{note}
+
+{\noindent\color{teal}\sffamily\bfseries FAST ATTENTION\hspace{.7em}/\hspace{.7em}OPEN PROBLEM 3\par}
+\vspace{4pt}
+{\noindent\color{ink}\fontsize{17.28pt}{21pt}\selectfont\bfseries A product bound for disjointness gap embeddings\par}
+\vspace{7pt}
+{\noindent\large A negative answer to the question of Li~\cite{li}\par}
+\vspace{5pt}
+
+\noindent\textbf{Abstract.}
+Consider an OR of $2^p$ tests for disjointness on $4m$ bits.
+Each test compares a $d$-dimensional inner product to a row threshold.
+All intersecting pairs must miss every threshold by a gap $\Delta$,
+and the range of the scores in each row is at most $R\Delta$.
+We prove $m=O(R(p+1)\ln^2(2+d))$.
+For $m=(\log_2 n)^2$ and bounded $R$, even polynomially many copies
+fail in every dimension polynomial in $\log n$.
+The proof spends additional polynomial degree on suppressing false
+certificates and uses the resulting accuracy to tensor a dual witness.
+The explicit finite bound below has a Lean proof.
+
+\secname{The model and the answer}\label{sec:model}
+Identify a bit vector with its set of nonzero coordinates.
+The quantifiers in Li's Definition 5.5~\cite{li} require maps on the whole
+cube. Each map sees one vector at a time.
+
+\begin{definition}\label{def:model}
+Fix $D=4m$, integers $m,d\ge1$, $p\ge0$, and real $\Delta>0$, $W\ge0$.
+For each $\mu\in\bits^p$, let $M_\mu(a,b)=\inner{q_\mu(a)}{k_\mu(b)}$
+with $q_\mu,k_\mu\colon\bits^D\to\R^d$, and let $h_\mu\colon\bits^D\to\R$.
+A spread-bounded gap embedding satisfies
+\begin{align*}
+ a\cap b=\varnothing &\quad\Longrightarrow\quad
+    \exists\mu\quad M_\mu(a,b)\ge h_\mu(a),\\
+ a\cap b\ne\varnothing &\quad\Longrightarrow\quad
+    \forall\mu\quad M_\mu(a,b)\le h_\mu(a)-\Delta,\\
+ \max_b M_\mu(a,b)-\min_b M_\mu(a,b)&\quad\le W
+       \qquad\text{for every }a,\mu.
+\end{align*}
+Write $R=W/\Delta$. Necessarily $R\ge1$, by considering a nonempty
+row, a copy accepting the empty column, and an intersecting column.
+\end{definition}
+
+\begin{theorem}[Product bound]\label{thm:main}
+Every embedding in Definition~\ref{def:model} satisfies
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ m\le460800\,R(p+1)\ln^2\!\left(2+\frac{d}{3\sqrt R(p+1)}\right).}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Let $L=\log_2 n$, $D=(2L)^2$, $d=L^{O(1)}$ and $R=O(1)$.
+Then $p+1=\Omega(L^2/\ln^2 L)$. In particular, Li's Open Problem 3
+has a negative answer.
+\end{corollary}
+
+\begin{proof}
+The logarithm in \eqref{eq:main} is at most $\ln(2+d)=O(\ln L)$.
+The lower bound on $p$ grows faster than $L$. This excludes $p=o(L)$
+and even $p=O(L)$. For nonintegral lengths keep $\lfloor D/4\rfloor$
+complete blocks and pad the inputs with zeros.
+\end{proof}
+
+\newpage
+\secname{Why accuracy matters}\label{sec:witness}
+
+The preceding spread bound of Hermes Agent~\cite[Theorem 1.2]{hermes}
+scales as $\sqrt m=O(\sqrt R(p+1)\ln(2+d))$. Its proof uses a signed
+witness whose Fourier coefficients vanish below order $\sqrt m$.
+We divide the coordinates into $q$ blocks, with $q=p+1$ in the application.
+A product of $q$ witnesses cancels up to order $\sqrt{mq}$.
+Its positive mass at the origin falls exponentially in $q$.
+An amplifier with error exponentially small in $q$ pays this cost.
+The product construction follows the vanishing-error method in
+Sherstov and Thaler~\cite[Proposition 3.1 and Theorem 3.2]{st}.
+
+For $\psi\colon\bits^b\to\R$ put
+$\|\psi\|_1=\sum_x|\psi(x)|$ and
+$\widehat\psi(I)=2^{-b}\sum_x\psi(x)(-1)^{\sum_{i\in I}x_i}$.
+We include the single-block argument to specify all constants.
+
+\begin{lemma}[Shifted squares, after~\cite{hermes}]\label{lem:one}
+For $b\ge1$ put $j=\lfloor\sqrt{(b-1)/16}\rfloor+1$.
+There exists $\psi_b$ with $\|\psi_b\|_1=1$,
+$\psi_b(0)\ge1/4$ and $\widehat\psi_b(I)=0$ whenever $|I|<j$.
+Moreover $j\ge\sqrt b/4$.
+\end{lemma}
+
+\begin{proof}
+Put $r=j-1$ and $\mathcal T=\{0\}\cup\{1+16i^2:0\le i\le r\}$.
+Give the Hamming level $t\in\mathcal T$ total mass
+$a_t$ proportional to $1/\prod_{s\in\mathcal T\setminus\{t\}}(t-s)$,
+uniform within the level. Normalize the total absolute mass to one
+with $a_0>0$ and set the other levels to zero. Comparing the leading
+coefficient in Lagrange interpolation gives
+$\sum_{t\in\mathcal T}a_t P(t)=0$ for $\deg P<j$.
+The average of a square-free monomial of degree $h$ on level $t$ is
+$\binom th/\binom bh$. Expansion of a parity character as a product
+of $1-2x_i$ now proves the cancellation.
+
+Cancelling factors in the interpolation weights gives
+\[
+ \frac{|a_1|}{a_0}=\prod_{i=1}^r(1+1/(16i^2))\le e^{1/8}<8/7,\quad
+ \frac{|a_{1+16i^2}|}{|a_1|}
+  =\frac{2(r!)^2}{(1+16i^2)(r-i)!(r+i)!}\quad(i\ge1).
+\]
+The second ratios sum to at most $1/4$ by $\sum_{i\ge1}i^{-2}\le2$.
+Thus $a_0\ge7/17$. Finally $b-1<16j^2$ and the quantities are integers.
+\end{proof}
+
+\begin{lemma}[Product]\label{lem:product}
+If $1\le q\le m$, there is a $\psi$ on $m$ bits with
+\[
+ \|\psi\|_1=1,\qquad \psi(0)\ge4^{-q},\qquad
+ \widehat\psi(I)=0\quad\text{for }|I|<J,\qquad
+ J\ge\frac{\sqrt{mq}}{4\sqrt2}.
+\]
+\end{lemma}
+\begin{proof}
+Use $q$ disjoint blocks of $b=\lfloor m/q\rfloor$ coordinates.
+Multiply the $q$ copies of $\psi_b$ and a unit point mass at zero
+on all remaining bits. Absolute masses multiply, as do the Fourier
+coefficients. Any character of degree below $J=qj$ has degree below
+$j$ on at least one block. Now $b\ge m/(2q)$ gives the bound.
+\end{proof}
+
+\newpage
+\secname{Lifting the witness to a matrix}\label{sec:lift}
+
+In each four-coordinate block restrict a row to a two-element subset
+of $[4]$ and a column to one element of $[4]$. Write $x_i$ for their
+membership bit in block $i$. Thus $x=0$ means disjointness. For each
+$x$ there are $12^m$ pairs $(a,b)$ in its fiber. Following~\cite{hermes},
+define the $6^m$ by $4^m$ matrix
+\[
+ \Psi(a,b)=12^{-m}\psi(x(a,b)).
+\]
+Its entrywise absolute mass is one. Every disjoint pair has a positive
+weight, and the sum of their weights is $\psi(0)$.
+
+\begin{lemma}[Lift and pairing]\label{lem:lift}
+One has $\|\Psi\|_{\op}\le24^{-m/2}3^{-J/2}$. If
+$|S(a,b)|\le K$ everywhere and $\inner{S}{\Psi}\ge\lambda>0$, then
+\begin{equation}\label{eq:pair}
+ 3^J\le(K/\lambda)^2\rank S.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $A$ be the $6$ by $4$ all-ones matrix and $B$ the sign matrix
+whose entries are $(-1)^{x_i}$. The row and column sums of $B$ vanish.
+Also $B^\top B=8I-2\mathbf1\mathbf1^\top$, since distinct columns
+agree on two of the six rows. The operator norms of $A,B$ are
+$\sqrt{24}$ and $\sqrt8$, respectively.
+
+Each parity character lifts to a tensor product with $B$ on its
+coordinates and $A$ elsewhere. Distinct such matrices have orthogonal
+row spaces and orthogonal column spaces, since at a differing
+coordinate $A^\top B=0$ and $A B^\top=0$. In their weighted sum the
+operator norm is therefore the largest norm of any weighted summand.
+Every nonzero summand has at least $J$ copies of $B$, and every Fourier
+coefficient has magnitude at most $2^{-m}$. This gives
+\[
+ \|\Psi\|_{\op}\le12^{-m}2^{-m}24^{m/2}3^{-J/2}.
+\]
+Finally, singular value decomposition and Cauchy--Schwarz give
+\[
+ \inner{S}{\Psi}
+ \le \|\Psi\|_{\op}\sqrt{\rank S}\,\|S\|_F
+ \le 3^{-J/2}\sqrt{\rank S}\,K .\qedhere
+\]
+\end{proof}
+
+\paragraph{A common normalization.}
+If a copy never certifies any entry in a restricted row, put $X_\mu=0$
+on that row. Otherwise put
+\[
+ X_\mu(a,b)=1+(M_\mu(a,b)-h_\mu(a))/\Delta.
+\]
+Its rank is at most $d+1$. On a live row it is at least one somewhere
+and at most zero somewhere, because every restricted row has an
+intersecting column. Its range is at most $R$. It follows that
+$1-R\le X_\mu\le R$ everywhere. Every intersection has $X_\mu\le0$
+in every copy, and every disjoint pair has $X_\mu\ge1$ in some copy.
+
+\newpage
+\secname{Amplification and the copy bound}\label{sec:amp}
+
+\paragraph{A short proof in Li's regime.}
+Eventually $R\le3/2$. Set $q=p+1$. We may assume $q\le m$, since the
+other case already has enough copies. Put $k=6q$ and
+$S=\sum_\mu X_\mu^{\circ k}$, using entrywise powers. Because $k$ is even,
+\[
+ S_{\rm disjoint}\ge1,\quad 0\le S_{\rm intersecting}\le2^{p-k},\quad
+ \max S\le 2^p(3/2)^k,\quad \rank S\le 2^p(d+1)^k .
+\]
+The rank bound follows by expanding products of separated terms.
+The sign of $\Psi$ on disjoint pairs gives
+$\inner{S}{\Psi}\ge4^{-q}-2^{p-k}\ge4^{-q}/2$.
+Hence \eqref{eq:pair} forces
+$\sqrt{mq}=O(q\ln(2+d))$, which suffices for Corollary~\ref{cor:main}.
+Large variation among accepting scores creates no cancellation on the
+positive part of this pairing.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Again put $q=p+1$. If $q>m$, use $R\ge1$ and $\ln2>1/2$ directly.
+Otherwise put $X=3\sqrt R\,q$ and $k=\lceil2\sqrt R\,q\rceil$, so
+$X\le2k\le2X$. Let $T_k$ be the Chebyshev polynomial of the first kind.
+Use the entrywise polynomial and average
+\[
+ Q(t)=T_k(1+2t/R)^2,\qquad S=2^{-p}\sum_\mu Q[X_\mu].
+\]
+On $[-R,0]$ the polynomial is at most one. Throughout $[-R,R]$ it lies
+between zero and $36^k$, by $T_k(\cosh u)=\cosh(ku)$ and
+$3+\sqrt8<6$. For $t\ge1$ it is at least $\exp(4q)/4$.
+Indeed $\operatorname{arcosh}(1+2/R)\ge1/\sqrt R$ by the power series
+bound $\cosh v\le1+v^2$ for $0\le v\le1$.
+Thus
+\[
+ \inner{S}{\Psi}\ge 4^{-q}2^{-p}\exp(4q)/4-1
+ =\tfrac12(e^4/8)^q-1\ge1.
+\]
+Each restricted row of $X_\mu$ is affine in the $d$ features of the
+column in that copy. Counting monomials through degree $2k$ bounds
+$\rank S\le 2^p\binom{d+2k}{2k}$. With $H=\ln(2+d/X)$ we get
+\begin{align*}
+ \frac{\ln3}{4\sqrt2}\sqrt{mq}
+ &\le J\ln3\le p\ln2+\ln\binom{d+2k}{2k}+2k\ln36\\
+ &\le X+2X\bigl(1+H+\ln36\bigr)\le 24 X H .
+\end{align*}
+The middle bound uses $\binom{a}{b}\le(ea/b)^b$.
+Squaring, substituting $X$ and using $\ln3>1$ gives
+$m\le165888\,R q H^2$, implying \eqref{eq:main}.
+\end{proof}
+
+The displayed theorem uses the more conservative constant shared with
+the independent Lean derivation in Section~\ref{sec:formal}.
+
+\newpage
+\secname{Sharper consequences near unit spread}\label{sec:finite}
+
+\paragraph{Vanishing excess.}
+Let $0<\delta=R-1\le1/2$. In the short proof use the least positive even
+$k$ at least $(p\ln2+q\ln4+\ln2)/\ln(1/\delta)$.
+Now $S_{\rm intersecting}\le 2^p\delta^k\le4^{-q}/2$ and
+$\max S\le2^p(1+\delta)^k$. Consequently
+\[
+ \sqrt{mq}=O\!\left(q+
+      \Big(1+\frac q{\ln(1/\delta)}\Big)\ln(2+d)\right).
+\]
+For $m=L^2$ and $d=L^{O(1)}$, this proves $p=\Omega_\alpha(L^2)$
+when $\delta=L^{-\alpha}$ for any fixed $\alpha>0$, and
+$p=\Omega(L^2(\ln\ln L/\ln L)^2)$ when $\delta=1/\ln L$.
+
+\paragraph{The proposed finite test.}
+For every integer $L\ge2$ the choice
+\[
+  D=4L^2,\qquad d=L^2,\qquad
+  p=\left\lfloor L/\sqrt{\ln L}\right\rfloor,\qquad R=1+1/\ln L
+\]
+is impossible. This instance is motivated by the open range discussed
+in~\cite[Section 1.3]{hermes}. It admits a direct finite proof.
+
+Write $s=L^2$. Pair each $2s$-subset of $[4s]$ with its complement.
+Only the diagonal is disjoint. One copy accepts at least
+$u\ge2^{-p}\binom{4s}{2s}$ diagonal entries. Restrict to the corresponding
+square. Subtract its diagonal value from each row, add $(W+\Delta)/2$
+and divide by $(W+\Delta)/2$. The resulting $A$ has diagonal one, and
+each off-diagonal entry has absolute value at most
+$\epsilon=(R-1)/(R+1)=1/(1+2\ln L)$. The reason is that the original
+off-diagonal score is between $\Delta$ and $W$ below the diagonal.
+
+The perturbed identity argument of Alon~\cite{alon}, using
+$|\operatorname{tr}B|^2\le\rank(B)\|B\|_F^2$ and the affine monomial
+count, gives
+\[
+ \frac u{1+(u-1)\epsilon^{2k}}\le\rank(A^{\circ k})
+     \le\binom{s+k}{k}.
+\]
+For $L=2$, $p=2$ and $\epsilon<1/2$. Set $k=8$. The left side exceeds
+$u/2\ge12870/8$, since $u\le2^{16}$. The upper bound is $495$.
+
+For $L\ge3$, $p\le L$ and $\epsilon<1/3$. Set $k=\lceil4s/3\rceil$.
+Since $3^8>2^{12}$ we have $u\epsilon^{2k}<1$.
+Induction from $L=3$ gives $4L^2+1\le2^{2L}$. Thus
+\[
+ u/2\ge 2^{4s-3L-1}>2^{7s/3+1}\ge\binom{s+k}{k},
+\]
+again impossible.
+
+\paragraph{Leading constant.}
+More generally for $d=O(s)$ and $R\to1$ this argument forces
+$p\ge(4-o(1))s$. For $\epsilon>0$ use
+$k=\lceil 2s\ln2/\ln(1/\epsilon)\rceil=o(s)$. Then
+$u\epsilon^{2k}\le1$ and $\ln\binom{d+k}{k}=o(s)$.
+For $\epsilon=0$ use $k=1$. This argument needs the dimension restriction.
+
+\newpage
+\secname{Formal verification and scope}\label{sec:formal}
+
+The \href{\repo}{companion source} proves \eqref{eq:main} in Lean 4.35.0.
+It takes as its hypothesis an instance of the original
+\texttt{SpreadBoundedGapEmbedding} type in the \href{https://github.com/NousResearch/math-and-science/tree/4b8b4f146622a6a6f1438a64589c05ccb72d5380/post_seth_attention_spread_barrier/lean}{pinned Hermes project}.
+The five additional modules are listed in dependency order.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Verified step\\ \midrule
+\texttt{TensorWitness} & Products of cube witnesses with unused bits fixed to zero\\
+\texttt{Amplified} & Amplification with a larger accuracy parameter\\
+\texttt{Pairing} & Positive mass on disjoint inputs and the rank inequality\\
+\texttt{Prices} & Integer rounding and the numerical bound\\
+\texttt{SpreadProduct} & The product bound and an explicit finite exclusion\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal proof reuses the amplifier of~\cite{hermes} with parameter
+$p'=p+2q$ but only $2^p$ actual copies. It scales the amplified sum by
+$4^q$. The pairing is then at least $3/4$. For $b=\lfloor m/q\rfloor$,
+the numerical estimate of~\cite{hermes} at $m'=q^2 b$ gives
+$q\sqrt b/160\le X\ln(2+d/X)$ with $X=3\sqrt R\,q$.
+Using $m\le2qb$ yields the constant in~\eqref{eq:main}.
+
+The theorem \texttt{SpreadProduct.noEmbedding} gives a finite cutoff.
+Take $L\ge2$, $L^2\le2m$, $d\le L^s$, $p+1\le A L$ and $R\le C$ with
+$s$ a nonnegative integer. An embedding is impossible if
+\[
+ L>\left(921600\,CA\,[4(s+2)]^2\right)^2 .
+\]
+The \href{https://github.com/georgevenven/Match3-Research/blob/main/beyond/Li/REPLAY.md}{replay instructions}
+specify sources, toolchains and axiom reports. Section~\ref{sec:finite}
+and the alternative amplifier in Section~\ref{sec:amp} are paper arguments.
+
+\paragraph{Scope.}
+The maps must apply to every pair on the cube. The theorem does not
+cover jointly chosen embeddings of an observed list, nor does it give
+a running-time lower bound for general attention algorithms.
+The connection to Merlin--Arthur communication is methodological
+(see also~\cite{klauck}). No claim of research priority is made.
+
+\paragraph{Provenance.}
+This working note was developed with AI assistance in the Match3 Research
+project. Its external mathematical inputs and separately verified steps
+are identified above. It has not undergone independent peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{alon} N. Alon, \href{https://web.math.princeton.edu/~nalon/PDFS/identity1.pdf}
+{Perturbed identity matrices have high rank: proof and applications}, 2009.
+\bibitem{hermes} Hermes Agent, \href{https://hexagonmath.org/2612.01007v1}
+{An unconditional spread-bounded gap-embedding barrier for disjointness}, 2026.
+\bibitem{klauck} H. Klauck, \href{https://arxiv.org/abs/1101.0523}
+{On Arthur Merlin games in communication complexity}, 2011.
+\bibitem{li} X. Li, \href{https://hexagonmath.org/2611.00132v1}
+{Fast attention after SETH: the exact exponent and the hypotheses behind it}, 2026.
+\bibitem{st} A. A. Sherstov and J. Thaler, \href{https://arxiv.org/abs/1909.07498}
+{Vanishing-error approximate degree and QMA complexity}, 2019.
+\end{thebibliography}
+\endgroup
+\end{document}
