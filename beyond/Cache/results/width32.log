@@ -1,0 +1,36 @@
+PyTorch 2.15.0+cpu width 32 bits 12 steps 700
+12 4096 distinct 2001 0a3e9c127b48f5c7239b03f7d637dab8041d8876677352296d41c02c09d829f4
+12 512 distinct 2002 3911f4f8e1a048af2c4e95d88435c3c3a54a8c6b0c9448a6c8823c8165093d81
+24 512 distinct 2003 c70c4b2ba0d053dc73657e7cd2029f470dfa5bc67d99c64c46bf47fdde8d0de1
+48 512 distinct 2004 e22505e2e6579abae844d7cfe70c44a9779884f902ccab2a38ce9a104af00549
+24 512 dup_sqrt 2005 09f8c4d22cfcfc9d20e2319c6b8c6e7b4fa8d794e1f379c9fc12366d1f62c522
+0 early 0 0 10913 final_batch_loss=0.68389 same_accuracy=0.5166
+0 late 0 0 10913 final_batch_loss=0.70939 same_accuracy=0.4902
+0 early 1 0 19457 final_batch_loss=0.69521 same_accuracy=0.4883
+0 late 1 0 19457 final_batch_loss=0.69937 same_accuracy=0.4854
+0 early 2 0 28001 final_batch_loss=0.70465 same_accuracy=0.4785
+0 late 2 0 28001 final_batch_loss=0.70553 same_accuracy=0.4961
+0 early 0 1 10915 final_batch_loss=0.00013 same_accuracy=1.0000
+0 late 0 1 10915 final_batch_loss=0.70567 same_accuracy=0.5010
+0 early 1 1 19459 final_batch_loss=0.00005 same_accuracy=1.0000
+0 late 1 1 19459 final_batch_loss=0.68498 same_accuracy=0.4844
+1 early 0 0 10913 final_batch_loss=0.66372 same_accuracy=0.4863
+1 late 0 0 10913 final_batch_loss=0.65732 same_accuracy=0.5098
+1 early 1 0 19457 final_batch_loss=0.67632 same_accuracy=0.5010
+1 late 1 0 19457 final_batch_loss=0.68791 same_accuracy=0.4766
+1 early 2 0 28001 final_batch_loss=0.67937 same_accuracy=0.4883
+1 late 2 0 28001 final_batch_loss=0.68729 same_accuracy=0.4990
+1 early 0 1 10915 final_batch_loss=0.00012 same_accuracy=1.0000
+1 late 0 1 10915 final_batch_loss=0.65803 same_accuracy=0.5098
+1 early 1 1 19459 final_batch_loss=0.00007 same_accuracy=1.0000
+1 late 1 1 19459 final_batch_loss=0.68293 same_accuracy=0.4951
+2 early 0 0 10913 final_batch_loss=0.67992 same_accuracy=0.5029
+2 late 0 0 10913 final_batch_loss=0.68746 same_accuracy=0.5156
+2 early 1 0 19457 final_batch_loss=0.70636 same_accuracy=0.4912
+2 late 1 0 19457 final_batch_loss=0.68008 same_accuracy=0.4805
+2 early 2 0 28001 final_batch_loss=0.68826 same_accuracy=0.4766
+2 late 2 0 28001 final_batch_loss=0.67898 same_accuracy=0.5078
+2 early 0 1 10915 final_batch_loss=0.00012 same_accuracy=1.0000
+2 late 0 1 10915 final_batch_loss=0.68129 same_accuracy=0.4844
+2 early 1 1 19459 final_batch_loss=0.00010 same_accuracy=1.0000
+2 late 1 1 19459 final_batch_loss=0.69083 same_accuracy=0.4795

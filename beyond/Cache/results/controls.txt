@@ -1,0 +1,44 @@
+Late sequential controller, at most eight reads, 512 pairs per split
+split       P  TP  TN both  BA     recall  prefill  decode  KV scalars   steps-
+same        0 298 512 298  0.7910 0.5820        0   91.94        494     8.00
+same        1 298 512 298  0.7910 0.5820      338   91.94        637     8.00
+same        2 298 512 298  0.7910 0.5820      676   91.94        923     8.00
+long        0 157 512 157  0.6533 0.3066        0  187.30        950     8.00
+long        1 157 512 157  0.6533 0.3066     1250  187.30       1225     8.00
+long        2 157 512 157  0.6533 0.3066     2500  187.30       1775     8.00
+longer      0  85 512  85  0.5830 0.1660        0  379.37       1862     8.00
+longer      1  85 512  85  0.5830 0.1660     4802  379.37       2401     8.00
+longer      2  85 512  85  0.5830 0.1660     9604  379.37       3479     8.00
+repeated    0 361 512 361  0.8525 0.7051        0  170.61        950     8.00
+repeated    1 367 512 367  0.8584 0.7168     1250  169.87       1225     8.00
+repeated    2 412 512 412  0.9023 0.8047     2500  168.85       1775     8.00
+Prefill = dense score entries per cache. Decode = mean slot visits per query.
+KV scalars = size of one frozen cache. Steps- = mean steps for a negative.
+An unresolved capped query predicts no. Complement arithmetic is external.
+
+Coarsened sumset, k bits of each sum, all positives accepted
+split       k   TN    BA    positional witness counts (frequency)
+same         2    0 0.5000
+same         4   13 0.5127
+same         6  200 0.6953
+same         8  401 0.8916
+same        10  483 0.9717
+same        12  512 1.0000  {1: 512}
+long         2    0 0.5000
+long         4    0 0.5000
+long         6   10 0.5098
+long         8  173 0.6689
+long        10  409 0.8994
+long        12  512 1.0000  {1: 512}
+longer       2    0 0.5000
+longer       4    0 0.5000
+longer       6    0 0.5000
+longer       8    7 0.5068
+longer      10  226 0.7207
+longer      12  512 1.0000  {1: 512}
+repeated     2    0 0.5000
+repeated     4   42 0.5410
+repeated     6  282 0.7754
+repeated     8  453 0.9424
+repeated    10  494 0.9824
+repeated    12  512 1.0000  {4: 5, 6: 118, 8: 30, 9: 224, 12: 129, 16: 6}

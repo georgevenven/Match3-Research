@@ -24,6 +24,17 @@ python3 -m venv .venv
 
 The first runner copies each check to a new directory. Some [core scripts](../work/README.md) overwrite a reference file when invoked directly. For a selected check use `.venv/bin/python -B foundations/additive-matching-i-v/checks/run_tests.py blocks`. For neural training use [the separate experiment instructions](../experiments/README.md).
 
+### Frozen-cache benchmark
+
+From the root, run the [offline checks](../beyond/Cache/README.md#reproduce) with Python assertions enabled. The optional benchmark flag includes the constructive softmax simulations, storage experiments and coarsened sumsets.
+
+```sh
+python3 -B beyond/Cache/replay.py
+python3 -B beyond/Cache/replay.py --benchmark
+```
+
+Add `--null --train` to the second command in an environment with NumPy and CPU PyTorch to refit the leakage probes and all 111 learned models. The [protocol](../beyond/Cache/protocol.md) explains the pair sampling, read budgets and scope of the reported intervals.
+
 ## Lean 4.24.0
 
 The [toolchain](../work/lean-toolchain) and [Lake manifest](../work/lake-manifest.json) pin the core environment. Install Lean via elan and obtain the matching mathlib cache before building. The first run can require significant disk space. The modular and standalone editions audit the same declaration set using two layouts.

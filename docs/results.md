@@ -58,6 +58,10 @@ Allowing negative NO scores breaks that zero pattern. A separate [signed theorem
 
 The causal version distinguishes fixed first-layer dimensions at $M\ge(2+\delta)N$, for fixed $\delta>0$, from the dense regime $M=2N+o(N)$. The latter admits [a sublinear fingerprint protocol](../beyond/Indexing/alphabet.md#a-short-protocol-at-the-threshold) on distinct labels. Its local search is unrestricted. When repetitions are permitted, the [linear lower bound](../beyond/Inference/README.md) holds already at $M=N$. See [the research guide](../beyond/README.md) for the decoder, streaming and rank variants.
 
+## What does a frozen reader actually retrieve?
+
+In the [matched benchmark](../beyond/Cache/README.md) a learned score with supplied arithmetic recognizes a complement whenever the right source is examined. Eight late reads cover four sources and recover 85 of 512 positives at length 48. With full coverage all queries are correct. The [score certificate](../beyond/Cache/lookup.md) explains these counts. A distinct recurrent experiment shows a large length-dependent loss after repeated reads even when a lookup is supplied early. Its [controls](../beyond/Cache/protocol.md) limit what this says about late queries, passes or precision.
+
 ## Three related results
 
 The [December preprint guide](december-work.md) separates the short-integer RAM algorithm from the simultaneous projection filter, identifies the spectral assumptions behind the circuit results, and explains when a two-round comparison theorem transfers to softmax.

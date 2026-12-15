@@ -13,6 +13,10 @@ The proofs concern three different resources. A short decoder can spend a lot of
 | How many generated positions are required? | [Two-layer inference](Inference/README.md) gives $(T+1)w=\Omega(N)$ and a [matching Match3 construction](Inference/tight.md) at quadratic and quartic modulus with logarithmic-dimensional second-layer keys. | The lower bound needs the first-layer restrictions. The construction uses public randomness. |
 | Does a single pass help if the target arrives later? | [The indexing theorem](Indexing/README.md) requires $(s+1)(C+1)=\Omega(N)$ even with $s$ arbitrary free advice bits. [The distinct-input version](Indexing/sets.md) covers two genuine sets. | Preprocessing has fixed addresses, deterministic tables and rounded exact means. A general static data structure has more freedom. |
 
+## Experiments
+
+The [frozen-cache benchmark](Cache/README.md) compares zero, one and two passes with a target supplied before or after prefill. Each matched pair has the same context and opposite answers. The [learned lookup](Cache/lookup.md) has a finite score certificate. The [recurrent controls and paired diagnostics](Cache/protocol.md) distinguish finding a witness from getting the decision right by another route. These tests impose no lower bound on trained models.
+
 ## Follow one proof
 
 For the distinct-input result, start with [the construction](Indexing/sets.md). Two groups of fresh labels replace the repeated copies in the first indexing proof. The [switch estimate](Indexing/switches.md) controls all but one rounding boundary at once. A second group handles that boundary. The [Lean calculation](Indexing/Switching.lean) covers the two-sample counting step. The [positional extension](Indexing/rank-bias.md) bounds the rank of the cross-region **weight multiplier** and uses [comparison point location](Indexing/offsets.md). An [additional selection](Indexing/sets-values.md) removes minimum value spacing.

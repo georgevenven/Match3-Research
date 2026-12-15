@@ -46,6 +46,8 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 
 **Distinct inputs.** The lower bound survives the promise that no input label repeats, including across two sets of prescribed sizes. For strict causal Match3 with fixed first-layer dimensions, the alphabet threshold for linear communication is sharp in the leading constant. [Proof](beyond/Indexing/sets.md) · [Low-rank positional multipliers](beyond/Indexing/rank-bias.md) · [Threshold near $2N$](beyond/Indexing/alphabet.md) · [Two-sample inequality in Lean](beyond/Indexing/Switching.lean)
 
+**Frozen-cache experiments.** In a matched-pair benchmark, eight reads cover four sources for a learned lookup with supplied modular arithmetic. A finite certificate explains its decisions, and a separate recurrent sweep shows where repeated reads can lose accuracy. [Results](beyond/Cache/README.md) · [Score certificate](beyond/Cache/lookup.md) · [Reproduction](beyond/Cache/README.md#reproduce)
+
 ## Read by topic
 
 - **[Foundations](foundations/README.md)** contains the original positional proof and five volumes, with PDF and Typst sources.

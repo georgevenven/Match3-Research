@@ -1,0 +1,53 @@
+Matched, supplied early kernel. Base unit is a pair, all nine fitted readers held fixed.
+2,000 paired bootstrap resamples of 512 contexts. All except the last contrast use extra48.
+P   metric                           estimate     2.5%    97.5%
+0   BA  first read                     0.9730   0.9699   0.9758
+0   BA  eighth read                    0.6208   0.6188   0.6228
+0   BA  fixed first pool               0.9714   0.9683   0.9743
+0   BA  eighth minus first            -0.3522  -0.3558  -0.3485
+0   BA  fixed minus eighth             0.3506   0.3470   0.3541
+0   TPR eighth minus first            -0.7044  -0.7116  -0.6970
+0   TPR witness minus background       0.0662   0.0601   0.0725
+1   BA  first read                     0.9944   0.9929   0.9958
+1   BA  eighth read                    0.9396   0.9364   0.9426
+1   BA  fixed first pool               0.9936   0.9920   0.9951
+1   BA  eighth minus first            -0.0548  -0.0582  -0.0514
+1   BA  fixed minus eighth             0.0540   0.0507   0.0574
+1   TPR eighth minus first            -0.1096  -0.1163  -0.1029
+1   TPR witness minus background       0.0050   0.0030   0.0072
+
+Raw target only. Width 32, three seeds per cell, FP32, eight reads.
+split       timing  P    mean     low    high  recall   pair
+same        early   0  0.4928  0.4873  0.4961  0.4225 0.2070
+same        early   1  0.4850  0.4648  0.4961  0.3750 0.2090
+same        early   2  0.4928  0.4795  0.5020  0.5638 0.2109
+same        late    0  0.5169  0.5059  0.5312  0.4779 0.2181
+same        late    1  0.4974  0.4854  0.5088  0.5801 0.1960
+same        late    2  0.4899  0.4863  0.4941  0.4596 0.1751
+long        early   0  0.5107  0.4922  0.5244  0.4499 0.2396
+long        early   1  0.5007  0.4951  0.5078  0.3822 0.2181
+long        early   2  0.4948  0.4805  0.5098  0.5807 0.2031
+long        late    0  0.4925  0.4805  0.5068  0.4479 0.1979
+long        late    1  0.4974  0.4893  0.5088  0.5729 0.2083
+long        late    2  0.5052  0.4941  0.5127  0.4674 0.1882
+longer      early   0  0.4990  0.4912  0.5127  0.4674 0.2357
+longer      early   1  0.5055  0.4971  0.5107  0.3965 0.2148
+longer      early   2  0.5091  0.5010  0.5215  0.6250 0.2285
+longer      late    0  0.4971  0.4902  0.5098  0.4323 0.1999
+longer      late    1  0.5111  0.5078  0.5137  0.6217 0.2148
+longer      late    2  0.5026  0.4922  0.5195  0.4727 0.1842
+repeated    early   0  0.4932  0.4893  0.4971  0.4395 0.2227
+repeated    early   1  0.4863  0.4707  0.5039  0.4049 0.2161
+repeated    early   2  0.4919  0.4805  0.5039  0.5911 0.2096
+repeated    late    0  0.5111  0.5010  0.5234  0.4902 0.2240
+repeated    late    1  0.5042  0.4883  0.5283  0.6042 0.2005
+repeated    late    2  0.4987  0.4863  0.5186  0.4648 0.1842
+
+Full sweep. Each difference compares one fitted reader to itself in FP32.
+Group, format, changed aggregate rows / total, mean and max absolute BA change.
+early kernel  fp16    0 /  288   0.000000 0.000000
+early kernel  int8   15 /  288   0.000064 0.001953
+early kernel  int4   36 /  288   0.000400 0.007812
+all others    fp16   36 / 1152   0.000028 0.000977
+all others    int8  568 / 1152   0.000582 0.005859
+all others    int4 1134 / 1152   0.003140 0.033203

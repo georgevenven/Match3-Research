@@ -1,0 +1,8 @@
+Dyadic score bounds on all 4,096 by 4,096 pairs per seed.
+seed  min equal  max equal  max unequal  (rounded for display)
+   0   3.395030   6.348495    -3.131501
+   1   3.679231   6.373820    -2.957393
+   2   3.673543   6.382156    -2.891896
+Scale 8: each matching term exceeds 1 and all spurious terms sum to < 1/4.
+All recorded 8-read counts equal first-four coverage out of 512: {'same': 298, 'long': 157, 'longer': 85, 'repeated': 361}.
+Verified all 72 rows. Scale 1 results on these splits are empirical.

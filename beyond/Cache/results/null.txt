@@ -1,0 +1,25 @@
+Maximum paired five-fold score over 15 probes, 199 random sign flips per split.
+The last row also maximizes across the four splits.
+split       actual median   p95   >=actual  plus-one fraction   top observed probe
+same        0.5166 0.5205 0.5420   127           0.6400   target_mod12
+long        0.5146 0.5205 0.5459   138           0.6950   joint_logistic_all
+longer      0.5215 0.5186 0.5469    85           0.4300   joint_logistic_all
+repeated    0.5400 0.5205 0.5410    14           0.0750   target_fourier_low
+overall     0.5400 0.5342 0.5557    63           0.3200
+
+Observed scores in the split order above
+target_mod2                   0.5000 0.5000 0.5000 0.5000
+target_mod4                   0.5000 0.5000 0.5000 0.5000
+target_mod12                  0.5166 0.4971 0.4922 0.4629
+target_quantile_16            0.4795 0.4990 0.4824 0.5371
+target_fourier_low            0.4893 0.5117 0.4961 0.5400
+row_distinct_count            0.5000 0.5000 0.5000 0.5000
+row_max_mult                  0.5000 0.5000 0.5000 0.5000
+row_even_frac                 0.5000 0.5000 0.5000 0.5000
+row_summary_all               0.5000 0.5000 0.5000 0.5000
+joint_parity_convolution      0.5000 0.5000 0.5000 0.5000
+unary_t_in_x                  0.5000 0.5000 0.5000 0.5000
+unary_neg_t_in_x              0.5000 0.5000 0.5000 0.5000
+unary_self_complement_2x      0.5000 0.5000 0.5000 0.5000
+joint_nearest_circular_dist   0.4863 0.4980 0.5146 0.5361
+joint_logistic_all            0.5146 0.5146 0.5215 0.5381
