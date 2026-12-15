@@ -1,0 +1,8 @@
+Orbit reductions, including fixed points and forced answers: 8192
+k=0, worst false-negative rates, comparisons and bits: 1/3, 1/3
+k=1, worst false-negative rates, comparisons and bits: 11/36, 11/36
+k=2, worst false-negative rates, comparisons and bits: 217/729, 217/729
+Exhaustive occupancy profiles: 29, public assignments: 44290
+Exact reciprocal thresholds, including empty buckets and ties in counts: 33144
+All-distinct disjointness reductions with a reserved target: 1020
+PASS

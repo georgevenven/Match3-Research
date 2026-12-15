@@ -58,7 +58,7 @@ For $M=2N+o(N)$ we have either the automatic yes case or $k=o(N)$, uniformly in 
 $$
              \log_2\binom Dk\le k\log_2(eD/k)=o(N).
 $$
-Thus in the comparison model the leading constant **two** is sharp for the causal distinct-input problem. A fixed positive fractional surplus permits a linear lower bound, whereas a sublinear surplus permits sublinear communication. At $M=2N$ the deficit is only one or two. This does not determine the exact dependence on $k$. In particular, the search over the $\binom Dk$ candidate sums can take exponential local time.
+Thus in the comparison model the leading constant **two** is sharp for the causal distinct-input problem. A fixed positive fractional surplus permits a linear lower bound, whereas a sublinear surplus permits sublinear communication. At $M=2N$ the deficit is only one or two. The search over the $\binom Dk$ candidate sums can take exponential local time. [The bucket protocol](buckets.md) removes the logarithmic overhead near this threshold. It uses $3(k+1)$ comparisons with simple local counting, or one $12(k+1)$-bit message with an unrestricted local search. The same note gives a matching post-pass lower bound when $N^\eta\le M-2N\le N$ for fixed $\eta>0$.
 
 **Formal scope.** In [Orbit.lean](Orbit.lean), `orbit_count` proves the exact formula for $2D$, `fixed_count` bounds the number of fixed residues and `dense` proves the automatic yes case. `no_match` and `match_error` formalize the two error guarantees for any finite abelian hash group of order at least $3\binom Dn$. Lean uses the occupied subset of size $n$, equivalent by complementation to the $k$ missing orbits. The asymptotic estimate and the attention implementation below are separate mathematical arguments.
 

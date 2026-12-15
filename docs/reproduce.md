@@ -73,7 +73,7 @@ python3 -B tools/lean_replay.py arithmetic --list
 
 ## Beyond Match3
 
-Run `python3 -B tools/smoke.py --beyond` to compare 13 [proof checks](../verification/beyond.txt) in clean temporary directories. The prefix test includes the full-band schedule. These scripts use only the standard library. [The guide](../beyond/README.md) distinguishes what the checks exercise from the claims proved on paper.
+Run `python3 -B tools/smoke.py --beyond` to compare 14 [proof checks](../verification/beyond.txt) in clean temporary directories. The prefix test includes the full-band schedule. These scripts use only the standard library. [The guide](../beyond/README.md) distinguishes what the checks exercise from the claims proved on paper.
 
 Use the same Lean 4.24 environment as above. To replay the new two-sample calculation, run
 
@@ -94,6 +94,7 @@ Replace `switching` with any of the group names below. The counts include depend
 | [`swap-line`](../verification/swap-line.txt) | 4 | 38 | Count-preserving integer lines and exceptional cuts |
 | [`switching`](../verification/switching.txt) | 5 | 43 | Two samples sharing a count and the signed integer-line bound |
 | [`orbit`](../verification/orbit.txt) | 1 | 14 | Orbit count, forced witnesses and one-sided fingerprint error |
+| [`buckets`](../verification/buckets.txt) | 3 | 40 | Bucket comparisons, separating weights and one-way message size |
 
 The [spread-embedding replay](../beyond/Li/REPLAY.md) uses Lean 4.35 and the pinned Hermes sources. The full decoder construction, all-distinct indexing reduction and robust tensor rank argument have mathematical proofs. Only their listed components have Lean certificates.
 

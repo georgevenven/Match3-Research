@@ -44,6 +44,7 @@ BEYOND = [
     ("beyond/Inference/check_nested.py", "nested.txt"),
     ("beyond/Indexing/check.py", "check.txt"),
     ("beyond/Indexing/check_sets.py", "sets.txt"),
+    ("beyond/Indexing/check_buckets.py", "buckets.txt"),
 ]
 
 
