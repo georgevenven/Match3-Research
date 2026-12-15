@@ -36,6 +36,8 @@ This repository collects the research papers, Lean proofs, proof drafts, referee
 
 **Count3 with rereads.** Blocking residues refutes the proposed time–space dichotomy on a read-only input. A packed algorithm takes $O(n^2/S)$ time with $O(S)$ auxiliary bits for $\log_2(2n)\le S\le n$, optimal up to constants for complete sequential scans. [Argument](beyond/Count3/README.md) · [Executable Lean proof of the basic algorithm](beyond/Count3/Count3Algo.lean) · [Packed code](beyond/Count3/packed.py)
 
+**Count3 at every prefix.** A causal decoder with absolute positions, polynomial logits, ReLU arithmetic and logarithmic precision computes all prefixes at depth $O_\varepsilon(N^{1/2+\varepsilon})$ for each fixed $\varepsilon>0$. The width depends only on $\varepsilon$. [Construction and hypotheses](beyond/Count3/allprefix.md) · [Fourier identity](beyond/Count3/CountFourier.lean) · [Continuous integer readout](beyond/Count3/CountReadout.lean)
+
 ## Read by topic
 
 - **[Foundations](foundations/README.md)** contains the original positional proof and five volumes, with PDF and Typst sources.

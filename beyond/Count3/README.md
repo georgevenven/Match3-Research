@@ -12,6 +12,8 @@ Partition the residues into consecutive blocks of length $b$, shortening the las
 
 **This refutes the stated dichotomy under the read-only scan convention.** Appendix E of the [preprint, where Count3 is equation (4)](https://arxiv.org/pdf/2410.01600v3#page=5) already allows rereading the input in the constant-space baseline. The counterexample invalidates an assumption used to argue for depth in Lemma 6.2. It does not construct a transformer, derive a contradiction to the conclusion of a conditional implication, or perform the computation at all prefixes in the displayed time.
 
+A separate [causal decoder construction](allprefix.md) computes every prefix from one network for a maximum length $N$. Its memory, positional features and numerical operations are specified there. The scan lower bound below does not apply to that decoder.
+
 ## Tight tradeoff in bits
 
 **Theorem.** For every $\lceil\log_2(2n)\rceil\le S\le n$, deterministic Count3 takes $O(\lceil n/S\rceil)$ full sequential scans of the read-only input, $O(S)$ auxiliary **bits** and $O(n\lceil n/S\rceil)$ word operations. This includes the costs of all lookup tables and their construction. On a word RAM with $\Theta(\log(2n))$-bit words, $S=\lceil\log_2(2n)\rceil$ gives $O(1)$ words and $O(n^2/\log n)$ time.

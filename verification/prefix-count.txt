@@ -1,0 +1,36 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking beyond/Count3/CountFourier.lean
+'CountFourier.geom_sum_inv_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourier.sum_range_mul_eq_sum_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourier.count_eq_inv_mul_sum_binTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourier.count_eq_inv_mul_sum_binTwist_of_primRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourier.circSelfConv_twistedHist_eq_binTwistSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourier.pairCount_eq_inv_mul_sum_circSelfConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourier.pairCount_eq_inv_mul_sum_circSelfConv_of_primRoot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CountFourier.receiver_sum_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountFourier.receiver_sum_pairCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking beyond/Count3/CountReadout.lean
+'CountReadout.bitGate_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.signedBitGate_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.clampedRamp_eq_ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.ramp_zero_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.ramp_one_of_ge_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.continuous_readoutReLU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.softmaxZ_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.softmaxA_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.abs_softmaxLeakage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.leakage_le_one_sixteenth_of_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.abs_shift_coeff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.extractStepPerturbed_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.extractLoopPerturbed_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.readoutReLUPerturbed_eq_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.readoutReLU_eq_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.readoutReLUPerturbed_sec6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.readoutReLU_unitZ_eq_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.readoutInt_eq_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.readoutInt_cast_eq_readoutReLU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.softmax_readoutReLUPerturbed_eq_selectedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CountReadout.softmax_readout_eq_selectedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS prefix-count • 2 modules • 30 explicit axiom reports

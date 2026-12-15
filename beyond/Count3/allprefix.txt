@@ -1,0 +1,6 @@
+First-crossing threshold counts 5460
+Integer recovery from exact rational, floored, upward-perturbed and real softmax means 23648
+Binary-digit phase check  53 real exponential sums
+Small prefix checks 918 with old block 744 using second prime 63
+Full bands  N 65536 m 53456 W 26624 B 263 R 499
+Ordered count 146940482 residue 43394
