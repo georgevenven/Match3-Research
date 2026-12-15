@@ -8,7 +8,7 @@ when they generate at most $T$ extra tokens and read $w$ quantized bits per gene
 
 The reason a single contextualization pass still leaves work is that its records can be reconstructed cheaply on a particular family of prompts. The difficult records are close to rounding boundaries. Two public multiplicities per head let us count such records even when one party's share of the softmax denominator is arbitrarily large. No promise of a margin from the grid is needed.
 
-[Inverse-grid proof in Lean](InverseGrid.lean) · [Verification](../../verification/inverse-grid.txt) · [Fixed-dimensional upper bounds](upper.md) · [Nested hash](tight.md) · [Finite checks](check.py)
+[Inverse-grid proof in Lean](InverseGrid.lean) · [Verification](../../verification/inverse-grid.txt) · [Fixed-dimensional upper bounds](upper.md) · [Nested hash](tight.md) · [Hash arithmetic in Lean](NestedHash.lean) · [Finite checks](check.py)
 
 ## Model and claim
 

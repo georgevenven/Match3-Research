@@ -110,4 +110,6 @@ Each queried list causes at most one stored data record and each stored record c
 
 ## Checks
 
+[NestedHash.lean](NestedHash.lean) verifies the discrete part of this argument. It proves the subtraction of the target copy, strict pair verification, carry and parent relations, the two partner groups, the bounds on processed mass and the false-collision estimate underlying (1). The [recorded run](../../verification/nested-hash.txt) audits 41 declarations. Run `(cd work && lake env python3 -B ../tools/lean_replay.py nested-hash)` in the [prepared environment](../../docs/reproduce.md). The polynomial selector, decoding and packed schedule are mathematical arguments outside that formalization.
+
 [The test program](check_nested.py) compares both carry choices and the linked-list traversal with an independent strict-index oracle. It checks the mass inequalities at each level even for degenerate hashes. A separate high-precision calculation forms the mask coefficients, uses rounded keys and queries, floors the normalized anchor probability and decodes by exhaustive enumeration of the candidate histogram list. The traversal uses exact histogram queries. The numerical part checks the implementation of individual reads. See the [recorded results](nested.txt).
